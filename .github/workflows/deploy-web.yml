@@ -32,7 +32,7 @@ jobs:
 
       - name: Build KMP Compose Web (wasmJs)
         working-directory: kmp
-        run: ./gradlew :composeApp:wasmJsBrowserDistribution --no-daemon
+        run: chmod +x gradlew && ./gradlew :composeApp:wasmJsBrowserDistribution --no-daemon
 
       - name: Prepare GitHub Pages site bundle
         run: |
