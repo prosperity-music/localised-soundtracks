@@ -151,7 +151,7 @@ object SoundtrackApi {
     private val ytmContext = buildJsonObject {
         putJsonObject("client") {
             put("clientName", "WEB_REMIX")
-            put("clientVersion", "1.20241201.01.00")
+            put("clientVersion", "1.20260707.12.00")
             put("hl", "en")
             put("gl", "IN")
         }
