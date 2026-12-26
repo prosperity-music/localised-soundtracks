@@ -64,6 +64,24 @@ fun InfoDialog(
                     .padding(24.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 8.dp)
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(Color(0x286C8CFF))
+                        .border(1.dp, Color(0x556C8CFF), RoundedCornerShape(10.dp))
+                        .clickable { SoundtrackApi.openUrl("https://github.com/prosperity-music/localised-soundtracks/releases") }
+                        .padding(horizontal = 14.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        "To contribute, install the Windows (.exe) or Android (.apk) app.",
+                        color = Color(0xFFD6E0FF),
+                        fontSize = 13.5.sp,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                }
                 if (markdown.isBlank()) {
                     Text("Loading info...", color = AppColors.Muted, fontSize = 13.5.sp)
                 } else {

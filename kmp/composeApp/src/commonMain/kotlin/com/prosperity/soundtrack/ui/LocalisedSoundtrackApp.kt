@@ -229,6 +229,7 @@ fun LocalisedSoundtrackApp(
     }
 
     fun startLogin() {
+        if (com.prosperity.soundtrack.isWebPlatform) return
         showToast("Opening GitHub login in browser...")
         SoundtrackApi.startOAuthLogin { tok ->
             scope.launch {
@@ -247,23 +248,27 @@ fun LocalisedSoundtrackApp(
     }
 
     LaunchedEffect(Unit) {
-        val (savedTok, _) = SoundtrackApi.loadSavedAuth()
-        if (savedTok.isNotBlank()) {
-            val verifiedUser = SoundtrackApi.fetchGhUser(savedTok) ?: ""
-            if (verifiedUser.isBlank()) {
-                ghToken = ""
-                ghUser = ""
-                SoundtrackApi.clearAuth()
-                showToast("GitHub session expired — please sign in again.")
-            } else {
-                ghToken = savedTok
-                ghUser = verifiedUser
-                SoundtrackApi.saveAuth(ghToken, ghUser)
+        if (!com.prosperity.soundtrack.isWebPlatform) {
+            val (savedTok, _) = SoundtrackApi.loadSavedAuth()
+            if (savedTok.isNotBlank()) {
+                val verifiedUser = SoundtrackApi.fetchGhUser(savedTok) ?: ""
+                if (verifiedUser.isBlank()) {
+                    ghToken = ""
+                    ghUser = ""
+                    SoundtrackApi.clearAuth()
+                    showToast("GitHub session expired — please sign in again.")
+                } else {
+                    ghToken = savedTok
+                    ghUser = verifiedUser
+                    SoundtrackApi.saveAuth(ghToken, ghUser)
+                }
             }
         }
         movies = SoundtrackApi.loadDb()
         loadingDb = false
-        refreshPending()
+        if (!com.prosperity.soundtrack.isWebPlatform) {
+            refreshPending()
+        }
     }
 
     val statsText = remember(movies, loadingDb) {

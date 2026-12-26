@@ -105,62 +105,64 @@ fun SidebarPill(
             active = isTvFilter,
             onClick = onToggleTv,
         )
-        SidebarIconButton(
-            icon = Icons.Rounded.Add,
-            tooltip = "Add Movie",
-            active = false,
-            onClick = onAddMovie,
-        )
-        SidebarIconButton(
-            icon = Icons.Outlined.HowToVote,
-            tooltip = if (pendingCount > 0) "Polls ($pendingCount)" else "Polls",
-            active = false,
-            onClick = onOpenPending,
-        )
-        if (ghToken.isNotBlank() && ghUser.isNotBlank()) {
-            Box(
-                modifier = Modifier
-                    .size(34.dp)
-                    .clip(CircleShape)
-                    .border(1.dp, Color(0x44FFFFFF), CircleShape)
-                    .clickable(onClick = onAuthClick),
-                contentAlignment = Alignment.Center,
-            ) {
-                AsyncImage(
-                    model = "https://github.com/${ghUser}.png?size=64",
-                    contentDescription = "@$ghUser",
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier.fillMaxSize(),
-                )
-            }
+        if (!com.prosperity.soundtrack.isWebPlatform) {
             SidebarIconButton(
-                icon = Icons.Rounded.History,
-                tooltip = "My Contributions & Live Status",
+                icon = Icons.Rounded.Add,
+                tooltip = "Add Movie",
                 active = false,
-                onClick = onOpenContributions,
+                onClick = onAddMovie,
             )
-            Box(
-                modifier = Modifier
-                    .size(34.dp)
-                    .clip(CircleShape)
-                    .background(AppColors.DangerBg)
-                    .clickable(onClick = onLogoutClick),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Rounded.Logout,
-                    contentDescription = "Logout",
-                    tint = AppColors.DangerText,
-                    modifier = Modifier.size(16.dp),
+            SidebarIconButton(
+                icon = Icons.Outlined.HowToVote,
+                tooltip = if (pendingCount > 0) "Polls ($pendingCount)" else "Polls",
+                active = false,
+                onClick = onOpenPending,
+            )
+            if (ghToken.isNotBlank() && ghUser.isNotBlank()) {
+                Box(
+                    modifier = Modifier
+                        .size(34.dp)
+                        .clip(CircleShape)
+                        .border(1.dp, Color(0x44FFFFFF), CircleShape)
+                        .clickable(onClick = onAuthClick),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    AsyncImage(
+                        model = "https://github.com/${ghUser}.png?size=64",
+                        contentDescription = "@$ghUser",
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                }
+                SidebarIconButton(
+                    icon = Icons.Rounded.History,
+                    tooltip = "My Contributions & Live Status",
+                    active = false,
+                    onClick = onOpenContributions,
+                )
+                Box(
+                    modifier = Modifier
+                        .size(34.dp)
+                        .clip(CircleShape)
+                        .background(AppColors.DangerBg)
+                        .clickable(onClick = onLogoutClick),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Rounded.Logout,
+                        contentDescription = "Logout",
+                        tint = AppColors.DangerText,
+                        modifier = Modifier.size(16.dp),
+                    )
+                }
+            } else {
+                SidebarIconButton(
+                    icon = Icons.Outlined.Person,
+                    tooltip = "Login with GitHub",
+                    active = ghToken.isNotBlank(),
+                    onClick = onAuthClick,
                 )
             }
-        } else {
-            SidebarIconButton(
-                icon = Icons.Outlined.Person,
-                tooltip = "Login with GitHub",
-                active = ghToken.isNotBlank(),
-                onClick = onAuthClick,
-            )
         }
         SidebarIconButton(
             icon = Icons.Outlined.Info,

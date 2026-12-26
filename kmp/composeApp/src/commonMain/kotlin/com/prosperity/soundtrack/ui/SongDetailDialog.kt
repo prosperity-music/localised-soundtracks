@@ -196,26 +196,28 @@ fun SongDetailDialog(
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                         modifier = Modifier.padding(top = 6.dp),
                     ) {
-                        val liked = pollIssue?.myVote == "+1"
-                        val upCount = pollIssue?.uniqueUp ?: 0
-                        Row(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(999.dp))
-                                .background(if (liked) Color(0x38FF4D6D) else AppColors.Card2)
-                                .border(1.dp, if (liked) AppColors.Accent else AppColors.Border, RoundedCornerShape(999.dp))
-                                .pointerHoverIcon(PointerIcon.Hand)
-                                .clickable { onVotePoll("+1") }
-                                .padding(horizontal = 12.dp, vertical = 7.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        ) {
-                            Icon(
-                                Icons.Rounded.Favorite,
-                                contentDescription = "Like",
-                                tint = if (liked) AppColors.Accent else AppColors.Muted,
-                                modifier = Modifier.size(15.dp),
-                            )
-                            Text(upCount.toString(), color = AppColors.Text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                        if (!com.prosperity.soundtrack.isWebPlatform) {
+                            val liked = pollIssue?.myVote == "+1"
+                            val upCount = pollIssue?.uniqueUp ?: 0
+                            Row(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(999.dp))
+                                    .background(if (liked) Color(0x38FF4D6D) else AppColors.Card2)
+                                    .border(1.dp, if (liked) AppColors.Accent else AppColors.Border, RoundedCornerShape(999.dp))
+                                    .pointerHoverIcon(PointerIcon.Hand)
+                                    .clickable { onVotePoll("+1") }
+                                    .padding(horizontal = 12.dp, vertical = 7.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            ) {
+                                Icon(
+                                    Icons.Rounded.Favorite,
+                                    contentDescription = "Like",
+                                    tint = if (liked) AppColors.Accent else AppColors.Muted,
+                                    modifier = Modifier.size(15.dp),
+                                )
+                                Text(upCount.toString(), color = AppColors.Text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                            }
                         }
                         GlassButton(text = "Share", icon = Icons.Outlined.Share, onClick = onShare)
                     }

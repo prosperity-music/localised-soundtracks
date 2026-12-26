@@ -239,44 +239,46 @@ fun MovieDetailDialog(
                             horizontalArrangement = Arrangement.spacedBy(10.dp),
                             modifier = Modifier.padding(top = 4.dp),
                         ) {
-                            val liked = pollIssue?.myVote == "+1"
-                            val upCount = pollIssue?.uniqueUp ?: 0
-                            Row(
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(999.dp))
-                                    .background(if (liked) Color(0x38FF4D6D) else AppColors.Card2)
-                                    .border(1.dp, if (liked) AppColors.Accent else AppColors.Border, RoundedCornerShape(999.dp))
-                                    .clickable { onVotePoll("+1") }
-                                    .padding(horizontal = 12.dp, vertical = 7.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                            ) {
-                                Icon(
-                                    Icons.Rounded.Favorite,
-                                    contentDescription = "Like",
-                                    tint = if (liked) AppColors.Accent else AppColors.Muted,
-                                    modifier = Modifier.size(15.dp),
-                                )
-                                Text(upCount.toString(), color = AppColors.Text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-                            }
-
-                            if (pollIssue?.labels?.contains("needs-reupdate") == true) {
-                                Text(
-                                    "Needs Re-update",
-                                    color = Color(0xFFFDE047),
-                                    fontSize = 11.5.sp,
+                            if (!com.prosperity.soundtrack.isWebPlatform) {
+                                val liked = pollIssue?.myVote == "+1"
+                                val upCount = pollIssue?.uniqueUp ?: 0
+                                Row(
                                     modifier = Modifier
                                         .clip(RoundedCornerShape(999.dp))
-                                        .background(Color(0x33EAB308))
-                                        .padding(horizontal = 10.dp, vertical = 5.dp),
+                                        .background(if (liked) Color(0x38FF4D6D) else AppColors.Card2)
+                                        .border(1.dp, if (liked) AppColors.Accent else AppColors.Border, RoundedCornerShape(999.dp))
+                                        .clickable { onVotePoll("+1") }
+                                        .padding(horizontal = 12.dp, vertical = 7.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                ) {
+                                    Icon(
+                                        Icons.Rounded.Favorite,
+                                        contentDescription = "Like",
+                                        tint = if (liked) AppColors.Accent else AppColors.Muted,
+                                        modifier = Modifier.size(15.dp),
+                                    )
+                                    Text(upCount.toString(), color = AppColors.Text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                                }
+
+                                if (pollIssue?.labels?.contains("needs-reupdate") == true) {
+                                    Text(
+                                        "Needs Re-update",
+                                        color = Color(0xFFFDE047),
+                                        fontSize = 11.5.sp,
+                                        modifier = Modifier
+                                            .clip(RoundedCornerShape(999.dp))
+                                            .background(Color(0x33EAB308))
+                                            .padding(horizontal = 10.dp, vertical = 5.dp),
+                                    )
+                                }
+
+                                GlassButton(
+                                    text = "Edit",
+                                    icon = Icons.Outlined.Edit,
+                                    onClick = onEdit,
                                 )
                             }
-
-                            GlassButton(
-                                text = "Edit",
-                                icon = Icons.Outlined.Edit,
-                                onClick = onEdit,
-                            )
                             GlassButton(
                                 text = "Share",
                                 icon = Icons.Outlined.Share,
@@ -426,19 +428,20 @@ fun MovieDetailDialog(
             }
             }
 
-                Spacer(Modifier.height(36.dp))
+                if (!com.prosperity.soundtrack.isWebPlatform) {
+                    Spacer(Modifier.height(36.dp))
 
-                // Comments Section (on next screen when scrolling down)
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(AppColors.Card)
-                        .border(1.dp, AppColors.BorderSoft, RoundedCornerShape(16.dp))
-                        .padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    Text("Feedback & Comments", color = AppColors.Text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                    // Comments Section (on next screen when scrolling down)
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(16.dp))
+                            .background(AppColors.Card)
+                            .border(1.dp, AppColors.BorderSoft, RoundedCornerShape(16.dp))
+                            .padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        Text("Feedback & Comments", color = AppColors.Text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
 
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -508,6 +511,7 @@ fun MovieDetailDialog(
                         }
                     }
                 }
+            }
             }
         }
     }
