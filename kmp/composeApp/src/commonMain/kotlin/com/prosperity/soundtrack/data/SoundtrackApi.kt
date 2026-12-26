@@ -11,12 +11,12 @@ import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.*
 
 object SoundtrackApi {
-    const val REPO_API = "https://api.github.com/repos/prosperity-music/localised-soundtrack"
-    const val REPO_ISSUE_NEW = "https://github.com/prosperity-music/localised-soundtrack/issues/new"
+    const val REPO_API = "https://api.github.com/repos/prosperity-music/localised-soundtracks"
+    const val REPO_ISSUE_NEW = "https://github.com/prosperity-music/localised-soundtracks/issues/new"
     private const val OAUTH_WORKER = "https://localised-soundtrack-oauth.black-firefly-294e.workers.dev"
-    private const val RAW_DB = "https://raw.githubusercontent.com/prosperity-music/localised-soundtrack/main/db.min.json"
-    private const val CDN_DB = "https://cdn.jsdelivr.net/gh/prosperity-music/localised-soundtrack@main/db.min.json"
-    private const val RAW_INFO = "https://raw.githubusercontent.com/prosperity-music/localised-soundtrack/main/I.md"
+    private const val RAW_DB = "https://raw.githubusercontent.com/prosperity-music/localised-soundtracks/main/db.min.json"
+    private const val CDN_DB = "https://cdn.jsdelivr.net/gh/prosperity-music/localised-soundtracks@main/db.min.json"
+    private const val RAW_INFO = "https://raw.githubusercontent.com/prosperity-music/localised-soundtracks/main/I.md"
     private const val SAAVN_API = "https://www.jiosaavn.com/api.php"
     private const val YTM_API = "https://music.youtube.com/youtubei/v1"
     private const val UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"

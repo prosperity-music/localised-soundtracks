@@ -3,6 +3,8 @@ desktop/node_modules/
 desktop/dist/
 
 
+desktop/
+theme-studio.html
 kmp/.gradle/
 kmp/build/
 kmp/composeApp/build/

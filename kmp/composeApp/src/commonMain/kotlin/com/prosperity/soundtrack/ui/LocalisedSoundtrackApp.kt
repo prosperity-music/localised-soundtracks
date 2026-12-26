@@ -537,7 +537,7 @@ fun LocalisedSoundtrackApp(
                     },
                     onEdit = { showEditDialog = true },
                     onShare = {
-                        val url = "https://prosperity-music.github.io/localised-soundtrack/#movie=${urlEncode(m.movieSlug)}&lang=${urlEncode(modalLang ?: "")}"
+                        val url = "https://prosperity-music.github.io/localised-soundtracks/#movie=${urlEncode(m.movieSlug)}&lang=${urlEncode(modalLang ?: "")}"
                         copyToClipboard(url)
                         showToast("Share link copied!")
                     },
@@ -617,7 +617,7 @@ fun LocalisedSoundtrackApp(
                         }
                     },
                     onShare = {
-                        val url = "https://prosperity-music.github.io/localised-soundtrack/#movie=${urlEncode(curMovie.movieSlug)}&lang=${urlEncode(modalLang ?: "")}&song=${urlEncode(curSong.slug)}&slang=${urlEncode(songLang ?: "")}"
+                        val url = "https://prosperity-music.github.io/localised-soundtracks/#movie=${urlEncode(curMovie.movieSlug)}&lang=${urlEncode(modalLang ?: "")}&song=${urlEncode(curSong.slug)}&slang=${urlEncode(songLang ?: "")}"
                         copyToClipboard(url)
                         showToast("Song link copied!")
                     },
