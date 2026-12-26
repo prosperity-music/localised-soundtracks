@@ -1,0 +1,700 @@
+package com.prosperity.soundtrack.ui
+
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.hoverable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.Share
+import androidx.compose.material.icons.rounded.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.PointerEventType
+import androidx.compose.ui.input.pointer.PointerIcon
+import androidx.compose.ui.input.pointer.onPointerEvent
+import androidx.compose.ui.input.pointer.pointerHoverIcon
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.window.Popup
+import androidx.compose.ui.zIndex
+import kotlinx.coroutines.delay
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import coil3.compose.AsyncImage
+import com.prosperity.soundtrack.model.*
+import kotlinx.coroutines.launch
+
+@OptIn(ExperimentalComposeUiApi::class)
+@Composable
+fun MovieDetailDialog(
+    movie: MovieEntry,
+    modalLang: String?,
+    pollIssue: PendingIssue?,
+    comments: List<IssueComment>,
+    commentsLoading: Boolean,
+    hideHeroPoster: Boolean = false,
+    onHeroPosterBounds: (Rect) -> Unit = {},
+    onSelectLang: (String) -> Unit,
+    onClose: () -> Unit,
+    onFilterDirector: (String) -> Unit,
+    onVotePoll: (String) -> Unit,
+    onEdit: () -> Unit,
+    onShare: () -> Unit,
+    onOpenLightbox: (String, String, String) -> Unit,
+    onOpenSong: (Int, Rect?, String) -> Unit,
+    onSubmitComment: (String) -> Unit,
+    onReactComment: (IssueComment, String) -> Unit,
+) {
+    val scope = rememberCoroutineScope()
+    val curLang = modalLang ?: movie.languages.firstOrNull() ?: ""
+    val langPhone = curLang.takeIf { it.isNotBlank() }?.let { movie.artwork?.phoneCoversByLang?.get(it) }
+    val rawPoster = langPhone ?: movie.artwork?.phoneCoverUrl ?: ""
+    val posterUrl = tmdb(rawPoster, "w500")
+    val posterLabel = if (!langPhone.isNullOrBlank()) "$curLang Cover" else "Default Cover"
+
+    val langWideObj = curLang.takeIf { it.isNotBlank() }?.let { movie.artwork?.tvWideByLang?.get(it) }
+    val rawWide = langWideObj?.url?.ifBlank { null } ?: movie.artwork?.tvWideUrl ?: ""
+    val wideUrl = tmdb(rawWide, "w1280")
+    val widePos = langWideObj?.position?.ifBlank { null } ?: movie.artwork?.tvPosition ?: "center"
+
+    val wideAlign = when (widePos) {
+        "left" -> Alignment.CenterStart
+        "right" -> Alignment.CenterEnd
+        else -> Alignment.Center
+    }
+
+    var langMenuOpen by remember { mutableStateOf(false) }
+    var commentText by remember { mutableStateOf("") }
+    val songRowScroll = rememberScrollState()
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(AppColors.ModalBg),
+    ) {
+        // Fixed Full-Bleed TV Wide Backdrop
+        if (wideUrl.isNotBlank()) {
+            AsyncImage(
+                model = wideUrl,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                alignment = wideAlign,
+                modifier = Modifier.fillMaxSize(),
+            )
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(
+                        Brush.verticalGradient(
+                            colors = listOf(Color(0x2210141E), Color(0x6610141E), Color(0xEA10141E)),
+                        )
+                    )
+                    .background(
+                        if (widePos == "left") {
+                            Brush.horizontalGradient(listOf(Color(0x2E0E131E), Color(0x880E131E), Color(0xDC0E131E)))
+                        } else {
+                            Brush.horizontalGradient(listOf(Color(0xDC0E131E), Color(0x880E131E), Color(0x2E0E131E)))
+                        }
+                    ),
+            )
+        }
+
+        BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+            val heroMinHeight = (maxHeight - 86.dp).coerceAtLeast(560.dp)
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = 40.dp, vertical = 22.dp),
+            ) {
+                // Top Back Button (no TV Wide pill)
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.Start,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    GlassButton(text = "← Back", onClick = onClose)
+                }
+
+                // Hero Row fills full viewport height so Comments sit on next screen on scroll
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = heroMinHeight)
+                        .zIndex(50f),
+                    horizontalArrangement = Arrangement.spacedBy(38.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+            val isLeftFocus = widePos == "left"
+
+            @Composable
+            fun PosterColumn() {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .width(330.dp)
+                            .aspectRatio(2f / 3f)
+                            .onGloballyPositioned { onHeroPosterBounds(it.boundsInRoot()) }
+                            .graphicsLayer { alpha = if (hideHeroPoster) 0f else 1f }
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(AppColors.Card)
+                            .border(1.dp, AppColors.Border, RoundedCornerShape(14.dp))
+                            .pointerHoverIcon(PointerIcon.Hand)
+                            .clickable(enabled = posterUrl.isNotBlank()) {
+                                onOpenLightbox(rawPoster, rawPoster, "${movie.movie} — $posterLabel")
+                            },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        if (posterUrl.isNotBlank()) {
+                            AsyncImage(
+                                model = posterUrl,
+                                contentDescription = movie.movie,
+                                contentScale = ContentScale.Crop,
+                                modifier = Modifier.fillMaxSize(),
+                            )
+                        } else {
+                            Text(movie.movie, color = AppColors.Muted, fontSize = 14.sp)
+                        }
+                    }
+
+                    if (movie.languages.isNotEmpty()) {
+                        PosterLangDropdown(
+                            languages = movie.languages,
+                            currentLang = curLang,
+                            alignEnd = isLeftFocus,
+                            openUpward = true,
+                            onSelectLang = onSelectLang,
+                        )
+                    }
+                }
+            }
+
+            @Composable
+            fun RowScope.InfoColumn() {
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(top = 128.dp),
+                    horizontalAlignment = if (isLeftFocus) Alignment.End else Alignment.Start,
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                        Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            Text(movie.movie, color = AppColors.Text, fontSize = 28.sp, fontWeight = FontWeight.Bold)
+                            if (movie.year > 0) {
+                                Text("(${movie.year})", color = AppColors.Muted, fontSize = 19.sp)
+                            }
+                        }
+
+                        if (movie.musicDirector.isNotBlank()) {
+                            Text(
+                                text = movie.musicDirector,
+                                color = AppColors.Muted,
+                                fontSize = 15.sp,
+                                textDecoration = TextDecoration.Underline,
+                                modifier = Modifier.clickable { onFilterDirector(movie.musicDirector) },
+                            )
+                        }
+
+                        // Poll Like + Edit + Share Row
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            modifier = Modifier.padding(top = 4.dp),
+                        ) {
+                            val liked = pollIssue?.myVote == "+1"
+                            val upCount = pollIssue?.uniqueUp ?: 0
+                            Row(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(999.dp))
+                                    .background(if (liked) Color(0x38FF4D6D) else AppColors.Card2)
+                                    .border(1.dp, if (liked) AppColors.Accent else AppColors.Border, RoundedCornerShape(999.dp))
+                                    .clickable { onVotePoll("+1") }
+                                    .padding(horizontal = 12.dp, vertical = 7.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            ) {
+                                Icon(
+                                    Icons.Rounded.Favorite,
+                                    contentDescription = "Like",
+                                    tint = if (liked) AppColors.Accent else AppColors.Muted,
+                                    modifier = Modifier.size(15.dp),
+                                )
+                                Text(upCount.toString(), color = AppColors.Text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                            }
+
+                            if (pollIssue?.labels?.contains("needs-reupdate") == true) {
+                                Text(
+                                    "Needs Re-update",
+                                    color = Color(0xFFFDE047),
+                                    fontSize = 11.5.sp,
+                                    modifier = Modifier
+                                        .clip(RoundedCornerShape(999.dp))
+                                        .background(Color(0x33EAB308))
+                                        .padding(horizontal = 10.dp, vertical = 5.dp),
+                                )
+                            }
+
+                            GlassButton(
+                                text = "Edit",
+                                icon = Icons.Outlined.Edit,
+                                onClick = onEdit,
+                            )
+                            GlassButton(
+                                text = "Share",
+                                icon = Icons.Outlined.Share,
+                                onClick = onShare,
+                            )
+                            val contributor = movie.contributedBy.ifBlank { pollIssue?.userLogin ?: "" }
+                            if (contributor.isNotBlank()) {
+                                Row(
+                                    modifier = Modifier
+                                        .clip(RoundedCornerShape(999.dp))
+                                        .background(Color(0x286C8CFF))
+                                        .border(1.dp, Color(0x556C8CFF), RoundedCornerShape(999.dp))
+                                        .padding(horizontal = 10.dp, vertical = 6.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                ) {
+                                    AsyncImage(
+                                        model = "https://github.com/$contributor.png?size=48",
+                                        contentDescription = null,
+                                        contentScale = ContentScale.Crop,
+                                        modifier = Modifier.size(16.dp).clip(CircleShape),
+                                    )
+                                    Text(
+                                        "Contributed by @$contributor",
+                                        color = Color(0xFFD6E0FF),
+                                        fontSize = 12.sp,
+                                        fontWeight = FontWeight.Medium,
+                                    )
+                                }
+                            }
+                        }
+
+                        // Songs Carousel (positioned in lower half of hero poster)
+                        if (movie.songs.isNotEmpty()) {
+                            Spacer(Modifier.height(44.dp))
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                            ) {
+                                Text(
+                                    "Songs (${movie.songs.size})",
+                                    color = AppColors.Text,
+                                    fontSize = 14.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                )
+                                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    GlassIconButton("←") {
+                                        scope.launch { songRowScroll.animateScrollTo((songRowScroll.value - 260).coerceAtLeast(0)) }
+                                    }
+                                    GlassIconButton("→") {
+                                        scope.launch { songRowScroll.animateScrollTo(songRowScroll.value + 260) }
+                                    }
+                                }
+                            }
+
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+                                    .drawWithContent {
+                                        drawContent()
+                                        val leftFade = if (songRowScroll.value > 8) 0.05f else 0f
+                                        val rightFade = if (songRowScroll.value < songRowScroll.maxValue - 8) 0.90f else 1f
+                                        drawRect(
+                                            brush = Brush.horizontalGradient(
+                                                0f to if (leftFade > 0f) Color.Transparent else Color.Black,
+                                                leftFade to Color.Black,
+                                                rightFade to Color.Black,
+                                                1f to if (rightFade < 1f) Color.Transparent else Color.Black,
+                                            ),
+                                            blendMode = BlendMode.DstIn,
+                                        )
+                                    }
+                                    .horizontalScroll(songRowScroll),
+                                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            ) {
+                                movie.songs.forEachIndexed { idx, s ->
+                                    val v = s.versions[curLang] ?: s.versions.values.firstOrNull()
+                                    if (v != null) {
+                                        val cover = tmdb(
+                                            v.coverUrl.ifBlank { null }
+                                                ?: movie.artwork?.phoneCoversByLang?.get(curLang)
+                                                ?: movie.artwork?.phoneCoverUrl,
+                                            "w342",
+                                        )
+                                        val title = v.title.ifBlank { s.canonicalTitle }
+                                        val sInteraction = remember { MutableInteractionSource() }
+                                        val sHovered by sInteraction.collectIsHoveredAsState()
+                                        val sScale by animateFloatAsState(
+                                            targetValue = if (sHovered) 1.035f else 1f,
+                                            animationSpec = tween(160, easing = FastOutSlowInEasing),
+                                        )
+                                        var sRect by remember { mutableStateOf<Rect?>(null) }
+                                        Column(
+                                            modifier = Modifier
+                                                .width(152.dp)
+                                                .graphicsLayer { scaleX = sScale; scaleY = sScale }
+                                                .hoverable(sInteraction)
+                                                .pointerHoverIcon(PointerIcon.Hand)
+                                                .clickable { onOpenSong(idx, sRect, cover) },
+                                            horizontalAlignment = Alignment.CenterHorizontally,
+                                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                                        ) {
+                                            Box(
+                                                modifier = Modifier
+                                                    .fillMaxWidth()
+                                                    .aspectRatio(2f / 3f)
+                                                    .onGloballyPositioned { sRect = it.boundsInRoot() }
+                                                    .clip(RoundedCornerShape(12.dp))
+                                                    .background(AppColors.Card2)
+                                                    .border(1.dp, if (sHovered) Color(0x88FFFFFF) else AppColors.BorderSoft, RoundedCornerShape(12.dp)),
+                                                contentAlignment = Alignment.Center,
+                                            ) {
+                                                if (cover.isNotBlank()) {
+                                                    AsyncImage(
+                                                        model = cover,
+                                                        contentDescription = title,
+                                                        contentScale = ContentScale.Crop,
+                                                        modifier = Modifier.fillMaxSize(),
+                                                    )
+                                                } else {
+                                                    Icon(Icons.Rounded.MusicNote, null, tint = AppColors.Muted)
+                                                }
+                                            }
+                                            Text(
+                                                text = title,
+                                                color = AppColors.Text,
+                                                fontSize = 12.sp,
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis,
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+            if (isLeftFocus) {
+                InfoColumn()
+                PosterColumn()
+            } else {
+                PosterColumn()
+                InfoColumn()
+            }
+            }
+
+                Spacer(Modifier.height(36.dp))
+
+                // Comments Section (on next screen when scrolling down)
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(AppColors.Card)
+                        .border(1.dp, AppColors.BorderSoft, RoundedCornerShape(16.dp))
+                        .padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Text("Feedback & Comments", color = AppColors.Text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(40.dp)
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(Color(0x660D0E1A))
+                                .border(1.dp, AppColors.Border, RoundedCornerShape(10.dp))
+                                .padding(horizontal = 12.dp),
+                            contentAlignment = Alignment.CenterStart,
+                        ) {
+                            if (commentText.isEmpty()) {
+                                Text(
+                                    "Write feedback (e.g. Hindi cover needs update)...",
+                                    color = AppColors.Muted,
+                                    fontSize = 13.sp,
+                                )
+                            }
+                            BasicTextField(
+                                value = commentText,
+                                onValueChange = { if (it.length <= 500) commentText = it },
+                                singleLine = true,
+                                textStyle = TextStyle(color = AppColors.Text, fontSize = 13.sp),
+                                cursorBrush = SolidColor(AppColors.Accent2),
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        }
+                        GlassButton(
+                            text = "Comment",
+                            onClick = {
+                                val t = commentText.trim()
+                                if (t.isNotBlank()) {
+                                    onSubmitComment(t)
+                                    commentText = ""
+                                }
+                            },
+                        )
+                    }
+
+                    if (commentsLoading) {
+                        Text("Loading comments...", color = AppColors.Muted, fontSize = 12.5.sp)
+                    } else if (comments.isEmpty()) {
+                        Text("No comments yet for this language.", color = AppColors.Muted, fontSize = 12.5.sp)
+                    } else {
+                        comments.forEach { c ->
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clip(RoundedCornerShape(10.dp))
+                                    .background(Color(0x4D0D0E1A))
+                                    .border(1.dp, AppColors.BorderSoft, RoundedCornerShape(10.dp))
+                                    .padding(12.dp),
+                                verticalArrangement = Arrangement.spacedBy(6.dp),
+                            ) {
+                                Text("@${c.userLogin} · ${c.createdAt}", color = AppColors.Muted, fontSize = 11.5.sp)
+                                Text(c.body, color = AppColors.Text, fontSize = 13.sp)
+                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    ReactionBadge("👍 ${c.up}", c.myVote == "+1") { onReactComment(c, "+1") }
+                                    ReactionBadge("👎 ${c.down}", c.myVote == "-1") { onReactComment(c, "-1") }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalComposeUiApi::class)
+@Composable
+fun PosterLangDropdown(
+    languages: List<String>,
+    currentLang: String,
+    alignEnd: Boolean = false,
+    openUpward: Boolean = true,
+    onSelectLang: (String) -> Unit,
+) {
+    var open by remember { mutableStateOf(false) }
+    var btnHover by remember { mutableStateOf(false) }
+    var menuHover by remember { mutableStateOf(false) }
+    LaunchedEffect(btnHover, menuHover) {
+        if (btnHover || menuHover) {
+            open = true
+        } else {
+            delay(160)
+            open = false
+        }
+    }
+    val offsetY = with(LocalDensity.current) { 40.dp.roundToPx() }
+    Box(
+        modifier = Modifier
+            .height(38.dp)
+            .onPointerEvent(PointerEventType.Enter) { btnHover = true }
+            .onPointerEvent(PointerEventType.Exit) { btnHover = false },
+    ) {
+        Row(
+            modifier = Modifier
+                .height(38.dp)
+                .clip(RoundedCornerShape(999.dp))
+                .background(if (open) Color(0xF0172640) else AppColors.Card2)
+                .border(1.dp, if (open) Color(0x88FFFFFF) else AppColors.Border, RoundedCornerShape(999.dp))
+                .pointerHoverIcon(PointerIcon.Hand)
+                .clickable { open = !open }
+                .padding(horizontal = 16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Icon(Icons.Rounded.Language, null, tint = AppColors.Muted, modifier = Modifier.size(15.dp))
+            Text(currentLang, color = AppColors.Text, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+            Text("| ${languages.size} ▾", color = AppColors.Muted, fontSize = 12.5.sp)
+        }
+        if (open) {
+            Popup(
+                alignment = when {
+                    openUpward && alignEnd -> Alignment.BottomEnd
+                    openUpward -> Alignment.BottomStart
+                    alignEnd -> Alignment.TopEnd
+                    else -> Alignment.TopStart
+                },
+                offset = IntOffset(0, if (openUpward) -offsetY else offsetY),
+                onDismissRequest = {
+                    btnHover = false
+                    menuHover = false
+                    open = false
+                },
+            ) {
+                Column(
+                    modifier = Modifier
+                        .width(175.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(Color(0xF5141524))
+                        .border(1.dp, AppColors.Border, RoundedCornerShape(12.dp))
+                        .onPointerEvent(PointerEventType.Enter) { menuHover = true }
+                        .onPointerEvent(PointerEventType.Exit) { menuHover = false }
+                        .padding(vertical = 6.dp),
+                ) {
+                    Text(
+                        "Select Language",
+                        color = AppColors.Muted,
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 4.dp),
+                    )
+                    languages.forEach { l ->
+                        val itemInt = remember { MutableInteractionSource() }
+                        val itemHov by itemInt.collectIsHoveredAsState()
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .background(if (itemHov || l == currentLang) Color(0x28FFFFFF) else Color.Transparent)
+                                .hoverable(itemInt)
+                                .pointerHoverIcon(PointerIcon.Hand)
+                                .clickable {
+                                    onSelectLang(l)
+                                    btnHover = false
+                                    menuHover = false
+                                    open = false
+                                }
+                                .padding(horizontal = 14.dp, vertical = 7.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(l, color = AppColors.Text, fontSize = 13.sp)
+                            if (l == currentLang) Text("✓", color = AppColors.Accent2, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun GlassButton(
+    text: String,
+    icon: androidx.compose.ui.graphics.vector.ImageVector? = null,
+    onClick: () -> Unit,
+) {
+    val interaction = remember { MutableInteractionSource() }
+    val hovered by interaction.collectIsHoveredAsState()
+    val pressed by interaction.collectIsPressedAsState()
+    val scale by animateFloatAsState(
+        targetValue = if (pressed) 0.93f else 1f,
+        animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+    )
+    Row(
+        modifier = Modifier
+            .graphicsLayer { scaleX = scale; scaleY = scale }
+            .clip(RoundedCornerShape(999.dp))
+            .background(if (hovered) Color(0x44FFFFFF) else AppColors.Card2)
+            .border(1.dp, if (hovered) Color(0x77FFFFFF) else AppColors.Border, RoundedCornerShape(999.dp))
+            .hoverable(interaction)
+            .pointerHoverIcon(PointerIcon.Hand)
+            .clickable(interactionSource = interaction, indication = ripple(), onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 7.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        if (icon != null) {
+            Icon(icon, contentDescription = null, tint = AppColors.Text, modifier = Modifier.size(14.dp))
+        }
+        Text(text, color = AppColors.Text, fontSize = 12.5.sp, fontWeight = FontWeight.Medium)
+    }
+}
+
+@Composable
+fun GlassIconButton(label: String, onClick: () -> Unit) {
+    val interaction = remember { MutableInteractionSource() }
+    val hovered by interaction.collectIsHoveredAsState()
+    val pressed by interaction.collectIsPressedAsState()
+    val scale by animateFloatAsState(
+        targetValue = if (pressed) 0.88f else 1f,
+        animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+    )
+    Box(
+        modifier = Modifier
+            .size(30.dp)
+            .graphicsLayer { scaleX = scale; scaleY = scale }
+            .clip(CircleShape)
+            .background(if (hovered) Color(0x44FFFFFF) else AppColors.Card2)
+            .border(1.dp, if (hovered) Color(0x77FFFFFF) else AppColors.Border, CircleShape)
+            .hoverable(interaction)
+            .pointerHoverIcon(PointerIcon.Hand)
+            .clickable(interactionSource = interaction, indication = ripple(), onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(label, color = AppColors.Text, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+    }
+}
+
+@Composable
+fun ReactionBadge(label: String, voted: Boolean, onClick: () -> Unit) {
+    val interaction = remember { MutableInteractionSource() }
+    val hovered by interaction.collectIsHoveredAsState()
+    Box(
+        modifier = Modifier
+            .clip(RoundedCornerShape(999.dp))
+            .background(
+                when {
+                    voted -> Color(0x446C8CFF)
+                    hovered -> Color(0x44FFFFFF)
+                    else -> Color(0x33FFFFFF)
+                }
+            )
+            .border(1.dp, if (voted) AppColors.Accent2 else if (hovered) Color(0x66FFFFFF) else AppColors.BorderSoft, RoundedCornerShape(999.dp))
+            .hoverable(interaction)
+            .pointerHoverIcon(PointerIcon.Hand)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 10.dp, vertical = 3.dp),
+    ) {
+        Text(label, color = AppColors.Text, fontSize = 11.5.sp)
+    }
+}

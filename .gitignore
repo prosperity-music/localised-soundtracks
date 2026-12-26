@@ -2,3 +2,11 @@
 desktop/node_modules/
 desktop/dist/
 
+
+kmp/.gradle/
+kmp/build/
+kmp/composeApp/build/
+kmp/.kotlin/
+kmp/kotlin-js-store/
+worker/.wrangler/
+

@@ -24,11 +24,21 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Validate & apply artwork patch
+      - name: Setup yt-dlp & ffmpeg for Beat Lab
+        if: contains(github.event.issue.body, '"songs"')
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install -U yt-dlp
+
+      - name: Verify Beats (New Movie) or Apply Artwork Patch
         env:
           ISSUE_BODY: ${{ github.event.issue.body }}
         run: |
-          python scripts/apply_issue_patch.py
+          if echo "$ISSUE_BODY" | grep -q '"songs"'; then
+            python scripts/beat_verify.py
+          else
+            python scripts/apply_issue_patch.py
+          fi
           python scripts/build_bundle.py
 
       - name: Commit & mark live-poll

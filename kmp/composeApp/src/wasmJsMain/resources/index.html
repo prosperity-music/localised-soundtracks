@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Localised Soundtrack by Prosperity.Music</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0a0b16;
+    }
+    #yt-hook-host {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      opacity: 0.01;
+      pointer-events: none;
+      left: -9999px;
+      top: -9999px;
+    }
+  </style>
+  <script src="https://www.youtube.com/iframe_api"></script>
+</head>
+<body>
+  <div id="yt-hook-host"><div id="yt-hook-player"></div></div>
+  <script>
+    (function () {
+      let ytPlayer = null;
+      let ytReady = false;
+      let pendingPlay = null;
+      let stopTimer = null;
+      let htmlAudio = null;
+
+      window.onYouTubeIframeAPIReady = function () {
+        ytPlayer = new YT.Player('yt-hook-player', {
+          height: '1',
+          width: '1',
+          playerVars: { autoplay: 1, controls: 0 },
+          events: {
+            onReady: function () {
+              ytReady = true;
+              if (pendingPlay) {
+                const p = pendingPlay;
+                pendingPlay = null;
+                window.__lsPlayYtHook(p.id, p.start);
+              }
+            }
+          }
+        });
+      };
+
+      window.__lsStopPreview = function () {
+        if (stopTimer) { clearTimeout(stopTimer); stopTimer = null; }
+        if (ytPlayer && ytReady && ytPlayer.stopVideo) {
+          try { ytPlayer.stopVideo(); } catch (e) {}
+        }
+        if (htmlAudio) {
+          try { htmlAudio.pause(); htmlAudio.src = ''; } catch (e) {}
+          htmlAudio = null;
+        }
+      };
+
+      window.__lsPlayYtHook = function (ytId, startSec) {
+        window.__lsStopPreview();
+        if (!ytReady || !ytPlayer) {
+          pendingPlay = { id: ytId, start: startSec || 0 };
+          return;
+        }
+        try {
+          ytPlayer.loadVideoById({ videoId: ytId, startSeconds: startSec || 0 });
+          stopTimer = setTimeout(window.__lsStopPreview, 30000);
+        } catch (e) {}
+      };
+
+      window.__lsPlayAudioUrl = function (url) {
+        window.__lsStopPreview();
+        try {
+          htmlAudio = new Audio(url);
+          htmlAudio.play();
+          stopTimer = setTimeout(window.__lsStopPreview, 30000);
+        } catch (e) {}
+      };
+    })();
+  </script>
+  <script src="composeApp.js"></script>
+</body>
+</html>

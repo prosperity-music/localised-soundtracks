@@ -1,0 +1,809 @@
+package com.prosperity.soundtrack.ui
+
+import androidx.compose.animation.*
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Text
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.key.*
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import coil3.compose.AsyncImage
+import com.prosperity.soundtrack.copyTextToClipboard
+import com.prosperity.soundtrack.data.SoundtrackApi
+import com.prosperity.soundtrack.model.*
+import com.prosperity.soundtrack.urlEncode
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+
+@Composable
+fun LocalisedSoundtrackApp(
+    isMaximized: Boolean = false,
+    onMinimize: () -> Unit = {},
+    onToggleMaximize: () -> Unit = {},
+    onCloseApp: () -> Unit = {},
+    dragWrapper: @Composable (@Composable () -> Unit) -> Unit = { it() },
+) {
+    val scope = rememberCoroutineScope()
+    val gridState = rememberLazyGridState()
+
+    var movies by remember { mutableStateOf<List<MovieEntry>>(emptyList()) }
+    var loadingDb by remember { mutableStateOf(true) }
+    var activeLang by remember { mutableStateOf("all") }
+    var onlySongTv by remember { mutableStateOf(false) }
+    var searchQuery by remember { mutableStateOf("") }
+    var sortBy by remember { mutableStateOf(SortOption.YEAR) }
+
+    var pendingIssues by remember { mutableStateOf<List<PendingIssue>>(emptyList()) }
+    var pendingLoading by remember { mutableStateOf(false) }
+
+    var ghToken by remember { mutableStateOf("") }
+    var ghUser by remember { mutableStateOf("") }
+
+    var activeModalMovie by remember { mutableStateOf<MovieEntry?>(null) }
+    var modalLang by remember { mutableStateOf<String?>(null) }
+    var activeSong by remember { mutableStateOf<SongEntry?>(null) }
+    var songLang by remember { mutableStateOf<String?>(null) }
+
+    var comments by remember { mutableStateOf<List<IssueComment>>(emptyList()) }
+    var commentsLoading by remember { mutableStateOf(false) }
+
+    var showPendingDialog by remember { mutableStateOf(false) }
+    var showEditDialog by remember { mutableStateOf(false) }
+    var isAddMode by remember { mutableStateOf(false) }
+    var addWizardStep by remember { mutableStateOf(AddWizardStep.SEARCH) }
+    var addSearchQuery by remember { mutableStateOf("") }
+    var addYearFilter by remember { mutableStateOf("") }
+    var addSelectedAlbums by remember { mutableStateOf<List<SelectedAlbumEntry>>(emptyList()) }
+    var showInfoDialog by remember { mutableStateOf(false) }
+    var infoMd by remember { mutableStateOf("") }
+    var showContributionsDialog by remember { mutableStateOf(false) }
+    var userContributions by remember { mutableStateOf<List<UserContribution>>(emptyList()) }
+    var contributionsLoading by remember { mutableStateOf(false) }
+
+    var lightboxUrl by remember { mutableStateOf<String?>(null) }
+    var lightboxOrig by remember { mutableStateOf<String?>(null) }
+    var lightboxCap by remember { mutableStateOf("") }
+
+    var toastMsg by remember { mutableStateOf<String?>(null) }
+    var logoutPrompt by remember { mutableStateOf(false) }
+
+    // FLIP launch / delaunch animation state
+    val cardBoundsMap = remember { mutableStateMapOf<String, Rect>() }
+    var movieHeroRect by remember { mutableStateOf<Rect?>(null) }
+    var songHeroRect by remember { mutableStateOf<Rect?>(null) }
+    var flyUrl by remember { mutableStateOf<String?>(null) }
+    var flyFromRect by remember { mutableStateOf<Rect?>(null) }
+    var flyToRect by remember { mutableStateOf<Rect?>(null) }
+    val flyProgress = remember { Animatable(0f) }
+    var hideMovieHero by remember { mutableStateOf(false) }
+    var hideSongHero by remember { mutableStateOf(false) }
+    var hideGridSlug by remember { mutableStateOf<String?>(null) }
+
+    fun showToast(msg: String) {
+        logoutPrompt = false
+        toastMsg = msg
+    }
+
+    LaunchedEffect(toastMsg, logoutPrompt) {
+        if (toastMsg != null || logoutPrompt) {
+            delay(if (logoutPrompt) 5000 else 3500)
+            toastMsg = null
+            logoutPrompt = false
+        }
+    }
+
+    fun copyToClipboard(text: String) {
+        copyTextToClipboard(text)
+    }
+
+    fun findPollIssue(movieSlug: String, songSlug: String, lang: String?): PendingIssue? {
+        return pendingIssues.find { it ->
+            val p = it.patch
+            if (p.movieSlug != movieSlug) return@find false
+            if (songSlug.isNotBlank()) p.mode == "song" && p.songSlug == songSlug && (lang.isNullOrBlank() || p.lang == lang)
+            else p.mode == "movie" && (lang.isNullOrBlank() || p.lang == lang)
+        }
+    }
+
+    fun refreshComments(movieSlug: String, lang: String?) {
+        val it = findPollIssue(movieSlug, "", lang)
+        if (it == null) {
+            comments = emptyList()
+            commentsLoading = false
+            return
+        }
+        scope.launch {
+            commentsLoading = true
+            comments = SoundtrackApi.loadMovieComments(ghToken, ghUser, it.number)
+            commentsLoading = false
+        }
+    }
+
+    fun launchMovieWithFlip(m: MovieEntry, fromRect: Rect?, coverUrl: String, coverLang: String? = null) {
+        activeModalMovie = m
+        val defaultLang = when {
+            !coverLang.isNullOrBlank() && coverLang in m.languages -> coverLang
+            activeLang != "all" && activeLang != "__new__" && activeLang in m.languages -> activeLang
+            else -> m.languages.firstOrNull()
+        }
+        modalLang = defaultLang
+        refreshComments(m.movieSlug, defaultLang)
+
+        if (fromRect != null && coverUrl.isNotBlank()) {
+            scope.launch {
+                hideMovieHero = true
+                hideGridSlug = m.movieSlug
+                flyUrl = coverUrl
+                flyFromRect = fromRect
+                flyToRect = null
+                withFrameNanos {}
+                withFrameNanos {}
+                val target = movieHeroRect
+                if (target != null && target.width > 0f) {
+                    flyToRect = target
+                    flyProgress.snapTo(0f)
+                    flyProgress.animateTo(1f, tween(380, easing = FastOutSlowInEasing))
+                }
+                hideMovieHero = false
+                hideGridSlug = null
+                flyUrl = null
+            }
+        }
+    }
+
+    fun closeMovieWithFlip() {
+        val m = activeModalMovie ?: return
+        val from = movieHeroRect
+        val to = cardBoundsMap[m.movieSlug]
+        val curLang = modalLang ?: m.languages.firstOrNull() ?: ""
+        val rawPoster = (curLang.takeIf { it.isNotBlank() }?.let { m.artwork?.phoneCoversByLang?.get(it) })
+            ?: m.artwork?.phoneCoverUrl ?: ""
+        val url = tmdb(rawPoster, "w500")
+        if (from != null && to != null && url.isNotBlank()) {
+            scope.launch {
+                hideMovieHero = true
+                hideGridSlug = m.movieSlug
+                flyUrl = url
+                flyFromRect = from
+                flyToRect = to
+                flyProgress.snapTo(0f)
+                activeModalMovie = null
+                flyProgress.animateTo(1f, tween(340, easing = FastOutSlowInEasing))
+                hideMovieHero = false
+                hideGridSlug = null
+                flyUrl = null
+            }
+        } else {
+            activeModalMovie = null
+        }
+    }
+
+    fun launchSongWithFlip(m: MovieEntry, idx: Int, fromRect: Rect?, coverUrl: String) {
+        val s = m.songs.getOrNull(idx) ?: return
+        activeSong = s
+        songLang = if (modalLang != null && modalLang in s.versions) modalLang else s.versions.keys.firstOrNull()
+        if (fromRect != null && coverUrl.isNotBlank()) {
+            scope.launch {
+                hideSongHero = true
+                flyUrl = coverUrl
+                flyFromRect = fromRect
+                flyToRect = null
+                withFrameNanos {}
+                withFrameNanos {}
+                val target = songHeroRect
+                if (target != null && target.width > 0f) {
+                    flyToRect = target
+                    flyProgress.snapTo(0f)
+                    flyProgress.animateTo(1f, tween(340, easing = FastOutSlowInEasing))
+                }
+                hideSongHero = false
+                flyUrl = null
+            }
+        }
+    }
+
+    fun refreshPending() {
+        scope.launch {
+            pendingLoading = true
+            pendingIssues = SoundtrackApi.loadPendingIssues(ghToken, ghUser)
+            pendingLoading = false
+            activeModalMovie?.let { m -> refreshComments(m.movieSlug, modalLang) }
+        }
+    }
+
+    fun startLogin() {
+        showToast("Opening GitHub login in browser...")
+        SoundtrackApi.startOAuthLogin { tok ->
+            scope.launch {
+                val user = SoundtrackApi.fetchGhUser(tok) ?: ""
+                if (user.isNotBlank()) {
+                    ghToken = tok
+                    ghUser = user
+                    SoundtrackApi.saveAuth(tok, user)
+                    showToast("Logged in as @$user")
+                    refreshPending()
+                } else {
+                    showToast("GitHub login failed.")
+                }
+            }
+        }
+    }
+
+    LaunchedEffect(Unit) {
+        val (savedTok, _) = SoundtrackApi.loadSavedAuth()
+        if (savedTok.isNotBlank()) {
+            val verifiedUser = SoundtrackApi.fetchGhUser(savedTok) ?: ""
+            if (verifiedUser.isBlank()) {
+                ghToken = ""
+                ghUser = ""
+                SoundtrackApi.clearAuth()
+                showToast("GitHub session expired — please sign in again.")
+            } else {
+                ghToken = savedTok
+                ghUser = verifiedUser
+                SoundtrackApi.saveAuth(ghToken, ghUser)
+            }
+        }
+        movies = SoundtrackApi.loadDb()
+        loadingDb = false
+        refreshPending()
+    }
+
+    val statsText = remember(movies, loadingDb) {
+        if (loadingDb) "Loading database..."
+        else if (movies.isEmpty()) "Failed to load db.min.json"
+        else {
+            val totalSongs = movies.sumOf { it.songs.size }
+            val totalVersions = movies.sumOf { m -> m.songs.sumOf { it.versions.size } }
+            "${movies.size} movies · $totalSongs songs · $totalVersions versions"
+        }
+    }
+
+    val langChips = remember(movies) {
+        val counts = LinkedHashMap<String, Int>()
+        counts["all"] = movies.size
+        counts["__new__"] = movies.count { isNewMovie(it) }
+        val langSet = mutableSetOf<String>()
+        movies.forEach { m ->
+            m.languages.forEach { l ->
+                langSet.add(l)
+                counts[l] = (counts[l] ?: 0) + 1
+            }
+        }
+        listOf("all", "__new__").plus(langSet.sorted()).map { it to (counts[it] ?: 0) }
+    }
+
+    val filteredMovies = remember(movies, activeLang, onlySongTv, searchQuery, sortBy) {
+        val q = searchQuery.trim().lowercase()
+        movies.filter { m ->
+            val langOk = when (activeLang) {
+                "all" -> true
+                "__new__" -> isNewMovie(m)
+                else -> activeLang in m.languages
+            }
+            val tvOk = !onlySongTv || m.songs.any { it.tvWideUrl.isNotBlank() }
+            val qOk = q.isBlank() ||
+                m.movie.lowercase().contains(q) ||
+                m.musicDirector.lowercase().contains(q) ||
+                m.songs.any { s ->
+                    s.canonicalTitle.lowercase().contains(q) ||
+                        s.versions.values.any { v ->
+                            v.title.lowercase().contains(q) ||
+                                v.singers.lowercase().contains(q) ||
+                                v.ytId.lowercase().contains(q) ||
+                                v.id.lowercase().contains(q)
+                        }
+                }
+            langOk && tvOk && qOk
+        }.sortedWith { a, b ->
+            when (sortBy) {
+                SortOption.YEAR -> b.year.compareTo(a.year)
+                SortOption.NAME -> a.movie.compareTo(b.movie, ignoreCase = true)
+                SortOption.SONGS -> b.songs.size.compareTo(a.songs.size)
+                SortOption.LANGS -> b.languages.size.compareTo(a.languages.size)
+            }
+        }
+    }
+
+    MeshBackground(
+        modifier = Modifier
+            .onPreviewKeyEvent { ev ->
+            if (ev.key == Key.Escape && ev.type == KeyEventType.KeyUp) {
+                when {
+                    lightboxUrl != null -> { lightboxUrl = null; true }
+                    showEditDialog -> { showEditDialog = false; true }
+                    isAddMode && addWizardStep != AddWizardStep.SEARCH -> {
+                        addWizardStep = AddWizardStep.SEARCH; true
+                    }
+                    isAddMode -> { isAddMode = false; true }
+                    showInfoDialog -> { showInfoDialog = false; true }
+                    showPendingDialog -> { showPendingDialog = false; true }
+                    activeSong != null -> { activeSong = null; true }
+                    activeModalMovie != null -> { closeMovieWithFlip(); true }
+                    else -> false
+                }
+            } else false
+        }
+    ) {
+        Column(modifier = Modifier.fillMaxSize()) {
+            TopHeader(
+                statsText = statsText,
+                searchQuery = if (isAddMode) addSearchQuery else searchQuery,
+                onSearchChange = { if (isAddMode) addSearchQuery = it else searchQuery = it },
+                sortBy = sortBy,
+                onSortChange = { sortBy = it },
+                activeLang = activeLang,
+                onLangChange = { activeLang = it },
+                langChips = langChips,
+                pendingCount = pendingIssues.size,
+                onOpenPending = {
+                    showPendingDialog = true
+                    refreshPending()
+                },
+                isAddMode = isAddMode,
+                yearFilter = addYearFilter,
+                onYearFilterChange = { addYearFilter = it },
+                isMaximized = isMaximized,
+                onMinimize = onMinimize,
+                onToggleMaximize = onToggleMaximize,
+                onCloseApp = onCloseApp,
+                dragWrapper = dragWrapper,
+            )
+
+            if (isAddMode && addWizardStep == AddWizardStep.SEARCH) {
+                AddStep1SearchView(
+                    query = addSearchQuery,
+                    yearFilter = addYearFilter,
+                    selectedAlbums = addSelectedAlbums,
+                    onToggleAlbum = { item ->
+                        if (addSelectedAlbums.any { it.id == item.id }) {
+                            addSelectedAlbums = addSelectedAlbums.filterNot { it.id == item.id }
+                        } else {
+                            scope.launch {
+                                try {
+                                    val alb = if (item.source == "saavn") SoundtrackApi.getJioSaavnAlbum(item.id)
+                                    else SoundtrackApi.getYtmAlbum(item.id)
+                                    val lang = detectLanguageFromTitle(item.title, alb.language.ifBlank { item.language })
+                                    addSelectedAlbums = addSelectedAlbums + SelectedAlbumEntry(
+                                        id = item.id,
+                                        source = item.source,
+                                        title = alb.title.ifBlank { item.title },
+                                        language = lang,
+                                        year = alb.year ?: item.year,
+                                        imageUrl = alb.imageUrl.ifBlank { item.image },
+                                        album = alb,
+                                    )
+                                } catch (e: Exception) {
+                                    showToast("Failed to load album: ${e.message ?: "error"}")
+                                }
+                            }
+                        }
+                    },
+                    onRemoveSelected = { id -> addSelectedAlbums = addSelectedAlbums.filterNot { it.id == id } },
+                    onNext = {
+                        addSelectedAlbums = smartAssignAlbumLanguages(addSelectedAlbums)
+                        addWizardStep = AddWizardStep.ARRANGE
+                    },
+                    onCancel = { isAddMode = false },
+                )
+            } else {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(start = 96.dp, end = 96.dp, bottom = 16.dp),
+            ) {
+                if (filteredMovies.isEmpty() && !loadingDb) {
+                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        Text("No matching movies or songs found.", color = AppColors.Muted, fontSize = 15.sp)
+                    }
+                } else {
+                    LazyVerticalGrid(
+                        state = gridState,
+                        columns = GridCells.Fixed(6),
+                        horizontalArrangement = Arrangement.spacedBy(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(18.dp),
+                        contentPadding = PaddingValues(top = 8.dp, bottom = 36.dp),
+                        modifier = Modifier.fillMaxSize(),
+                    ) {
+                        items(filteredMovies, key = { it.movieSlug }) { m ->
+                            MovieCard(
+                                movie = m,
+                                activeLang = activeLang,
+                                hidePoster = hideGridSlug == m.movieSlug,
+                                onBoundsChanged = { cardBoundsMap[m.movieSlug] = it },
+                                onClick = { rect, coverUrl, coverLang ->
+                                    launchMovieWithFlip(m, rect, coverUrl, coverLang)
+                                },
+                            )
+                        }
+                    }
+                }
+            }
+            }
+        }
+
+        // Left Floating Sidebar Pill
+        SidebarPill(
+            isTvFilter = onlySongTv,
+            ghToken = ghToken,
+            ghUser = ghUser,
+            pendingCount = pendingIssues.size,
+            onHome = {
+                isAddMode = false
+                onlySongTv = false
+                activeLang = "all"
+                searchQuery = ""
+                scope.launch { gridState.animateScrollToItem(0) }
+            },
+            onToggleTv = { isAddMode = false; onlySongTv = !onlySongTv },
+            onAddMovie = {
+                isAddMode = true
+                addWizardStep = AddWizardStep.SEARCH
+                addSearchQuery = ""
+                addYearFilter = ""
+                addSelectedAlbums = emptyList()
+            },
+            onOpenPending = {
+                showPendingDialog = true
+                refreshPending()
+            },
+            onAuthClick = {
+                if (ghToken.isBlank()) startLogin()
+                else showToast("Signed in as @$ghUser")
+            },
+            onOpenContributions = {
+                showContributionsDialog = true
+                contributionsLoading = true
+                scope.launch {
+                    userContributions = SoundtrackApi.loadUserContributions(ghToken, ghUser)
+                    contributionsLoading = false
+                }
+            },
+            onLogoutClick = {
+                if (ghToken.isNotBlank()) {
+                    toastMsg = null
+                    logoutPrompt = true
+                }
+            },
+            onInfoClick = {
+                showInfoDialog = true
+                if (infoMd.isBlank()) {
+                    scope.launch { infoMd = SoundtrackApi.loadInfoMd() }
+                }
+            },
+            modifier = Modifier
+                .align(Alignment.CenterStart)
+                .padding(start = 14.dp),
+        )
+
+        // Movie Detail Modal (pure fade so FLIP heroRect is never distorted by parent scale)
+        AnimatedVisibility(
+            visible = activeModalMovie != null,
+            enter = fadeIn(tween(240)),
+            exit = fadeOut(tween(200)),
+        ) {
+            activeModalMovie?.let { m ->
+                val poll = findPollIssue(m.movieSlug, "", modalLang)
+                MovieDetailDialog(
+                    movie = m,
+                    modalLang = modalLang,
+                    pollIssue = poll,
+                    comments = comments,
+                    commentsLoading = commentsLoading,
+                    hideHeroPoster = hideMovieHero,
+                    onHeroPosterBounds = { movieHeroRect = it },
+                    onSelectLang = { l ->
+                        modalLang = l
+                        refreshComments(m.movieSlug, l)
+                    },
+                    onClose = { closeMovieWithFlip() },
+                    onFilterDirector = { dir ->
+                        activeSong = null
+                        activeModalMovie = null
+                        searchQuery = dir
+                    },
+                    onVotePoll = { content ->
+                        if (ghToken.isBlank()) {
+                            startLogin()
+                        } else {
+                            scope.launch {
+                                if (poll != null) {
+                                    val updated = SoundtrackApi.voteOnIssue(ghToken, poll, content)
+                                    pendingIssues = pendingIssues.map { if (it.number == updated.number) updated else it }
+                                } else {
+                                    val created = SoundtrackApi.createAndVotePoll(ghToken, ghUser, m, "", modalLang ?: "", content)
+                                    if (created != null) pendingIssues = listOf(created) + pendingIssues
+                                    else showToast("GitHub vote failed.")
+                                }
+                            }
+                        }
+                    },
+                    onEdit = { showEditDialog = true },
+                    onShare = {
+                        val url = "https://prosperity-music.github.io/localised-soundtrack/#movie=${urlEncode(m.movieSlug)}&lang=${urlEncode(modalLang ?: "")}"
+                        copyToClipboard(url)
+                        showToast("Share link copied!")
+                    },
+                    onOpenLightbox = { url, orig, cap ->
+                        lightboxUrl = url
+                        lightboxOrig = orig
+                        lightboxCap = cap
+                    },
+                    onOpenSong = { idx, rect, coverUrl ->
+                        launchSongWithFlip(m, idx, rect, coverUrl)
+                    },
+                    onSubmitComment = { text ->
+                        if (ghToken.isBlank()) {
+                            startLogin()
+                        } else {
+                            scope.launch {
+                                var target = findPollIssue(m.movieSlug, "", modalLang)
+                                if (target == null) {
+                                    target = SoundtrackApi.createAndVotePoll(ghToken, ghUser, m, "", modalLang ?: "", "+1")
+                                    if (target != null) pendingIssues = listOf(target) + pendingIssues
+                                }
+                                if (target != null && SoundtrackApi.postIssueComment(ghToken, target.number, text)) {
+                                    refreshComments(m.movieSlug, modalLang)
+                                    showToast("Comment posted!")
+                                } else {
+                                    showToast("Failed to post comment.")
+                                }
+                            }
+                        }
+                    },
+                    onReactComment = { c, content ->
+                        if (ghToken.isBlank()) {
+                            startLogin()
+                        } else {
+                            scope.launch {
+                                val updated = SoundtrackApi.reactToComment(ghToken, c, content)
+                                comments = comments.map { if (it.id == updated.id) updated else it }
+                            }
+                        }
+                    },
+                )
+            }
+        }
+
+        // Song Detail Sheet (pure fade so FLIP heroRect is never distorted by parent scale)
+        val curMovie = activeModalMovie
+        val curSong = activeSong
+        AnimatedVisibility(
+            visible = curMovie != null && curSong != null,
+            enter = fadeIn(tween(220)),
+            exit = fadeOut(tween(180)),
+        ) {
+            if (curMovie != null && curSong != null) {
+                val sPoll = findPollIssue(curMovie.movieSlug, curSong.slug, songLang)
+                SongDetailDialog(
+                    movie = curMovie,
+                    song = curSong,
+                    songLang = songLang,
+                    pollIssue = sPoll,
+                    hideHeroPoster = hideSongHero,
+                    onHeroPosterBounds = { songHeroRect = it },
+                    onSelectLang = { songLang = it },
+                    onVotePoll = { content ->
+                        if (ghToken.isBlank()) {
+                            startLogin()
+                        } else {
+                            scope.launch {
+                                if (sPoll != null) {
+                                    val updated = SoundtrackApi.voteOnIssue(ghToken, sPoll, content)
+                                    pendingIssues = pendingIssues.map { if (it.number == updated.number) updated else it }
+                                } else {
+                                    val created = SoundtrackApi.createAndVotePoll(ghToken, ghUser, curMovie, curSong.slug, songLang ?: "", content)
+                                    if (created != null) pendingIssues = listOf(created) + pendingIssues
+                                    else showToast("GitHub vote failed.")
+                                }
+                            }
+                        }
+                    },
+                    onShare = {
+                        val url = "https://prosperity-music.github.io/localised-soundtrack/#movie=${urlEncode(curMovie.movieSlug)}&lang=${urlEncode(modalLang ?: "")}&song=${urlEncode(curSong.slug)}&slang=${urlEncode(songLang ?: "")}"
+                        copyToClipboard(url)
+                        showToast("Song link copied!")
+                    },
+                    onOpenLightbox = { url, orig, cap ->
+                        lightboxUrl = url
+                        lightboxOrig = orig
+                        lightboxCap = cap
+                    },
+                    onClose = { activeSong = null },
+                )
+            }
+        }
+
+        // Community Polls Dialog
+        if (showPendingDialog) {
+            PendingPollsDialog(
+                issues = pendingIssues,
+                movies = movies,
+                loading = pendingLoading,
+                onVote = { issue, content ->
+                    if (ghToken.isBlank()) {
+                        startLogin()
+                    } else {
+                        scope.launch {
+                            val updated = SoundtrackApi.voteOnIssue(ghToken, issue, content)
+                            pendingIssues = pendingIssues.map { if (it.number == updated.number) updated else it }
+                        }
+                    }
+                },
+                onOpenLightbox = { url, orig, cap ->
+                    lightboxUrl = url
+                    lightboxOrig = orig
+                    lightboxCap = cap
+                },
+                onClose = { showPendingDialog = false },
+            )
+        }
+
+        // Edit Artwork Dialog
+        if (showEditDialog && curMovie != null) {
+            EditArtworkDialog(
+                movie = curMovie,
+                initialLang = modalLang,
+                onClose = { showEditDialog = false },
+                onPreviewLocal = { updated ->
+                    movies = movies.map { if (it.movieSlug == updated.movieSlug) updated else it }
+                    activeModalMovie = updated
+                    showToast("Preview applied locally.")
+                },
+                onCopyJson = { jsonText ->
+                    copyToClipboard(jsonText)
+                    showToast("Updated movie JSON copied!")
+                },
+                onSubmitGithub = { title, body, updated ->
+                    movies = movies.map { if (it.movieSlug == updated.movieSlug) updated else it }
+                    activeModalMovie = updated
+                    scope.launch {
+                        if (ghToken.isNotBlank()) {
+                            val num = SoundtrackApi.submitIssue(ghToken, title, body)
+                            if (num != null) {
+                                showEditDialog = false
+                                showToast("Submitted! Issue #$num")
+                                refreshPending()
+                                return@launch
+                            }
+                        }
+                        val fullUrl = "${SoundtrackApi.REPO_ISSUE_NEW}?labels=artwork-update&title=${urlEncode(title)}&body=${urlEncode(body)}"
+                        if (fullUrl.length > 6500) {
+                            copyToClipboard(body)
+                            SoundtrackApi.openUrl("${SoundtrackApi.REPO_ISSUE_NEW}?labels=artwork-update&title=${urlEncode(title)}")
+                            showToast("Body copied to clipboard — paste (Ctrl+V) in GitHub Issue!")
+                        } else {
+                            SoundtrackApi.openUrl(fullUrl)
+                            showToast("Opened GitHub Issue in browser.")
+                        }
+                        showEditDialog = false
+                    }
+                },
+            )
+        }
+
+        // Add Movie Automation Wizard (Steps 2, 3, 4)
+        if (isAddMode && addWizardStep != AddWizardStep.SEARCH) {
+            AddMovieWizardOverlay(
+                step = addWizardStep,
+                selectedAlbums = addSelectedAlbums,
+                onUpdateAlbums = { addSelectedAlbums = it },
+                onStepChange = { addWizardStep = it },
+                onClose = { isAddMode = false },
+                onSubmitIssue = { title, body ->
+                    scope.launch {
+                        if (ghToken.isNotBlank()) {
+                            val num = SoundtrackApi.submitIssue(ghToken, title, body)
+                            if (num != null) {
+                                isAddMode = false
+                                showToast("Submitted! Issue #$num")
+                                return@launch
+                            }
+                        }
+                        val fullUrl = "${SoundtrackApi.REPO_ISSUE_NEW}?title=${urlEncode(title)}&body=${urlEncode(body)}"
+                        if (fullUrl.length > 6500) {
+                            copyToClipboard(body)
+                            SoundtrackApi.openUrl("${SoundtrackApi.REPO_ISSUE_NEW}?title=${urlEncode(title)}")
+                            showToast("Movie JSON copied to clipboard — paste (Ctrl+V) in GitHub Issue!")
+                        } else {
+                            SoundtrackApi.openUrl(fullUrl)
+                            showToast("Opened GitHub Issue in browser.")
+                        }
+                        isAddMode = false
+                    }
+                },
+            )
+        }
+
+        // About & Info Dialog
+        if (showInfoDialog) {
+            InfoDialog(
+                markdown = infoMd,
+                onClose = { showInfoDialog = false },
+            )
+        }
+
+        // My Contributions & Live Status Dialog
+        if (showContributionsDialog) {
+            UserContributionsDialog(
+                ghUser = ghUser,
+                items = userContributions,
+                loading = contributionsLoading,
+                onRefresh = {
+                    contributionsLoading = true
+                    scope.launch {
+                        userContributions = SoundtrackApi.loadUserContributions(ghToken, ghUser)
+                        contributionsLoading = false
+                    }
+                },
+                onOpenIssue = { url -> SoundtrackApi.openUrl(url) },
+                onClose = { showContributionsDialog = false },
+            )
+        }
+
+        // Lightbox Overlay
+        LightboxOverlay(
+            imageUrl = lightboxUrl,
+            originalUrl = lightboxOrig,
+            caption = lightboxCap,
+            onClose = { lightboxUrl = null },
+        )
+
+        // Toast Banner
+        ToastBanner(
+            message = toastMsg,
+            isLogoutPrompt = logoutPrompt,
+            ghUser = ghUser,
+            onConfirmLogout = {
+                logoutPrompt = false
+                ghToken = ""
+                ghUser = ""
+                SoundtrackApi.clearAuth()
+                showToast("Logged out")
+            },
+            onCancelLogout = { logoutPrompt = false },
+        )
+
+        // FLIP Fly Poster Overlay
+        val curFlyUrl = flyUrl
+        val fFrom = flyFromRect
+        val fTo = flyToRect
+        if (curFlyUrl != null && fFrom != null && fTo != null) {
+            val t = flyProgress.value
+            val density = LocalDensity.current
+            val curLeft = fFrom.left + (fTo.left - fFrom.left) * t
+            val curTop = fFrom.top + (fTo.top - fFrom.top) * t
+            val curW = fFrom.width + (fTo.width - fFrom.width) * t
+            val curH = fFrom.height + (fTo.height - fFrom.height) * t
+            AsyncImage(
+                model = curFlyUrl,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .offset { IntOffset(curLeft.toInt(), curTop.toInt()) }
+                    .size(
+                        width = with(density) { curW.toDp() },
+                        height = with(density) { curH.toDp() },
+                    )
+                    .clip(RoundedCornerShape(14.dp)),
+            )
+        }
+    }
+}

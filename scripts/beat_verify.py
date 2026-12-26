@@ -1,0 +1,280 @@
+#!/usr/bin/env python3
+"""Verify New Movie Request issues via 3x10s beat correlation + auto-align, then write movies/<slug>.json."""
+
+import json
+import math
+import os
+import re
+import struct
+import subprocess
+import sys
+import tempfile
+import urllib.request
+from pathlib import Path
+
+from validate_pr import validate_movie
+
+ROOT = Path(__file__).resolve().parent.parent
+MOVIES_DIR = ROOT / "movies"
+SAMPLE_RATE = 100
+SEGMENT_SEC = 10
+APPROVE_THRESHOLD = 65
+WEB_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 15_7_3) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15"
+
+
+def extract_json_block(body: str) -> dict:
+    m = re.search(r"```json\s*(\{.*?\})\s*```", body, re.DOTALL)
+    if not m:
+        raise ValueError("No ```json ... ``` block found in issue body")
+    return json.loads(m.group(1))
+
+
+def get_visitor_data() -> str:
+    try:
+        req = urllib.request.Request(
+            "https://music.youtube.com/",
+            headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:140.0) Gecko/20100101 Firefox/140.0"},
+        )
+        html = urllib.request.urlopen(req, timeout=8).read().decode("utf-8", "ignore")
+        m = re.search(r'"VISITOR_DATA":"([^"]+)"', html)
+        return m.group(1) if m else ""
+    except Exception:
+        return ""
+
+
+def resolve_audio_url(yt_id: str, visitor_data: str) -> tuple[str, str] | None:
+    if not yt_id:
+        return None
+    if visitor_data:
+        try:
+            payload = json.dumps({
+                "videoId": yt_id,
+                "context": {
+                    "client": {
+                        "clientName": "VISIONOS",
+                        "clientVersion": "1.02",
+                        "osName": "visionOS",
+                        "osVersion": "26.5.23O471",
+                        "deviceMake": "Apple",
+                        "deviceModel": "RealityDevice17,1",
+                        "visitorData": visitor_data,
+                        "hl": "en",
+                        "gl": "IN",
+                    }
+                },
+            }).encode("utf-8")
+            req = urllib.request.Request(
+                "https://music.youtube.com/youtubei/v1/player?prettyPrint=false",
+                data=payload,
+                headers={
+                    "Content-Type": "application/json",
+                    "User-Agent": WEB_UA,
+                    "X-YouTube-Client-Name": "101",
+                    "X-YouTube-Client-Version": "1.02",
+                    "X-Goog-Visitor-Id": visitor_data,
+                },
+            )
+            data = json.loads(urllib.request.urlopen(req, timeout=8).read().decode("utf-8"))
+            fmts = data.get("streamingData", {}).get("adaptiveFormats", [])
+            audio_fmts = [f for f in fmts if str(f.get("mimeType", "")).startswith("audio/") and str(f.get("url", "")).startswith("http")]
+            if audio_fmts:
+                audio_fmts.sort(key=lambda f: ("mp4" in f.get("mimeType", ""), int(f.get("bitrate", 0))), reverse=True)
+                return audio_fmts[0]["url"], WEB_UA
+        except Exception:
+            pass
+
+    for watch in (f"https://music.youtube.com/watch?v={yt_id}", f"https://www.youtube.com/watch?v={yt_id}"):
+        try:
+            out = subprocess.check_output(
+                ["yt-dlp", "-f", "bestaudio", "--no-playlist", "--no-warnings", "-g", watch],
+                stderr=subprocess.DEVNULL,
+                timeout=30,
+            ).decode("utf-8", "ignore")
+            url = next((ln.strip() for ln in out.splitlines() if ln.strip().startswith("http")), "")
+            if url:
+                return url, WEB_UA
+        except Exception:
+            pass
+    return None
+
+
+def pick_segment_starts(duration_sec: int, attempt: int = 0) -> list[int]:
+    usable_start = 10
+    usable_end = max(usable_start + 10, duration_sec - 10 - SEGMENT_SEC)
+    span = max(1, usable_end - usable_start)
+    fracs = (0.20, 0.50, 0.78) if attempt % 2 == 0 else (0.08, 0.36, 0.65)
+    return list(dict.fromkeys(max(usable_start, min(usable_end, round(usable_start + span * f))) for f in fracs))
+
+
+def extract_envelope(audio_url: str, ua: str, start_sec: int) -> list[float] | None:
+    filters = [
+        f"pan=mono|c0=c0-c1,highpass=f=60,lowpass=f=1800,aresample={SAMPLE_RATE}",
+        f"pan=mono|c0=0.5*c0+0.5*c1,highpass=f=60,lowpass=f=1800,aresample={SAMPLE_RATE}",
+    ]
+    for flt in filters:
+        try:
+            pcm = subprocess.check_output(
+                [
+                    "ffmpeg", "-hide_banner", "-loglevel", "error",
+                    "-user_agent", ua,
+                    "-reconnect", "1", "-reconnect_streamed", "1", "-reconnect_delay_max", "2",
+                    "-ss", str(start_sec), "-t", str(SEGMENT_SEC),
+                    "-i", audio_url, "-vn", "-af", flt,
+                    "-f", "s16le", "-acodec", "pcm_s16le", "pipe:1",
+                ],
+                stderr=subprocess.DEVNULL,
+                timeout=45,
+            )
+            if len(pcm) >= 400:
+                cnt = len(pcm) // 2
+                raw = [s / 32768.0 for s in struct.unpack(f"<{cnt}h", pcm[: cnt * 2])]
+                env = [0.0] + [abs(raw[i] - raw[i - 1]) for i in range(1, cnt)]
+                smooth = [sum(env[max(0, i - 2) : min(cnt, i + 3)]) / min(5, min(cnt, i + 3) - max(0, i - 2)) for i in range(cnt)]
+                if sum(smooth) > 1e-3:
+                    return smooth
+        except Exception:
+            pass
+    return None
+
+
+def sliding_corr(a: list[float], b: list[float], max_lag: int = 250) -> float:
+    n = min(len(a), len(b))
+    if n < 100:
+        return 0.0
+    best = 0.0
+    for lag in range(-max_lag, max_lag + 1, 2):
+        start = max(0, -lag)
+        end = min(n, n - lag)
+        if end - start < 100:
+            continue
+        cnt = end - start
+        mean_a = sum(a[i] for i in range(start, end)) / cnt
+        mean_b = sum(b[i + lag] for i in range(start, end)) / cnt
+        num = den_a = den_b = 0.0
+        for i in range(start, end):
+            da = a[i] - mean_a
+            db = b[i + lag] - mean_b
+            num += da * db
+            den_a += da * da
+            den_b += db * db
+        den = math.sqrt(den_a * den_b)
+        if den > 1e-9:
+            c = max(0.0, min(1.0, num / den))
+            if c > best:
+                best = c
+    return best
+
+
+def verify_movie_beats(payload: dict) -> tuple[bool, list[str]]:
+    songs = payload.get("songs") or []
+    vd = get_visitor_data()
+    fp_cache: dict[str, list[list[float]]] = {}
+    url_cache: dict[str, tuple[str, str]] = {}
+    report: list[str] = []
+    all_ok = True
+
+    def get_fp(ver: dict, starts: list[int]) -> list[list[float]] | None:
+        yt_id = str(ver.get("yt_id") or "").strip()
+        if not yt_id:
+            return None
+        ck = f"{yt_id}_{starts}"
+        if ck in fp_cache:
+            return fp_cache[ck]
+        if yt_id not in url_cache:
+            resolved = resolve_audio_url(yt_id, vd)
+            if not resolved:
+                return None
+            url_cache[yt_id] = resolved
+        u, ua = url_cache[yt_id]
+        envs = [extract_envelope(u, ua, st) for st in starts]
+        if any(e is None for e in envs):
+            # Fallback via yt-dlp temp file
+            with tempfile.NamedTemporaryFile(suffix=".m4a", delete=False) as tf:
+                tmp = tf.name
+            try:
+                subprocess.check_call(
+                    ["yt-dlp", "-f", "bestaudio", "--no-playlist", "--no-warnings", "-q", "-o", tmp, "--force-overwrites", f"https://www.youtube.com/watch?v={yt_id}"],
+                    timeout=45,
+                )
+                envs = [extract_envelope(tmp, WEB_UA, st) for st in starts]
+            except Exception:
+                pass
+            finally:
+                Path(tmp).unlink(missing_ok=True)
+        if any(e is None for e in envs):
+            return None
+        fp_cache[ck] = [e for e in envs if e is not None]
+        return fp_cache[ck]
+
+    for s in songs:
+        vers = s.get("versions") or {}
+        langs = list(vers.keys())
+        if len(langs) < 2:
+            continue
+        ref_lang = langs[0]
+        ref_v = vers[ref_lang]
+        dur = int(ref_v.get("duration_sec") or s.get("approx_duration_sec") or 120)
+        starts = pick_segment_starts(dur, 0)
+        fp_a = get_fp(ref_v, starts)
+        for lang in langs[1:]:
+            tgt_v = vers[lang]
+            dur_diff = abs(int(ref_v.get("duration_sec") or dur) - int(tgt_v.get("duration_sec") or dur))
+            if dur_diff > 15:
+                all_ok = False
+                report.append(f"FAIL {s.get('canonical_title')} [{lang}]: duration diff {dur_diff}s")
+                continue
+            fp_b = get_fp(tgt_v, starts)
+            if not fp_a or not fp_b:
+                all_ok = False
+                report.append(f"FAIL {s.get('canonical_title')} [{lang}]: could not extract beat segments")
+                continue
+            scores = [sliding_corr(fp_a[i], fp_b[i]) for i in range(min(len(fp_a), len(fp_b)))]
+            raw = (sum(scores) / len(scores)) * 0.6 + max(scores) * 0.4
+            bonus = 12 if dur_diff <= 4 else (5 if dur_diff <= 8 else -15)
+            pct = max(5, min(99, round(raw * 165.0 + bonus)))
+            if pct < APPROVE_THRESHOLD:
+                all_ok = False
+                report.append(f"FAIL {s.get('canonical_title')} [{lang}]: {pct}%")
+            else:
+                report.append(f"OK   {s.get('canonical_title')} [{lang}]: {pct}%")
+    return all_ok, report
+
+
+def main() -> None:
+    body = os.environ.get("ISSUE_BODY", "")
+    if not body and len(sys.argv) > 1:
+        body = Path(sys.argv[1]).read_text(encoding="utf-8")
+    payload = extract_json_block(body)
+    if "songs" not in payload:
+        print("Not a New Movie Request; skipping beat_verify.py")
+        return
+
+    slug = str(payload.get("movie_slug") or "").strip()
+    if not re.fullmatch(r"[a-z0-9_]+", slug):
+        raise ValueError(f"Invalid movie_slug: {slug}")
+
+    ok, lines = verify_movie_beats(payload)
+    print("\n".join(lines))
+    if not ok:
+        raise RuntimeError("Beat Lab verification failed for one or more tracks.")
+
+    movie_doc = {
+        "movie": payload["movie"],
+        "movie_slug": slug,
+        "year": int(payload.get("year") or 0),
+        "music_director": payload.get("music_director", ""),
+        "languages": payload.get("languages", []),
+        "artwork": payload.get("artwork", {}),
+        "songs": payload.get("songs", []),
+    }
+    if payload.get("contributed_by"):
+        movie_doc["contributed_by"] = payload["contributed_by"]
+
+    out_path = MOVIES_DIR / f"{slug}.json"
+    out_path.write_text(json.dumps(movie_doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    validate_movie(out_path)
+    print(f"Verified & wrote {out_path.name}")
+
+
+if __name__ == "__main__":
+    main()
