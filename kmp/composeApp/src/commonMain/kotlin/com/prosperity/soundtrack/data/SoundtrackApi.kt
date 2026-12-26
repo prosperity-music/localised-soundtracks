@@ -108,7 +108,7 @@ object SoundtrackApi {
     suspend fun getJioSaavnAlbum(albumId: String): FetchedAlbum = withContext(ioDispatcher) {
         val aid = urlEncode(albumId)
         val url = proxied("$SAAVN_API?__call=content.getAlbumDetails&_format=json&_marker=0&api_version=4&ctx=web6dot0&albumid=$aid")
-        val res = client.get(url) { header("User-Agent", UA) }
+        val res = client.get(url) { if (!isWebPlatform) header("User-Agent", UA) }
         if (!res.status.isSuccess()) error("JioSaavn HTTP ${res.status.value}")
         val a = json.parseToJsonElement(res.bodyAsText()).jsonObject
         val albumLang = a["language"]?.jsonPrimitive?.contentOrNull?.lowercase() ?: ""
@@ -164,7 +164,7 @@ object SoundtrackApi {
             put("params", "Eg-KAQwIABAAGAEgACgAMABqChAEEAMQCRAFEAo%3D")
         }
         val res = client.post(proxied("$YTM_API/search?prettyPrint=false")) {
-            header("User-Agent", UA)
+            if (!isWebPlatform) header("User-Agent", UA)
             contentType(ContentType.Application.Json)
             setBody(body.toString())
         }
@@ -216,7 +216,7 @@ object SoundtrackApi {
             put("browseId", browseId)
         }
         val res = client.post(proxied("$YTM_API/browse?prettyPrint=false")) {
-            header("User-Agent", UA)
+            if (!isWebPlatform) header("User-Agent", UA)
             contentType(ContentType.Application.Json)
             setBody(body.toString())
         }
@@ -291,7 +291,7 @@ object SoundtrackApi {
     suspend fun searchItunesAlbums(query: String): List<SearchAlbumResult> = withContext(ioDispatcher) {
         val q = urlEncode(query)
         val res = client.get("https://itunes.apple.com/search?term=$q&entity=album&country=IN&limit=8") {
-            header("User-Agent", UA)
+            if (!isWebPlatform) header("User-Agent", UA)
         }
         if (!res.status.isSuccess()) error("iTunes HTTP ${res.status.value}")
         val root = json.parseToJsonElement(res.bodyAsText()).jsonObject
@@ -315,7 +315,7 @@ object SoundtrackApi {
     suspend fun getItunesAlbum(collectionId: String): FetchedAlbum = withContext(ioDispatcher) {
         val cid = urlEncode(collectionId)
         val res = client.get("https://itunes.apple.com/lookup?id=$cid&entity=song&country=IN") {
-            header("User-Agent", UA)
+            if (!isWebPlatform) header("User-Agent", UA)
         }
         if (!res.status.isSuccess()) error("iTunes HTTP ${res.status.value}")
         val root = json.parseToJsonElement(res.bodyAsText()).jsonObject
@@ -343,7 +343,7 @@ object SoundtrackApi {
     suspend fun fetchGhUser(token: String): String? = withContext(ioDispatcher) {
         val res = client.get("https://api.github.com/user") {
             header("Authorization", "Bearer $token")
-            header("User-Agent", UA)
+            if (!isWebPlatform) header("User-Agent", UA)
         }
         if (!res.status.isSuccess()) return@withContext null
         json.parseToJsonElement(res.bodyAsText()).jsonObject["login"]?.jsonPrimitive?.contentOrNull
@@ -352,7 +352,7 @@ object SoundtrackApi {
     suspend fun loadPendingIssues(token: String, me: String): List<PendingIssue> = withContext(ioDispatcher) {
         val res = client.get("$REPO_API/issues?state=all&per_page=100") {
             if (token.isNotBlank()) header("Authorization", "Bearer $token")
-            header("User-Agent", UA)
+            if (!isWebPlatform) header("User-Agent", UA)
         }
         if (!res.status.isSuccess()) return@withContext emptyList()
         val list = json.parseToJsonElement(res.bodyAsText()).jsonArray
@@ -375,7 +375,7 @@ object SoundtrackApi {
             try {
                 val rr = client.get("$REPO_API/issues/$num/reactions?per_page=100") {
                     if (token.isNotBlank()) header("Authorization", "Bearer $token")
-                    header("User-Agent", UA)
+                    if (!isWebPlatform) header("User-Agent", UA)
                 }
                 if (rr.status.isSuccess()) {
                     val rlist = json.parseToJsonElement(rr.bodyAsText()).jsonArray
@@ -406,7 +406,7 @@ object SoundtrackApi {
             client.delete("$REPO_API/issues/${issue.number}/reactions/$id") {
                 header("Authorization", "Bearer $token")
                 header("Accept", "application/vnd.github+json")
-                header("User-Agent", UA)
+                if (!isWebPlatform) header("User-Agent", UA)
             }
         }
         val newIds = mutableListOf<Long>()
@@ -414,7 +414,7 @@ object SoundtrackApi {
             val postRes = client.post("$REPO_API/issues/${issue.number}/reactions") {
                 header("Authorization", "Bearer $token")
                 header("Accept", "application/vnd.github+json")
-                header("User-Agent", UA)
+                if (!isWebPlatform) header("User-Agent", UA)
                 contentType(ContentType.Application.Json)
                 setBody(buildJsonObject { put("content", nextVote) }.toString())
             }
@@ -472,7 +472,7 @@ object SoundtrackApi {
         val res = client.post("$REPO_API/issues") {
             header("Authorization", "Bearer $token")
             header("Accept", "application/vnd.github+json")
-            header("User-Agent", UA)
+            if (!isWebPlatform) header("User-Agent", UA)
             contentType(ContentType.Application.Json)
             setBody(buildJsonObject { put("title", title); put("body", body) }.toString())
         }
@@ -482,7 +482,7 @@ object SoundtrackApi {
         val rRes = client.post("$REPO_API/issues/$num/reactions") {
             header("Authorization", "Bearer $token")
             header("Accept", "application/vnd.github+json")
-            header("User-Agent", UA)
+            if (!isWebPlatform) header("User-Agent", UA)
             contentType(ContentType.Application.Json)
             setBody(buildJsonObject { put("content", content) }.toString())
         }
@@ -505,7 +505,7 @@ object SoundtrackApi {
     suspend fun loadMovieComments(token: String, me: String, issueNumber: Int): List<IssueComment> = withContext(ioDispatcher) {
         val res = client.get("$REPO_API/issues/$issueNumber/comments?per_page=50") {
             if (token.isNotBlank()) header("Authorization", "Bearer $token")
-            header("User-Agent", UA)
+            if (!isWebPlatform) header("User-Agent", UA)
         }
         if (!res.status.isSuccess()) return@withContext emptyList()
         val meLow = me.lowercase()
@@ -526,7 +526,7 @@ object SoundtrackApi {
                 try {
                     val rr = client.get("$REPO_API/issues/comments/$cid/reactions?per_page=100") {
                         if (token.isNotBlank()) header("Authorization", "Bearer $token")
-                        header("User-Agent", UA)
+                        if (!isWebPlatform) header("User-Agent", UA)
                     }
                     if (rr.status.isSuccess()) {
                         val rlist = json.parseToJsonElement(rr.bodyAsText()).jsonArray
@@ -555,7 +555,7 @@ object SoundtrackApi {
         val res = client.post("$REPO_API/issues/$issueNumber/comments") {
             header("Authorization", "Bearer $token")
             header("Accept", "application/vnd.github+json")
-            header("User-Agent", UA)
+            if (!isWebPlatform) header("User-Agent", UA)
             contentType(ContentType.Application.Json)
             setBody(buildJsonObject { put("body", text) }.toString())
         }
@@ -568,7 +568,7 @@ object SoundtrackApi {
             client.delete("$REPO_API/issues/comments/${comment.id}/reactions/$id") {
                 header("Authorization", "Bearer $token")
                 header("Accept", "application/vnd.github+json")
-                header("User-Agent", UA)
+                if (!isWebPlatform) header("User-Agent", UA)
             }
         }
         val newIds = mutableListOf<Long>()
@@ -576,7 +576,7 @@ object SoundtrackApi {
             val res = client.post("$REPO_API/issues/comments/${comment.id}/reactions") {
                 header("Authorization", "Bearer $token")
                 header("Accept", "application/vnd.github+json")
-                header("User-Agent", UA)
+                if (!isWebPlatform) header("User-Agent", UA)
                 contentType(ContentType.Application.Json)
                 setBody(buildJsonObject { put("content", nextVote) }.toString())
             }
@@ -598,7 +598,7 @@ object SoundtrackApi {
         val res = client.post("$REPO_API/issues") {
             header("Authorization", "Bearer $token")
             header("Accept", "application/vnd.github+json")
-            header("User-Agent", UA)
+            if (!isWebPlatform) header("User-Agent", UA)
             contentType(ContentType.Application.Json)
             setBody(payload.toString())
         }
@@ -612,7 +612,7 @@ object SoundtrackApi {
         val res = client.get("$REPO_API/issues?creator=$u&state=all&per_page=50") {
             if (token.isNotBlank()) header("Authorization", "Bearer $token")
             header("Accept", "application/vnd.github+json")
-            header("User-Agent", UA)
+            if (!isWebPlatform) header("User-Agent", UA)
         }
         if (!res.status.isSuccess()) return@withContext emptyList()
         val arr = json.parseToJsonElement(res.bodyAsText()).jsonArray

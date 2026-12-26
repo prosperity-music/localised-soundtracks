@@ -4,7 +4,7 @@ export default {
     const cors = {
       "Access-Control-Allow-Origin": "*",
       "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-      "Access-Control-Allow-Headers": "Content-Type",
+      "Access-Control-Allow-Headers": "*",
     };
     if (request.method === "OPTIONS") return new Response(null, { headers: cors });
 
@@ -57,15 +57,11 @@ export default {
       if (parsed.hostname !== "www.jiosaavn.com" && parsed.hostname !== "music.youtube.com") {
         return new Response("Host not allowed", { status: 403, headers: cors });
       }
-      const init = {
-        method: request.method,
-        headers: {
-          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-          "Content-Type": request.headers.get("Content-Type") || "application/json",
-          "Origin": parsed.origin,
-          "Referer": parsed.origin + "/",
-        },
+      const headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+        "Content-Type": request.headers.get("Content-Type") || "application/json",
       };
+      const init = { method: request.method, headers };
       if (request.method === "POST") init.body = await request.arrayBuffer();
       const upstream = await fetch(target, init);
       const out = new Response(upstream.body, { status: upstream.status, headers: { ...cors, "Content-Type": upstream.headers.get("Content-Type") || "application/json" } });

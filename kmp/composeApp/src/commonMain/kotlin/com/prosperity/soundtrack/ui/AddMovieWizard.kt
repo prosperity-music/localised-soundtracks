@@ -236,12 +236,14 @@ fun AddStep1SearchView(
         loading = true
         errMsg = null
         try {
-            val jio = SoundtrackApi.searchJioSaavnAlbums(q)
-            val ytm = SoundtrackApi.searchYtmAlbums(q)
-            saavnResults = jio
-            ytmResults = ytm
-        } catch (e: Exception) {
-            errMsg = e.message ?: "Search error"
+            val jioRes = runCatching { SoundtrackApi.searchJioSaavnAlbums(q) }
+            val ytmRes = runCatching { SoundtrackApi.searchYtmAlbums(q) }
+            saavnResults = jioRes.getOrDefault(emptyList())
+            ytmResults = ytmRes.getOrDefault(emptyList())
+            val firstErr = jioRes.exceptionOrNull() ?: ytmRes.exceptionOrNull()
+            if (saavnResults.isEmpty() && ytmResults.isEmpty() && firstErr != null) {
+                errMsg = firstErr.message ?: "Search error"
+            }
         } finally {
             loading = false
         }
