@@ -1,3 +1,18 @@
+let cachedVisitorData = "";
+
+async function getVisitorData() {
+  if (cachedVisitorData) return cachedVisitorData;
+  try {
+    const r = await fetch("https://music.youtube.com/", {
+      headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36" },
+    });
+    const html = await r.text();
+    const m = html.match(/"VISITOR_DATA":"([^"]+)"/);
+    if (m && m[1]) cachedVisitorData = m[1];
+  } catch (_) {}
+  return cachedVisitorData;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -54,13 +69,21 @@ export default {
       const target = url.searchParams.get("url") || "";
       let parsed;
       try { parsed = new URL(target); } catch (_) { return new Response("Invalid url", { status: 400, headers: cors }); }
-      if (parsed.hostname !== "www.jiosaavn.com" && parsed.hostname !== "music.youtube.com") {
+      if (parsed.hostname !== "www.jiosaavn.com" && parsed.hostname !== "music.youtube.com" && parsed.hostname !== "youtubei.googleapis.com") {
         return new Response("Host not allowed", { status: 403, headers: cors });
       }
       const headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
         "Content-Type": request.headers.get("Content-Type") || "application/json",
       };
+      if (parsed.hostname === "music.youtube.com" || parsed.hostname === "youtubei.googleapis.com") {
+        const vd = await getVisitorData();
+        headers["Origin"] = "https://music.youtube.com";
+        headers["Referer"] = "https://music.youtube.com/";
+        headers["X-YouTube-Client-Name"] = "67";
+        headers["X-YouTube-Client-Version"] = "1.20260707.12.00";
+        if (vd) headers["X-Goog-Visitor-Id"] = vd;
+      }
       const init = { method: request.method, headers };
       if (request.method === "POST") init.body = await request.arrayBuffer();
       const upstream = await fetch(target, init);

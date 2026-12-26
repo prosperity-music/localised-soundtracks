@@ -43,6 +43,8 @@ import coil3.compose.AsyncImage
 import com.prosperity.soundtrack.data.BeatMatcher
 import com.prosperity.soundtrack.data.SongBeatFingerprint
 import com.prosperity.soundtrack.data.SoundtrackApi
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import com.prosperity.soundtrack.model.*
 import com.prosperity.soundtrack.sha256Hex
 import kotlinx.coroutines.async
@@ -236,13 +238,19 @@ fun AddStep1SearchView(
         loading = true
         errMsg = null
         try {
-            val jioRes = runCatching { SoundtrackApi.searchJioSaavnAlbums(q) }
-            val ytmRes = runCatching { SoundtrackApi.searchYtmAlbums(q) }
+            val (jioRes, ytmRes) = coroutineScope {
+                val jioD = async { runCatching { SoundtrackApi.searchJioSaavnAlbums(q) } }
+                val ytmD = async { runCatching { SoundtrackApi.searchYtmAlbums(q) } }
+                jioD.await() to ytmD.await()
+            }
             saavnResults = jioRes.getOrDefault(emptyList())
             ytmResults = ytmRes.getOrDefault(emptyList())
-            val firstErr = jioRes.exceptionOrNull() ?: ytmRes.exceptionOrNull()
-            if (saavnResults.isEmpty() && ytmResults.isEmpty() && firstErr != null) {
-                errMsg = firstErr.message ?: "Search error"
+            val errs = listOfNotNull(
+                jioRes.exceptionOrNull()?.let { "JioSaavn: ${it.message ?: "error"}" },
+                ytmRes.exceptionOrNull()?.let { "YT Music: ${it.message ?: "error"}" },
+            )
+            if (errs.isNotEmpty()) {
+                errMsg = errs.joinToString(" | ")
             }
         } finally {
             loading = false
