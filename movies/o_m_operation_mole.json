@@ -1,0 +1,540 @@
+{
+  "movie": "O.M: Operation Mole",
+  "movie_slug": "o_m_operation_mole",
+  "year": 2026,
+  "music_director": "Sai Abhyankkar, Rokesh",
+  "languages": [
+    "tamil",
+    "telugu",
+    "hindi"
+  ],
+  "artwork": {
+    "phone_cover_url": "https://image.tmdb.org/t/p/original/dP5OL7EsJQHJbnpFBeBEPYI9ElO.jpg",
+    "tv_wide_url": "https://image.tmdb.org/t/p/original/j5jCctDZAN1uV0NJGnikQ9O38kr.jpg",
+    "tv_position": "center",
+    "phone_covers_by_lang": {
+      "telugu": "https://image.tmdb.org/t/p/original/mx20BPEkOE0eju3TyqVcCRFFwS.jpg",
+      "hindi": "https://image.tmdb.org/t/p/original/g6mungGuomUUJsvvvXkJOaRfmkE.jpg"
+    }
+  },
+  "songs": [
+    {
+      "slug": "alaakaa_loova_from_o_m_operation_mole",
+      "canonical_title": "Alaakaa Loova (From \"O.M: Operation Mole\")",
+      "approx_duration_sec": 210,
+      "versions": {
+        "tamil": {
+          "title": "Alaakaa Loova (From \"O.M: Operation Mole\")",
+          "id": "jio_NxR5Kaq3",
+          "yt_id": "bJW6PzF91hE",
+          "duration_sec": 210,
+          "singers": "Sai Abhyankkar, Rokesh"
+        },
+        "telugu": {
+          "title": "Alaakaa Loova (From \"O.M: Operation Mole - Telugu\")",
+          "id": "jio_cCvLLMig",
+          "yt_id": "vqojrLqyf8g",
+          "duration_sec": 210,
+          "singers": "Sai Abhyankkar, Chandra Bose, Ram Miriyala, Arun Kaundinya"
+        },
+        "hindi": {
+          "title": "Alaakaa Loova (From \"O.M: Operation Mole - Hindi\")",
+          "id": "jio_g-HAuVQ3",
+          "yt_id": "2vy2qFS-YBY",
+          "duration_sec": 210,
+          "singers": "Sai Abhyankkar, Kumaar, Romy"
+        }
+      }
+    },
+    {
+      "slug": "senjudare_from_o_m_operation_mole",
+      "canonical_title": "Senjudare (From \"O.M: Operation Mole\")",
+      "approx_duration_sec": 181,
+      "versions": {
+        "tamil": {
+          "title": "Senjudare (From \"O.M: Operation Mole\")",
+          "id": "jio_fqIcEZ-s",
+          "yt_id": "sSgw2UiS2aU",
+          "duration_sec": 181,
+          "singers": "Sai Abhyankkar, Harini, Adesh Krishna"
+        },
+        "telugu": {
+          "title": "Divve Neeve",
+          "id": "jio_g4hqtkzL",
+          "yt_id": "zYHRC2X5NRM",
+          "duration_sec": 181,
+          "singers": "Sai Abhyankkar, Krishna Kanth, Sarthak Kalyani"
+        },
+        "hindi": {
+          "title": "Kaise Kahoon",
+          "id": "jio_YdBdkyKG",
+          "yt_id": "mCf7eLsisaQ",
+          "duration_sec": 181,
+          "singers": "Sai Abhyankkar, Vikram Edke, Sarthak Kalyani"
+        }
+      }
+    },
+    {
+      "slug": "veezha_veera_from_o_m_operation_mole",
+      "canonical_title": "Veezha Veera (From \"O.M: Operation Mole\")",
+      "approx_duration_sec": 236,
+      "versions": {
+        "tamil": {
+          "title": "Veezha Veera (From \"O.M: Operation Mole\")",
+          "id": "jio_NguD6afu",
+          "yt_id": "e3bpCkjpLIU",
+          "duration_sec": 236,
+          "singers": "Sai Abhyankkar, Tippu, Arun Srinivasan"
+        },
+        "telugu": {
+          "title": "Veera Veera (From \"O.M: Operation Mole - Telugu\")",
+          "id": "jio_MWYUsA-d",
+          "yt_id": "ZXsXKq_eRB8",
+          "duration_sec": 236,
+          "singers": "Sai Abhyankkar, Ritesh G Rao, Kasarla Shyam"
+        },
+        "hindi": {
+          "title": "Veera Veera (From \"O.M: Operation Mole - Hindi\")",
+          "id": "jio_cmbD2cCR",
+          "yt_id": "09KYMgAvP5o",
+          "duration_sec": 236,
+          "singers": "Sai Abhyankkar, Ritesh G Rao, Rahul, A Kumar"
+        }
+      }
+    },
+    {
+      "slug": "fa_fa_fa_from_o_m_operation_mole",
+      "canonical_title": "FA FA FA (From \"O.M: Operation Mole\")",
+      "approx_duration_sec": 176,
+      "versions": {
+        "tamil": {
+          "title": "FA FA FA (From \"O.M: Operation Mole\")",
+          "id": "jio_tuL8hOks",
+          "yt_id": "nKU-h8Qj468",
+          "duration_sec": 176,
+          "singers": "Sai Abhyankkar, Thamizh Aadhavan"
+        },
+        "telugu": {
+          "title": "FA FA FA",
+          "id": "jio_7gDC8lNM",
+          "yt_id": "F2OGz6KtnIk",
+          "duration_sec": 176,
+          "singers": "Sai Abhyankkar, Krishna Kanth, Tippu"
+        },
+        "hindi": {
+          "title": "FA FA FA",
+          "id": "jio_-vuOXvdH",
+          "yt_id": "GUmseUAyXd4",
+          "duration_sec": 176,
+          "singers": "Sai Abhyankkar, Vikram Edke, Bharath Raj Ravula"
+        }
+      }
+    },
+    {
+      "slug": "pethare",
+      "canonical_title": "Pethare",
+      "approx_duration_sec": 171,
+      "versions": {
+        "tamil": {
+          "title": "Pethare",
+          "id": "jio_RbTN8lLl",
+          "yt_id": "FPavsLa5itM",
+          "duration_sec": 171,
+          "singers": "Sai Abhyankkar, Akash"
+        },
+        "telugu": {
+          "title": "Nanu Mose Bandham",
+          "id": "jio_0KKHTMYD",
+          "yt_id": "YIIy354ICVo",
+          "duration_sec": 171,
+          "singers": "Sai Abhyankkar, Krishna Kanth, Vinayak"
+        },
+        "hindi": {
+          "title": "Baap",
+          "id": "jio_OC20yatF",
+          "yt_id": "0bNVu0mWUv4",
+          "duration_sec": 171,
+          "singers": "Sai Abhyankkar, Vikram Edke, Vinayak"
+        }
+      }
+    },
+    {
+      "slug": "life_of_malayali",
+      "canonical_title": "Life Of Malayali",
+      "approx_duration_sec": 214,
+      "versions": {
+        "tamil": {
+          "title": "Life Of Malayali",
+          "id": "jio_eCc8IQXm",
+          "yt_id": "cFfd7JCkokY",
+          "duration_sec": 214,
+          "singers": "Sai Abhyankkar, Karthik Netha, Akash"
+        },
+        "telugu": {
+          "title": "Life Of Malayali",
+          "id": "jio_Y8FoGUod",
+          "yt_id": "xIcsJ1d3enc",
+          "duration_sec": 215,
+          "singers": "Sai Abhyankkar, Krishna Kanth, Sai Madhav"
+        },
+        "hindi": {
+          "title": "Life Of Malayali",
+          "id": "jio_oNpx13wm",
+          "yt_id": "lnObNoEPLR0",
+          "duration_sec": 215,
+          "singers": "Sai Abhyankkar, Vikram Edke, Sai Madhav"
+        }
+      }
+    },
+    {
+      "slug": "urave_nyayama",
+      "canonical_title": "Urave Nyayama",
+      "approx_duration_sec": 171,
+      "versions": {
+        "tamil": {
+          "title": "Urave Nyayama",
+          "id": "jio_VslIsxBA",
+          "yt_id": "Cm6CToj7d6I",
+          "duration_sec": 171,
+          "singers": "Sai Abhyankkar, Karthik Netha, B Praak"
+        },
+        "telugu": {
+          "title": "Nijame Nyayamaa",
+          "id": "jio_R0FPNcKb",
+          "yt_id": "Z-HNhd35Zbs",
+          "duration_sec": 171,
+          "singers": "Sai Abhyankkar, Krishna Kanth, Ritesh G Rao"
+        },
+        "hindi": {
+          "title": "Kiski Hai Khataa",
+          "id": "jio_bQk_sjQU",
+          "yt_id": "evxZ59zZbhQ",
+          "duration_sec": 171,
+          "singers": "Sai Abhyankkar, Vikram Edke, Ritesh G Rao"
+        }
+      }
+    },
+    {
+      "slug": "fayaa_theme",
+      "canonical_title": "Fayaa - Theme",
+      "approx_duration_sec": 128,
+      "versions": {
+        "tamil": {
+          "title": "Fayaa - Theme",
+          "id": "jio_2lZrUdIS",
+          "yt_id": "05ur2-zMpAU",
+          "duration_sec": 128,
+          "singers": "Sai Abhyankkar"
+        },
+        "telugu": {
+          "title": "Fayaa - Theme",
+          "id": "jio_lqg_75rC",
+          "yt_id": "ZOndjnI2Pko",
+          "duration_sec": 128,
+          "singers": "Sai Abhyankkar"
+        },
+        "hindi": {
+          "title": "Fayaa - Theme",
+          "id": "jio_nbfGEWVu",
+          "yt_id": "7e4_-GtDob4",
+          "duration_sec": 128,
+          "singers": "Sai Abhyankkar"
+        }
+      }
+    },
+    {
+      "slug": "two_phones",
+      "canonical_title": "Two Phones",
+      "approx_duration_sec": 128,
+      "versions": {
+        "tamil": {
+          "title": "Two Phones",
+          "id": "jio_GTK-zJFF",
+          "yt_id": "dioo9PYtXMs",
+          "duration_sec": 128,
+          "singers": "Sai Abhyankkar, Theo"
+        },
+        "telugu": {
+          "title": "Two Phones",
+          "id": "jio_y-xweeVS",
+          "yt_id": "y-to-xKvtbE",
+          "duration_sec": 128,
+          "singers": "Sai Abhyankkar, Theo"
+        },
+        "hindi": {
+          "title": "Two Phones",
+          "id": "jio_ZiIrGw8Q",
+          "yt_id": "j2Oem6tUam4",
+          "duration_sec": 128,
+          "singers": "Sai Abhyankkar, Theo"
+        }
+      }
+    },
+    {
+      "slug": "dilruba",
+      "canonical_title": "Dilruba",
+      "approx_duration_sec": 152,
+      "versions": {
+        "tamil": {
+          "title": "Dilruba",
+          "id": "jio_rzR4IKv3",
+          "yt_id": "ZQAdfUq0p9w",
+          "duration_sec": 152,
+          "singers": "Sai Abhyankkar, Chattopadhya, Ashma"
+        },
+        "telugu": {
+          "title": "Dilruba",
+          "id": "jio_BgXo93j0",
+          "yt_id": "Zrp5HVaVrdE",
+          "duration_sec": 152,
+          "singers": "Sai Abhyankkar, Chattopadhya, Ashma"
+        },
+        "hindi": {
+          "title": "Dilruba",
+          "id": "jio_J3mqkjfB",
+          "yt_id": "p-7KG5CvLWg",
+          "duration_sec": 152,
+          "singers": "Sai Abhyankkar, Chattopadhya, Ashma"
+        }
+      }
+    },
+    {
+      "slug": "sit_back_n_relax_theme",
+      "canonical_title": "Sit Back n Relax - Theme",
+      "approx_duration_sec": 135,
+      "versions": {
+        "tamil": {
+          "title": "Sit Back n Relax - Theme",
+          "id": "jio_92nWEKRP",
+          "yt_id": "u5Q-AtGs_Co",
+          "duration_sec": 135,
+          "singers": "Sai Abhyankkar"
+        },
+        "telugu": {
+          "title": "Sit Back n Relax - Theme",
+          "id": "jio_1klMZsBB",
+          "yt_id": "1kRkqEL02vY",
+          "duration_sec": 135,
+          "singers": "Sai Abhyankkar"
+        },
+        "hindi": {
+          "title": "Sit Back n Relax - Theme",
+          "id": "jio_zAfuntIC",
+          "yt_id": "MCM2GsafZYQ",
+          "duration_sec": 135,
+          "singers": "Sai Abhyankkar"
+        }
+      }
+    },
+    {
+      "slug": "naam_saala",
+      "canonical_title": "Naam Saala",
+      "approx_duration_sec": 108,
+      "versions": {
+        "tamil": {
+          "title": "Naam Saala",
+          "id": "jio_jrQuSdp6",
+          "yt_id": "fkaS8SFxyPs",
+          "duration_sec": 108,
+          "singers": "Sai Abhyankkar, C.Singh, Chattopadhya, Daniel"
+        },
+        "telugu": {
+          "title": "Naam Saala",
+          "id": "jio_-xUoMngC",
+          "yt_id": "Den2IGVIKNw",
+          "duration_sec": 108,
+          "singers": "Sai Abhyankkar, C.Singh, Chattopadhya, Daniel"
+        },
+        "hindi": {
+          "title": "Naam Saala",
+          "id": "jio_fe7m4Xw4",
+          "yt_id": "MYCK9n1CGsM",
+          "duration_sec": 108,
+          "singers": "Sai Abhyankkar, C.Singh, Chattopadhya, Daniel"
+        }
+      }
+    },
+    {
+      "slug": "phantom_of_dubai_theme",
+      "canonical_title": "Phantom Of Dubai - Theme",
+      "approx_duration_sec": 76,
+      "versions": {
+        "tamil": {
+          "title": "Phantom Of Dubai - Theme",
+          "id": "jio_Qc6wTYUL",
+          "yt_id": "e5xtGcGU-8g",
+          "duration_sec": 76,
+          "singers": "Sai Abhyankkar"
+        },
+        "telugu": {
+          "title": "Phantom Of Dubai - Theme",
+          "id": "jio_CXdFNw_W",
+          "yt_id": "Ck6QyRO0Rx0",
+          "duration_sec": 76,
+          "singers": "Sai Abhyankkar"
+        },
+        "hindi": {
+          "title": "Phantom Of Dubai - Theme",
+          "id": "jio_RYP5dgRt",
+          "yt_id": "Z2e3CSjaAQk",
+          "duration_sec": 76,
+          "singers": "Sai Abhyankkar"
+        }
+      }
+    },
+    {
+      "slug": "judas_kiss_theme",
+      "canonical_title": "Judas Kiss - Theme",
+      "approx_duration_sec": 80,
+      "versions": {
+        "tamil": {
+          "title": "Judas Kiss - Theme",
+          "id": "jio__CCMuHQV",
+          "yt_id": "hGbUGgs4cfc",
+          "duration_sec": 80,
+          "singers": "Sai Abhyankkar"
+        },
+        "telugu": {
+          "title": "Judas Kiss - Theme",
+          "id": "jio_F2YQ4lo2",
+          "yt_id": "NflKy7RI2KI",
+          "duration_sec": 80,
+          "singers": "Sai Abhyankkar"
+        },
+        "hindi": {
+          "title": "Judas Kiss - Theme",
+          "id": "jio_8Wb2m5WT",
+          "yt_id": "UJXHABgcHgA",
+          "duration_sec": 80,
+          "singers": "Sai Abhyankkar"
+        }
+      }
+    },
+    {
+      "slug": "siya_entry_from_o_m_operation_mole",
+      "canonical_title": "Siya Entry (From \"O.M: Operation Mole\")",
+      "approx_duration_sec": 112,
+      "versions": {
+        "tamil": {
+          "title": "Siya Entry (From \"O.M: Operation Mole\")",
+          "id": "jio_7-KAMaBM",
+          "yt_id": "XjvLsGyGH_8",
+          "duration_sec": 112,
+          "singers": "Sai Abhyankkar, Daniel, Vettori"
+        },
+        "telugu": {
+          "title": "Siya Entry",
+          "id": "jio_0_NrUpnN",
+          "yt_id": "B2a1nPWVGYE",
+          "duration_sec": 112,
+          "singers": "Sai Abhyankkar, Vettori, Daniel"
+        },
+        "hindi": {
+          "title": "Siya Entry",
+          "id": "jio_dFlU2q_i",
+          "yt_id": "zrh5xPHQIxg",
+          "duration_sec": 112,
+          "singers": "Sai Abhyankkar, Vettori, Daniel"
+        }
+      }
+    },
+    {
+      "slug": "o_m_special_duty_from_o_m_operation_mole",
+      "canonical_title": "O.M Special Duty (From \"O.M: Operation Mole\")",
+      "approx_duration_sec": 108,
+      "versions": {
+        "tamil": {
+          "title": "O.M Special Duty (From \"O.M: Operation Mole\")",
+          "id": "jio_nfzXQlst",
+          "yt_id": "WRhxhbI9E4Q",
+          "duration_sec": 108,
+          "singers": "Sai Abhyankkar"
+        },
+        "telugu": {
+          "title": "O.M Special Duty",
+          "id": "jio_jHwoJbr3",
+          "yt_id": "qoP9ErWS7p8",
+          "duration_sec": 108,
+          "singers": "Sai Abhyankkar"
+        },
+        "hindi": {
+          "title": "O.M Special Duty",
+          "id": "jio__AjS_SBV",
+          "yt_id": "PQLv19Q6EUA",
+          "duration_sec": 108,
+          "singers": "Sai Abhyankkar"
+        }
+      }
+    },
+    {
+      "slug": "the_wild_theme_from_o_m_operation_mole",
+      "canonical_title": "The Wild Theme (From \"O.M: Operation Mole\")",
+      "approx_duration_sec": 105,
+      "versions": {
+        "tamil": {
+          "title": "The Wild Theme (From \"O.M: Operation Mole\")",
+          "id": "jio_KFJzXG-m",
+          "yt_id": "6byd2mZbN7E",
+          "duration_sec": 105,
+          "singers": "Sai Abhyankkar, Dhanush"
+        },
+        "telugu": {
+          "title": "The Wild Theme",
+          "id": "jio_wNMVHN5D",
+          "yt_id": "x8Oruphnr5E",
+          "duration_sec": 105,
+          "singers": "Sai Abhyankkar, Dhanush"
+        },
+        "hindi": {
+          "title": "The Wild Theme",
+          "id": "jio_uS1VObGT",
+          "yt_id": "Q_NmofnpJkI",
+          "duration_sec": 105,
+          "singers": "Sai Abhyankkar, Dhanush"
+        }
+      }
+    },
+    {
+      "slug": "motion_poster_rap_undercover_unit_theme",
+      "canonical_title": "Motion Poster Rap - Undercover Unit Theme",
+      "approx_duration_sec": 64,
+      "versions": {
+        "tamil": {
+          "title": "Motion Poster Rap - Undercover Unit Theme",
+          "id": "jio_k7EyUCT-",
+          "yt_id": "2NEW_2P-UzE",
+          "duration_sec": 64,
+          "singers": "Sai Abhyankkar"
+        },
+        "telugu": {
+          "title": "Motion Poster Rap - Undercover Unit Theme",
+          "id": "jio_jZd9gU3i",
+          "yt_id": "NpRI7Ag9gbE",
+          "duration_sec": 64,
+          "singers": "Sai Abhyankkar"
+        },
+        "hindi": {
+          "title": "Motion Poster Rap - Undercover Unit Theme",
+          "id": "jio_k698X8gh",
+          "yt_id": "BXf77ZdM-jo",
+          "duration_sec": 64,
+          "singers": "Sai Abhyankkar"
+        }
+      }
+    },
+    {
+      "slug": "alaakaa_loova_unplugged_from_o_m_operation_mole",
+      "canonical_title": "Alaakaa Loova Unplugged (From \"O.M: Operation Mole\")",
+      "approx_duration_sec": 73,
+      "versions": {
+        "tamil": {
+          "title": "Alaakaa Loova Unplugged (From \"O.M: Operation Mole\")",
+          "id": "jio_C299vuiV",
+          "yt_id": "wGEFyWH9NmU",
+          "duration_sec": 73,
+          "singers": "Sai Abhyankkar, Rokesh"
+        }
+      }
+    }
+  ]
+}
