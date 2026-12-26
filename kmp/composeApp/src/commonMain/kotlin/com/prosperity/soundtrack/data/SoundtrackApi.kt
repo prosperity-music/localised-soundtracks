@@ -606,6 +606,21 @@ object SoundtrackApi {
         json.parseToJsonElement(res.bodyAsText()).jsonObject["number"]?.jsonPrimitive?.intOrNull
     }
 
+    suspend fun updateIssue(token: String, issueNumber: Int, title: String, body: String): Boolean = withContext(ioDispatcher) {
+        val payload = buildJsonObject {
+            put("title", title)
+            put("body", body)
+        }
+        val res = client.patch("$REPO_API/issues/$issueNumber") {
+            header("Authorization", "Bearer $token")
+            header("Accept", "application/vnd.github+json")
+            if (!isWebPlatform) header("User-Agent", UA)
+            contentType(ContentType.Application.Json)
+            setBody(payload.toString())
+        }
+        res.status.isSuccess()
+    }
+
     suspend fun loadUserContributions(token: String, username: String): List<UserContribution> = withContext(ioDispatcher) {
         if (username.isBlank()) return@withContext emptyList()
         val u = urlEncode(username)
@@ -625,8 +640,29 @@ object SoundtrackApi {
             val stateReason = obj["state_reason"]?.jsonPrimitive?.contentOrNull ?: ""
             val createdAt = obj["created_at"]?.jsonPrimitive?.contentOrNull ?: ""
             val htmlUrl = obj["html_url"]?.jsonPrimitive?.contentOrNull ?: ""
+            val body = obj["body"]?.jsonPrimitive?.contentOrNull ?: ""
             val labels = obj["labels"]?.jsonArray?.mapNotNull { it.jsonObject["name"]?.jsonPrimitive?.contentOrNull } ?: emptyList()
             val isApplied = state == "closed" && (stateReason == "completed" || "live-poll" in labels)
+            var failReason = ""
+            if (state == "open" && "beat-failed" in labels) {
+                runCatching {
+                    val cRes = client.get("$REPO_API/issues/$num/comments?per_page=10") {
+                        if (token.isNotBlank()) header("Authorization", "Bearer $token")
+                        header("Accept", "application/vnd.github+json")
+                        if (!isWebPlatform) header("User-Agent", UA)
+                    }
+                    if (cRes.status.isSuccess()) {
+                        val cArr = json.parseToJsonElement(cRes.bodyAsText()).jsonArray
+                        val latest = cArr.lastOrNull {
+                            val cb = it.jsonObject["body"]?.jsonPrimitive?.contentOrNull ?: ""
+                            "BEAT_FAIL:" in cb || "Beat Lab Verification Failed" in cb
+                        }?.jsonObject?.get("body")?.jsonPrimitive?.contentOrNull ?: ""
+                        val m = Regex("<!--\\s*BEAT_FAIL:\\s*(.+?)\\s*-->").find(latest)
+                        failReason = m?.groupValues?.getOrNull(1)?.trim()
+                            ?: latest.lines().filter { it.trim().startsWith("- **FAIL") }.joinToString(" | ") { it.replace("*", "").removePrefix("- ").trim() }
+                    }
+                }
+            }
             UserContribution(
                 number = num,
                 title = title,
@@ -635,6 +671,8 @@ object SoundtrackApi {
                 createdAt = createdAt,
                 htmlUrl = htmlUrl,
                 isAppliedLive = isApplied,
+                body = body,
+                failReason = failReason,
             )
         }
     }

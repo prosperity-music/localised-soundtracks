@@ -33,6 +33,7 @@ fun UserContributionsDialog(
     loading: Boolean,
     onRefresh: () -> Unit,
     onOpenIssue: (String) -> Unit,
+    onReapply: (UserContribution) -> Unit = {},
     onClose: () -> Unit,
 ) {
     val appliedCount = items.count { it.isAppliedLive }
@@ -121,14 +122,17 @@ fun UserContributionsDialog(
                     )
                 } else {
                     items.forEach { item ->
+                        val isBeatFailed = item.state == "open" && "beat-failed" in item.labels
                         val statusColor = when {
                             item.isAppliedLive -> Color(0xFF4ADE80)
+                            isBeatFailed -> AppColors.DangerText
                             item.state == "open" -> Color(0xFFFBBF24)
                             else -> AppColors.Muted
                         }
                         val statusText = when {
                             item.isAppliedLive -> "✓ Applied Live"
-                            item.state == "open" -> "⏳ Pending"
+                            isBeatFailed -> "✕ Beat Failed"
+                            item.state == "open" -> "⏳ Checking"
                             else -> "Closed"
                         }
                         Row(
@@ -136,7 +140,7 @@ fun UserContributionsDialog(
                                 .fillMaxWidth()
                                 .clip(RoundedCornerShape(12.dp))
                                 .background(Color(0x550A0B16))
-                                .border(1.dp, AppColors.BorderSoft, RoundedCornerShape(12.dp))
+                                .border(1.dp, if (isBeatFailed) AppColors.DangerText.copy(alpha = 0.45f) else AppColors.BorderSoft, RoundedCornerShape(12.dp))
                                 .pointerHoverIcon(PointerIcon.Hand)
                                 .clickable { if (item.htmlUrl.isNotBlank()) onOpenIssue(item.htmlUrl) }
                                 .padding(horizontal = 14.dp, vertical = 11.dp),
@@ -152,6 +156,15 @@ fun UserContributionsDialog(
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
                                 )
+                                if (isBeatFailed && item.failReason.isNotBlank()) {
+                                    Text(
+                                        item.failReason,
+                                        color = AppColors.DangerText,
+                                        fontSize = 11.5.sp,
+                                        maxLines = 2,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
+                                }
                                 val dateStr = item.createdAt.take(10)
                                 val labelStr = item.labels.joinToString(", ")
                                 Text(
@@ -162,14 +175,22 @@ fun UserContributionsDialog(
                                     overflow = TextOverflow.Ellipsis,
                                 )
                             }
-                            Box(
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(999.dp))
-                                    .background(statusColor.copy(alpha = 0.16f))
-                                    .border(1.dp, statusColor.copy(alpha = 0.55f), RoundedCornerShape(999.dp))
-                                    .padding(horizontal = 10.dp, vertical = 4.dp),
-                            ) {
-                                Text(statusText, color = statusColor, fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                                if (isBeatFailed && item.body.contains("```json")) {
+                                    GlassButton(
+                                        text = "↻ Fix & Reapply",
+                                        onClick = { onReapply(item) },
+                                    )
+                                }
+                                Box(
+                                    modifier = Modifier
+                                        .clip(RoundedCornerShape(999.dp))
+                                        .background(statusColor.copy(alpha = 0.16f))
+                                        .border(1.dp, statusColor.copy(alpha = 0.55f), RoundedCornerShape(999.dp))
+                                        .padding(horizontal = 10.dp, vertical = 4.dp),
+                                ) {
+                                    Text(statusText, color = statusColor, fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
+                                }
                             }
                         }
                     }

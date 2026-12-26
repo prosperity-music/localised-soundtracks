@@ -2,7 +2,7 @@ name: Auto-Apply Soundtrack Issue Patch
 
 on:
   issues:
-    types: [opened, labeled]
+    types: [opened, edited, labeled]
   schedule:
     - cron: "0 */6 * * *"
   workflow_dispatch:
@@ -31,6 +31,8 @@ jobs:
           pip install -U yt-dlp
 
       - name: Verify Beats (New Movie) or Apply Artwork Patch
+        id: verify
+        continue-on-error: true
         env:
           ISSUE_BODY: ${{ github.event.issue.body }}
         run: |
@@ -41,7 +43,22 @@ jobs:
           fi
           python scripts/build_bundle.py
 
+      - name: Comment Beat Lab Failure on Issue
+        if: steps.verify.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUM: ${{ github.event.issue.number }}
+        run: |
+          gh issue edit "$ISSUE_NUM" --repo "${{ github.repository }}" --add-label "beat-failed" || true
+          if [ -f beat_report.txt ]; then
+            gh issue comment "$ISSUE_NUM" --repo "${{ github.repository }}" --body-file beat_report.txt
+          else
+            gh issue comment "$ISSUE_NUM" --repo "${{ github.repository }}" --body "### ❌ Verification Failed\nPlease check the workflow log for details."
+          fi
+          exit 1
+
       - name: Commit & mark live-poll
+        if: steps.verify.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
           ISSUE_NUM: ${{ github.event.issue.number }}
@@ -50,10 +67,10 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add movies/*.json db.min.json
           if ! git diff --cached --quiet; then
-            git commit -m "chore: auto-apply artwork update from issue #$ISSUE_NUM"
+            git commit -m "chore: auto-apply update from issue #$ISSUE_NUM"
             git push
           fi
-          gh issue edit "$ISSUE_NUM" --repo "${{ github.repository }}" --add-label "live-poll" || true
+          gh issue edit "$ISSUE_NUM" --repo "${{ github.repository }}" --remove-label "beat-failed" --add-label "live-poll" || true
           gh issue close "$ISSUE_NUM" --repo "${{ github.repository }}" --reason completed --comment "Applied live to \`db.min.json\`! Vote 👍 if accurate or 👎 if this needs re-update."
 
   poll-issues:

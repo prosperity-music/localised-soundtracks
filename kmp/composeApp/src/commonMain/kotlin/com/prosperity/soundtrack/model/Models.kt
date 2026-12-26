@@ -237,4 +237,6 @@ data class UserContribution(
     val createdAt: String,
     val htmlUrl: String,
     val isAppliedLive: Boolean,
+    val body: String = "",
+    val failReason: String = "",
 )

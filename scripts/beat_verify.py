@@ -256,6 +256,16 @@ def main() -> None:
     ok, lines = verify_movie_beats(payload)
     print("\n".join(lines))
     if not ok:
+        fail_lines = [ln for ln in lines if ln.startswith("FAIL ")]
+        pass_lines = [ln for ln in lines if ln.startswith("OK ")]
+        compact = " | ".join(ln.removeprefix("FAIL ").strip() for ln in fail_lines)
+        report_md = (
+            "### ❌ Beat Lab Verification Failed\n\n"
+            + "\n".join(f"- **{ln}**" for ln in fail_lines)
+            + ("\n\n<details><summary>Passed tracks</summary>\n\n" + "\n".join(f"- {ln}" for ln in pass_lines) + "\n</details>\n" if pass_lines else "")
+            + f"\n<!-- BEAT_FAIL: {compact} -->\n"
+        )
+        (ROOT / "beat_report.txt").write_text(report_md, encoding="utf-8")
         raise RuntimeError("Beat Lab verification failed for one or more tracks.")
 
     movie_doc = {

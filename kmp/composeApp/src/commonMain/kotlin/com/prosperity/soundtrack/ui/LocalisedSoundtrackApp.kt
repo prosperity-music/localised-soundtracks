@@ -76,6 +76,7 @@ fun LocalisedSoundtrackApp(
     var showContributionsDialog by remember { mutableStateOf(false) }
     var userContributions by remember { mutableStateOf<List<UserContribution>>(emptyList()) }
     var contributionsLoading by remember { mutableStateOf(false) }
+    var reapplyIssue by remember { mutableStateOf<UserContribution?>(null) }
 
     var lightboxUrl by remember { mutableStateOf<String?>(null) }
     var lightboxOrig by remember { mutableStateOf<String?>(null) }
@@ -459,6 +460,7 @@ fun LocalisedSoundtrackApp(
             },
             onToggleTv = { isAddMode = false; onlySongTv = !onlySongTv },
             onAddMovie = {
+                reapplyIssue = null
                 isAddMode = true
                 addWizardStep = AddWizardStep.SEARCH
                 addSearchQuery = ""
@@ -704,20 +706,35 @@ fun LocalisedSoundtrackApp(
             )
         }
 
-        // Add Movie Automation Wizard (Steps 2, 3, 4)
+        // Add Movie Automation Wizard (Steps 2, 3)
         if (isAddMode && addWizardStep != AddWizardStep.SEARCH) {
             AddMovieWizardOverlay(
                 step = addWizardStep,
                 selectedAlbums = addSelectedAlbums,
+                reapplyIssue = reapplyIssue,
                 onUpdateAlbums = { addSelectedAlbums = it },
                 onStepChange = { addWizardStep = it },
-                onClose = { isAddMode = false },
+                onClose = {
+                    isAddMode = false
+                    reapplyIssue = null
+                },
                 onSubmitIssue = { title, body ->
                     scope.launch {
+                        val targetReapply = reapplyIssue
+                        if (targetReapply != null && ghToken.isNotBlank()) {
+                            val ok = SoundtrackApi.updateIssue(ghToken, targetReapply.number, title, body)
+                            if (ok) {
+                                isAddMode = false
+                                reapplyIssue = null
+                                showToast("Reapplied! Issue #${targetReapply.number} updated for GitHub Beat Check.")
+                                return@launch
+                            }
+                        }
                         if (ghToken.isNotBlank()) {
                             val num = SoundtrackApi.submitIssue(ghToken, title, body)
                             if (num != null) {
                                 isAddMode = false
+                                reapplyIssue = null
                                 showToast("Submitted! Issue #$num")
                                 return@launch
                             }
@@ -732,6 +749,7 @@ fun LocalisedSoundtrackApp(
                             showToast("Opened GitHub Issue in browser.")
                         }
                         isAddMode = false
+                        reapplyIssue = null
                     }
                 },
             )
@@ -759,6 +777,12 @@ fun LocalisedSoundtrackApp(
                     }
                 },
                 onOpenIssue = { url -> SoundtrackApi.openUrl(url) },
+                onReapply = { item ->
+                    showContributionsDialog = false
+                    reapplyIssue = item
+                    isAddMode = true
+                    addWizardStep = AddWizardStep.ARRANGE
+                },
                 onClose = { showContributionsDialog = false },
             )
         }
