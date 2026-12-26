@@ -118,7 +118,15 @@ def resolve_audio_url(yt_id: str, visitor_data: str) -> tuple[str, str] | None:
     for watch in (f"https://music.youtube.com/watch?v={yt_id}", f"https://www.youtube.com/watch?v={yt_id}"):
         try:
             out = subprocess.check_output(
-                ["yt-dlp", "-f", "bestaudio", "--no-playlist", "--no-warnings", "-g", watch],
+                [
+                    "yt-dlp",
+                    "-f", "bestaudio",
+                    "--no-playlist",
+                    "--no-warnings",
+                    "--extractor-args", "youtube:player_client=web,android_vr",
+                    "-g",
+                    watch,
+                ],
                 stderr=subprocess.DEVNULL,
                 timeout=30,
             ).decode("utf-8", "ignore")
@@ -229,7 +237,17 @@ def verify_movie_beats(payload: dict) -> tuple[bool, list[str]]:
                 tmp = tf.name
             try:
                 subprocess.check_call(
-                    ["yt-dlp", "-f", "bestaudio", "--no-playlist", "--no-warnings", "-q", "-o", tmp, "--force-overwrites", f"https://www.youtube.com/watch?v={yt_id}"],
+                    [
+                        "yt-dlp",
+                        "-f", "bestaudio",
+                        "--no-playlist",
+                        "--no-warnings",
+                        "--extractor-args", "youtube:player_client=web,android_vr",
+                        "-q",
+                        "-o", tmp,
+                        "--force-overwrites",
+                        f"https://www.youtube.com/watch?v={yt_id}",
+                    ],
                     timeout=45,
                 )
                 envs = [extract_envelope(tmp, WEB_UA, st) for st in starts]

@@ -24,11 +24,12 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Setup yt-dlp & ffmpeg for Beat Lab
+      - name: Setup yt-dlp, PO Token provider & ffmpeg for Beat Lab
         if: contains(github.event.issue.body, '"songs"')
         run: |
           sudo apt-get update && sudo apt-get install -y ffmpeg
-          pip install -U yt-dlp pycryptodome
+          pip install -U yt-dlp pycryptodome bgutil-ytdlp-pot-provider
+          docker run -d --name bgutil-provider -p 4416:4416 brainicism/bgutil-ytdlp-pot-provider:latest || true
 
       - name: Verify Beats (New Movie) or Apply Artwork Patch
         id: verify
