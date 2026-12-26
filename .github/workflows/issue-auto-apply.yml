@@ -28,7 +28,7 @@ jobs:
         if: contains(github.event.issue.body, '"songs"')
         run: |
           sudo apt-get update && sudo apt-get install -y ffmpeg
-          pip install -U yt-dlp
+          pip install -U yt-dlp pycryptodome
 
       - name: Verify Beats (New Movie) or Apply Artwork Patch
         id: verify
@@ -49,6 +49,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           ISSUE_NUM: ${{ github.event.issue.number }}
         run: |
+          gh label create beat-failed --repo "${{ github.repository }}" --color D93F0B --force || true
           gh issue edit "$ISSUE_NUM" --repo "${{ github.repository }}" --add-label "beat-failed" || true
           if [ -f beat_report.txt ]; then
             gh issue comment "$ISSUE_NUM" --repo "${{ github.repository }}" --body-file beat_report.txt

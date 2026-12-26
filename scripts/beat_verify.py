@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Verify New Movie Request issues via 3x10s beat correlation + auto-align, then write movies/<slug>.json."""
 
+import base64
 import json
 import math
 import os
@@ -9,9 +10,11 @@ import struct
 import subprocess
 import sys
 import tempfile
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
+from Crypto.Cipher import DES
 from validate_pr import validate_movie
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -40,6 +43,35 @@ def get_visitor_data() -> str:
         return m.group(1) if m else ""
     except Exception:
         return ""
+
+
+def resolve_jiosaavn_url(jio_id: str) -> tuple[str, str] | None:
+    pid = jio_id.strip().removeprefix("jio_")
+    if not pid:
+        return None
+    try:
+        api = f"https://www.jiosaavn.com/api.php?__call=song.getDetails&cc=in&_marker=0&_format=json&pids={urllib.parse.quote(pid)}"
+        req = urllib.request.Request(api, headers={"User-Agent": WEB_UA})
+        data = json.loads(urllib.request.urlopen(req, timeout=10).read().decode("utf-8", "ignore"))
+        info = data.get(pid) or (next(iter(data.values())) if isinstance(data, dict) and data else None)
+        if not isinstance(info, dict):
+            return None
+        enc = str(info.get("encrypted_media_url") or "").strip()
+        if enc:
+            cipher = DES.new(b"38346591", DES.MODE_ECB)
+            dec = cipher.decrypt(base64.b64decode(enc))
+            pad = dec[-1]
+            if 1 <= pad <= 8:
+                dec = dec[:-pad]
+            url = dec.decode("utf-8", "ignore").replace("_96.mp4", "_160.mp4")
+            if url.startswith("http"):
+                return url, WEB_UA
+        prev = str(info.get("media_preview_url") or "").strip()
+        if prev.startswith("http"):
+            return prev, WEB_UA
+    except Exception:
+        pass
+    return None
 
 
 def resolve_audio_url(yt_id: str, visitor_data: str) -> tuple[str, str] | None:
@@ -174,20 +206,24 @@ def verify_movie_beats(payload: dict) -> tuple[bool, list[str]]:
     all_ok = True
 
     def get_fp(ver: dict, starts: list[int]) -> list[list[float]] | None:
+        jio_id = str(ver.get("id") or "").strip()
         yt_id = str(ver.get("yt_id") or "").strip()
-        if not yt_id:
+        key_id = jio_id or yt_id
+        if not key_id:
             return None
-        ck = f"{yt_id}_{starts}"
+        ck = f"{key_id}_{starts}"
         if ck in fp_cache:
             return fp_cache[ck]
-        if yt_id not in url_cache:
-            resolved = resolve_audio_url(yt_id, vd)
+        if key_id not in url_cache:
+            resolved = resolve_jiosaavn_url(jio_id) if jio_id else None
+            if not resolved and yt_id:
+                resolved = resolve_audio_url(yt_id, vd)
             if not resolved:
                 return None
-            url_cache[yt_id] = resolved
-        u, ua = url_cache[yt_id]
+            url_cache[key_id] = resolved
+        u, ua = url_cache[key_id]
         envs = [extract_envelope(u, ua, st) for st in starts]
-        if any(e is None for e in envs):
+        if any(e is None for e in envs) and yt_id:
             # Fallback via yt-dlp temp file
             with tempfile.NamedTemporaryFile(suffix=".m4a", delete=False) as tf:
                 tmp = tf.name
