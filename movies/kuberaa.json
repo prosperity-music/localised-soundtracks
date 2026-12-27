@@ -22,7 +22,9 @@
                     "duration_sec": 243,
                     "singers": "Devi Sri Prasad, Nakash Aziz",
                     "album": "Kuberaa - Hindi",
-                    "yt_id": "5WojeyN4BsY"
+                    "yt_id": "5WojeyN4BsY",
+                    "album_id": "63918412",
+                    "yt_album_id": "MPREb_s06geVGtf3X"
                 },
                 "kannada": {
                     "title": "Hogi Baa Geleya",
@@ -30,7 +32,9 @@
                     "duration_sec": 243,
                     "singers": "Devi Sri Prasad, Santhosh",
                     "album": "Kuberaa - Kannada",
-                    "yt_id": "hIS2RWUrwt8"
+                    "yt_id": "hIS2RWUrwt8",
+                    "album_id": "63918413",
+                    "yt_album_id": "MPREb_JTBTRGeowJe"
                 },
                 "malayalam": {
                     "title": "Poyivaa Nanba - Malayalam",
@@ -38,7 +42,9 @@
                     "duration_sec": 243,
                     "singers": "Pranavam Sasi",
                     "album": "Kuberaa - Malayalam",
-                    "yt_id": "3w4-owms_LQ"
+                    "yt_id": "3w4-owms_LQ",
+                    "album_id": "63918414",
+                    "yt_album_id": "MPREb_l2GxjHJCdv1"
                 },
                 "tamil": {
                     "title": "Poyivaa Nanba - Tamil",
@@ -46,7 +52,9 @@
                     "duration_sec": 243,
                     "singers": "Dhanush",
                     "album": "Kuberaa - Tamil",
-                    "yt_id": "RnLC9iliWoI"
+                    "yt_id": "RnLC9iliWoI",
+                    "album_id": "63918411",
+                    "yt_album_id": "MPREb_2CuYP03ZKMy"
                 },
                 "telugu": {
                     "title": "Poyiraa Mama",
@@ -54,7 +62,9 @@
                     "duration_sec": 243,
                     "singers": "Dhanush",
                     "album": "Kuberaa",
-                    "yt_id": "i2YDOWXF5UA"
+                    "yt_id": "i2YDOWXF5UA",
+                    "album_id": "63918410",
+                    "yt_album_id": "MPREb_NdtKsuOhlrg"
                 }
             }
         },
@@ -69,7 +79,9 @@
                     "duration_sec": 99,
                     "singers": "Devi Sri Prasad, Hemachandra Vedala",
                     "album": "Kuberaa - Hindi",
-                    "yt_id": "CG46u30GmJ4"
+                    "yt_id": "CG46u30GmJ4",
+                    "album_id": "63918412",
+                    "yt_album_id": "MPREb_s06geVGtf3X"
                 },
                 "kannada": {
                     "title": "Trance of Kuberaa - Kannada",
@@ -77,7 +89,9 @@
                     "duration_sec": 99,
                     "singers": "Devi Sri Prasad, Deepak Blue",
                     "album": "Kuberaa - Kannada",
-                    "yt_id": "WZDMDkaB3tA"
+                    "yt_id": "WZDMDkaB3tA",
+                    "album_id": "63918413",
+                    "yt_album_id": "MPREb_JTBTRGeowJe"
                 },
                 "malayalam": {
                     "title": "Trance of Kuberaa - Malayalam",
@@ -85,7 +99,9 @@
                     "duration_sec": 99,
                     "singers": "Devi Sri Prasad, Rahul Nambiar",
                     "album": "Kuberaa - Malayalam",
-                    "yt_id": "OcnhV6WjUGo"
+                    "yt_id": "OcnhV6WjUGo",
+                    "album_id": "63918414",
+                    "yt_album_id": "MPREb_l2GxjHJCdv1"
                 },
                 "tamil": {
                     "title": "Trance of Kuberaa - Tamil",
@@ -93,7 +109,9 @@
                     "duration_sec": 99,
                     "singers": "Dhanush, Deepak Blue",
                     "album": "Kuberaa - Tamil",
-                    "yt_id": "pWzUaGqCFAo"
+                    "yt_id": "pWzUaGqCFAo",
+                    "album_id": "63918411",
+                    "yt_album_id": "MPREb_2CuYP03ZKMy"
                 },
                 "telugu": {
                     "title": "Trance of Kuberaa",
@@ -101,7 +119,9 @@
                     "duration_sec": 99,
                     "singers": "Dhanush, Devi Sri Prasad, Hemachandra Vedala",
                     "album": "Kuberaa",
-                    "yt_id": "jgitt2DNZRg"
+                    "yt_id": "jgitt2DNZRg",
+                    "album_id": "63918410",
+                    "yt_album_id": "MPREb_NdtKsuOhlrg"
                 }
             }
         },
@@ -116,7 +136,9 @@
                     "duration_sec": 180,
                     "singers": "Devi Sri Prasad, Jaspreet Jasz, Kareemulla",
                     "album": "Kuberaa - Hindi",
-                    "yt_id": "cBOMZ6NWEOU"
+                    "yt_id": "cBOMZ6NWEOU",
+                    "album_id": "63918412",
+                    "yt_album_id": "MPREb_s06geVGtf3X"
                 },
                 "kannada": {
                     "title": "Kathe Kathe",
@@ -124,7 +146,9 @@
                     "duration_sec": 180,
                     "singers": "Devi Sri Prasad, Deepak Blue, Sarath Santosh",
                     "album": "Kuberaa - Kannada",
-                    "yt_id": "gimTNF9K-ao"
+                    "yt_id": "gimTNF9K-ao",
+                    "album_id": "63918413",
+                    "yt_album_id": "MPREb_JTBTRGeowJe"
                 },
                 "malayalam": {
                     "title": "Kadha Kadha",
@@ -132,7 +156,9 @@
                     "duration_sec": 180,
                     "singers": "Devi Sri Prasad, Anand Sreeraj, Sarath Santosh",
                     "album": "Kuberaa - Malayalam",
-                    "yt_id": "BmQyE56hu8c"
+                    "yt_id": "BmQyE56hu8c",
+                    "album_id": "63918414",
+                    "yt_album_id": "MPREb_l2GxjHJCdv1"
                 },
                 "tamil": {
                     "title": "Kadha Kadha Kadhai",
@@ -140,7 +166,9 @@
                     "duration_sec": 180,
                     "singers": "Devi Sri Prasad, Hyde Karty, Kareemulla",
                     "album": "Kuberaa - Tamil",
-                    "yt_id": "hpFaUqWZh_M"
+                    "yt_id": "hpFaUqWZh_M",
+                    "album_id": "63918411",
+                    "yt_album_id": "MPREb_2CuYP03ZKMy"
                 },
                 "telugu": {
                     "title": "Anaganaga Kadha",
@@ -148,7 +176,8 @@
                     "duration_sec": 180,
                     "singers": "Devi Sri Prasad, Hyde Karty, Kareemulla",
                     "album": "Kuberaa",
-                    "yt_id": "zijNE1eJsNc"
+                    "yt_id": "zijNE1eJsNc",
+                    "album_id": "63918410"
                 }
             }
         },
@@ -163,7 +192,9 @@
                     "duration_sec": 208,
                     "singers": "Devi Sri Prasad, Indravathi Chauhan",
                     "album": "Kuberaa - Hindi",
-                    "yt_id": "oahvjK0cNts"
+                    "yt_id": "oahvjK0cNts",
+                    "album_id": "63918412",
+                    "yt_album_id": "MPREb_s06geVGtf3X"
                 },
                 "kannada": {
                     "title": "Pippi Pippi Dum Dum Dum - Kannada",
@@ -171,7 +202,9 @@
                     "duration_sec": 208,
                     "singers": "Devi Sri Prasad, Indravathi Chauhan",
                     "album": "Kuberaa - Kannada",
-                    "yt_id": "vKZHXMugJus"
+                    "yt_id": "vKZHXMugJus",
+                    "album_id": "63918413",
+                    "yt_album_id": "MPREb_JTBTRGeowJe"
                 },
                 "malayalam": {
                     "title": "Pippi Pippi Dum Dum Dum - Malayalam",
@@ -179,7 +212,9 @@
                     "duration_sec": 208,
                     "singers": "Devi Sri Prasad, Indravathi Chauhan",
                     "album": "Kuberaa - Malayalam",
-                    "yt_id": "XIDzFKcdTzY"
+                    "yt_id": "XIDzFKcdTzY",
+                    "album_id": "63918414",
+                    "yt_album_id": "MPREb_l2GxjHJCdv1"
                 },
                 "tamil": {
                     "title": "Pippi Pippi Dum Dum Dum - Tamil",
@@ -187,7 +222,9 @@
                     "duration_sec": 208,
                     "singers": "Devi Sri Prasad, Indravathi Chauhan",
                     "album": "Kuberaa - Tamil",
-                    "yt_id": "vuLDbIwRO2E"
+                    "yt_id": "vuLDbIwRO2E",
+                    "album_id": "63918411",
+                    "yt_album_id": "MPREb_2CuYP03ZKMy"
                 },
                 "telugu": {
                     "title": "Pippi Pippi Dum Dum Dum",
@@ -195,7 +232,9 @@
                     "duration_sec": 208,
                     "singers": "Devi Sri Prasad, Indravathi Chauhan",
                     "album": "Kuberaa",
-                    "yt_id": "svDDGdg3hN8"
+                    "yt_id": "svDDGdg3hN8",
+                    "album_id": "63918410",
+                    "yt_album_id": "MPREb_NdtKsuOhlrg"
                 }
             }
         },
@@ -210,7 +249,9 @@
                     "duration_sec": 263,
                     "singers": "Devi Sri Prasad, Pavithra Chari",
                     "album": "Kuberaa - Hindi",
-                    "yt_id": "LDCW-do-VTM"
+                    "yt_id": "LDCW-do-VTM",
+                    "album_id": "63918412",
+                    "yt_album_id": "MPREb_s06geVGtf3X"
                 },
                 "kannada": {
                     "title": "Nana Kandha",
@@ -218,7 +259,9 @@
                     "duration_sec": 263,
                     "singers": "Devi Sri Prasad, Sinduri Vishal",
                     "album": "Kuberaa - Kannada",
-                    "yt_id": "kMF0jZB1CVI"
+                    "yt_id": "kMF0jZB1CVI",
+                    "album_id": "63918413",
+                    "yt_album_id": "MPREb_JTBTRGeowJe"
                 },
                 "malayalam": {
                     "title": "En Makane",
@@ -226,7 +269,9 @@
                     "duration_sec": 263,
                     "singers": "Devi Sri Prasad, Sinduri Vishal",
                     "album": "Kuberaa - Malayalam",
-                    "yt_id": "jFS530FXjYc"
+                    "yt_id": "jFS530FXjYc",
+                    "album_id": "63918414",
+                    "yt_album_id": "MPREb_l2GxjHJCdv1"
                 },
                 "tamil": {
                     "title": "En Magane",
@@ -234,7 +279,9 @@
                     "duration_sec": 263,
                     "singers": "Devi Sri Prasad, Sinduri Vishal",
                     "album": "Kuberaa - Tamil",
-                    "yt_id": "zfPysI3nfmo"
+                    "yt_id": "zfPysI3nfmo",
+                    "album_id": "63918411",
+                    "yt_album_id": "MPREb_2CuYP03ZKMy"
                 },
                 "telugu": {
                     "title": "Naa Koduka",
@@ -242,7 +289,8 @@
                     "duration_sec": 260,
                     "singers": "Sinduri Vishal",
                     "album": "Kuberaa",
-                    "yt_id": "llhrIVWjU5I"
+                    "yt_id": "llhrIVWjU5I",
+                    "album_id": "63918410"
                 }
             }
         },
@@ -257,7 +305,9 @@
                     "duration_sec": 44,
                     "singers": "Devi Sri Prasad, Kareemulla",
                     "album": "Kuberaa - Hindi",
-                    "yt_id": "KwbbxXUN6z0"
+                    "yt_id": "KwbbxXUN6z0",
+                    "album_id": "63918412",
+                    "yt_album_id": "MPREb_s06geVGtf3X"
                 },
                 "kannada": {
                     "title": "Laali Laali Nannamma Laali",
@@ -265,7 +315,9 @@
                     "duration_sec": 49,
                     "singers": "Devi Sri Prasad, Sarath Santosh",
                     "album": "Kuberaa - Kannada",
-                    "yt_id": "W1bA3LHhrAk"
+                    "yt_id": "W1bA3LHhrAk",
+                    "album_id": "63918413",
+                    "yt_album_id": "MPREb_JTBTRGeowJe"
                 },
                 "malayalam": {
                     "title": "Aarirari Rariraro Rari Notikala",
@@ -273,7 +325,9 @@
                     "duration_sec": 49,
                     "singers": "Devi Sri Prasad, Sarath Santosh",
                     "album": "Kuberaa - Malayalam",
-                    "yt_id": "M6jU6FF8F3E"
+                    "yt_id": "M6jU6FF8F3E",
+                    "album_id": "63918414",
+                    "yt_album_id": "MPREb_l2GxjHJCdv1"
                 },
                 "tamil": {
                     "title": "Aarirari Rariraro Rari Adivechi",
@@ -281,7 +335,9 @@
                     "duration_sec": 49,
                     "singers": "Devi Sri Prasad, Narayanan Ravishankar",
                     "album": "Kuberaa - Tamil",
-                    "yt_id": "kzC5NnRdpNg"
+                    "yt_id": "kzC5NnRdpNg",
+                    "album_id": "63918411",
+                    "yt_album_id": "MPREb_2CuYP03ZKMy"
                 },
                 "telugu": {
                     "title": "Aaye Aaye",
@@ -289,7 +345,8 @@
                     "duration_sec": 46,
                     "singers": "Devi Sri Prasad, Kareemulla",
                     "album": "Kuberaa",
-                    "yt_id": "persnqfAmMI"
+                    "yt_id": "persnqfAmMI",
+                    "album_id": "63918410"
                 }
             }
         },
@@ -304,7 +361,8 @@
                     "duration_sec": 89,
                     "singers": "Devi Sri Prasad, Kareemulla",
                     "album": "Kuberaa - Hindi",
-                    "yt_id": "8OjPZkrVfFs"
+                    "yt_id": "8OjPZkrVfFs",
+                    "album_id": "63918412"
                 },
                 "kannada": {
                     "title": "Haji Ali - Kannada",
@@ -312,7 +370,9 @@
                     "duration_sec": 89,
                     "singers": "Devi Sri Prasad, Kareemulla",
                     "album": "Kuberaa - Kannada",
-                    "yt_id": "z6L7txYATTo"
+                    "yt_id": "z6L7txYATTo",
+                    "album_id": "63918413",
+                    "yt_album_id": "MPREb_JTBTRGeowJe"
                 },
                 "malayalam": {
                     "title": "Haji Ali - Malayalam",
@@ -320,7 +380,9 @@
                     "duration_sec": 89,
                     "singers": "Devi Sri Prasad, Kareemulla",
                     "album": "Kuberaa - Malayalam",
-                    "yt_id": "_doQGnnPdTI"
+                    "yt_id": "_doQGnnPdTI",
+                    "album_id": "63918414",
+                    "yt_album_id": "MPREb_l2GxjHJCdv1"
                 },
                 "tamil": {
                     "title": "Haji Ali - Tamil",
@@ -328,7 +390,9 @@
                     "duration_sec": 89,
                     "singers": "Devi Sri Prasad, Kareemulla",
                     "album": "Kuberaa - Tamil",
-                    "yt_id": "DpjjwoUBE_Y"
+                    "yt_id": "DpjjwoUBE_Y",
+                    "album_id": "63918411",
+                    "yt_album_id": "MPREb_2CuYP03ZKMy"
                 },
                 "telugu": {
                     "title": "Haji Ali",
@@ -336,7 +400,9 @@
                     "duration_sec": 89,
                     "singers": "Devi Sri Prasad, Kareemulla",
                     "album": "Kuberaa",
-                    "yt_id": "jZBpYx1sl48"
+                    "yt_id": "jZBpYx1sl48",
+                    "album_id": "63918410",
+                    "yt_album_id": "MPREb_NdtKsuOhlrg"
                 }
             }
         },
@@ -351,7 +417,9 @@
                     "duration_sec": 67,
                     "singers": "Devi Sri Prasad",
                     "album": "Kuberaa - Hindi",
-                    "yt_id": "_xPr5OYgbPs"
+                    "yt_id": "_xPr5OYgbPs",
+                    "album_id": "63918412",
+                    "yt_album_id": "MPREb_s06geVGtf3X"
                 },
                 "kannada": {
                     "title": "Shankara - Kannada",
@@ -359,7 +427,9 @@
                     "duration_sec": 67,
                     "singers": "Devi Sri Prasad",
                     "album": "Kuberaa - Kannada",
-                    "yt_id": "xs1lHMzGwRc"
+                    "yt_id": "xs1lHMzGwRc",
+                    "album_id": "63918413",
+                    "yt_album_id": "MPREb_JTBTRGeowJe"
                 },
                 "malayalam": {
                     "title": "Shankara - Malayalam",
@@ -367,7 +437,9 @@
                     "duration_sec": 67,
                     "singers": "Devi Sri Prasad",
                     "album": "Kuberaa - Malayalam",
-                    "yt_id": "cs3FMkcfb2o"
+                    "yt_id": "cs3FMkcfb2o",
+                    "album_id": "63918414",
+                    "yt_album_id": "MPREb_l2GxjHJCdv1"
                 },
                 "tamil": {
                     "title": "Shankara - Tamil",
@@ -375,7 +447,9 @@
                     "duration_sec": 67,
                     "singers": "Devi Sri Prasad",
                     "album": "Kuberaa - Tamil",
-                    "yt_id": "RnLC9iliWoI"
+                    "yt_id": "RnLC9iliWoI",
+                    "album_id": "63918411",
+                    "yt_album_id": "MPREb_2CuYP03ZKMy"
                 },
                 "telugu": {
                     "title": "Shankara",
@@ -383,7 +457,9 @@
                     "duration_sec": 67,
                     "singers": "Devi Sri Prasad",
                     "album": "Kuberaa",
-                    "yt_id": "ddfcw0SbdS4"
+                    "yt_id": "ddfcw0SbdS4",
+                    "album_id": "63918410",
+                    "yt_album_id": "MPREb_NdtKsuOhlrg"
                 }
             }
         },
@@ -398,7 +474,9 @@
                     "duration_sec": 68,
                     "singers": "Devi Sri Prasad, Hemachandra Vedala",
                     "album": "Kuberaa - Hindi",
-                    "yt_id": "uW0DYCmPqHE"
+                    "yt_id": "uW0DYCmPqHE",
+                    "album_id": "63918412",
+                    "yt_album_id": "MPREb_s06geVGtf3X"
                 },
                 "kannada": {
                     "title": "Namdhu Namdhu",
@@ -406,7 +484,9 @@
                     "duration_sec": 68,
                     "singers": "Devi Sri Prasad, Deepak Blue",
                     "album": "Kuberaa - Kannada",
-                    "yt_id": "6oDNWHMSOXQ"
+                    "yt_id": "6oDNWHMSOXQ",
+                    "album_id": "63918413",
+                    "yt_album_id": "MPREb_JTBTRGeowJe"
                 },
                 "malayalam": {
                     "title": "Nyaganude Nyaganude",
@@ -414,7 +494,9 @@
                     "duration_sec": 70,
                     "singers": "Devi Sri Prasad, Rahul Nambiar",
                     "album": "Kuberaa - Malayalam",
-                    "yt_id": "lud1JQCKDkE"
+                    "yt_id": "lud1JQCKDkE",
+                    "album_id": "63918414",
+                    "yt_album_id": "MPREb_l2GxjHJCdv1"
                 },
                 "tamil": {
                     "title": "Yamadi Yamadi",
@@ -422,7 +504,8 @@
                     "duration_sec": 71,
                     "singers": "Dhanush, Devi Sri Prasad",
                     "album": "Kuberaa - Tamil",
-                    "yt_id": "59-Uz08suhA"
+                    "yt_id": "59-Uz08suhA",
+                    "album_id": "63918411"
                 },
                 "telugu": {
                     "title": "Madi Madi",
@@ -430,7 +513,9 @@
                     "duration_sec": 68,
                     "singers": "Dhanush, Devi Sri Prasad",
                     "album": "Kuberaa",
-                    "yt_id": "ErTnTU5uKiU"
+                    "yt_id": "ErTnTU5uKiU",
+                    "album_id": "63918410",
+                    "yt_album_id": "MPREb_NdtKsuOhlrg"
                 }
             }
         }

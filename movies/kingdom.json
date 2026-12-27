@@ -19,7 +19,9 @@
                     "duration_sec": 220,
                     "singers": "Anirudh Ravichander, Anumita Nadesan",
                     "album": "Kingdom - Tamil",
-                    "yt_id": "QQAzZDxXSuY"
+                    "yt_id": "QQAzZDxXSuY",
+                    "album_id": "64818680",
+                    "yt_album_id": "MPREb_T1rrAXaXwyD"
                 },
                 "telugu": {
                     "title": "Hridayam Lopala",
@@ -27,7 +29,8 @@
                     "duration_sec": 220,
                     "singers": "Anirudh Ravichander, Anumita Nadesan",
                     "album": "Kingdom",
-                    "yt_id": "Q1iskzwrcFU"
+                    "yt_id": "Q1iskzwrcFU",
+                    "album_id": "64265440"
                 }
             }
         },
@@ -42,7 +45,9 @@
                     "duration_sec": 305,
                     "singers": "Anirudh Ravichander, Ritesh G Rao",
                     "album": "Kingdom - Tamil",
-                    "yt_id": "qD-qcRRvCWQ"
+                    "yt_id": "qD-qcRRvCWQ",
+                    "album_id": "64818680",
+                    "yt_album_id": "MPREb_T1rrAXaXwyD"
                 },
                 "telugu": {
                     "title": "Ragile Ragile",
@@ -50,7 +55,9 @@
                     "duration_sec": 303,
                     "singers": "Anirudh Ravichander",
                     "album": "Kingdom",
-                    "yt_id": "SiUxqEEiNNI"
+                    "yt_id": "SiUxqEEiNNI",
+                    "album_id": "64265440",
+                    "yt_album_id": "MPREb_piftWdXJR70"
                 }
             }
         },
@@ -65,7 +72,9 @@
                     "duration_sec": 252,
                     "singers": "Anirudh Ravichander, Sanjith Hegde",
                     "album": "Kingdom - Tamil",
-                    "yt_id": "ywf1HaYgJmk"
+                    "yt_id": "ywf1HaYgJmk",
+                    "album_id": "64818680",
+                    "yt_album_id": "MPREb_T1rrAXaXwyD"
                 },
                 "telugu": {
                     "title": "Anna Antene",
@@ -73,7 +82,9 @@
                     "duration_sec": 256,
                     "singers": "Anirudh Ravichander",
                     "album": "Kingdom",
-                    "yt_id": "kJDZKj_0-T0"
+                    "yt_id": "kJDZKj_0-T0",
+                    "album_id": "64265440",
+                    "yt_album_id": "MPREb_piftWdXJR70"
                 }
             }
         }
