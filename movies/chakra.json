@@ -1,116 +1,117 @@
 {
-    "movie": "Chakra",
-    "movie_slug": "chakra",
-    "year": 2021,
-    "music_director": "Yuvan Shankar Raja",
-    "languages": [
-        "tamil",
-        "telugu"
-    ],
-    "songs": [
-        {
-            "slug": "harla_farla",
-            "canonical_title": "Harla Farla",
-            "approx_duration_sec": 206,
-            "versions": {
-                "tamil": {
-                    "title": "Harla Farla",
-                    "id": "J69acWW_",
-                    "duration_sec": 206,
-                    "singers": "Ranjith, Sanjana Kalmanje",
-                    "album": "Chakra",
-                    "yt_id": "J1WDeVqwZik",
-                    "alt_ids": [
-                        "Qa2K-mB-"
-                    ],
-                    "album_id": "24025319",
-                    "yt_album_id": "MPREb_nGZ7aIdOBf7"
+    "movie":  "Chakra",
+    "movie_slug":  "chakra",
+    "year":  2021,
+    "music_director":  "Yuvan Shankar Raja",
+    "languages":  [
+                      "tamil",
+                      "telugu"
+                  ],
+    "songs":  [
+                  {
+                      "slug":  "harla_farla",
+                      "canonical_title":  "Harla Farla",
+                      "approx_duration_sec":  206,
+                      "versions":  {
+                                       "tamil":  {
+                                                     "title":  "Harla Farla",
+                                                     "id":  "J69acWW_",
+                                                     "duration_sec":  206,
+                                                     "singers":  "Ranjith, Sanjana Kalmanje",
+                                                     "album":  "Chakra",
+                                                     "yt_id":  "J1WDeVqwZik",
+                                                     "alt_ids":  [
+                                                                     "Qa2K-mB-"
+                                                                 ],
+                                                     "album_id":  "24025319",
+                                                     "yt_album_id":  "MPREb_nGZ7aIdOBf7"
+                                                 },
+                                       "telugu":  {
+                                                      "title":  "Harla Farla",
+                                                      "id":  "2LEvfVkH",
+                                                      "duration_sec":  206,
+                                                      "singers":  "Ranjith, Sanjana Kalmanje",
+                                                      "album":  "Chakra",
+                                                      "yt_id":  "PxPbZv7AuiY",
+                                                      "alt_ids":  [
+                                                                      "2wpJEmX-"
+                                                                  ],
+                                                      "album_id":  "24030105",
+                                                      "yt_album_id":  "MPREb_or8efCdc5BZ"
+                                                  }
+                                   }
+                  },
+                  {
+                      "slug":  "scream_of_darkness_theme",
+                      "canonical_title":  "Scream Of Darkness Theme",
+                      "approx_duration_sec":  105,
+                      "versions":  {
+                                       "tamil":  {
+                                                     "title":  "Scream Of Darkness Theme",
+                                                     "id":  "W4oGJQ_S",
+                                                     "duration_sec":  105,
+                                                     "singers":  "Tanvishah",
+                                                     "album":  "Chakra",
+                                                     "yt_id":  "ES1wB12YY6c",
+                                                     "alt_ids":  [
+                                                                     "YbYkesK0"
+                                                                 ],
+                                                     "album_id":  "24025319",
+                                                     "yt_album_id":  "MPREb_nGZ7aIdOBf7"
+                                                 },
+                                       "telugu":  {
+                                                      "title":  "Scream Of Darkness Theme",
+                                                      "id":  "kYCzoXzX",
+                                                      "duration_sec":  105,
+                                                      "singers":  "Tanvishah",
+                                                      "album":  "Chakra",
+                                                      "yt_id":  "HKY19S05tWQ",
+                                                      "alt_ids":  [
+                                                                      "BtdtJoZT"
+                                                                  ],
+                                                      "album_id":  "24030105",
+                                                      "yt_album_id":  "MPREb_or8efCdc5BZ"
+                                                  }
+                                   }
+                  },
+                  {
+                      "slug":  "amma_nuvante_naaku_pranam",
+                      "canonical_title":  "Amma Nuvante Naaku Pranam",
+                      "approx_duration_sec":  172,
+                      "versions":  {
+                                       "tamil":  {
+                                                     "title":  "Unnil Thodutha Muthucharam",
+                                                     "id":  "wSm52F-f",
+                                                     "duration_sec":  172,
+                                                     "singers":  "Chinmayi Sripada, Prarthana Indrajith",
+                                                     "album":  "Chakra",
+                                                     "alt_ids":  [
+                                                                     "SK3yDa39"
+                                                                 ],
+                                                     "yt_id":  "63myHw2zc_U",
+                                                     "album_id":  "24025319",
+                                                     "yt_album_id":  "MPREb_nGZ7aIdOBf7"
+                                                 },
+                                       "telugu":  {
+                                                      "title":  "Amma Nuvante Naaku Pranam",
+                                                      "id":  "gA1W1xiz",
+                                                      "duration_sec":  172,
+                                                      "singers":  "Chinmayi Sripada, Prarthana Indrajith",
+                                                      "album":  "Chakra",
+                                                      "yt_id":  "gkRTHs5-iGA",
+                                                      "alt_ids":  [
+                                                                      "-oH6WZS5"
+                                                                  ],
+                                                      "album_id":  "24030105",
+                                                      "yt_album_id":  "MPREb_or8efCdc5BZ"
+                                                  }
+                                   }
+                  }
+              ],
+    "artwork":  {
+                    "tv_wide_url":  "https://image.tmdb.org/t/p/original/uqO1M2oQBKR7JPTBPgwsCNGwmT.jpg",
+                    "tv_position":  "center",
+                    "phone_cover_url":  "https://image.tmdb.org/t/p/original/chWoeENAozUMfn3dfIruo6pDOiy.jpg"
                 },
-                "telugu": {
-                    "title": "Harla Farla",
-                    "id": "2LEvfVkH",
-                    "duration_sec": 206,
-                    "singers": "Ranjith, Sanjana Kalmanje",
-                    "album": "Chakra",
-                    "yt_id": "PxPbZv7AuiY",
-                    "alt_ids": [
-                        "2wpJEmX-"
-                    ],
-                    "album_id": "24030105",
-                    "yt_album_id": "MPREb_or8efCdc5BZ"
-                }
-            }
-        },
-        {
-            "slug": "scream_of_darkness_theme",
-            "canonical_title": "Scream Of Darkness Theme",
-            "approx_duration_sec": 105,
-            "versions": {
-                "tamil": {
-                    "title": "Scream Of Darkness Theme",
-                    "id": "W4oGJQ_S",
-                    "duration_sec": 105,
-                    "singers": "Tanvishah",
-                    "album": "Chakra",
-                    "yt_id": "ES1wB12YY6c",
-                    "alt_ids": [
-                        "YbYkesK0"
-                    ],
-                    "album_id": "24025319",
-                    "yt_album_id": "MPREb_nGZ7aIdOBf7"
-                },
-                "telugu": {
-                    "title": "Scream Of Darkness Theme",
-                    "id": "kYCzoXzX",
-                    "duration_sec": 105,
-                    "singers": "Tanvishah",
-                    "album": "Chakra",
-                    "yt_id": "HKY19S05tWQ",
-                    "alt_ids": [
-                        "BtdtJoZT"
-                    ],
-                    "album_id": "24030105",
-                    "yt_album_id": "MPREb_or8efCdc5BZ"
-                }
-            }
-        },
-        {
-            "slug": "amma_nuvante_naaku_pranam",
-            "canonical_title": "Amma Nuvante Naaku Pranam",
-            "approx_duration_sec": 172,
-            "versions": {
-                "tamil": {
-                    "title": "Unnil Thodutha Muthucharam",
-                    "id": "wSm52F-f",
-                    "duration_sec": 172,
-                    "singers": "Chinmayi Sripada, Prarthana Indrajith",
-                    "album": "Chakra",
-                    "alt_ids": [
-                        "SK3yDa39"
-                    ],
-                    "yt_id": "63myHw2zc_U",
-                    "album_id": "24025319",
-                    "yt_album_id": "MPREb_nGZ7aIdOBf7"
-                },
-                "telugu": {
-                    "title": "Amma Nuvante Naaku Pranam",
-                    "id": "gA1W1xiz",
-                    "duration_sec": 172,
-                    "singers": "Chinmayi Sripada, Prarthana Indrajith",
-                    "album": "Chakra",
-                    "yt_id": "gkRTHs5-iGA",
-                    "alt_ids": [
-                        "-oH6WZS5"
-                    ],
-                    "album_id": "24030105",
-                    "yt_album_id": "MPREb_or8efCdc5BZ"
-                }
-            }
-        }
-    ],
-    "artwork": {
-        "tv_wide_url": "https://image.tmdb.org/t/p/original/uqO1M2oQBKR7JPTBPgwsCNGwmT.jpg",
-        "tv_position": "center",
-        "phone_cover_url": "https://image.tmdb.org/t/p/original/chWoeENAozUMfn3dfIruo6pDOiy.jpg"
-    }
+    "tmdb_id":  718814
 }
