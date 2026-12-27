@@ -10,6 +10,7 @@ import struct
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -328,6 +329,7 @@ def main() -> None:
         "year": int(payload.get("year") or 0),
         "music_director": payload.get("music_director", ""),
         "languages": payload.get("languages", []),
+        "added_at": int(time.time() * 1000),
         "artwork": payload.get("artwork", {}),
         "songs": payload.get("songs", []),
     }

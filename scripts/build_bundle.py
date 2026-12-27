@@ -11,7 +11,7 @@ OUT_FILE = ROOT / "db.min.json"
 
 
 def get_added_timestamps() -> dict[str, int]:
-    """Return {filename: first_added_unix_ms} from git history (ignores edits)."""
+    """Return {filename: first_added_unix_ms} from git history, skipping bulk-import commits."""
     added: dict[str, int] = {}
     try:
         out = subprocess.check_output(
@@ -23,13 +23,23 @@ def get_added_timestamps() -> dict[str, int]:
     except Exception:
         return added
     cur_ts = 0
+    batch: list[str] = []
+
+    def flush() -> None:
+        # Skip initial repo import / bulk migration commits (>20 movies added at once)
+        if cur_ts and 0 < len(batch) <= 20:
+            for name in batch:
+                added.setdefault(name, cur_ts)
+
     for line in out.splitlines():
         line = line.strip()
         if line.startswith("TS:"):
+            flush()
+            batch.clear()
             cur_ts = int(line[3:]) * 1000
         elif line.startswith("movies/") and line.endswith(".json") and cur_ts:
-            name = Path(line).name
-            added.setdefault(name, cur_ts)
+            batch.append(Path(line).name)
+    flush()
     return added
 
 
@@ -41,8 +51,8 @@ def main() -> None:
             data = json.load(f)
         if not data.get("movie_slug") or not isinstance(data.get("songs"), list):
             raise ValueError(f"Invalid movie schema in {path.name}")
-        if not data.get("added_at"):
-            data["added_at"] = added_map.get(path.name, int(path.stat().st_mtime * 1000))
+        if not data.get("added_at") and path.name in added_map:
+            data["added_at"] = added_map[path.name]
         movies.append(data)
 
     bundle = {
