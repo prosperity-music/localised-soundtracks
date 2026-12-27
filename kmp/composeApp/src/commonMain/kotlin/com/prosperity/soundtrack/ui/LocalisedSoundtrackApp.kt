@@ -426,7 +426,9 @@ fun LocalisedSoundtrackApp(
                     .fillMaxSize()
                     .padding(start = 96.dp, end = 96.dp, bottom = 16.dp),
             ) {
-                if (filteredMovies.isEmpty() && !loadingDb) {
+                if (loadingDb) {
+                    ShimmerMovieGrid(modifier = Modifier.fillMaxSize())
+                } else if (filteredMovies.isEmpty()) {
                     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                         Text("No matching movies or songs found.", color = AppColors.Muted, fontSize = 15.sp)
                     }

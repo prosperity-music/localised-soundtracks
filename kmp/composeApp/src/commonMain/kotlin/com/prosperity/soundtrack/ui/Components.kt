@@ -1,7 +1,7 @@
 package com.prosperity.soundtrack.ui
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.*
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -290,6 +290,22 @@ fun TopHeader(
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
+                if (com.prosperity.soundtrack.isWebPlatform) {
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(999.dp))
+                            .background(Color(0x286C8CFF))
+                            .border(1.dp, Color(0x666C8CFF), RoundedCornerShape(999.dp))
+                            .padding(horizontal = 10.dp, vertical = 3.dp),
+                    ) {
+                        Text(
+                            text = "Web",
+                            color = Color(0xFFD6E0FF),
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                    }
+                }
             }
 
             Row(
@@ -449,7 +465,7 @@ fun TopHeader(
                                         verticalAlignment = Alignment.CenterVertically,
                                     ) {
                                         Text(opt.label, color = AppColors.Text, fontSize = 13.sp)
-                                        if (opt == sortBy) Text("✓", color = AppColors.Accent2, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                                        if (opt == sortBy) Icon(Icons.Rounded.Check, contentDescription = null, tint = AppColors.Accent2, modifier = Modifier.size(15.dp))
                                     }
                                 }
                             }
@@ -598,6 +614,43 @@ private fun WindowCtrlBtn(
             fontSize = 12.sp,
             fontWeight = FontWeight.SemiBold,
         )
+    }
+}
+
+@Composable
+fun ShimmerMovieGrid(modifier: Modifier = Modifier) {
+    val transition = rememberInfiniteTransition()
+    val shift by transition.animateFloat(
+        initialValue = -300f,
+        targetValue = 900f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 1200, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart,
+        ),
+    )
+    val brush = Brush.linearGradient(
+        colors = listOf(Color(0xFF191B2C), Color(0xFF282B44), Color(0xFF191B2C)),
+        start = androidx.compose.ui.geometry.Offset(shift, shift * 0.4f),
+        end = androidx.compose.ui.geometry.Offset(shift + 320f, shift * 0.4f + 320f),
+    )
+    androidx.compose.foundation.lazy.grid.LazyVerticalGrid(
+        columns = androidx.compose.foundation.lazy.grid.GridCells.Fixed(6),
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        verticalArrangement = Arrangement.spacedBy(18.dp),
+        contentPadding = PaddingValues(top = 8.dp, bottom = 36.dp),
+        userScrollEnabled = false,
+        modifier = modifier,
+    ) {
+        items(18) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .aspectRatio(2f / 3f)
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(brush)
+                    .border(1.dp, AppColors.BorderSoft, RoundedCornerShape(14.dp)),
+            )
+        }
     }
 }
 

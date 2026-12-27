@@ -148,7 +148,7 @@ fun MovieDetailDialog(
                     horizontalArrangement = Arrangement.Start,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    GlassButton(text = "← Back", onClick = onClose)
+                    GlassButton(text = "Back", icon = Icons.Rounded.ChevronLeft, onClick = onClose)
                 }
 
                 // Hero Row fills full viewport height so Comments sit on next screen on scroll
@@ -326,10 +326,10 @@ fun MovieDetailDialog(
                                     fontWeight = FontWeight.SemiBold,
                                 )
                                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                    GlassIconButton("←") {
+                                    GlassIconButton(Icons.Rounded.ChevronLeft, "Previous") {
                                         scope.launch { songRowScroll.animateScrollTo((songRowScroll.value - 260).coerceAtLeast(0)) }
                                     }
-                                    GlassIconButton("→") {
+                                    GlassIconButton(Icons.Rounded.ChevronRight, "Next") {
                                         scope.launch { songRowScroll.animateScrollTo(songRowScroll.value + 260) }
                                     }
                                 }
@@ -558,7 +558,8 @@ fun PosterLangDropdown(
         ) {
             Icon(Icons.Rounded.Language, null, tint = AppColors.Muted, modifier = Modifier.size(15.dp))
             Text(currentLang, color = AppColors.Text, fontSize = 13.sp, fontWeight = FontWeight.Medium)
-            Text("| ${languages.size} ▾", color = AppColors.Muted, fontSize = 12.5.sp)
+            Text("| ${languages.size}", color = AppColors.Muted, fontSize = 12.5.sp)
+            Icon(Icons.Rounded.ArrowDropDown, null, tint = AppColors.Muted, modifier = Modifier.size(16.dp))
         }
         if (open) {
             Popup(
@@ -612,7 +613,7 @@ fun PosterLangDropdown(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text(l, color = AppColors.Text, fontSize = 13.sp)
-                            if (l == currentLang) Text("✓", color = AppColors.Accent2, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                            if (l == currentLang) Icon(Icons.Rounded.Check, contentDescription = null, tint = AppColors.Accent2, modifier = Modifier.size(15.dp))
                         }
                     }
                 }
@@ -656,6 +657,24 @@ fun GlassButton(
 
 @Composable
 fun GlassIconButton(label: String, onClick: () -> Unit) {
+    val icon = when (label) {
+        "←" -> Icons.Rounded.ChevronLeft
+        "→" -> Icons.Rounded.ChevronRight
+        else -> null
+    }
+    if (icon != null) {
+        GlassIconButton(icon, label, onClick)
+    } else {
+        GlassIconButton(Icons.Rounded.Circle, label, onClick)
+    }
+}
+
+@Composable
+fun GlassIconButton(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    contentDescription: String,
+    onClick: () -> Unit,
+) {
     val interaction = remember { MutableInteractionSource() }
     val hovered by interaction.collectIsHoveredAsState()
     val pressed by interaction.collectIsPressedAsState()
@@ -675,7 +694,7 @@ fun GlassIconButton(label: String, onClick: () -> Unit) {
             .clickable(interactionSource = interaction, indication = ripple(), onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Text(label, color = AppColors.Text, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+        Icon(icon, contentDescription = contentDescription, tint = AppColors.Text, modifier = Modifier.size(18.dp))
     }
 }
 

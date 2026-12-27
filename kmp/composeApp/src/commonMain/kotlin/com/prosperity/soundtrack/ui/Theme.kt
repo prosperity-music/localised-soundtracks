@@ -16,7 +16,9 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontFamily
-import com.prosperity.soundtrack.loadDisplayFontFamily
+import localisedsoundtrack.composeapp.generated.resources.Res
+import localisedsoundtrack.composeapp.generated.resources.cintarini
+import org.jetbrains.compose.resources.Font
 import kotlin.math.pow
 
 object AppColors {
@@ -39,7 +41,7 @@ object AppColors {
 
 @Composable
 fun rememberCintariniFont(): FontFamily {
-    return remember { loadDisplayFontFamily() }
+    return FontFamily(Font(Res.font.cintarini))
 }
 
 @Composable
