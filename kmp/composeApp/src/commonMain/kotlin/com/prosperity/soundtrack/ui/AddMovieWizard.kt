@@ -32,6 +32,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
@@ -210,6 +212,7 @@ fun AddStep1SearchView(
     query: String,
     yearFilter: String,
     selectedAlbums: List<SelectedAlbumEntry>,
+    existingMovies: List<MovieEntry> = emptyList(),
     confirmedTmdb: TmdbMovieItem? = null,
     onConfirmTmdb: (TmdbMovieItem?) -> Unit = {},
     onQueryChange: (String) -> Unit = {},
@@ -344,6 +347,12 @@ fun AddStep1SearchView(
                                     horizontalAlignment = Alignment.CenterHorizontally,
                                     verticalArrangement = Arrangement.spacedBy(8.dp),
                                 ) {
+                                    val tmSlug = tm.title.trim().lowercase().replace(Regex("[^a-z0-9]+"), "_").trim('_')
+                                    val inDb = remember(tm.tmdbId, existingMovies) {
+                                        existingMovies.any {
+                                            it.movieSlug == tmSlug || it.movie.equals(tm.title.trim(), ignoreCase = true)
+                                        }
+                                    }
                                     Box(
                                         modifier = Modifier
                                             .fillMaxWidth()
@@ -366,6 +375,24 @@ fun AddStep1SearchView(
                                             )
                                         } else {
                                             Icon(Icons.Rounded.Movie, null, tint = AppColors.Muted, modifier = Modifier.size(36.dp))
+                                        }
+                                        if (inDb) {
+                                            Box(
+                                                modifier = Modifier
+                                                    .align(Alignment.TopStart)
+                                                    .padding(top = 8.dp, start = 8.dp)
+                                                    .clip(RoundedCornerShape(999.dp))
+                                                    .background(Color(0xDD10B981))
+                                                    .border(1.dp, Color(0x66FFFFFF), RoundedCornerShape(999.dp))
+                                                    .padding(horizontal = 8.dp, vertical = 3.dp),
+                                            ) {
+                                                Text(
+                                                    "Already Added",
+                                                    color = Color.White,
+                                                    fontSize = 10.sp,
+                                                    fontWeight = FontWeight.Bold,
+                                                )
+                                            }
                                         }
                                     }
                                     Text(
@@ -392,7 +419,12 @@ fun AddStep1SearchView(
                 }
             }
 
-            // Bottom TMDB Search Bar (slightly above bottom)
+            // Bottom TMDB Search Bar (slightly above bottom) with auto-focus
+            val tmdbFocusRequester = remember { FocusRequester() }
+            LaunchedEffect(Unit) {
+                kotlinx.coroutines.delay(80)
+                runCatching { tmdbFocusRequester.requestFocus() }
+            }
             Row(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
@@ -417,7 +449,7 @@ fun AddStep1SearchView(
                         singleLine = true,
                         textStyle = androidx.compose.ui.text.TextStyle(color = Color.White, fontSize = 14.sp),
                         cursorBrush = androidx.compose.ui.graphics.SolidColor(AppColors.Accent2),
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().focusRequester(tmdbFocusRequester),
                     )
                 }
                 if (tmdbQuery.isNotEmpty()) {
@@ -438,48 +470,51 @@ fun AddStep1SearchView(
                     timerProgress.animateTo(0f, tween(durationMillis = 6000, easing = LinearEasing))
                     pendingConfirm = null
                 }
-                Column(
+                Box(
                     modifier = Modifier
                         .align(Alignment.TopEnd)
                         .padding(top = 12.dp, end = 24.dp)
                         .width(340.dp)
                         .clip(RoundedCornerShape(16.dp))
                         .background(Color(0xF5141524))
-                        .border(1.dp, AppColors.Border, RoundedCornerShape(16.dp))
-                        .padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                        .border(1.dp, AppColors.Border, RoundedCornerShape(16.dp)),
                 ) {
-                    Text(
-                        "Are you sure you want to add \"${tm.title}${if (tm.year != null) " (${tm.year})" else ""}\" in DB?",
-                        color = Color.White,
-                        fontSize = 13.5.sp,
-                        fontWeight = FontWeight.SemiBold,
-                    )
+                    Column(
+                        modifier = Modifier.fillMaxWidth().padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        Text(
+                            "Are you sure you want to add \"${tm.title}${if (tm.year != null) " (${tm.year})" else ""}\" in DB?",
+                            color = Color.White,
+                            fontSize = 13.5.sp,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.End,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            GlassButton(text = "Cancel", onClick = { pendingConfirm = null })
+                            Spacer(Modifier.width(8.dp))
+                            Button(
+                                onClick = {
+                                    pendingConfirm = null
+                                    onQueryChange(tm.title)
+                                    onConfirmTmdb(tm)
+                                },
+                                shape = RoundedCornerShape(999.dp),
+                                colors = ButtonDefaults.buttonColors(containerColor = AppColors.Accent2),
+                            ) {
+                                Text("Yes, Add", color = Color.White, fontSize = 12.5.sp, fontWeight = FontWeight.Bold)
+                            }
+                        }
+                    }
                     LinearProgressIndicator(
                         progress = { timerProgress.value },
-                        modifier = Modifier.fillMaxWidth().height(4.dp).clip(RoundedCornerShape(999.dp)),
+                        modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(3.dp),
                         color = AppColors.Accent2,
                         trackColor = Color(0x22FFFFFF),
                     )
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.End,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        GlassButton(text = "Cancel", onClick = { pendingConfirm = null })
-                        Spacer(Modifier.width(8.dp))
-                        Button(
-                            onClick = {
-                                pendingConfirm = null
-                                onQueryChange(tm.title)
-                                onConfirmTmdb(tm)
-                            },
-                            shape = RoundedCornerShape(999.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = AppColors.Accent2),
-                        ) {
-                            Text("Yes, Add", color = Color.White, fontSize = 12.5.sp, fontWeight = FontWeight.Bold)
-                        }
-                    }
                 }
             }
         } else {

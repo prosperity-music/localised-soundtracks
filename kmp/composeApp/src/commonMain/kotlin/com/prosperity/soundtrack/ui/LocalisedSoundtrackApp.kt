@@ -424,6 +424,7 @@ fun LocalisedSoundtrackApp(
                     query = addSearchQuery,
                     yearFilter = addYearFilter,
                     selectedAlbums = addSelectedAlbums,
+                    existingMovies = movies,
                     confirmedTmdb = confirmedTmdbItem,
                     onConfirmTmdb = { tm ->
                         confirmedTmdbItem = tm
