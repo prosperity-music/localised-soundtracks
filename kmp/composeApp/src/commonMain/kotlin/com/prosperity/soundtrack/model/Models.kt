@@ -154,6 +154,8 @@ data class SelectedAlbumEntry(
 data class WizardSongSlot(
     val jio: FetchedSong? = null,
     val ytm: FetchedSong? = null,
+    val altJio: List<FetchedSong> = emptyList(),
+    val altYtm: List<FetchedSong> = emptyList(),
 ) {
     val displayTitle: String get() = jio?.title?.ifBlank { null } ?: ytm?.title ?: ""
     val displayDurationSec: Int get() = jio?.durationSec?.takeIf { it > 0 } ?: ytm?.durationSec ?: 0

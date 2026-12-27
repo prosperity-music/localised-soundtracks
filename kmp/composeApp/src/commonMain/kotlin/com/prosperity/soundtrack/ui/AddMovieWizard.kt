@@ -285,8 +285,21 @@ fun buildAutoSongGroups(selectedAlbums: List<SelectedAlbumEntry>): List<WizardSo
             if (bestIdx != null && bestScore >= 40) {
                 val g = groups[bestIdx]
                 val curSlot = g.versions[lang] ?: WizardSongSlot()
-                val updatedSlot = if (single.source == "saavn") curSlot.copy(jio = curSlot.jio ?: fs)
-                else curSlot.copy(ytm = curSlot.ytm ?: fs)
+                val updatedSlot = if (single.source == "saavn") {
+                    when {
+                        curSlot.jio == null -> curSlot.copy(jio = fs)
+                        curSlot.jio.jioSaavnId != fs.jioSaavnId && curSlot.altJio.none { it.jioSaavnId == fs.jioSaavnId } ->
+                            curSlot.copy(altJio = curSlot.altJio + fs)
+                        else -> curSlot
+                    }
+                } else {
+                    when {
+                        curSlot.ytm == null -> curSlot.copy(ytm = fs)
+                        curSlot.ytm.ytId != fs.ytId && curSlot.altYtm.none { it.ytId == fs.ytId } ->
+                            curSlot.copy(altYtm = curSlot.altYtm + fs)
+                        else -> curSlot
+                    }
+                }
                 val newVers = LinkedHashMap(g.versions)
                 newVers[lang] = updatedSlot
                 groups[bestIdx] = g.copy(versions = newVers)
@@ -2015,7 +2028,13 @@ fun AddMovieWizardOverlay(
                                                             }
                                                         }
                                                     }
-                                                    listOf("JIO" to slot.jio, "YTM" to slot.ytm).forEach { (srcTag, track) ->
+                                                    val trackRows = buildList {
+                                                        add("JIO" to slot.jio)
+                                                        add("YTM" to slot.ytm)
+                                                        slot.altJio.forEachIndexed { ai, a -> add("JIO · ${ai + 2}" to a) }
+                                                        slot.altYtm.forEachIndexed { ai, a -> add("YTM · ${ai + 2}" to a) }
+                                                    }
+                                                    trackRows.forEach { (srcTag, track) ->
                                                         if (track != null) {
                                                             val playKey = "${g.id}_${verKey}_$srcTag"
                                                             val isThisPlaying = arrangePlayingKey == playKey
@@ -2032,7 +2051,7 @@ fun AddMovieWizardOverlay(
                                                             ) {
                                                                 Text(
                                                                     srcTag,
-                                                                    color = if (srcTag == "JIO") Color(0xFF34D399) else Color(0xFFF87171),
+                                                                    color = if (srcTag.startsWith("JIO")) Color(0xFF34D399) else Color(0xFFF87171),
                                                                     fontSize = 9.5.sp,
                                                                     fontWeight = FontWeight.Bold,
                                                                 )
@@ -2147,6 +2166,8 @@ fun AddMovieWizardOverlay(
                                             title = v.title,
                                             id = v.jioSaavnId,
                                             ytId = v.ytId,
+                                            altIds = (slot.altJio.map { it.jioSaavnId }.filter { it.isNotBlank() } + (origVer?.altIds ?: emptyList())).distinct(),
+                                            altYtIds = (slot.altYtm.map { it.ytId }.filter { it.isNotBlank() } + (origVer?.altYtIds ?: emptyList())).distinct(),
                                             durationSec = v.durationSec,
                                             singers = v.singers,
                                             album = v.album.ifBlank { origVer?.album ?: "" },
@@ -2413,6 +2434,8 @@ fun AddMovieWizardOverlay(
                                                                     put("title", v.title)
                                                                     if (v.id.isNotBlank()) put("id", v.id)
                                                                     if (v.ytId.isNotBlank()) put("yt_id", v.ytId)
+                                                                    if (v.altIds.isNotEmpty()) putJsonArray("alt_ids") { v.altIds.forEach { add(it) } }
+                                                                    if (v.altYtIds.isNotEmpty()) putJsonArray("alt_yt_ids") { v.altYtIds.forEach { add(it) } }
                                                                     if (v.durationSec > 0) put("duration_sec", v.durationSec)
                                                                     if (v.singers.isNotBlank()) put("singers", v.singers)
                                                                     if (v.album.isNotBlank()) put("album", v.album)
