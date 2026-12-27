@@ -345,32 +345,48 @@ def main() -> None:
     if existing_doc:
         if existing_doc.get("added_at"):
             movie_doc["added_at"] = existing_doc["added_at"]
-        old_songs_by_slug = {str(s.get("slug") or "").strip(): s for s in (existing_doc.get("songs") or [])}
-        old_songs_by_title = {str(s.get("canonical_title") or "").strip().lower(): s for s in (existing_doc.get("songs") or [])}
+        old_songs = list(existing_doc.get("songs") or [])
+        old_by_slug = {str(s.get("slug") or "").strip(): idx for idx, s in enumerate(old_songs)}
+        old_by_title = {str(s.get("canonical_title") or "").strip().lower(): idx for idx, s in enumerate(old_songs)}
+        used_old: set[int] = set()
+        merged_songs = []
         for s in movie_doc.get("songs") or []:
-            old_s = old_songs_by_slug.get(str(s.get("slug") or "").strip()) or old_songs_by_title.get(str(s.get("canonical_title") or "").strip().lower())
-            if not old_s:
-                continue
-            for lang, ver in (s.get("versions") or {}).items():
-                old_ver = (old_s.get("versions") or {}).get(lang)
-                if not old_ver:
-                    continue
-                new_id = str(ver.get("id") or "").strip()
-                old_id = str(old_ver.get("id") or "").strip()
-                alt_ids = list(dict.fromkeys(
-                    x for x in ([*(ver.get("alt_ids") or []), *(old_ver.get("alt_ids") or []), old_id])
-                    if x and x != new_id
-                ))
-                if alt_ids:
-                    ver["alt_ids"] = alt_ids
-                new_yt = str(ver.get("yt_id") or "").strip()
-                old_yt = str(old_ver.get("yt_id") or "").strip()
-                alt_yts = list(dict.fromkeys(
-                    x for x in ([*(ver.get("alt_yt_ids") or []), *(old_ver.get("alt_yt_ids") or []), old_yt])
-                    if x and x != new_yt
-                ))
-                if alt_yts:
-                    ver["alt_yt_ids"] = alt_yts
+            s_slug = str(s.get("slug") or "").strip()
+            s_title = str(s.get("canonical_title") or "").strip().lower()
+            old_idx = old_by_slug.get(s_slug)
+            if old_idx is None:
+                old_idx = old_by_title.get(s_title)
+            if old_idx is not None:
+                used_old.add(old_idx)
+                old_s = old_songs[old_idx]
+                merged_vers = dict(old_s.get("versions") or {})
+                for lang, ver in (s.get("versions") or {}).items():
+                    old_ver = merged_vers.get(lang)
+                    if old_ver:
+                        new_id = str(ver.get("id") or "").strip()
+                        old_id = str(old_ver.get("id") or "").strip()
+                        alt_ids = list(dict.fromkeys(
+                            x for x in ([*(ver.get("alt_ids") or []), *(old_ver.get("alt_ids") or []), old_id])
+                            if x and x != new_id
+                        ))
+                        if alt_ids:
+                            ver["alt_ids"] = alt_ids
+                        new_yt = str(ver.get("yt_id") or "").strip()
+                        old_yt = str(old_ver.get("yt_id") or "").strip()
+                        alt_yts = list(dict.fromkeys(
+                            x for x in ([*(ver.get("alt_yt_ids") or []), *(old_ver.get("alt_yt_ids") or []), old_yt])
+                            if x and x != new_yt
+                        ))
+                        if alt_yts:
+                            ver["alt_yt_ids"] = alt_yts
+                    merged_vers[lang] = ver
+                s["versions"] = merged_vers
+            merged_songs.append(s)
+        for idx, old_s in enumerate(old_songs):
+            if idx not in used_old:
+                merged_songs.append(old_s)
+        movie_doc["songs"] = merged_songs
+        movie_doc["languages"] = list(dict.fromkeys([*(existing_doc.get("languages") or []), *(movie_doc.get("languages") or [])]))
     raw_contrib = [existing_contrib, str(payload.get("contributed_by") or ""), os.environ.get("ISSUE_AUTHOR", "")]
     merged_contrib = list(dict.fromkeys(
         u.strip().lstrip("@")

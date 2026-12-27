@@ -634,11 +634,22 @@ fun parseReapplyIssue(issueBody: String): ReapplyDraft? {
     return ReapplyDraft(movie, year, dir, phoneUrl, wideUrl, tvPos, groups)
 }
 
+private fun extractCleanMovieTitle(raw: String): String {
+    val fromMatch = Regex("""(?:From\s*["“']([^"”']+)["”']|From\s+([^)\]-]+))""", RegexOption.IGNORE_CASE).find(raw)
+    val extracted = fromMatch?.groupValues?.drop(1)?.firstOrNull { it.isNotBlank() }?.trim()
+    val base = if (!extracted.isNullOrBlank()) extracted else raw
+    return base
+        .replace(Regex("""\s*\((?:Original\s+(?:Motion\s+Picture\s+)?Soundtrack|Soundtrack|Hindi|Tamil|Telugu|Kannada|Malayalam|Marathi|Bengali|Punjabi|Motion\s+Picture)[^)]*\)""", RegexOption.IGNORE_CASE), "")
+        .replace(Regex("""\s*-\s*(?:Hindi|Tamil|Telugu|Kannada|Malayalam|Single)$""", RegexOption.IGNORE_CASE), "")
+        .trim()
+}
+
 @Composable
 fun AddMovieWizardOverlay(
     step: AddWizardStep,
     selectedAlbums: List<SelectedAlbumEntry>,
     reapplyIssue: UserContribution? = null,
+    existingMovies: List<MovieEntry> = emptyList(),
     onUpdateAlbums: (List<SelectedAlbumEntry>) -> Unit,
     onStepChange: (AddWizardStep) -> Unit,
     onClose: () -> Unit,
@@ -658,7 +669,7 @@ fun AddMovieWizardOverlay(
     }
 
     var movieName by remember(selectedAlbums, reapplyIssue?.number) {
-        mutableStateOf(reapplyDraft?.movieName ?: selectedAlbums.firstOrNull()?.title ?: "")
+        mutableStateOf(reapplyDraft?.movieName ?: extractCleanMovieTitle(selectedAlbums.firstOrNull()?.title ?: ""))
     }
     var yearStr by remember(selectedAlbums, reapplyIssue?.number) {
         mutableStateOf(reapplyDraft?.yearStr ?: selectedAlbums.firstOrNull()?.year?.toString() ?: "")
@@ -1235,12 +1246,83 @@ fun AddMovieWizardOverlay(
                                             .padding(12.dp),
                                         verticalArrangement = Arrangement.spacedBy(8.dp),
                                     ) {
-                                        Text("MOVIE", color = AppColors.Muted, fontSize = 10.sp, fontWeight = FontWeight.Bold)
-                                        Text(movieName.ifBlank { "—" }, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                                        Text("MOVIE (EDIT OR PICK EXISTING)", color = AppColors.Muted, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                                        OutlinedTextField(
+                                            value = movieName,
+                                            onValueChange = { movieName = it },
+                                            singleLine = true,
+                                            placeholder = { Text("Movie name", color = AppColors.Muted, fontSize = 12.5.sp) },
+                                            colors = OutlinedTextFieldDefaults.colors(
+                                                focusedTextColor = Color.White,
+                                                unfocusedTextColor = Color.White,
+                                                focusedBorderColor = AppColors.Accent2,
+                                                unfocusedBorderColor = AppColors.BorderSoft,
+                                            ),
+                                            modifier = Modifier.fillMaxWidth(),
+                                        )
+                                        val matchingExisting = remember(movieName, existingMovies) {
+                                            val q = movieName.trim().lowercase()
+                                            if (q.length < 2) emptyList()
+                                            else existingMovies.filter { it.movie.lowercase().contains(q) }.take(4)
+                                        }
+                                        if (matchingExisting.isNotEmpty()) {
+                                            matchingExisting.forEach { ex ->
+                                                val isExact = ex.movie.equals(movieName.trim(), ignoreCase = true)
+                                                Row(
+                                                    modifier = Modifier
+                                                        .fillMaxWidth()
+                                                        .clip(RoundedCornerShape(8.dp))
+                                                        .background(if (isExact) Color(0x334ADE80) else Color(0x226C8CFF))
+                                                        .border(1.dp, if (isExact) Color(0x664ADE80) else Color(0x446C8CFF), RoundedCornerShape(8.dp))
+                                                        .clickable {
+                                                            movieName = ex.movie
+                                                            if (ex.year > 0) yearStr = ex.year.toString()
+                                                            if (ex.musicDirector.isNotBlank()) musicDir = ex.musicDirector
+                                                            ex.artwork?.phoneCoverUrl?.takeIf { it.isNotBlank() }?.let { phoneUrl = it }
+                                                            ex.artwork?.tvWideUrl?.takeIf { it.isNotBlank() }?.let { wideUrl = it }
+                                                            ex.artwork?.tvPosition?.takeIf { it.isNotBlank() }?.let { tvPosition = it }
+                                                        }
+                                                        .padding(horizontal = 10.dp, vertical = 6.dp),
+                                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                                    verticalAlignment = Alignment.CenterVertically,
+                                                ) {
+                                                    Text(
+                                                        if (isExact) "✓ Merging into: ${ex.movie} (${ex.year})" else "↪ Merge into: ${ex.movie} (${ex.year})",
+                                                        color = if (isExact) Color(0xFF4ADE80) else Color(0xFFD6E0FF),
+                                                        fontSize = 11.5.sp,
+                                                        fontWeight = FontWeight.SemiBold,
+                                                        maxLines = 1,
+                                                        overflow = TextOverflow.Ellipsis,
+                                                    )
+                                                }
+                                            }
+                                        }
                                         Text("YEAR", color = AppColors.Muted, fontSize = 10.sp, fontWeight = FontWeight.Bold)
-                                        Text(yearStr.ifBlank { "—" }, color = Color.White, fontSize = 13.5.sp)
+                                        OutlinedTextField(
+                                            value = yearStr,
+                                            onValueChange = { if (it.length <= 4 && it.all(Char::isDigit)) yearStr = it },
+                                            singleLine = true,
+                                            colors = OutlinedTextFieldDefaults.colors(
+                                                focusedTextColor = Color.White,
+                                                unfocusedTextColor = Color.White,
+                                                focusedBorderColor = AppColors.Accent2,
+                                                unfocusedBorderColor = AppColors.BorderSoft,
+                                            ),
+                                            modifier = Modifier.fillMaxWidth(),
+                                        )
                                         Text("MUSIC DIRECTOR", color = AppColors.Muted, fontSize = 10.sp, fontWeight = FontWeight.Bold)
-                                        Text(musicDir.ifBlank { "—" }, color = Color.White, fontSize = 13.5.sp)
+                                        OutlinedTextField(
+                                            value = musicDir,
+                                            onValueChange = { musicDir = it },
+                                            singleLine = true,
+                                            colors = OutlinedTextFieldDefaults.colors(
+                                                focusedTextColor = Color.White,
+                                                unfocusedTextColor = Color.White,
+                                                focusedBorderColor = AppColors.Accent2,
+                                                unfocusedBorderColor = AppColors.BorderSoft,
+                                            ),
+                                            modifier = Modifier.fillMaxWidth(),
+                                        )
                                     }
                                     Text("✓ ${songGroups.size} Songs · GitHub Beat Check on submit", color = Color(0xFF4ADE80), fontSize = 12.5.sp, fontWeight = FontWeight.Bold)
                                     if (reapplyIssue != null && reapplyIssue.failReason.isNotBlank()) {

@@ -758,6 +758,7 @@ fun LocalisedSoundtrackApp(
                 step = addWizardStep,
                 selectedAlbums = addSelectedAlbums,
                 reapplyIssue = reapplyIssue,
+                existingMovies = movies,
                 onUpdateAlbums = { addSelectedAlbums = it },
                 onStepChange = { addWizardStep = it },
                 onClose = {
