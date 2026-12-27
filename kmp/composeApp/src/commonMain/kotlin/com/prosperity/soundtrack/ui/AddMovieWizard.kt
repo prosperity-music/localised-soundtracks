@@ -157,22 +157,50 @@ fun smartAssignAlbumLanguages(selectedAlbums: List<SelectedAlbumEntry>): List<Se
     }
 }
 
+private fun cleanSongTitle(raw: String): String =
+    raw
+        .replace(Regex("""\s*[\(\[](?:From\s*["“'][^"”'\)\]]+["”']|From\s+[^\)\]]+)[\)\]]""", RegexOption.IGNORE_CASE), "")
+        .replace(Regex("""\s*\((?:Original\s+(?:Motion\s+Picture\s+)?Soundtrack|Soundtrack|Hindi|Tamil|Telugu|Kannada|Malayalam|Marathi|Bengali|Punjabi|Motion\s+Picture)[^)]*\)""", RegexOption.IGNORE_CASE), "")
+        .replace(Regex("""\s*-\s*(?:Hindi|Tamil|Telugu|Kannada|Malayalam|Marathi|Bengali|Punjabi|Single)$""", RegexOption.IGNORE_CASE), "")
+        .trim()
+
+private fun songCleanMatchScore(aTitle: String, aDur: Int, aSingers: String, bTitle: String, bDur: Int, bSingers: String): Int {
+    val ac = cleanSongTitle(aTitle).lowercase().replace(Regex("[^a-z0-9]"), "")
+    val bc = cleanSongTitle(bTitle).lowercase().replace(Regex("[^a-z0-9]"), "")
+    if (ac.isEmpty() || bc.isEmpty()) return -100
+    val titleOk = ac == bc || ac.contains(bc.take(6)) || bc.contains(ac.take(6))
+    val durDiff = if (aDur > 0 && bDur > 0) abs(aDur - bDur) else 99
+    if (!titleOk && durDiff > 4) return -100
+    var score = if (ac == bc) 60 else if (titleOk) 35 else 0
+    if (durDiff <= 2) score += 40 else if (durDiff <= 4) score += 25 else if (aDur > 0 && bDur > 0) score -= durDiff * 5
+    val aArtists = aSingers.lowercase().split(",", "&").map { it.trim() }.filter { it.length >= 3 }
+    val bLow = bSingers.lowercase()
+    if (aArtists.any { bLow.contains(it) }) score += 25
+    return score
+}
+
 fun buildAutoSongGroups(selectedAlbums: List<SelectedAlbumEntry>): List<WizardSongGroup> {
     if (selectedAlbums.isEmpty()) return emptyList()
     val pairKeys = computeAlbumPairKeys(selectedAlbums)
-    val byLang = selectedAlbums.groupBy { pairKeys[it.id] ?: it.language.lowercase().ifBlank { "hindi" } }
-    val slotsPerLang = LinkedHashMap<String, List<WizardSongSlot>>()
+    val multiAlbums = selectedAlbums.filter { it.album.songs.size != 1 }
+    val singleAlbums = selectedAlbums.filter { it.album.songs.size == 1 }
+    val baseInput = if (multiAlbums.isNotEmpty()) multiAlbums else selectedAlbums
+
+    val byLang = baseInput.groupBy { pairKeys[it.id] ?: it.language.lowercase().ifBlank { "hindi" } }
+    val slotsPerLang = LinkedHashMap<String, MutableList<WizardSongSlot>>()
     for ((lang, entries) in byLang) {
         val jioEntry = entries.firstOrNull { it.source == "saavn" }
         val ytmEntry = entries.firstOrNull { it.source == "ytm" }
         val jio = jioEntry?.album?.songs.orEmpty().map {
             it.copy(
+                title = cleanSongTitle(it.title).ifBlank { it.title },
                 album = it.album.ifBlank { jioEntry?.title ?: "" },
                 albumId = it.albumId.ifBlank { jioEntry?.id ?: "" },
             )
         }
         val ytm = ytmEntry?.album?.songs.orEmpty().map {
             it.copy(
+                title = cleanSongTitle(it.title).ifBlank { it.title },
                 album = it.album.ifBlank { ytmEntry?.title ?: "" },
                 ytAlbumId = it.ytAlbumId.ifBlank { ytmEntry?.id ?: "" },
             )
@@ -193,34 +221,89 @@ fun buildAutoSongGroups(selectedAlbums: List<SelectedAlbumEntry>): List<WizardSo
                 val ys = bestIdx?.let { usedYtm.add(it); ytm[it] }
                 WizardSongSlot(jio = js, ytm = ys)
             }.toMutableList()
-            // Include any leftover YTM tracks so nothing is hidden
             ytm.indices.filter { it !in usedYtm }.forEach { yi ->
                 combined.add(WizardSongSlot(jio = null, ytm = ytm[yi]))
             }
             slotsPerLang[lang] = combined
         } else if (jio.isNotEmpty()) {
-            slotsPerLang[lang] = jio.map { WizardSongSlot(jio = it) }
+            slotsPerLang[lang] = jio.map { WizardSongSlot(jio = it) }.toMutableList()
         } else {
-            slotsPerLang[lang] = ytm.map { WizardSongSlot(ytm = it) }
+            slotsPerLang[lang] = ytm.map { WizardSongSlot(ytm = it) }.toMutableList()
         }
     }
 
     val maxCount = slotsPerLang.values.maxOfOrNull { it.size } ?: 0
-    val baseLang = slotsPerLang.maxByOrNull { it.value.size }?.key ?: return emptyList()
+    val baseLang = slotsPerLang.maxByOrNull { it.value.size }?.key
     var gid = 1L
-    return (0 until maxCount).map { idx ->
-        val vers = LinkedHashMap<String, WizardSongSlot>()
-        for ((lang, list) in slotsPerLang) {
-            list.getOrNull(idx)?.let { vers[lang] = it }
-        }
-        val baseSlot = vers[baseLang] ?: vers.values.firstOrNull()
-        WizardSongGroup(
-            id = gid++,
-            canonicalTitle = baseSlot?.displayTitle?.ifBlank { null } ?: "Track ${idx + 1}",
-            approxDurationSec = baseSlot?.displayDurationSec ?: 0,
-            versions = vers,
-        )
+    val groups = if (baseLang != null) {
+        (0 until maxCount).map { idx ->
+            val vers = LinkedHashMap<String, WizardSongSlot>()
+            for ((lang, list) in slotsPerLang) {
+                list.getOrNull(idx)?.let { vers[lang] = it }
+            }
+            val baseSlot = vers[baseLang] ?: vers.values.firstOrNull()
+            WizardSongGroup(
+                id = gid++,
+                canonicalTitle = cleanSongTitle(baseSlot?.displayTitle.orEmpty()).ifBlank { "Track ${idx + 1}" },
+                approxDurationSec = baseSlot?.displayDurationSec ?: 0,
+                versions = vers,
+            )
+        }.toMutableList()
+    } else {
+        mutableListOf()
     }
+
+    // Merge 1-song single albums cleanly into matching existing groups (or create a clean-titled group)
+    if (multiAlbums.isNotEmpty() && singleAlbums.isNotEmpty()) {
+        for (single in singleAlbums) {
+            val rawSong = single.album.songs.firstOrNull() ?: continue
+            val lang = single.language.lowercase().ifBlank { "hindi" }
+            val cleaned = cleanSongTitle(rawSong.title).ifBlank { rawSong.title }
+            val fs = rawSong.copy(
+                title = cleaned,
+                album = rawSong.album.ifBlank { single.title },
+                albumId = if (single.source == "saavn") single.id else rawSong.albumId,
+                ytAlbumId = if (single.source == "ytm") single.id else rawSong.ytAlbumId,
+            )
+            val bestIdx = groups.indices.maxByOrNull { gi ->
+                val g = groups[gi]
+                val ref = g.versions[lang]?.toFetchedSong() ?: g.versions.values.firstOrNull()?.toFetchedSong()
+                songCleanMatchScore(
+                    cleaned, fs.durationSec, fs.singers,
+                    ref?.title ?: g.canonicalTitle, ref?.durationSec ?: g.approxDurationSec, ref?.singers ?: "",
+                )
+            }
+            val bestScore = bestIdx?.let { gi ->
+                val g = groups[gi]
+                val ref = g.versions[lang]?.toFetchedSong() ?: g.versions.values.firstOrNull()?.toFetchedSong()
+                songCleanMatchScore(
+                    cleaned, fs.durationSec, fs.singers,
+                    ref?.title ?: g.canonicalTitle, ref?.durationSec ?: g.approxDurationSec, ref?.singers ?: "",
+                )
+            } ?: -100
+
+            if (bestIdx != null && bestScore >= 40) {
+                val g = groups[bestIdx]
+                val curSlot = g.versions[lang] ?: WizardSongSlot()
+                val updatedSlot = if (single.source == "saavn") curSlot.copy(jio = curSlot.jio ?: fs)
+                else curSlot.copy(ytm = curSlot.ytm ?: fs)
+                val newVers = LinkedHashMap(g.versions)
+                newVers[lang] = updatedSlot
+                groups[bestIdx] = g.copy(versions = newVers)
+            } else {
+                val slot = if (single.source == "saavn") WizardSongSlot(jio = fs) else WizardSongSlot(ytm = fs)
+                groups.add(
+                    WizardSongGroup(
+                        id = gid++,
+                        canonicalTitle = cleaned,
+                        approxDurationSec = fs.durationSec,
+                        versions = linkedMapOf(lang to slot),
+                    )
+                )
+            }
+        }
+    }
+    return groups
 }
 
 private val TMDB_LANG_MAP = mapOf(
@@ -1410,9 +1493,22 @@ fun AddMovieWizardOverlay(
                         var arrangePlayingKey by remember { mutableStateOf<String?>(null) }
                         var arrangeLoadingKey by remember { mutableStateOf<String?>(null) }
                         var arrangePlayError by remember { mutableStateOf<String?>(null) }
+                        var autoFinding by remember { mutableStateOf(false) }
+                        var autoFindStatus by remember { mutableStateOf<String?>(null) }
+                        var singleLangHiddenIds by remember { mutableStateOf<Set<Long>>(emptySet()) }
                         val langPairs = remember(selectedAlbums) {
                             val keys = computeAlbumPairKeys(selectedAlbums)
                             selectedAlbums.groupBy { keys[it.id] ?: it.language.lowercase().ifBlank { "hindi" } }
+                        }
+                        val hasMissingAlbumsOrTracks = remember(langPairs, songGroups) {
+                            langPairs.values.any { entries ->
+                                entries.none { it.source == "saavn" } || entries.none { it.source == "ytm" }
+                            } || songGroups.any { g -> g.versions.values.any { it.jio == null || it.ytm == null } }
+                        }
+                        val singleLangGroupCount = remember(songGroups) {
+                            songGroups.count { g ->
+                                g.versions.values.count { it.jio != null || it.ytm != null } == 1
+                            }
                         }
 
                         Column(
@@ -1424,9 +1520,123 @@ fun AddMovieWizardOverlay(
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
-                                Text("Language Album Pairs (${langPairs.size})", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                                    Text("Language Album Pairs (${langPairs.size})", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                                    if (hasMissingAlbumsOrTracks) {
+                                        GlassButton(
+                                            text = if (autoFinding) "Auto-Finding..." else "⚡ Auto-Find Missing",
+                                            onClick = {
+                                                if (autoFinding) return@GlassButton
+                                                scope.launch {
+                                                    autoFinding = true
+                                                    autoFindStatus = "Searching missing albums..."
+                                                    var pairedAlbumsCount = 0
+                                                    var filledTracksCount = 0
+                                                    try {
+                                                        var curAlbums = selectedAlbums.toMutableList()
+                                                        val curKeys = computeAlbumPairKeys(curAlbums)
+                                                        val curPairs = curAlbums.groupBy { curKeys[it.id] ?: it.language.lowercase().ifBlank { "hindi" } }
+                                                        for ((pairLang, entries) in curPairs) {
+                                                            val jio = entries.firstOrNull { it.source == "saavn" }
+                                                            val ytm = entries.firstOrNull { it.source == "ytm" }
+                                                            val cleanLang = pairLang.substringBefore(" ").substringBefore("#").trim()
+                                                            if (jio != null && ytm == null) {
+                                                                val q = "${jio.title} ${jio.year ?: ""} $cleanLang".trim()
+                                                                val candidates = runCatching { SoundtrackApi.searchYtmAlbumsPaged(q, null).items.take(4) }.getOrDefault(emptyList())
+                                                                var bestCand: SelectedAlbumEntry? = null
+                                                                var bestScore = Int.MIN_VALUE
+                                                                for (cand in candidates) {
+                                                                    if (curAlbums.any { it.id == cand.id }) continue
+                                                                    val alb = runCatching { SoundtrackApi.getYtmAlbum(cand.id) }.getOrNull() ?: continue
+                                                                    val sel = SelectedAlbumEntry(cand.id, "ytm", alb.title.ifBlank { cand.title }, cleanLang, alb.year ?: cand.year, alb.imageUrl.ifBlank { cand.image }, alb)
+                                                                    val sc = albumMatchScore(jio, sel)
+                                                                    if (sc > bestScore) {
+                                                                        bestScore = sc
+                                                                        bestCand = sel
+                                                                    }
+                                                                }
+                                                                if (bestCand != null && bestScore >= 40) {
+                                                                    curAlbums.add(bestCand)
+                                                                    pairedAlbumsCount++
+                                                                }
+                                                            } else if (ytm != null && jio == null) {
+                                                                val q = "${ytm.title} ${ytm.year ?: ""} $cleanLang".trim()
+                                                                val candidates = runCatching { SoundtrackApi.searchJioSaavnAlbumsPaged(q, 1).items.take(4) }.getOrDefault(emptyList())
+                                                                var bestCand: SelectedAlbumEntry? = null
+                                                                var bestScore = Int.MIN_VALUE
+                                                                for (cand in candidates) {
+                                                                    if (curAlbums.any { it.id == cand.id }) continue
+                                                                    val alb = runCatching { SoundtrackApi.getJioSaavnAlbum(cand.id) }.getOrNull() ?: continue
+                                                                    val sel = SelectedAlbumEntry(cand.id, "saavn", alb.title.ifBlank { cand.title }, cleanLang, alb.year ?: cand.year, alb.imageUrl.ifBlank { cand.image }, alb)
+                                                                    val sc = albumMatchScore(sel, ytm)
+                                                                    if (sc > bestScore) {
+                                                                        bestScore = sc
+                                                                        bestCand = sel
+                                                                    }
+                                                                }
+                                                                if (bestCand != null && bestScore >= 40) {
+                                                                    curAlbums.add(bestCand)
+                                                                    pairedAlbumsCount++
+                                                                }
+                                                            }
+                                                        }
+                                                        if (pairedAlbumsCount > 0) {
+                                                            onUpdateAlbums(curAlbums)
+                                                            songGroups = buildAutoSongGroups(curAlbums)
+                                                        }
+
+                                                        autoFindStatus = "Checking missing tracks..."
+                                                        val movieHint = movieName.ifBlank { confirmedTmdbDetail?.title ?: "" }
+                                                        val updatedGroups = songGroups.map { g ->
+                                                            var changed = false
+                                                            val newVers = LinkedHashMap(g.versions)
+                                                            for ((vKey, slot) in g.versions) {
+                                                                val l = vKey.substringBefore("#")
+                                                                val ref = slot.jio ?: slot.ytm ?: continue
+                                                                val cleanTitle = cleanSongTitle(ref.title).ifBlank { g.canonicalTitle }
+                                                                val dur = if (ref.durationSec > 0) ref.durationSec else g.approxDurationSec
+                                                                if (slot.jio != null && slot.ytm == null) {
+                                                                    val q = "$cleanTitle $movieHint $l".trim()
+                                                                    val cands = runCatching { SoundtrackApi.searchYtmSongs(q) }.getOrDefault(emptyList())
+                                                                    val best = cands
+                                                                        .map { it to songCleanMatchScore(cleanTitle, dur, ref.singers, it.title, it.durationSec, it.singers) }
+                                                                        .filter { (cand, sc) -> sc >= 55 && (dur <= 0 || cand.durationSec <= 0 || abs(cand.durationSec - dur) <= 4) }
+                                                                        .maxByOrNull { it.second }?.first
+                                                                    if (best != null) {
+                                                                        newVers[vKey] = slot.copy(ytm = best)
+                                                                        filledTracksCount++
+                                                                        changed = true
+                                                                    }
+                                                                } else if (slot.ytm != null && slot.jio == null) {
+                                                                    val q = "$cleanTitle $movieHint $l".trim()
+                                                                    val cands = runCatching { SoundtrackApi.searchJioSaavnSongs(q) }.getOrDefault(emptyList())
+                                                                    val best = cands
+                                                                        .map { it to songCleanMatchScore(cleanTitle, dur, ref.singers, it.title, it.durationSec, it.singers) }
+                                                                        .filter { (cand, sc) -> sc >= 55 && (cand.language.isBlank() || cand.language.equals(l, true)) && (dur <= 0 || cand.durationSec <= 0 || abs(cand.durationSec - dur) <= 4) }
+                                                                        .maxByOrNull { it.second }?.first
+                                                                    if (best != null) {
+                                                                        newVers[vKey] = slot.copy(jio = best)
+                                                                        filledTracksCount++
+                                                                        changed = true
+                                                                    }
+                                                                }
+                                                            }
+                                                            if (changed) g.copy(versions = newVers) else g
+                                                        }
+                                                        songGroups = updatedGroups
+                                                        autoFindStatus = "Done: +$pairedAlbumsCount albums, +$filledTracksCount tracks"
+                                                    } finally {
+                                                        autoFinding = false
+                                                    }
+                                                }
+                                            },
+                                        )
+                                    }
+                                }
                                 if (arrangePlayError != null) {
                                     Text("⚠ $arrangePlayError", color = AppColors.DangerText, fontSize = 12.sp)
+                                } else if (autoFindStatus != null) {
+                                    Text(autoFindStatus!!, color = Color(0xFF4ADE80), fontSize = 12.sp, fontWeight = FontWeight.Medium)
                                 } else if (focusedLang != null) {
                                     GlassButton(text = "Highlighting: ${focusedLang!!.uppercase()} (Clear)") { focusedLang = null }
                                 } else {
@@ -1557,11 +1767,29 @@ fun AddMovieWizardOverlay(
                                 }
                             }
 
-                            Text("Auto-Grouped Songs (${songGroups.size})", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Text("Auto-Grouped Songs (${songGroups.size})", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                                if (singleLangGroupCount > 0) {
+                                    GlassButton(
+                                        text = "Remove Single-Lang ($singleLangGroupCount)",
+                                        onClick = {
+                                            songGroups = songGroups.filterNot { g ->
+                                                g.versions.values.count { it.jio != null || it.ytm != null } == 1
+                                            }
+                                        },
+                                    )
+                                }
+                            }
                             val orderedLangs = remember(langPairs, songGroups) {
                                 (langPairs.keys + songGroups.flatMap { g -> g.versions.keys.map { it.substringBefore("#") } }).distinct()
                             }
                             songGroups.forEachIndexed { gIdx, g ->
+                                val activeLangCount = g.versions.values.count { it.jio != null || it.ytm != null }
+                                val hideMissingForSingle = activeLangCount == 1 && g.id in singleLangHiddenIds
                                 Column(
                                     modifier = Modifier
                                         .fillMaxWidth()
@@ -1572,20 +1800,44 @@ fun AddMovieWizardOverlay(
                                     verticalArrangement = Arrangement.spacedBy(12.dp),
                                 ) {
                                     Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.SpaceBetween,
                                         verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(10.dp),
                                     ) {
-                                        Box(
-                                            modifier = Modifier
-                                                .clip(RoundedCornerShape(8.dp))
-                                                .background(Brush.linearGradient(listOf(AppColors.Accent2, Color(0xFF8B5CF6))))
-                                                .padding(horizontal = 9.dp, vertical = 3.dp),
+                                        Row(
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(10.dp),
                                         ) {
-                                            Text("${(gIdx + 1).toString().padStart(2, '0')}", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                                            Box(
+                                                modifier = Modifier
+                                                    .clip(RoundedCornerShape(8.dp))
+                                                    .background(Brush.linearGradient(listOf(AppColors.Accent2, Color(0xFF8B5CF6))))
+                                                    .padding(horizontal = 9.dp, vertical = 3.dp),
+                                            ) {
+                                                Text("${(gIdx + 1).toString().padStart(2, '0')}", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                                            }
+                                            Text(g.canonicalTitle, color = Color.White, fontSize = 15.5.sp, fontWeight = FontWeight.Bold)
+                                            if (g.approxDurationSec > 0) {
+                                                Text(fmtDur(g.approxDurationSec), color = AppColors.Muted, fontSize = 12.5.sp)
+                                            }
                                         }
-                                        Text(g.canonicalTitle, color = Color.White, fontSize = 15.5.sp, fontWeight = FontWeight.Bold)
-                                        if (g.approxDurationSec > 0) {
-                                            Text(fmtDur(g.approxDurationSec), color = AppColors.Muted, fontSize = 12.5.sp)
+                                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                                            if (activeLangCount == 1) {
+                                                SelectableChip("Single-Lang", hideMissingForSingle) {
+                                                    singleLangHiddenIds = if (hideMissingForSingle) singleLangHiddenIds - g.id else singleLangHiddenIds + g.id
+                                                }
+                                            }
+                                            Box(
+                                                modifier = Modifier
+                                                    .clip(RoundedCornerShape(999.dp))
+                                                    .background(Color(0x28EF4444))
+                                                    .border(1.dp, Color(0x66EF4444), RoundedCornerShape(999.dp))
+                                                    .pointerHoverIcon(PointerIcon.Hand)
+                                                    .clickable { songGroups = songGroups.filterNot { it.id == g.id } }
+                                                    .padding(horizontal = 10.dp, vertical = 4.dp),
+                                            ) {
+                                                Text("✕ Remove", color = AppColors.DangerText, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                                            }
                                         }
                                     }
                                     Row(
@@ -1597,6 +1849,7 @@ fun AddMovieWizardOverlay(
                                             val tileHighlighted = focusedLang == lang
                                             val tileAlpha = if (focusedLang == null || tileHighlighted) 1f else 0.45f
                                             if (matchingEntries.isEmpty() || matchingEntries.all { it.value.jio == null && it.value.ytm == null }) {
+                                                if (hideMissingForSingle) return@forEach
                                                 var addMenuOpen by remember(g.id, lang) { mutableStateOf(false) }
                                                 Box(
                                                     modifier = Modifier

@@ -246,6 +246,116 @@ object SoundtrackApi {
         PagedAlbumResult(items = out.take(50), total = out.size, nextToken = nextCont)
     }
 
+    suspend fun searchJioSaavnSongs(query: String): List<FetchedSong> = withContext(ioDispatcher) {
+        val q = urlEncode(query)
+        val url = proxied("$SAAVN_API?__call=search.getResults&_format=json&_marker=0&api_version=4&ctx=web6dot0&q=$q&n=10&p=1")
+        val res = client.get(url) { if (!isWebPlatform) header("User-Agent", UA) }
+        if (!res.status.isSuccess()) return@withContext emptyList()
+        val root = json.parseToJsonElement(res.bodyAsText()).jsonObject
+        val results = root["results"]?.jsonArray ?: return@withContext emptyList()
+        results.mapNotNull { el ->
+            val o = el.jsonObject
+            val id = o["id"]?.jsonPrimitive?.contentOrNull ?: return@mapNotNull null
+            val more = o["more_info"]?.jsonObject
+            val artistMap = more?.get("artistMap")?.jsonObject
+            val singers = artistMap?.get("primary_artists")?.jsonArray
+                ?.mapNotNull { it.jsonObject["name"]?.jsonPrimitive?.contentOrNull }
+                ?.joinToString(", ")
+                ?.ifBlank { null }
+                ?: more?.get("singers")?.jsonPrimitive?.contentOrNull ?: ""
+            val dur = more?.get("duration")?.jsonPrimitive?.contentOrNull?.toIntOrNull()
+                ?: o["duration"]?.jsonPrimitive?.contentOrNull?.toIntOrNull() ?: 0
+            val img = (o["image"]?.jsonPrimitive?.contentOrNull ?: "").replace("150x150", "500x500")
+            FetchedSong(
+                title = o["title"]?.jsonPrimitive?.contentOrNull ?: "",
+                singers = singers,
+                durationSec = dur,
+                language = o["language"]?.jsonPrimitive?.contentOrNull?.lowercase() ?: "",
+                jioSaavnId = id,
+                coverUrl = img,
+                album = more?.get("album")?.jsonPrimitive?.contentOrNull ?: "",
+                albumId = more?.get("album_id")?.jsonPrimitive?.contentOrNull ?: "",
+            )
+        }
+    }
+
+    suspend fun searchYtmSongs(query: String): List<FetchedSong> = withContext(ioDispatcher) {
+        val body = buildJsonObject {
+            put("context", ytmContext)
+            put("query", query)
+            put("params", "EgWKAQIQAWoKEAMQBBAJEAoQBQ%3D%3D")
+        }
+        val res = client.post(proxied("$YTM_API/search?prettyPrint=false")) {
+            if (!isWebPlatform) header("User-Agent", UA)
+            contentType(ContentType.Application.Json)
+            setBody(body.toString())
+        }
+        if (!res.status.isSuccess()) return@withContext emptyList()
+        val data = json.parseToJsonElement(res.bodyAsText()).jsonObject
+        val sections = data["contents"]?.jsonObject
+            ?.get("tabbedSearchResultsRenderer")?.jsonObject
+            ?.get("tabs")?.jsonArray?.firstOrNull()?.jsonObject
+            ?.get("tabRenderer")?.jsonObject
+            ?.get("content")?.jsonObject
+            ?.get("sectionListRenderer")?.jsonObject
+            ?.get("contents")?.jsonArray ?: return@withContext emptyList()
+
+        val out = mutableListOf<FetchedSong>()
+        for (sec in sections) {
+            val items = sec.jsonObject["musicShelfRenderer"]?.jsonObject?.get("contents")?.jsonArray ?: continue
+            for (it in items) {
+                val r = it.jsonObject["musicResponsiveListItemRenderer"]?.jsonObject ?: continue
+                val vid = r["playlistItemData"]?.jsonObject?.get("videoId")?.jsonPrimitive?.contentOrNull
+                    ?: r["navigationEndpoint"]?.jsonObject?.get("watchEndpoint")?.jsonObject?.get("videoId")?.jsonPrimitive?.contentOrNull
+                    ?: continue
+                val flex = r["flexColumns"]?.jsonArray ?: continue
+                val title = flex.getOrNull(0)?.jsonObject
+                    ?.get("musicResponsiveListItemFlexColumnRenderer")?.jsonObject
+                    ?.get("text")?.jsonObject
+                    ?.get("runs")?.jsonArray?.firstOrNull()?.jsonObject
+                    ?.get("text")?.jsonPrimitive?.contentOrNull ?: ""
+                val runs = flex.getOrNull(1)?.jsonObject
+                    ?.get("musicResponsiveListItemFlexColumnRenderer")?.jsonObject
+                    ?.get("text")?.jsonObject
+                    ?.get("runs")?.jsonArray ?: JsonArray(emptyList())
+                val subtitleText = runs.joinToString("") { it.jsonObject["text"]?.jsonPrimitive?.contentOrNull ?: "" }
+                val durMatch = Regex("""(\d+):(\d{2})""").find(subtitleText)
+                val dur = durMatch?.let { m ->
+                    (m.groupValues[1].toIntOrNull() ?: 0) * 60 + (m.groupValues[2].toIntOrNull() ?: 0)
+                } ?: 0
+                val singers = runs.firstOrNull()?.jsonObject?.get("text")?.jsonPrimitive?.contentOrNull ?: ""
+                var albTitle = ""
+                var albId = ""
+                for (runEl in runs) {
+                    val ro = runEl.jsonObject
+                    val bid = ro["navigationEndpoint"]?.jsonObject?.get("browseEndpoint")?.jsonObject?.get("browseId")?.jsonPrimitive?.contentOrNull ?: ""
+                    if (bid.startsWith("MPREb_")) {
+                        albId = bid
+                        albTitle = ro["text"]?.jsonPrimitive?.contentOrNull ?: ""
+                        break
+                    }
+                }
+                val thumbs = r["thumbnail"]?.jsonObject
+                    ?.get("musicThumbnailRenderer")?.jsonObject
+                    ?.get("thumbnail")?.jsonObject
+                    ?.get("thumbnails")?.jsonArray
+                val img = thumbs?.lastOrNull()?.jsonObject?.get("url")?.jsonPrimitive?.contentOrNull ?: ""
+                out.add(
+                    FetchedSong(
+                        title = title,
+                        singers = singers,
+                        durationSec = dur,
+                        ytId = vid,
+                        coverUrl = img,
+                        album = albTitle,
+                        ytAlbumId = albId,
+                    )
+                )
+            }
+        }
+        out.take(10)
+    }
+
     suspend fun getYtmAlbum(browseId: String): FetchedAlbum = withContext(ioDispatcher) {
         val body = buildJsonObject {
             put("context", ytmContext)
