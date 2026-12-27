@@ -345,7 +345,7 @@ fun AddStep1SearchView(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(start = 88.dp, end = 36.dp, top = 76.dp, bottom = 16.dp),
+                    .padding(start = 96.dp, end = 96.dp, bottom = 16.dp),
                 contentAlignment = Alignment.Center,
             ) {
                 if (tmdbLoading) {
@@ -358,37 +358,24 @@ fun AddStep1SearchView(
                 } else if (tmdbQuery.trim().length >= 2 && tmdbResults.isEmpty()) {
                     Text("No TMDB movies found for \"${tmdbQuery.trim()}\"", color = AppColors.Muted, fontSize = 13.5.sp)
                 } else if (tmdbQuery.trim().length < 2 && sortedDbMovies.isNotEmpty()) {
-                    Box(modifier = Modifier.fillMaxSize()) {
-                        LazyVerticalGrid(
-                            state = dbGridState,
-                            columns = GridCells.Fixed(6),
-                            horizontalArrangement = Arrangement.spacedBy(16.dp),
-                            verticalArrangement = Arrangement.spacedBy(18.dp),
-                            contentPadding = PaddingValues(top = 8.dp, end = 30.dp, bottom = 104.dp),
-                            modifier = Modifier.fillMaxSize(),
-                        ) {
-                            gridItems(sortedDbMovies, key = { it.movieSlug }) { m ->
-                                MovieCard(
-                                    movie = m,
-                                    activeLang = "all",
-                                    onClick = { _, _, _ ->
-                                        pendingConfirm = null
-                                        pendingDbMovie = m
-                                    },
-                                )
-                            }
+                    LazyVerticalGrid(
+                        state = dbGridState,
+                        columns = GridCells.Fixed(6),
+                        horizontalArrangement = Arrangement.spacedBy(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(18.dp),
+                        contentPadding = PaddingValues(top = 8.dp, bottom = 104.dp),
+                        modifier = Modifier.fillMaxSize(),
+                    ) {
+                        gridItems(sortedDbMovies, key = { it.movieSlug }) { m ->
+                            MovieCard(
+                                movie = m,
+                                activeLang = "all",
+                                onClick = { _, _, _ ->
+                                    pendingConfirm = null
+                                    pendingDbMovie = m
+                                },
+                            )
                         }
-                        AlphabetIndexRail(
-                            availableLetters = letterStartIndex.keys,
-                            onLetterSelected = { ch ->
-                                val idx = letterStartIndex[ch] ?: return@AlphabetIndexRail
-                                scope.launch { dbGridState.animateScrollToItem(idx) }
-                            },
-                            modifier = Modifier
-                                .align(Alignment.CenterEnd)
-                                .fillMaxHeight()
-                                .padding(bottom = 84.dp),
-                        )
                     }
                 } else if (tmdbResults.isNotEmpty()) {
                     LazyVerticalGrid(
@@ -470,6 +457,20 @@ fun AddStep1SearchView(
 
             // Bottom TMDB Search Bar (slightly above bottom) with auto-focus
             val tmdbFocusRequester = remember { FocusRequester() }
+            if (!tmdbLoading && tmdbErr == null && tmdbQuery.trim().length < 2 && sortedDbMovies.isNotEmpty()) {
+                AlphabetIndexRail(
+                    availableLetters = letterStartIndex.keys,
+                    onLetterSelected = { ch ->
+                        val idx = letterStartIndex[ch] ?: return@AlphabetIndexRail
+                        scope.launch { dbGridState.animateScrollToItem(idx) }
+                    },
+                    modifier = Modifier
+                        .align(Alignment.CenterEnd)
+                        .fillMaxHeight()
+                        .padding(end = 12.dp),
+                )
+            }
+
             LaunchedEffect(Unit) {
                 kotlinx.coroutines.delay(80)
                 runCatching { tmdbFocusRequester.requestFocus() }
@@ -537,7 +538,7 @@ fun AddStep1SearchView(
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
                         val msg = if (dbM != null) {
-                            "Edit / update \"${dbM.movie}${if (dbM.year > 0) " (${dbM.year})" else ""}\" from DB?"
+                            "Are you sure to update?"
                         } else {
                             "Are you sure you want to add \"${tm!!.title}${if (tm.year != null) " (${tm.year})" else ""}\" in DB?"
                         }
