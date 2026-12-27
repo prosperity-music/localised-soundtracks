@@ -204,7 +204,7 @@
     ],
     "artwork": {
         "tv_wide_url": "https://image.tmdb.org/t/p/original/aVvMoRyQupMzftoI6AydbEhtSi8.jpg",
-        "tv_position": "center",
+        "tv_position": "left",
         "phone_cover_url": "https://image.tmdb.org/t/p/original/tQkUqSEj0z7t7gMwkxVHanI7JfP.jpg"
     }
 }
