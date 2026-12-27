@@ -18,6 +18,10 @@ import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items as gridItems
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
@@ -314,12 +318,34 @@ fun AddStep1SearchView(
 
     Box(modifier = Modifier.fillMaxSize()) {
         if (confirmedTmdb == null) {
-            // TMDB Horizontal 2:3 Poster Swipe Line in Center
-            val rowState = rememberLazyListState()
+            // 6-column Movie Grid (A-Z DB movies when search is empty, TMDB results when searching)
+            val dbGridState = rememberLazyGridState()
+            val tmdbGridState = rememberLazyGridState()
+            val sortedDbMovies = remember(existingMovies) {
+                existingMovies.sortedWith(
+                    compareBy<MovieEntry>(
+                        {
+                            val ch = it.movie.trim().firstOrNull()?.uppercaseChar()
+                            if (ch != null && ch in 'A'..'Z') 0 else 1
+                        },
+                        { it.movie.trim().lowercase() },
+                    )
+                )
+            }
+            val letterStartIndex = remember(sortedDbMovies) {
+                buildMap<Char, Int> {
+                    sortedDbMovies.forEachIndexed { idx, m ->
+                        val ch = m.movie.trim().firstOrNull()?.uppercaseChar()
+                        val key = if (ch != null && ch in 'A'..'Z') ch else '#'
+                        if (key !in this) put(key, idx)
+                    }
+                }
+            }
+
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(start = 88.dp, end = 48.dp, bottom = 100.dp),
+                    .padding(start = 88.dp, end = 36.dp, top = 76.dp, bottom = 16.dp),
                 contentAlignment = Alignment.Center,
             ) {
                 if (tmdbLoading) {
@@ -331,197 +357,111 @@ fun AddStep1SearchView(
                     Text("TMDB Error: $tmdbErr", color = AppColors.DangerText, fontSize = 13.sp)
                 } else if (tmdbQuery.trim().length >= 2 && tmdbResults.isEmpty()) {
                     Text("No TMDB movies found for \"${tmdbQuery.trim()}\"", color = AppColors.Muted, fontSize = 13.5.sp)
-                } else if (tmdbQuery.trim().length < 2 && existingMovies.isNotEmpty()) {
-                    // Show all DB movies on empty search so user can pick one to edit/update
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    ) {
-                        GlassIconButton(Icons.Rounded.ChevronLeft, "Scroll Left") {
-                            scope.launch {
-                                val target = (rowState.firstVisibleItemIndex - 2).coerceAtLeast(0)
-                                rowState.animateScrollToItem(target)
-                            }
-                        }
-                        LazyRow(
-                            state = rowState,
-                            modifier = Modifier.weight(1f),
+                } else if (tmdbQuery.trim().length < 2 && sortedDbMovies.isNotEmpty()) {
+                    Box(modifier = Modifier.fillMaxSize()) {
+                        LazyVerticalGrid(
+                            state = dbGridState,
+                            columns = GridCells.Fixed(6),
                             horizontalArrangement = Arrangement.spacedBy(16.dp),
-                            contentPadding = PaddingValues(horizontal = 6.dp, vertical = 12.dp),
+                            verticalArrangement = Arrangement.spacedBy(18.dp),
+                            contentPadding = PaddingValues(top = 8.dp, end = 30.dp, bottom = 104.dp),
+                            modifier = Modifier.fillMaxSize(),
                         ) {
-                            items(existingMovies, key = { it.movieSlug }) { m ->
-                                val interaction = remember { MutableInteractionSource() }
-                                val hovered by interaction.collectIsHoveredAsState()
-                                val scale by animateFloatAsState(
-                                    targetValue = if (hovered) 1.04f else 1f,
-                                    animationSpec = tween(160, easing = FastOutSlowInEasing),
+                            gridItems(sortedDbMovies, key = { it.movieSlug }) { m ->
+                                MovieCard(
+                                    movie = m,
+                                    activeLang = "all",
+                                    onClick = { _, _, _ ->
+                                        pendingConfirm = null
+                                        pendingDbMovie = m
+                                    },
                                 )
-                                val poster = tmdb(m.artwork?.phoneCoverUrl ?: m.artwork?.phoneCoversByLang?.values?.firstOrNull(), "w500")
-                                Column(
-                                    modifier = Modifier
-                                        .width(185.dp)
-                                        .graphicsLayer { scaleX = scale; scaleY = scale }
-                                        .hoverable(interaction)
-                                        .pointerHoverIcon(PointerIcon.Hand)
-                                        .clickable {
-                                            pendingConfirm = null
-                                            pendingDbMovie = m
-                                        },
-                                    horizontalAlignment = Alignment.CenterHorizontally,
-                                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                                ) {
-                                    Box(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .aspectRatio(2f / 3f)
-                                            .clip(RoundedCornerShape(14.dp))
-                                            .background(AppColors.Card)
-                                            .border(
-                                                1.5.dp,
-                                                if (hovered) Color(0xAAFFFFFF) else AppColors.BorderSoft,
-                                                RoundedCornerShape(14.dp),
-                                            ),
-                                        contentAlignment = Alignment.Center,
-                                    ) {
-                                        if (poster.isNotBlank()) {
-                                            AsyncImage(
-                                                model = poster,
-                                                contentDescription = m.movie,
-                                                contentScale = ContentScale.Crop,
-                                                modifier = Modifier.fillMaxSize(),
-                                            )
-                                        } else {
-                                            Icon(Icons.Rounded.Movie, null, tint = AppColors.Muted, modifier = Modifier.size(36.dp))
-                                        }
-                                    }
-                                    Text(
-                                        text = m.movie,
-                                        color = Color.White,
-                                        fontSize = 13.sp,
-                                        fontWeight = FontWeight.SemiBold,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                    )
-                                    if (m.year > 0) {
-                                        Text("${m.year}", color = AppColors.Muted, fontSize = 11.5.sp)
-                                    }
-                                }
                             }
                         }
-                        GlassIconButton(Icons.Rounded.ChevronRight, "Scroll Right") {
-                            scope.launch {
-                                val target = (rowState.firstVisibleItemIndex + 2).coerceAtMost((existingMovies.size - 1).coerceAtLeast(0))
-                                rowState.animateScrollToItem(target)
-                            }
-                        }
+                        AlphabetIndexRail(
+                            availableLetters = letterStartIndex.keys,
+                            onLetterSelected = { ch ->
+                                val idx = letterStartIndex[ch] ?: return@AlphabetIndexRail
+                                scope.launch { dbGridState.animateScrollToItem(idx) }
+                            },
+                            modifier = Modifier
+                                .align(Alignment.CenterEnd)
+                                .fillMaxHeight()
+                                .padding(bottom = 84.dp),
+                        )
                     }
                 } else if (tmdbResults.isNotEmpty()) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    LazyVerticalGrid(
+                        state = tmdbGridState,
+                        columns = GridCells.Fixed(6),
+                        horizontalArrangement = Arrangement.spacedBy(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(18.dp),
+                        contentPadding = PaddingValues(top = 8.dp, bottom = 104.dp),
+                        modifier = Modifier.fillMaxSize(),
                     ) {
-                        GlassIconButton(Icons.Rounded.ChevronLeft, "Scroll Left") {
-                            scope.launch {
-                                val target = (rowState.firstVisibleItemIndex - 2).coerceAtLeast(0)
-                                rowState.animateScrollToItem(target)
+                        gridItems(tmdbResults, key = { it.tmdbId }) { tm ->
+                            val interaction = remember { MutableInteractionSource() }
+                            val hovered by interaction.collectIsHoveredAsState()
+                            val scale by animateFloatAsState(
+                                targetValue = if (hovered) 1.035f else 1f,
+                                animationSpec = tween(180, easing = FastOutSlowInEasing),
+                            )
+                            val matchedDb = remember(tm.tmdbId, existingMovies) {
+                                findExistingMovieMatch(tm, existingMovies)
                             }
-                        }
-                        LazyRow(
-                            state = rowState,
-                            modifier = Modifier.weight(1f),
-                            horizontalArrangement = Arrangement.spacedBy(16.dp),
-                            contentPadding = PaddingValues(horizontal = 6.dp, vertical = 12.dp),
-                        ) {
-                            items(tmdbResults, key = { it.tmdbId }) { tm ->
-                                val interaction = remember { MutableInteractionSource() }
-                                val hovered by interaction.collectIsHoveredAsState()
-                                val scale by animateFloatAsState(
-                                    targetValue = if (hovered) 1.04f else 1f,
-                                    animationSpec = tween(160, easing = FastOutSlowInEasing),
-                                )
-                                val matchedDb = remember(tm.tmdbId, existingMovies) {
-                                    findExistingMovieMatch(tm, existingMovies)
-                                }
-                                Column(
-                                    modifier = Modifier
-                                        .width(185.dp)
-                                        .graphicsLayer { scaleX = scale; scaleY = scale }
-                                        .hoverable(interaction)
-                                        .pointerHoverIcon(PointerIcon.Hand)
-                                        .clickable {
-                                            if (matchedDb != null) {
-                                                pendingConfirm = null
-                                                pendingDbMovie = matchedDb
-                                            } else {
-                                                pendingDbMovie = null
-                                                pendingConfirm = tm
-                                            }
-                                        },
-                                    horizontalAlignment = Alignment.CenterHorizontally,
-                                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                                ) {
-                                    Box(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .aspectRatio(2f / 3f)
-                                            .clip(RoundedCornerShape(14.dp))
-                                            .background(AppColors.Card)
-                                            .border(
-                                                1.5.dp,
-                                                if (hovered) Color(0xAAFFFFFF) else AppColors.BorderSoft,
-                                                RoundedCornerShape(14.dp),
-                                            ),
-                                        contentAlignment = Alignment.Center,
-                                    ) {
-                                        if (tm.posterUrl.isNotBlank()) {
-                                            AsyncImage(
-                                                model = tm.posterUrl,
-                                                contentDescription = tm.title,
-                                                contentScale = ContentScale.Crop,
-                                                modifier = Modifier.fillMaxSize(),
-                                            )
-                                        } else {
-                                            Icon(Icons.Rounded.Movie, null, tint = AppColors.Muted, modifier = Modifier.size(36.dp))
-                                        }
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .graphicsLayer { scaleX = scale; scaleY = scale }
+                                    .hoverable(interaction)
+                                    .pointerHoverIcon(PointerIcon.Hand)
+                                    .clickable {
                                         if (matchedDb != null) {
-                                            Box(
-                                                modifier = Modifier
-                                                    .align(Alignment.TopStart)
-                                                    .padding(top = 8.dp, start = 8.dp)
-                                                    .clip(RoundedCornerShape(999.dp))
-                                                    .background(Color(0xDD10B981))
-                                                    .border(1.dp, Color(0x66FFFFFF), RoundedCornerShape(999.dp))
-                                                    .padding(horizontal = 8.dp, vertical = 3.dp),
-                                            ) {
-                                                Text(
-                                                    "Already Added",
-                                                    color = Color.White,
-                                                    fontSize = 10.sp,
-                                                    fontWeight = FontWeight.Bold,
-                                                )
-                                            }
+                                            pendingConfirm = null
+                                            pendingDbMovie = matchedDb
+                                        } else {
+                                            pendingDbMovie = null
+                                            pendingConfirm = tm
                                         }
-                                    }
-                                    Text(
-                                        text = tm.title,
-                                        color = Color.White,
-                                        fontSize = 13.sp,
-                                        fontWeight = FontWeight.SemiBold,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                    )
-                                    if (tm.year != null) {
-                                        Text("${tm.year}", color = AppColors.Muted, fontSize = 11.5.sp)
+                                    },
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(6.dp),
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .aspectRatio(2f / 3f)
+                                        .clip(RoundedCornerShape(14.dp))
+                                        .background(AppColors.Card)
+                                        .border(
+                                            1.dp,
+                                            if (hovered) Color(0x88FFFFFF) else AppColors.BorderSoft,
+                                            RoundedCornerShape(14.dp),
+                                        ),
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    if (tm.posterUrl.isNotBlank()) {
+                                        AsyncImage(
+                                            model = tm.posterUrl,
+                                            contentDescription = tm.title,
+                                            contentScale = ContentScale.Crop,
+                                            modifier = Modifier.fillMaxSize(),
+                                        )
+                                    } else {
+                                        Icon(Icons.Rounded.Movie, null, tint = AppColors.Muted, modifier = Modifier.size(36.dp))
                                     }
                                 }
-                            }
-                        }
-                        GlassIconButton(Icons.Rounded.ChevronRight, "Scroll Right") {
-                            scope.launch {
-                                val target = (rowState.firstVisibleItemIndex + 2).coerceAtMost((tmdbResults.size - 1).coerceAtLeast(0))
-                                rowState.animateScrollToItem(target)
+                                Text(
+                                    text = tm.title,
+                                    color = Color.White,
+                                    fontSize = 13.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                                if (tm.year != null) {
+                                    Text("${tm.year}", color = AppColors.Muted, fontSize = 11.5.sp)
+                                }
                             }
                         }
                     }

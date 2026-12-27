@@ -46,10 +46,15 @@ import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.onPointerEvent
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.IntOffset
+import kotlin.math.exp
+import kotlin.math.roundToInt
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.zIndex
 import androidx.compose.ui.text.SpanStyle
@@ -66,6 +71,7 @@ import com.prosperity.soundtrack.model.MovieEntry
 import com.prosperity.soundtrack.model.SortOption
 import com.prosperity.soundtrack.model.getMovieCoverEntries
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 @Composable
 fun SidebarPill(
@@ -778,6 +784,26 @@ fun MovieCard(
             }
         }
 
+        // Top-left 48h Recently Added tag
+        if (com.prosperity.soundtrack.model.isRecentlyAdded(movie)) {
+            Box(
+                modifier = Modifier
+                    .align(Alignment.TopStart)
+                    .padding(top = 8.dp, start = 8.dp)
+                    .clip(RoundedCornerShape(999.dp))
+                    .background(Color(0xCC10B981))
+                    .border(1.dp, Color(0x66FFFFFF), RoundedCornerShape(999.dp))
+                    .padding(horizontal = 8.dp, vertical = 3.dp),
+            ) {
+                Text(
+                    text = "Recently Added",
+                    color = Color.White,
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.Bold,
+                )
+            }
+        }
+
         // Bottom title gradient
         Box(
             modifier = Modifier
@@ -908,6 +934,147 @@ fun ToastBanner(
                     }
                 } else if (message != null) {
                     Text(message, color = AppColors.Text, fontSize = 13.5.sp)
+                }
+            }
+        }
+    }
+}
+
+private const val RAIL_FISHEYE_SPREAD = 1.25f
+private const val RAIL_FISHEYE_GROW = 1.45f
+
+@OptIn(ExperimentalComposeUiApi::class)
+@Composable
+fun AlphabetIndexRail(
+    availableLetters: Set<Char>,
+    onLetterSelected: (Char) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val letters = remember { ('A'..'Z').toList() + '#' }
+    val scope = rememberCoroutineScope()
+    val currentOnSelected by rememberUpdatedState(onLetterSelected)
+
+    var railHeight by remember { mutableFloatStateOf(0f) }
+    var touchY by remember { mutableFloatStateOf(0f) }
+    var isPressed by remember { mutableStateOf(false) }
+    var lastSelected by remember { mutableStateOf<Char?>(null) }
+    val presence = remember { Animatable(0f) }
+
+    fun resolve(raw: Char): Char? {
+        if (raw in availableLetters) return raw
+        val idx = letters.indexOf(raw)
+        if (idx < 0) return null
+        return letters.drop(idx + 1).firstOrNull { it in availableLetters }
+            ?: letters.take(idx).lastOrNull { it in availableLetters }
+    }
+
+    fun selectAt(y: Float) {
+        if (railHeight <= 0f) return
+        val idx = ((y / railHeight).coerceIn(0f, 0.9999f) * letters.size).toInt().coerceIn(0, letters.lastIndex)
+        val resolved = resolve(letters[idx])
+        if (resolved != null && resolved != lastSelected) {
+            lastSelected = resolved
+            currentOnSelected(resolved)
+        }
+    }
+
+    Box(modifier = modifier) {
+        Box(
+            modifier = Modifier
+                .align(Alignment.CenterEnd)
+                .fillMaxHeight()
+                .width(150.dp)
+                .graphicsLayer { alpha = presence.value }
+                .background(
+                    Brush.horizontalGradient(
+                        0f to Color.Transparent,
+                        0.55f to Color.Black.copy(alpha = 0.55f),
+                        1f to Color.Black.copy(alpha = 0.88f),
+                    )
+                ),
+        )
+
+        val density = LocalDensity.current
+        val sigmaPx = with(density) { 34.dp.toPx() }
+        val swingPx = with(density) { 34.dp.toPx() }
+
+        Layout(
+            modifier = Modifier
+                .align(Alignment.CenterEnd)
+                .fillMaxHeight(0.76f)
+                .width(26.dp)
+                .pointerHoverIcon(PointerIcon.Hand)
+                .onSizeChanged { railHeight = it.height.toFloat() }
+                .onPointerEvent(PointerEventType.Enter) { event ->
+                    event.changes.firstOrNull()?.position?.y?.let { y ->
+                        touchY = y
+                        if (presence.targetValue != 1f) scope.launch { presence.animateTo(1f, tween(160)) }
+                    }
+                }
+                .onPointerEvent(PointerEventType.Move) { event ->
+                    event.changes.firstOrNull()?.let { ch ->
+                        touchY = ch.position.y
+                        if (presence.targetValue != 1f) scope.launch { presence.animateTo(1f, tween(160)) }
+                        if (isPressed) selectAt(ch.position.y)
+                    }
+                }
+                .onPointerEvent(PointerEventType.Press) { event ->
+                    event.changes.firstOrNull()?.let { ch ->
+                        isPressed = true
+                        touchY = ch.position.y
+                        lastSelected = null
+                        if (presence.targetValue != 1f) scope.launch { presence.animateTo(1f, tween(160)) }
+                        selectAt(ch.position.y)
+                    }
+                }
+                .onPointerEvent(PointerEventType.Release) {
+                    isPressed = false
+                    lastSelected = null
+                }
+                .onPointerEvent(PointerEventType.Exit) {
+                    isPressed = false
+                    lastSelected = null
+                    scope.launch {
+                        presence.animateTo(0f, tween(320, easing = CubicBezierEasing(0.4f, 0f, 0.2f, 1f)))
+                    }
+                },
+            content = {
+                letters.forEachIndexed { index, ch ->
+                    val has = ch in availableLetters
+                    Text(
+                        text = if (ch == '#') "#" else ch.lowercase(),
+                        color = Color.White,
+                        fontSize = 9.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        maxLines = 1,
+                        softWrap = false,
+                        modifier = Modifier.graphicsLayer {
+                            val unit = if (railHeight > 0f) railHeight / letters.size else 0f
+                            val center = (index + 0.5f) * unit
+                            val d = center - touchY
+                            val falloff = exp(-(d / sigmaPx) * (d / sigmaPx)) * presence.value
+                            translationY = RAIL_FISHEYE_SPREAD * d * falloff
+                            translationX = -swingPx * falloff
+                            val s = 1f + RAIL_FISHEYE_GROW * falloff
+                            scaleX = s
+                            scaleY = s
+                            val rest = if (has) 0.62f else 0.22f
+                            alpha = rest + (1f - rest) * falloff
+                        },
+                    )
+                }
+            },
+        ) { measurables, constraints ->
+            val loose = Constraints()
+            val placeables = measurables.map { it.measure(loose) }
+            val unit = if (constraints.maxHeight > 0) constraints.maxHeight.toFloat() / letters.size else 0f
+            layout(constraints.maxWidth, constraints.maxHeight) {
+                placeables.forEachIndexed { i, placeable ->
+                    val center = (i + 0.5f) * unit
+                    placeable.place(
+                        x = (constraints.maxWidth - placeable.width) / 2,
+                        y = (center - placeable.height / 2f).roundToInt(),
+                    )
                 }
             }
         }
