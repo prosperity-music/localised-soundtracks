@@ -14,7 +14,7 @@ object SoundtrackApi {
     const val REPO_API = "https://api.github.com/repos/prosperity-music/localised-soundtracks"
     const val REPO_ISSUE_NEW = "https://github.com/prosperity-music/localised-soundtracks/issues/new"
     private const val OAUTH_WORKER = "https://localised-soundtrack-oauth.black-firefly-294e.workers.dev"
-    private const val ORACLE_API = "https://137.23.47.121.sslip.io"
+    private const val ORACLE_API = "https://api.prosperitymusic.site"
     private const val RAW_DB = "https://raw.githubusercontent.com/prosperity-music/localised-soundtracks/main/db.min.json"
     private const val CDN_DB = "https://cdn.jsdelivr.net/gh/prosperity-music/localised-soundtracks@main/db.min.json"
     private const val RAW_INFO = "https://raw.githubusercontent.com/prosperity-music/localised-soundtracks/main/I.md"
