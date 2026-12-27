@@ -314,41 +314,36 @@ fun AddStep1SearchView(
         }
         val saavnQ = if (selectedLangFilter == "all" || q.contains(selectedLangFilter, ignoreCase = true)) q else "$q $selectedLangFilter"
         kotlinx.coroutines.delay(80)
+        saavnResults = emptyList()
+        ytmResults = emptyList()
         loading = true
         errMsg = null
         saavnTotal = 0
         saavnNextToken = null
         ytmNextToken = null
         try {
-            val (jioRes, ytmRes) = coroutineScope {
-                val jioD = async { runCatching { SoundtrackApi.searchJioSaavnAlbumsPaged(saavnQ, 1) } }
-                val ytmD = async {
-                    runCatching {
-                        val p1 = SoundtrackApi.searchYtmAlbumsPaged(q, null)
-                        if (p1.items.size < 50 && p1.nextToken != null) {
-                            val p2 = runCatching { SoundtrackApi.searchYtmAlbumsPaged(q, p1.nextToken) }.getOrNull()
-                            val combined = (p1.items + (p2?.items ?: emptyList())).distinctBy { it.id }.take(50)
-                            PagedAlbumResult(combined, combined.size, null)
-                        } else {
-                            p1.copy(items = p1.items.take(50), nextToken = null)
-                        }
-                    }
+            coroutineScope {
+                val errs = mutableListOf<String>()
+                val jioJob = launch {
+                    val r = runCatching { SoundtrackApi.searchJioSaavnAlbumsPaged(saavnQ, 1) }
+                    r.getOrNull()?.let { jp ->
+                        saavnResults = jp.items.take(50)
+                        saavnTotal = saavnResults.size
+                        loading = false
+                    } ?: r.exceptionOrNull()?.let { errs += "JioSaavn: ${it.message ?: "error"}" }
                 }
-                jioD.await() to ytmD.await()
-            }
-            val jPage = jioRes.getOrNull()
-            val yPage = ytmRes.getOrNull()
-            saavnResults = jPage?.items?.take(50) ?: emptyList()
-            saavnTotal = saavnResults.size
-            saavnNextToken = null
-            ytmResults = yPage?.items?.take(50) ?: emptyList()
-            ytmNextToken = null
-            val errs = listOfNotNull(
-                jioRes.exceptionOrNull()?.let { "JioSaavn: ${it.message ?: "error"}" },
-                ytmRes.exceptionOrNull()?.let { "YT Music: ${it.message ?: "error"}" },
-            )
-            if (errs.isNotEmpty()) {
-                errMsg = errs.joinToString(" | ")
+                val ytmJob = launch {
+                    val r = runCatching { SoundtrackApi.searchYtmAlbumsPaged(q, null) }
+                    r.getOrNull()?.let { yp ->
+                        ytmResults = yp.items.take(50)
+                        loading = false
+                    } ?: r.exceptionOrNull()?.let { errs += "YT Music: ${it.message ?: "error"}" }
+                }
+                jioJob.join()
+                ytmJob.join()
+                if (errs.isNotEmpty()) {
+                    errMsg = errs.joinToString(" | ")
+                }
             }
         } finally {
             loading = false
@@ -389,15 +384,21 @@ fun AddStep1SearchView(
 
     val yrInt = localYearFilter.trim().takeIf { it.length == 4 }?.toIntOrNull()
     val combinedResults = remember(saavnResults, ytmResults, yrInt, selectedLangFilter) {
-        (saavnResults + ytmResults)
-            .distinctBy { "${it.source}:${it.id}" }
-            .filter { item ->
-                val yearOk = yrInt == null || (item.year != null && item.year == yrInt)
-                val langOk = selectedLangFilter == "all" ||
-                    item.source != "saavn" ||
-                    item.language.equals(selectedLangFilter, ignoreCase = true)
-                yearOk && langOk
-            }
+        val jFiltered = saavnResults.filter { item ->
+            val yearOk = yrInt == null || (item.year != null && item.year == yrInt)
+            val langOk = selectedLangFilter == "all" || item.language.equals(selectedLangFilter, ignoreCase = true)
+            yearOk && langOk
+        }
+        val yFiltered = ytmResults.filter { item ->
+            yrInt == null || (item.year != null && item.year == yrInt)
+        }
+        val interleaved = mutableListOf<SearchAlbumResult>()
+        val maxLen = maxOf(jFiltered.size, yFiltered.size)
+        for (i in 0 until maxLen) {
+            if (i < jFiltered.size) interleaved += jFiltered[i]
+            if (i < yFiltered.size) interleaved += yFiltered[i]
+        }
+        interleaved.distinctBy { "${it.source}:${it.id}" }
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
