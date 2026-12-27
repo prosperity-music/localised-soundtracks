@@ -195,6 +195,16 @@ def main() -> None:
     else:
         raise ValueError(f"Invalid patch mode: {mode}")
 
+    raw_contrib = [str(data.get("contributed_by") or ""), str(patch.get("contributed_by") or ""), os.environ.get("ISSUE_AUTHOR", "")]
+    merged_contrib = list(dict.fromkeys(
+        u.strip().lstrip("@")
+        for chunk in raw_contrib
+        for u in chunk.split(",")
+        if u.strip().lstrip("@")
+    ))
+    if merged_contrib:
+        data["contributed_by"] = ",".join(merged_contrib)
+
     tmp = path.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(data, ensure_ascii=False, indent=4) + "\n", encoding="utf-8")
     validate_movie(tmp)

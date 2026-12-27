@@ -284,8 +284,9 @@ fun MovieDetailDialog(
                                 icon = Icons.Outlined.Share,
                                 onClick = onShare,
                             )
-                            val contributor = movie.contributedBy.ifBlank { pollIssue?.userLogin ?: "" }
-                            if (contributor.isNotBlank()) {
+                            val contributorRaw = movie.contributedBy.ifBlank { pollIssue?.userLogin ?: "" }
+                            val contributors = contributorRaw.split(",").map { it.trim().removePrefix("@") }.filter { it.isNotBlank() }.distinct()
+                            if (contributors.isNotEmpty()) {
                                 Row(
                                     modifier = Modifier
                                         .clip(RoundedCornerShape(999.dp))
@@ -295,14 +296,18 @@ fun MovieDetailDialog(
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                                 ) {
-                                    AsyncImage(
-                                        model = "https://github.com/$contributor.png?size=48",
-                                        contentDescription = null,
-                                        contentScale = ContentScale.Crop,
-                                        modifier = Modifier.size(16.dp).clip(CircleShape),
-                                    )
+                                    Row(horizontalArrangement = Arrangement.spacedBy((-5).dp)) {
+                                        contributors.take(3).forEach { uname ->
+                                            AsyncImage(
+                                                model = "https://github.com/$uname.png?size=48",
+                                                contentDescription = null,
+                                                contentScale = ContentScale.Crop,
+                                                modifier = Modifier.size(16.dp).clip(CircleShape).border(1.dp, AppColors.SurfaceDark, CircleShape),
+                                            )
+                                        }
+                                    }
                                     Text(
-                                        "Contributed by @$contributor",
+                                        "Contributed by ${contributors.joinToString(", ") { "@$it" }}",
                                         color = Color(0xFFD6E0FF),
                                         fontSize = 12.sp,
                                         fontWeight = FontWeight.Medium,

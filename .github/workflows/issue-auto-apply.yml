@@ -36,6 +36,7 @@ jobs:
         continue-on-error: true
         env:
           ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
         run: |
           if echo "$ISSUE_BODY" | grep -q '"songs"'; then
             python scripts/beat_verify.py

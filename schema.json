@@ -9,6 +9,7 @@
     "movie_slug": { "type": "string", "description": "Unique URL-friendly slug (e.g. rrr)" },
     "year": { "type": "integer", "description": "Release year" },
     "music_director": { "type": "string", "description": "Music Director / Composer" },
+    "contributed_by": { "type": "string", "description": "Comma-separated GitHub usernames of contributors (e.g. UserA,UserB)" },
     "languages": {
       "type": "array",
       "items": { "type": "string" },

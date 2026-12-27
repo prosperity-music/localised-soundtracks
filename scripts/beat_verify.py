@@ -333,10 +333,23 @@ def main() -> None:
         "artwork": payload.get("artwork", {}),
         "songs": payload.get("songs", []),
     }
-    if payload.get("contributed_by"):
-        movie_doc["contributed_by"] = payload["contributed_by"]
-
     out_path = MOVIES_DIR / f"{slug}.json"
+    existing_contrib = ""
+    if out_path.exists():
+        try:
+            existing_contrib = str(json.loads(out_path.read_text(encoding="utf-8-sig")).get("contributed_by") or "")
+        except Exception:
+            pass
+    raw_contrib = [existing_contrib, str(payload.get("contributed_by") or ""), os.environ.get("ISSUE_AUTHOR", "")]
+    merged_contrib = list(dict.fromkeys(
+        u.strip().lstrip("@")
+        for chunk in raw_contrib
+        for u in chunk.split(",")
+        if u.strip().lstrip("@")
+    ))
+    if merged_contrib:
+        movie_doc["contributed_by"] = ",".join(merged_contrib)
+
     out_path.write_text(json.dumps(movie_doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     validate_movie(out_path)
     print(f"Verified & wrote {out_path.name}")
