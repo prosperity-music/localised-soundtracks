@@ -18,6 +18,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.key.*
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
@@ -89,6 +91,8 @@ fun LocalisedSoundtrackApp(
     val cardBoundsMap = remember { mutableStateMapOf<String, Rect>() }
     var movieHeroRect by remember { mutableStateOf<Rect?>(null) }
     var songHeroRect by remember { mutableStateOf<Rect?>(null) }
+    var songSourceRect by remember { mutableStateOf<Rect?>(null) }
+    var songSourceUrl by remember { mutableStateOf("") }
     var flyUrl by remember { mutableStateOf<String?>(null) }
     var flyFromRect by remember { mutableStateOf<Rect?>(null) }
     var flyToRect by remember { mutableStateOf<Rect?>(null) }
@@ -149,18 +153,21 @@ fun LocalisedSoundtrackApp(
 
         if (fromRect != null && coverUrl.isNotBlank()) {
             scope.launch {
+                movieHeroRect = null
                 hideMovieHero = true
                 hideGridSlug = m.movieSlug
                 flyUrl = coverUrl
                 flyFromRect = fromRect
                 flyToRect = null
-                withFrameNanos {}
-                withFrameNanos {}
+                repeat(8) {
+                    withFrameNanos {}
+                    if (movieHeroRect != null) return@repeat
+                }
                 val target = movieHeroRect
                 if (target != null && target.width > 0f) {
                     flyToRect = target
                     flyProgress.snapTo(0f)
-                    flyProgress.animateTo(1f, tween(380, easing = FastOutSlowInEasing))
+                    flyProgress.animateTo(1f, tween(340, easing = FastOutSlowInEasing))
                 }
                 hideMovieHero = false
                 hideGridSlug = null
@@ -200,23 +207,49 @@ fun LocalisedSoundtrackApp(
         val s = m.songs.getOrNull(idx) ?: return
         activeSong = s
         songLang = if (modalLang != null && modalLang in s.versions) modalLang else s.versions.keys.firstOrNull()
+        songSourceRect = fromRect
+        songSourceUrl = coverUrl
         if (fromRect != null && coverUrl.isNotBlank()) {
             scope.launch {
+                songHeroRect = null
                 hideSongHero = true
                 flyUrl = coverUrl
                 flyFromRect = fromRect
                 flyToRect = null
-                withFrameNanos {}
-                withFrameNanos {}
+                repeat(8) {
+                    withFrameNanos {}
+                    if (songHeroRect != null) return@repeat
+                }
                 val target = songHeroRect
                 if (target != null && target.width > 0f) {
                     flyToRect = target
                     flyProgress.snapTo(0f)
-                    flyProgress.animateTo(1f, tween(340, easing = FastOutSlowInEasing))
+                    flyProgress.animateTo(1f, tween(320, easing = FastOutSlowInEasing))
                 }
                 hideSongHero = false
                 flyUrl = null
             }
+        }
+    }
+
+    fun closeSongWithFlip() {
+        val from = songHeroRect
+        val to = songSourceRect
+        val url = songSourceUrl
+        if (from != null && to != null && url.isNotBlank()) {
+            scope.launch {
+                hideSongHero = true
+                flyUrl = url
+                flyFromRect = from
+                flyToRect = to
+                flyProgress.snapTo(0f)
+                activeSong = null
+                flyProgress.animateTo(1f, tween(300, easing = FastOutSlowInEasing))
+                hideSongHero = false
+                flyUrl = null
+            }
+        } else {
+            activeSong = null
         }
     }
 
@@ -352,7 +385,7 @@ fun LocalisedSoundtrackApp(
                     isAddMode -> { isAddMode = false; true }
                     showInfoDialog -> { showInfoDialog = false; true }
                     showPendingDialog -> { showPendingDialog = false; true }
-                    activeSong != null -> { activeSong = null; true }
+                    activeSong != null -> { closeSongWithFlip(); true }
                     activeModalMovie != null -> { closeMovieWithFlip(); true }
                     else -> false
                 }
@@ -646,7 +679,7 @@ fun LocalisedSoundtrackApp(
                         lightboxOrig = orig
                         lightboxCap = cap
                     },
-                    onClose = { activeSong = null },
+                    onClose = { closeSongWithFlip() },
                 )
             }
         }
@@ -823,27 +856,35 @@ fun LocalisedSoundtrackApp(
             onCancelLogout = { logoutPrompt = false },
         )
 
-        // FLIP Fly Poster Overlay
+        // FLIP Fly Poster Overlay (GPU graphicsLayer for 60fps smooth scaling without re-layout)
         val curFlyUrl = flyUrl
         val fFrom = flyFromRect
         val fTo = flyToRect
-        if (curFlyUrl != null && fFrom != null && fTo != null) {
+        if (curFlyUrl != null && fFrom != null && fTo != null && fTo.width > 0f && fTo.height > 0f) {
             val t = flyProgress.value
             val density = LocalDensity.current
             val curLeft = fFrom.left + (fTo.left - fFrom.left) * t
             val curTop = fFrom.top + (fTo.top - fFrom.top) * t
             val curW = fFrom.width + (fTo.width - fFrom.width) * t
             val curH = fFrom.height + (fTo.height - fFrom.height) * t
+            val baseW = fTo.width
+            val baseH = fTo.height
             AsyncImage(
                 model = curFlyUrl,
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
-                    .offset { IntOffset(curLeft.toInt(), curTop.toInt()) }
                     .size(
-                        width = with(density) { curW.toDp() },
-                        height = with(density) { curH.toDp() },
+                        width = with(density) { baseW.toDp() },
+                        height = with(density) { baseH.toDp() },
                     )
+                    .graphicsLayer {
+                        transformOrigin = TransformOrigin(0f, 0f)
+                        translationX = curLeft
+                        translationY = curTop
+                        scaleX = curW / baseW
+                        scaleY = curH / baseH
+                    }
                     .clip(RoundedCornerShape(14.dp)),
             )
         }
