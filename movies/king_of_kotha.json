@@ -1,413 +1,414 @@
 {
-    "movie": "King of Kotha",
-    "movie_slug": "king_of_kotha",
-    "year": 2023,
-    "music_director": "Jakes Bejoy",
-    "languages": [
-        "malayalam",
-        "hindi",
-        "tamil",
-        "telugu"
-    ],
-    "songs": [
-        {
-            "slug": "kotha_raja",
-            "canonical_title": "Kotha Raja",
-            "approx_duration_sec": 275,
-            "versions": {
-                "malayalam": {
-                    "title": "Kotha Raja",
-                    "id": "PBwf7SaO",
-                    "duration_sec": 275,
-                    "singers": "Jakes Bejoy, Asal Kolaar, Dabzee, Roll Rida, Resmi Sateesh, Mu.Ri",
-                    "album": "King of Kotha",
-                    "yt_id": "phzZ1-QuB1E",
-                    "album_id": "47758826",
-                    "yt_album_id": "MPREb_bqkPL9klEg6"
+    "movie":  "King of Kotha",
+    "movie_slug":  "king_of_kotha",
+    "year":  2023,
+    "music_director":  "Jakes Bejoy",
+    "languages":  [
+                      "malayalam",
+                      "hindi",
+                      "tamil",
+                      "telugu"
+                  ],
+    "songs":  [
+                  {
+                      "slug":  "kotha_raja",
+                      "canonical_title":  "Kotha Raja",
+                      "approx_duration_sec":  275,
+                      "versions":  {
+                                       "malayalam":  {
+                                                         "title":  "Kotha Raja",
+                                                         "id":  "PBwf7SaO",
+                                                         "duration_sec":  275,
+                                                         "singers":  "Jakes Bejoy, Asal Kolaar, Dabzee, Roll Rida, Resmi Sateesh, Mu.Ri",
+                                                         "album":  "King of Kotha",
+                                                         "yt_id":  "phzZ1-QuB1E",
+                                                         "album_id":  "47758826",
+                                                         "yt_album_id":  "MPREb_bqkPL9klEg6"
+                                                     },
+                                       "tamil":  {
+                                                     "title":  "Kotha Raja",
+                                                     "id":  "8qDrIlkM",
+                                                     "duration_sec":  275,
+                                                     "singers":  "Jakes Bejoy, Asal Kolaar, Dabzee, Roll Rida, Resmi Sateesh, Mu.Ri",
+                                                     "album":  "King of Kotha (Tamil)",
+                                                     "yt_id":  "vpDdU1Uo9HI",
+                                                     "album_id":  "47767044",
+                                                     "yt_album_id":  "MPREb_0C1QEag7zH3"
+                                                 },
+                                       "telugu":  {
+                                                      "title":  "Kotha Raja",
+                                                      "id":  "dsN0sr5c",
+                                                      "duration_sec":  275,
+                                                      "singers":  "Jakes Bejoy, Asal Kolaar, Dabzee, Roll Rida, Resmi Sateesh, Mu.Ri",
+                                                      "album":  "King of Kotha (Telugu)",
+                                                      "yt_id":  "1D9V70w2n-o",
+                                                      "album_id":  "47761616",
+                                                      "yt_album_id":  "MPREb_mRs0pQrGF8r"
+                                                  }
+                                   }
+                  },
+                  {
+                      "slug":  "kalapakkaara",
+                      "canonical_title":  "Kalapakkaara",
+                      "approx_duration_sec":  250,
+                      "versions":  {
+                                       "malayalam":  {
+                                                         "title":  "Kalapakkaara",
+                                                         "id":  "aMtPGCzZ",
+                                                         "duration_sec":  250,
+                                                         "singers":  "Jakes Bejoy, Shreya Ghoshal, Benny Dayal, Fejo, Joe Paul",
+                                                         "album":  "King of Kotha",
+                                                         "yt_id":  "FbNZJMtVukw",
+                                                         "alt_yt_ids":  [
+                                                                            "VzT2xurZrbI",
+                                                                            "V1LLFFm3smM"
+                                                                        ],
+                                                         "alt_ids":  [
+                                                                         "pTSGbEdI"
+                                                                     ],
+                                                         "album_id":  "47758826",
+                                                         "yt_album_id":  "MPREb_bqkPL9klEg6"
+                                                     },
+                                       "hindi":  {
+                                                     "title":  "Jala Jala Hai",
+                                                     "id":  "NTrZjJmN",
+                                                     "duration_sec":  250,
+                                                     "singers":  "Jakes Bejoy, Sahil Solanki, Shilpa Surroch",
+                                                     "album":  "King Of Kotha (Hindi)",
+                                                     "yt_id":  "4C0VH5UMr8U",
+                                                     "alt_yt_ids":  [
+                                                                        "04FlNed7AnY"
+                                                                    ],
+                                                     "alt_ids":  [
+                                                                     "z8HtL6U-"
+                                                                 ],
+                                                     "album_id":  "47759467",
+                                                     "yt_album_id":  "MPREb_POvgzY1Nv0U"
+                                                 },
+                                       "tamil":  {
+                                                     "title":  "Kalaattaakaaran",
+                                                     "id":  "SHmZOrPQ",
+                                                     "duration_sec":  250,
+                                                     "singers":  "Jakes Bejoy, Benny Dayal, Haritha Balakrishnan",
+                                                     "album":  "King of Kotha (Tamil)",
+                                                     "yt_id":  "Jtn1YSRvh7w",
+                                                     "alt_yt_ids":  [
+                                                                        "0NO6meqFWBE",
+                                                                        "7zbroaAdukQ"
+                                                                    ],
+                                                     "alt_ids":  [
+                                                                     "x9mEarj5"
+                                                                 ],
+                                                     "album_id":  "47767044",
+                                                     "yt_album_id":  "MPREb_0C1QEag7zH3"
+                                                 },
+                                       "telugu":  {
+                                                      "title":  "Hallaa Machaare",
+                                                      "id":  "ar8Ul2pp",
+                                                      "duration_sec":  250,
+                                                      "singers":  "Jakes Bejoy, Revanth, Sindhuja Srinivasan",
+                                                      "album":  "King of Kotha (Telugu)",
+                                                      "yt_id":  "EitoTlE27z0",
+                                                      "alt_yt_ids":  [
+                                                                         "JU2TbNWG-JI"
+                                                                     ],
+                                                      "alt_ids":  [
+                                                                      "I56bdqAJ"
+                                                                  ],
+                                                      "album_id":  "47761616",
+                                                      "yt_album_id":  "MPREb_mRs0pQrGF8r"
+                                                  }
+                                   }
+                  },
+                  {
+                      "slug":  "ee_ulakin",
+                      "canonical_title":  "Ee Ulakin",
+                      "approx_duration_sec":  243,
+                      "versions":  {
+                                       "malayalam":  {
+                                                         "title":  "Ee Ulakin",
+                                                         "id":  "0uC9hUI2",
+                                                         "duration_sec":  243,
+                                                         "singers":  "Shaan Rahman, Sreejish Subramanian",
+                                                         "album":  "King of Kotha",
+                                                         "yt_id":  "KwQI2OvQO84",
+                                                         "alt_yt_ids":  [
+                                                                            "NOA-1gQIZnI",
+                                                                            "-bCzgZ6oG-s"
+                                                                        ],
+                                                         "alt_ids":  [
+                                                                         "1tG_QlMf"
+                                                                     ],
+                                                         "album_id":  "47758826",
+                                                         "yt_album_id":  "MPREb_bqkPL9klEg6"
+                                                     },
+                                       "hindi":  {
+                                                     "title":  "Yeh Dil Mera",
+                                                     "id":  "LT7pu8s-",
+                                                     "duration_sec":  243,
+                                                     "singers":  "Shaan Rahman, Kunwar Juneja, Amit Mutreja",
+                                                     "album":  "King Of Kotha (Hindi)",
+                                                     "yt_id":  "SR-zeHKDMoo",
+                                                     "alt_yt_ids":  [
+                                                                        "GHvdDd85tLo"
+                                                                    ],
+                                                     "alt_ids":  [
+                                                                     "JEK9DWHw"
+                                                                 ],
+                                                     "album_id":  "47759467",
+                                                     "yt_album_id":  "MPREb_POvgzY1Nv0U"
+                                                 },
+                                       "tamil":  {
+                                                     "title":  "En Uyire",
+                                                     "id":  "kVuJ0Rx3",
+                                                     "duration_sec":  243,
+                                                     "singers":  "Shaan Rahman, Sathyaprakash",
+                                                     "album":  "King of Kotha (Tamil)",
+                                                     "yt_id":  "6ysSFvHBmKE",
+                                                     "alt_yt_ids":  [
+                                                                        "o1EBzcGrOMU",
+                                                                        "9COftHXP-WU"
+                                                                    ],
+                                                     "alt_ids":  [
+                                                                     "k50f9-pZ"
+                                                                 ],
+                                                     "album_id":  "47767044",
+                                                     "yt_album_id":  "MPREb_0C1QEag7zH3"
+                                                 },
+                                       "telugu":  {
+                                                      "title":  "Naa Oopire",
+                                                      "id":  "CbV0T63M",
+                                                      "duration_sec":  243,
+                                                      "singers":  "Shaan Rahman, Sri Krishna",
+                                                      "album":  "King of Kotha (Telugu)",
+                                                      "yt_id":  "B60fLgKCfZQ",
+                                                      "alt_yt_ids":  [
+                                                                         "N70pX0NXkhM"
+                                                                     ],
+                                                      "alt_ids":  [
+                                                                      "QUC9SrpB"
+                                                                  ],
+                                                      "album_id":  "47761616",
+                                                      "yt_album_id":  "MPREb_mRs0pQrGF8r"
+                                                  }
+                                   }
+                  },
+                  {
+                      "slug":  "king_of_kotha_title_track",
+                      "canonical_title":  "King of Kotha (Title Track)",
+                      "approx_duration_sec":  182,
+                      "versions":  {
+                                       "malayalam":  {
+                                                         "title":  "King of Kotha (Title Track)",
+                                                         "id":  "PIgWq19u",
+                                                         "duration_sec":  182,
+                                                         "singers":  "Shaan Rahman, Fejo, Nithya Mammen",
+                                                         "album":  "King of Kotha",
+                                                         "yt_id":  "apKOgPHKWqc",
+                                                         "album_id":  "47758826",
+                                                         "yt_album_id":  "MPREb_bqkPL9klEg6"
+                                                     },
+                                       "hindi":  {
+                                                     "title":  "King Of Kotha (Title Track)",
+                                                     "id":  "bEr1nlo3",
+                                                     "duration_sec":  182,
+                                                     "singers":  "Shaan Rahman, Kunwar Juneja, Nithya Mammen, Varun Likhate",
+                                                     "album":  "King Of Kotha (Hindi)",
+                                                     "yt_id":  "CJ4mLp7Cmlg",
+                                                     "album_id":  "47759467",
+                                                     "yt_album_id":  "MPREb_POvgzY1Nv0U"
+                                                 },
+                                       "tamil":  {
+                                                     "title":  "King of Kotha (Title Track)",
+                                                     "id":  "TbaVpubv",
+                                                     "duration_sec":  182,
+                                                     "singers":  "Shaan Rahman, Yogi Sekar, Nithya Mammen",
+                                                     "album":  "King of Kotha (Tamil)",
+                                                     "yt_id":  "004bf1v3z-Q",
+                                                     "album_id":  "47767044",
+                                                     "yt_album_id":  "MPREb_0C1QEag7zH3"
+                                                 },
+                                       "telugu":  {
+                                                      "title":  "King of Kotha (Title Track)",
+                                                      "id":  "01-ihoW-",
+                                                      "duration_sec":  182,
+                                                      "singers":  "Shaan Rahman, Aditya Iyengar, Nithya Mammen",
+                                                      "album":  "King of Kotha (Telugu)",
+                                                      "yt_id":  "2pNbeDPQcrI",
+                                                      "album_id":  "47761616",
+                                                      "yt_album_id":  "MPREb_mRs0pQrGF8r"
+                                                  }
+                                   }
+                  },
+                  {
+                      "slug":  "doore",
+                      "canonical_title":  "Doore",
+                      "approx_duration_sec":  231,
+                      "versions":  {
+                                       "malayalam":  {
+                                                         "title":  "Doore",
+                                                         "id":  "hUgJy1H0",
+                                                         "duration_sec":  231,
+                                                         "singers":  "Shaan Rahman, Sreejish Subramanian",
+                                                         "album":  "King of Kotha",
+                                                         "yt_id":  "cUsbXKnQAeA",
+                                                         "album_id":  "47758826",
+                                                         "yt_album_id":  "MPREb_bqkPL9klEg6"
+                                                     },
+                                       "hindi":  {
+                                                     "title":  "Aankhein",
+                                                     "id":  "dB42E8Ku",
+                                                     "duration_sec":  231,
+                                                     "singers":  "Shaan Rahman, Bhanu Pratap Singh, Kunwar Juneja",
+                                                     "album":  "King Of Kotha (Hindi)",
+                                                     "yt_id":  "kNgNZWCrz_w",
+                                                     "album_id":  "47759467",
+                                                     "yt_album_id":  "MPREb_POvgzY1Nv0U"
+                                                 },
+                                       "tamil":  {
+                                                     "title":  "Neere",
+                                                     "id":  "kElKNTgd",
+                                                     "duration_sec":  231,
+                                                     "singers":  "Shaan Rahman, Kapil Kapilan",
+                                                     "album":  "King of Kotha (Tamil)",
+                                                     "yt_id":  "kkFNC5i_jIo",
+                                                     "album_id":  "47767044",
+                                                     "yt_album_id":  "MPREb_0C1QEag7zH3"
+                                                 },
+                                       "telugu":  {
+                                                      "title":  "Dhooram",
+                                                      "id":  "NtVwJeE7",
+                                                      "duration_sec":  231,
+                                                      "singers":  "Shaan Rahman, Naresh Mamindla",
+                                                      "album":  "King of Kotha (Telugu)",
+                                                      "yt_id":  "ppQrWr4MN1Q",
+                                                      "album_id":  "47761616",
+                                                      "yt_album_id":  "MPREb_mRs0pQrGF8r"
+                                                  }
+                                   }
+                  },
+                  {
+                      "slug":  "people_of_kotha",
+                      "canonical_title":  "People of Kotha",
+                      "approx_duration_sec":  91,
+                      "versions":  {
+                                       "malayalam":  {
+                                                         "title":  "People of Kotha",
+                                                         "id":  "rWNn8QFS",
+                                                         "duration_sec":  91,
+                                                         "singers":  "Jakes Bejoy, Travis King",
+                                                         "album":  "King of Kotha",
+                                                         "yt_id":  "O4ZXtyyLuGM",
+                                                         "alt_ids":  [
+                                                                         "1add5uJv"
+                                                                     ],
+                                                         "album_id":  "47758826",
+                                                         "yt_album_id":  "MPREb_bqkPL9klEg6"
+                                                     },
+                                       "hindi":  {
+                                                     "title":  "People Of Kotha",
+                                                     "id":  "S7KzvLxa",
+                                                     "duration_sec":  91,
+                                                     "singers":  "Jakes Bejoy, Travis King",
+                                                     "album":  "King Of Kotha (Hindi)",
+                                                     "yt_id":  "b1fDbHQbgXo",
+                                                     "album_id":  "47759467",
+                                                     "yt_album_id":  "MPREb_POvgzY1Nv0U"
+                                                 },
+                                       "tamil":  {
+                                                     "title":  "People of Kotha",
+                                                     "id":  "2DYvnQVz",
+                                                     "duration_sec":  91,
+                                                     "singers":  "Jakes Bejoy, Travis King",
+                                                     "album":  "King of Kotha (Tamil)",
+                                                     "yt_id":  "DdYc0pLA2bo",
+                                                     "album_id":  "47767044",
+                                                     "yt_album_id":  "MPREb_0C1QEag7zH3"
+                                                 },
+                                       "telugu":  {
+                                                      "title":  "People of Kotha",
+                                                      "id":  "lf-k_LMa",
+                                                      "duration_sec":  91,
+                                                      "singers":  "Jakes Bejoy, Travis King",
+                                                      "album":  "King of Kotha (Telugu)",
+                                                      "yt_id":  "ZD_ugicvxFk",
+                                                      "album_id":  "47761616",
+                                                      "yt_album_id":  "MPREb_mRs0pQrGF8r"
+                                                  }
+                                   }
+                  },
+                  {
+                      "slug":  "king_of_kotha_teaser_theme",
+                      "canonical_title":  "King of Kotha (Teaser Theme)",
+                      "approx_duration_sec":  97,
+                      "versions":  {
+                                       "malayalam":  {
+                                                         "title":  "King of Kotha (Teaser Theme)",
+                                                         "id":  "j88z0TR3",
+                                                         "duration_sec":  97,
+                                                         "singers":  "Jakes Bejoy",
+                                                         "album":  "King of Kotha",
+                                                         "yt_id":  "hxAF5G-bfc4",
+                                                         "alt_ids":  [
+                                                                         "UBW9dXmK"
+                                                                     ],
+                                                         "album_id":  "47758826",
+                                                         "yt_album_id":  "MPREb_bqkPL9klEg6"
+                                                     },
+                                       "hindi":  {
+                                                     "title":  "King Of Kotha (Teaser Theme)",
+                                                     "id":  "NaPk_tZF",
+                                                     "duration_sec":  97,
+                                                     "singers":  "Jakes Bejoy",
+                                                     "album":  "King Of Kotha (Hindi)",
+                                                     "yt_id":  "kl6RPv5nBBY",
+                                                     "album_id":  "47759467",
+                                                     "yt_album_id":  "MPREb_POvgzY1Nv0U"
+                                                 },
+                                       "tamil":  {
+                                                     "title":  "King of Kotha (Teaser Theme)",
+                                                     "id":  "hhKjGB2x",
+                                                     "duration_sec":  97,
+                                                     "singers":  "Jakes Bejoy",
+                                                     "album":  "King of Kotha (Tamil)",
+                                                     "yt_id":  "So5hzhFB_gI",
+                                                     "album_id":  "47767044",
+                                                     "yt_album_id":  "MPREb_0C1QEag7zH3"
+                                                 },
+                                       "telugu":  {
+                                                      "title":  "King of Kotha (Teaser Theme)",
+                                                      "id":  "T1N-u0E5",
+                                                      "duration_sec":  97,
+                                                      "singers":  "Jakes Bejoy",
+                                                      "album":  "King of Kotha (Telugu)",
+                                                      "yt_id":  "46WpbAoGlf0",
+                                                      "album_id":  "47761616",
+                                                      "yt_album_id":  "MPREb_mRs0pQrGF8r"
+                                                  }
+                                   }
+                  },
+                  {
+                      "slug":  "kalapakkaara_karaoke",
+                      "canonical_title":  "Kalapakkaara (Karaoke)",
+                      "approx_duration_sec":  251,
+                      "versions":  {
+                                       "malayalam":  {
+                                                         "title":  "Kalapakkaara (Karaoke)",
+                                                         "id":  "nCo_wqX8",
+                                                         "duration_sec":  251,
+                                                         "singers":  "Jakes Bejoy",
+                                                         "album":  "King of Kotha",
+                                                         "yt_id":  "qLVosR-eyh0",
+                                                         "album_id":  "47758826",
+                                                         "yt_album_id":  "MPREb_bqkPL9klEg6"
+                                                     }
+                                   }
+                  }
+              ],
+    "artwork":  {
+                    "tv_wide_url":  "https://image.tmdb.org/t/p/original/3KcuLCkHDfSYGG4jM4DAHDlsC0m.jpg",
+                    "tv_position":  "center",
+                    "phone_cover_url":  "https://image.tmdb.org/t/p/original/y5OQGTFSYUO3WBNb7L3d6Kt1xH.jpg"
                 },
-                "tamil": {
-                    "title": "Kotha Raja",
-                    "id": "8qDrIlkM",
-                    "duration_sec": 275,
-                    "singers": "Jakes Bejoy, Asal Kolaar, Dabzee, Roll Rida, Resmi Sateesh, Mu.Ri",
-                    "album": "King of Kotha (Tamil)",
-                    "yt_id": "vpDdU1Uo9HI",
-                    "album_id": "47767044",
-                    "yt_album_id": "MPREb_0C1QEag7zH3"
-                },
-                "telugu": {
-                    "title": "Kotha Raja",
-                    "id": "dsN0sr5c",
-                    "duration_sec": 275,
-                    "singers": "Jakes Bejoy, Asal Kolaar, Dabzee, Roll Rida, Resmi Sateesh, Mu.Ri",
-                    "album": "King of Kotha (Telugu)",
-                    "yt_id": "1D9V70w2n-o",
-                    "album_id": "47761616",
-                    "yt_album_id": "MPREb_mRs0pQrGF8r"
-                }
-            }
-        },
-        {
-            "slug": "kalapakkaara",
-            "canonical_title": "Kalapakkaara",
-            "approx_duration_sec": 250,
-            "versions": {
-                "malayalam": {
-                    "title": "Kalapakkaara",
-                    "id": "aMtPGCzZ",
-                    "duration_sec": 250,
-                    "singers": "Jakes Bejoy, Shreya Ghoshal, Benny Dayal, Fejo, Joe Paul",
-                    "album": "King of Kotha",
-                    "yt_id": "FbNZJMtVukw",
-                    "alt_yt_ids": [
-                        "VzT2xurZrbI",
-                        "V1LLFFm3smM"
-                    ],
-                    "alt_ids": [
-                        "pTSGbEdI"
-                    ],
-                    "album_id": "47758826",
-                    "yt_album_id": "MPREb_bqkPL9klEg6"
-                },
-                "hindi": {
-                    "title": "Jala Jala Hai",
-                    "id": "NTrZjJmN",
-                    "duration_sec": 250,
-                    "singers": "Jakes Bejoy, Sahil Solanki, Shilpa Surroch",
-                    "album": "King Of Kotha (Hindi)",
-                    "yt_id": "4C0VH5UMr8U",
-                    "alt_yt_ids": [
-                        "04FlNed7AnY"
-                    ],
-                    "alt_ids": [
-                        "z8HtL6U-"
-                    ],
-                    "album_id": "47759467",
-                    "yt_album_id": "MPREb_POvgzY1Nv0U"
-                },
-                "tamil": {
-                    "title": "Kalaattaakaaran",
-                    "id": "SHmZOrPQ",
-                    "duration_sec": 250,
-                    "singers": "Jakes Bejoy, Benny Dayal, Haritha Balakrishnan",
-                    "album": "King of Kotha (Tamil)",
-                    "yt_id": "Jtn1YSRvh7w",
-                    "alt_yt_ids": [
-                        "0NO6meqFWBE",
-                        "7zbroaAdukQ"
-                    ],
-                    "alt_ids": [
-                        "x9mEarj5"
-                    ],
-                    "album_id": "47767044",
-                    "yt_album_id": "MPREb_0C1QEag7zH3"
-                },
-                "telugu": {
-                    "title": "Hallaa Machaare",
-                    "id": "ar8Ul2pp",
-                    "duration_sec": 250,
-                    "singers": "Jakes Bejoy, Revanth, Sindhuja Srinivasan",
-                    "album": "King of Kotha (Telugu)",
-                    "yt_id": "EitoTlE27z0",
-                    "alt_yt_ids": [
-                        "JU2TbNWG-JI"
-                    ],
-                    "alt_ids": [
-                        "I56bdqAJ"
-                    ],
-                    "album_id": "47761616",
-                    "yt_album_id": "MPREb_mRs0pQrGF8r"
-                }
-            }
-        },
-        {
-            "slug": "ee_ulakin",
-            "canonical_title": "Ee Ulakin",
-            "approx_duration_sec": 243,
-            "versions": {
-                "malayalam": {
-                    "title": "Ee Ulakin",
-                    "id": "0uC9hUI2",
-                    "duration_sec": 243,
-                    "singers": "Shaan Rahman, Sreejish Subramanian",
-                    "album": "King of Kotha",
-                    "yt_id": "KwQI2OvQO84",
-                    "alt_yt_ids": [
-                        "NOA-1gQIZnI",
-                        "-bCzgZ6oG-s"
-                    ],
-                    "alt_ids": [
-                        "1tG_QlMf"
-                    ],
-                    "album_id": "47758826",
-                    "yt_album_id": "MPREb_bqkPL9klEg6"
-                },
-                "hindi": {
-                    "title": "Yeh Dil Mera",
-                    "id": "LT7pu8s-",
-                    "duration_sec": 243,
-                    "singers": "Shaan Rahman, Kunwar Juneja, Amit Mutreja",
-                    "album": "King Of Kotha (Hindi)",
-                    "yt_id": "SR-zeHKDMoo",
-                    "alt_yt_ids": [
-                        "GHvdDd85tLo"
-                    ],
-                    "alt_ids": [
-                        "JEK9DWHw"
-                    ],
-                    "album_id": "47759467",
-                    "yt_album_id": "MPREb_POvgzY1Nv0U"
-                },
-                "tamil": {
-                    "title": "En Uyire",
-                    "id": "kVuJ0Rx3",
-                    "duration_sec": 243,
-                    "singers": "Shaan Rahman, Sathyaprakash",
-                    "album": "King of Kotha (Tamil)",
-                    "yt_id": "6ysSFvHBmKE",
-                    "alt_yt_ids": [
-                        "o1EBzcGrOMU",
-                        "9COftHXP-WU"
-                    ],
-                    "alt_ids": [
-                        "k50f9-pZ"
-                    ],
-                    "album_id": "47767044",
-                    "yt_album_id": "MPREb_0C1QEag7zH3"
-                },
-                "telugu": {
-                    "title": "Naa Oopire",
-                    "id": "CbV0T63M",
-                    "duration_sec": 243,
-                    "singers": "Shaan Rahman, Sri Krishna",
-                    "album": "King of Kotha (Telugu)",
-                    "yt_id": "B60fLgKCfZQ",
-                    "alt_yt_ids": [
-                        "N70pX0NXkhM"
-                    ],
-                    "alt_ids": [
-                        "QUC9SrpB"
-                    ],
-                    "album_id": "47761616",
-                    "yt_album_id": "MPREb_mRs0pQrGF8r"
-                }
-            }
-        },
-        {
-            "slug": "king_of_kotha_title_track",
-            "canonical_title": "King of Kotha (Title Track)",
-            "approx_duration_sec": 182,
-            "versions": {
-                "malayalam": {
-                    "title": "King of Kotha (Title Track)",
-                    "id": "PIgWq19u",
-                    "duration_sec": 182,
-                    "singers": "Shaan Rahman, Fejo, Nithya Mammen",
-                    "album": "King of Kotha",
-                    "yt_id": "apKOgPHKWqc",
-                    "album_id": "47758826",
-                    "yt_album_id": "MPREb_bqkPL9klEg6"
-                },
-                "hindi": {
-                    "title": "King Of Kotha (Title Track)",
-                    "id": "bEr1nlo3",
-                    "duration_sec": 182,
-                    "singers": "Shaan Rahman, Kunwar Juneja, Nithya Mammen, Varun Likhate",
-                    "album": "King Of Kotha (Hindi)",
-                    "yt_id": "CJ4mLp7Cmlg",
-                    "album_id": "47759467",
-                    "yt_album_id": "MPREb_POvgzY1Nv0U"
-                },
-                "tamil": {
-                    "title": "King of Kotha (Title Track)",
-                    "id": "TbaVpubv",
-                    "duration_sec": 182,
-                    "singers": "Shaan Rahman, Yogi Sekar, Nithya Mammen",
-                    "album": "King of Kotha (Tamil)",
-                    "yt_id": "004bf1v3z-Q",
-                    "album_id": "47767044",
-                    "yt_album_id": "MPREb_0C1QEag7zH3"
-                },
-                "telugu": {
-                    "title": "King of Kotha (Title Track)",
-                    "id": "01-ihoW-",
-                    "duration_sec": 182,
-                    "singers": "Shaan Rahman, Aditya Iyengar, Nithya Mammen",
-                    "album": "King of Kotha (Telugu)",
-                    "yt_id": "2pNbeDPQcrI",
-                    "album_id": "47761616",
-                    "yt_album_id": "MPREb_mRs0pQrGF8r"
-                }
-            }
-        },
-        {
-            "slug": "doore",
-            "canonical_title": "Doore",
-            "approx_duration_sec": 231,
-            "versions": {
-                "malayalam": {
-                    "title": "Doore",
-                    "id": "hUgJy1H0",
-                    "duration_sec": 231,
-                    "singers": "Shaan Rahman, Sreejish Subramanian",
-                    "album": "King of Kotha",
-                    "yt_id": "cUsbXKnQAeA",
-                    "album_id": "47758826",
-                    "yt_album_id": "MPREb_bqkPL9klEg6"
-                },
-                "hindi": {
-                    "title": "Aankhein",
-                    "id": "dB42E8Ku",
-                    "duration_sec": 231,
-                    "singers": "Shaan Rahman, Bhanu Pratap Singh, Kunwar Juneja",
-                    "album": "King Of Kotha (Hindi)",
-                    "yt_id": "kNgNZWCrz_w",
-                    "album_id": "47759467",
-                    "yt_album_id": "MPREb_POvgzY1Nv0U"
-                },
-                "tamil": {
-                    "title": "Neere",
-                    "id": "kElKNTgd",
-                    "duration_sec": 231,
-                    "singers": "Shaan Rahman, Kapil Kapilan",
-                    "album": "King of Kotha (Tamil)",
-                    "yt_id": "kkFNC5i_jIo",
-                    "album_id": "47767044",
-                    "yt_album_id": "MPREb_0C1QEag7zH3"
-                },
-                "telugu": {
-                    "title": "Dhooram",
-                    "id": "NtVwJeE7",
-                    "duration_sec": 231,
-                    "singers": "Shaan Rahman, Naresh Mamindla",
-                    "album": "King of Kotha (Telugu)",
-                    "yt_id": "ppQrWr4MN1Q",
-                    "album_id": "47761616",
-                    "yt_album_id": "MPREb_mRs0pQrGF8r"
-                }
-            }
-        },
-        {
-            "slug": "people_of_kotha",
-            "canonical_title": "People of Kotha",
-            "approx_duration_sec": 91,
-            "versions": {
-                "malayalam": {
-                    "title": "People of Kotha",
-                    "id": "rWNn8QFS",
-                    "duration_sec": 91,
-                    "singers": "Jakes Bejoy, Travis King",
-                    "album": "King of Kotha",
-                    "yt_id": "O4ZXtyyLuGM",
-                    "alt_ids": [
-                        "1add5uJv"
-                    ],
-                    "album_id": "47758826",
-                    "yt_album_id": "MPREb_bqkPL9klEg6"
-                },
-                "hindi": {
-                    "title": "People Of Kotha",
-                    "id": "S7KzvLxa",
-                    "duration_sec": 91,
-                    "singers": "Jakes Bejoy, Travis King",
-                    "album": "King Of Kotha (Hindi)",
-                    "yt_id": "b1fDbHQbgXo",
-                    "album_id": "47759467",
-                    "yt_album_id": "MPREb_POvgzY1Nv0U"
-                },
-                "tamil": {
-                    "title": "People of Kotha",
-                    "id": "2DYvnQVz",
-                    "duration_sec": 91,
-                    "singers": "Jakes Bejoy, Travis King",
-                    "album": "King of Kotha (Tamil)",
-                    "yt_id": "DdYc0pLA2bo",
-                    "album_id": "47767044",
-                    "yt_album_id": "MPREb_0C1QEag7zH3"
-                },
-                "telugu": {
-                    "title": "People of Kotha",
-                    "id": "lf-k_LMa",
-                    "duration_sec": 91,
-                    "singers": "Jakes Bejoy, Travis King",
-                    "album": "King of Kotha (Telugu)",
-                    "yt_id": "ZD_ugicvxFk",
-                    "album_id": "47761616",
-                    "yt_album_id": "MPREb_mRs0pQrGF8r"
-                }
-            }
-        },
-        {
-            "slug": "king_of_kotha_teaser_theme",
-            "canonical_title": "King of Kotha (Teaser Theme)",
-            "approx_duration_sec": 97,
-            "versions": {
-                "malayalam": {
-                    "title": "King of Kotha (Teaser Theme)",
-                    "id": "j88z0TR3",
-                    "duration_sec": 97,
-                    "singers": "Jakes Bejoy",
-                    "album": "King of Kotha",
-                    "yt_id": "hxAF5G-bfc4",
-                    "alt_ids": [
-                        "UBW9dXmK"
-                    ],
-                    "album_id": "47758826",
-                    "yt_album_id": "MPREb_bqkPL9klEg6"
-                },
-                "hindi": {
-                    "title": "King Of Kotha (Teaser Theme)",
-                    "id": "NaPk_tZF",
-                    "duration_sec": 97,
-                    "singers": "Jakes Bejoy",
-                    "album": "King Of Kotha (Hindi)",
-                    "yt_id": "kl6RPv5nBBY",
-                    "album_id": "47759467",
-                    "yt_album_id": "MPREb_POvgzY1Nv0U"
-                },
-                "tamil": {
-                    "title": "King of Kotha (Teaser Theme)",
-                    "id": "hhKjGB2x",
-                    "duration_sec": 97,
-                    "singers": "Jakes Bejoy",
-                    "album": "King of Kotha (Tamil)",
-                    "yt_id": "So5hzhFB_gI",
-                    "album_id": "47767044",
-                    "yt_album_id": "MPREb_0C1QEag7zH3"
-                },
-                "telugu": {
-                    "title": "King of Kotha (Teaser Theme)",
-                    "id": "T1N-u0E5",
-                    "duration_sec": 97,
-                    "singers": "Jakes Bejoy",
-                    "album": "King of Kotha (Telugu)",
-                    "yt_id": "46WpbAoGlf0",
-                    "album_id": "47761616",
-                    "yt_album_id": "MPREb_mRs0pQrGF8r"
-                }
-            }
-        },
-        {
-            "slug": "kalapakkaara_karaoke",
-            "canonical_title": "Kalapakkaara (Karaoke)",
-            "approx_duration_sec": 251,
-            "versions": {
-                "malayalam": {
-                    "title": "Kalapakkaara (Karaoke)",
-                    "id": "nCo_wqX8",
-                    "duration_sec": 251,
-                    "singers": "Jakes Bejoy",
-                    "album": "King of Kotha",
-                    "yt_id": "qLVosR-eyh0",
-                    "album_id": "47758826",
-                    "yt_album_id": "MPREb_bqkPL9klEg6"
-                }
-            }
-        }
-    ],
-    "artwork": {
-        "tv_wide_url": "https://image.tmdb.org/t/p/original/3KcuLCkHDfSYGG4jM4DAHDlsC0m.jpg",
-        "tv_position": "center",
-        "phone_cover_url": "https://image.tmdb.org/t/p/original/y5OQGTFSYUO3WBNb7L3d6Kt1xH.jpg"
-    }
+    "tmdb_id":  855117
 }

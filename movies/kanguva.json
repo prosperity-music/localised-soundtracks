@@ -1,301 +1,302 @@
 {
-    "movie": "Kanguva",
-    "movie_slug": "kanguva",
-    "year": 2024,
-    "music_director": "Devi Sri Prasad",
-    "languages": [
-        "hindi",
-        "kannada",
-        "malayalam",
-        "tamil",
-        "telugu"
-    ],
-    "songs": [
-        {
-            "slug": "fire_song",
-            "canonical_title": "Fire Song",
-            "approx_duration_sec": 206,
-            "versions": {
-                "hindi": {
-                    "title": "Fire Song",
-                    "id": "fLAjvf31",
-                    "duration_sec": 206,
-                    "singers": "Devi Sri Prasad, B Praak, Pavithra Chari",
-                    "album": "Kanguva (Hindi)",
-                    "yt_id": "c8iCUDDOgtI",
-                    "album_id": "60414165",
-                    "yt_album_id": "MPREb_HbB0Z60XQJa"
+    "movie":  "Kanguva",
+    "movie_slug":  "kanguva",
+    "year":  2024,
+    "music_director":  "Devi Sri Prasad",
+    "languages":  [
+                      "hindi",
+                      "kannada",
+                      "malayalam",
+                      "tamil",
+                      "telugu"
+                  ],
+    "songs":  [
+                  {
+                      "slug":  "fire_song",
+                      "canonical_title":  "Fire Song",
+                      "approx_duration_sec":  206,
+                      "versions":  {
+                                       "hindi":  {
+                                                     "title":  "Fire Song",
+                                                     "id":  "fLAjvf31",
+                                                     "duration_sec":  206,
+                                                     "singers":  "Devi Sri Prasad, B Praak, Pavithra Chari",
+                                                     "album":  "Kanguva (Hindi)",
+                                                     "yt_id":  "c8iCUDDOgtI",
+                                                     "album_id":  "60414165",
+                                                     "yt_album_id":  "MPREb_HbB0Z60XQJa"
+                                                 },
+                                       "kannada":  {
+                                                       "title":  "Fire Song",
+                                                       "id":  "XYUyERbs",
+                                                       "duration_sec":  206,
+                                                       "singers":  "Devi Sri Prasad",
+                                                       "album":  "Kanguva (Kannada)",
+                                                       "yt_id":  "ZVaUBMaurN0",
+                                                       "album_id":  "60442403",
+                                                       "yt_album_id":  "MPREb_oWIj6JtGsRG"
+                                                   },
+                                       "malayalam":  {
+                                                         "title":  "Fire Song",
+                                                         "id":  "biV2QQVP",
+                                                         "duration_sec":  206,
+                                                         "singers":  "Devi Sri Prasad",
+                                                         "album":  "Kanguva (Malayalam)",
+                                                         "yt_id":  "1wyEREM-kFY",
+                                                         "album_id":  "60442954",
+                                                         "yt_album_id":  "MPREb_KPk4pqlvTuU"
+                                                     },
+                                       "tamil":  {
+                                                     "title":  "Fire Song",
+                                                     "id":  "ng4SpGI9",
+                                                     "duration_sec":  206,
+                                                     "singers":  "Devi Sri Prasad, V.M. Mahalingam, Senthil Ganesh, Shenbagaraj Ganesalingam, Deepthi Suresh",
+                                                     "album":  "Kanguva (Tamil)",
+                                                     "yt_id":  "hrbcLbz162w",
+                                                     "album_id":  "60414152"
+                                                 },
+                                       "telugu":  {
+                                                      "title":  "Fire Song",
+                                                      "id":  "r5kXugFK",
+                                                      "duration_sec":  206,
+                                                      "singers":  "Devi Sri Prasad, Anurag Kulkarni, Deepthi Suresh",
+                                                      "album":  "Kanguva (Telugu)",
+                                                      "yt_id":  "C9DJHGsz3aQ",
+                                                      "album_id":  "60414155",
+                                                      "yt_album_id":  "MPREb_1RLH3Hbtg8Y"
+                                                  }
+                                   }
+                  },
+                  {
+                      "slug":  "yolo",
+                      "canonical_title":  "Yolo",
+                      "approx_duration_sec":  238,
+                      "versions":  {
+                                       "hindi":  {
+                                                     "title":  "Yolo",
+                                                     "id":  "hWPqdBLr",
+                                                     "duration_sec":  238,
+                                                     "singers":  "Mellow D, Devi Sri Prasad, Shilpa Rao",
+                                                     "album":  "Kanguva (Hindi)",
+                                                     "yt_id":  "VRwrIPd9gIw",
+                                                     "album_id":  "60414165"
+                                                 },
+                                       "kannada":  {
+                                                       "title":  "Yolo",
+                                                       "id":  "j0UAhgNH",
+                                                       "duration_sec":  238,
+                                                       "singers":  "Devi Sri Prasad, Nakul Abhyankar, Ranina Reddy",
+                                                       "album":  "Kanguva (Kannada)",
+                                                       "yt_id":  "HZTM2kPa0Qk",
+                                                       "album_id":  "60442403",
+                                                       "yt_album_id":  "MPREb_oWIj6JtGsRG"
+                                                   },
+                                       "malayalam":  {
+                                                         "title":  "Yolo",
+                                                         "id":  "NF8tf6a7",
+                                                         "duration_sec":  238,
+                                                         "singers":  "Devi Sri Prasad, Yazin Nizar, Alex",
+                                                         "album":  "Kanguva (Malayalam)",
+                                                         "yt_id":  "cV69Os-N9OQ",
+                                                         "album_id":  "60442954",
+                                                         "yt_album_id":  "MPREb_KPk4pqlvTuU"
+                                                     },
+                                       "tamil":  {
+                                                     "title":  "Yolo",
+                                                     "id":  "6K9ZzBI1",
+                                                     "duration_sec":  238,
+                                                     "singers":  "Devi Sri Prasad, Lavita Lobo",
+                                                     "album":  "Kanguva (Tamil)",
+                                                     "yt_id":  "XYzxYTBOo5o",
+                                                     "album_id":  "60414152",
+                                                     "yt_album_id":  "MPREb_kY08a14Ajbo"
+                                                 },
+                                       "telugu":  {
+                                                      "title":  "Yolo",
+                                                      "id":  "tUhpuE-9",
+                                                      "duration_sec":  238,
+                                                      "singers":  "Rakendu Mouli, Devi Sri Prasad, Sagar, Shraddha Das",
+                                                      "album":  "Kanguva (Telugu)",
+                                                      "yt_id":  "XXVd_IL6ODY",
+                                                      "album_id":  "60414155",
+                                                      "yt_album_id":  "MPREb_1RLH3Hbtg8Y"
+                                                  }
+                                   }
+                  },
+                  {
+                      "slug":  "naayak",
+                      "canonical_title":  "Naayak",
+                      "approx_duration_sec":  192,
+                      "versions":  {
+                                       "hindi":  {
+                                                     "title":  "Naayak",
+                                                     "id":  "3ooPDVvj",
+                                                     "duration_sec":  192,
+                                                     "singers":  "Devi Sri Prasad, Aravind Srinivas, Deepak Blue, Shenbagaraj Ganesalingam, Narayanan Ravishankar, Govind Prasad, Shibi Srinivasan, Prasanna Adhisesha, Saisharan, Vikram Pitty, Abhijit Rao, Aparna Harikumar, Sushmita Narasimhan, Pavithra Chari, Lavita Lobo, Deepthi Suresh, Latha Krishna, Padmaja Srinivasan",
+                                                     "album":  "Kanguva (Hindi)",
+                                                     "yt_id":  "3IUh4T7XMCc",
+                                                     "album_id":  "60414165",
+                                                     "yt_album_id":  "MPREb_HbB0Z60XQJa"
+                                                 },
+                                       "kannada":  {
+                                                       "title":  "Naayaka",
+                                                       "id":  "swBOgU1H",
+                                                       "duration_sec":  192,
+                                                       "singers":  "Varadaraj Chikkaballapura, Devi Sri Prasad, Aravind Srinivas, Deepak Blue, Shenbagaraj Ganesalingam, Narayanan Ravishankar, Govind Prasad, Shibi Srinivasan, Prasanna Adhisesha, Saisharan, Vikram Pitty, Abhijith Rao, Aparna Harikumar, Sushmita Narasimhan, Pavithra Chari, Lavita Lobo, Deepthi Suresh, Latha Krishna, Padmaja Srinivasan",
+                                                       "album":  "Kanguva (Kannada)",
+                                                       "yt_id":  "-NWq8_NIq5Q",
+                                                       "album_id":  "60442403",
+                                                       "yt_album_id":  "MPREb_oWIj6JtGsRG"
+                                                   },
+                                       "malayalam":  {
+                                                         "title":  "Thalavane",
+                                                         "id":  "taFvOIXv",
+                                                         "duration_sec":  192,
+                                                         "singers":  "Mankombu Gopalakrishnan, Devi Sri Prasad, Aravind Srinivas, Deepak Blue, Shenbagaraj Ganesalingam, Narayanan Ravishankar, Govind Prasad, Shibi Srinivasan, Prasanna Adhisesha, Saisharan, Vikram Pitty, Abhijith Rao, Aparna Harikumar, Sushmita Narasimhan, Pavithra Chari, Lavita Lobo, Deepthi Suresh, Latha Krishna, Padmaja Srinivasan",
+                                                         "album":  "Kanguva (Malayalam)",
+                                                         "yt_id":  "GaRt0ST-rPU",
+                                                         "album_id":  "60442954",
+                                                         "yt_album_id":  "MPREb_KPk4pqlvTuU"
+                                                     },
+                                       "tamil":  {
+                                                     "title":  "Thalaivane",
+                                                     "id":  "20MBtPYS",
+                                                     "duration_sec":  192,
+                                                     "singers":  "Madhan Karky, Devi Sri Prasad, Aravind Srinivas, Deepak Blue, Shenbagaraj Ganesalingam, Narayanan Ravishankar, Govind Prasad, Shibi Srinivasan, Prasanna Adhisesha, Saisharan, Vikram Pitty, Abhijith Rao, Aparna Harikumar, Sushmita Narasimhan, Pavithra Chari, Lavita Lobo, Deepthi Suresh, Latha Krishna, Padmaja Srinivasan",
+                                                     "album":  "Kanguva (Tamil)",
+                                                     "yt_id":  "S5hth_U2oBQ",
+                                                     "album_id":  "60414152",
+                                                     "yt_album_id":  "MPREb_kY08a14Ajbo"
+                                                 },
+                                       "telugu":  {
+                                                      "title":  "Naayaka",
+                                                      "id":  "nEAa18di",
+                                                      "duration_sec":  192,
+                                                      "singers":  "Rakendu Mouli, Devi Sri Prasad, Aravind Srinivas, Deepak Blue, Shenbagaraj Ganesalingam, Narayanan Ravishankar, Govind Prasad, Shibi Srinivasan, Prasanna Adhisesha, Saisharan, Vikram Pitty, Abhijith Rao, Aparna Harikumar, Sushmita Narasimhan, Pavithra Chari, Lavita Lobo, Deepthi Suresh, Latha Krishna, Padmaja Srinivasan",
+                                                      "album":  "Kanguva (Telugu)",
+                                                      "yt_id":  "fDW03Lr8Tm4",
+                                                      "album_id":  "60414155",
+                                                      "yt_album_id":  "MPREb_1RLH3Hbtg8Y"
+                                                  }
+                                   }
+                  },
+                  {
+                      "slug":  "maafi",
+                      "canonical_title":  "Maafi",
+                      "approx_duration_sec":  316,
+                      "versions":  {
+                                       "hindi":  {
+                                                     "title":  "Maafi",
+                                                     "id":  "QD5tZA-x",
+                                                     "duration_sec":  316,
+                                                     "singers":  "Raqueeb Alam, Devi Sri Prasad, Nakash Aziz",
+                                                     "album":  "Kanguva (Hindi)",
+                                                     "yt_id":  "DQh9iqFaodg",
+                                                     "album_id":  "60414165"
+                                                 },
+                                       "kannada":  {
+                                                       "title":  "Mannisu",
+                                                       "id":  "MpEtA0hx",
+                                                       "duration_sec":  316,
+                                                       "singers":  "Varadaraj Chikkaballapura, Devi Sri Prasad, Raghu Dixit",
+                                                       "album":  "Kanguva (Kannada)",
+                                                       "yt_id":  "8ixV6LPBqr8",
+                                                       "album_id":  "60442403",
+                                                       "yt_album_id":  "MPREb_oWIj6JtGsRG"
+                                                   },
+                                       "malayalam":  {
+                                                         "title":  "Maappu",
+                                                         "id":  "35Xv1xkA",
+                                                         "duration_sec":  316,
+                                                         "singers":  "Mankombu Gopalakrishnan, Devi Sri Prasad, Sarath Santosh",
+                                                         "album":  "Kanguva (Malayalam)",
+                                                         "yt_id":  "-1DUmq5OjoY",
+                                                         "album_id":  "60442954",
+                                                         "yt_album_id":  "MPREb_KPk4pqlvTuU"
+                                                     },
+                                       "tamil":  {
+                                                     "title":  "Mannippu",
+                                                     "id":  "vKRRYkz7",
+                                                     "duration_sec":  316,
+                                                     "singers":  "Viveka, Devi Sri Prasad, Raghu Dixit",
+                                                     "album":  "Kanguva (Tamil)",
+                                                     "yt_id":  "lPt_Q56AZpY",
+                                                     "album_id":  "60414152",
+                                                     "yt_album_id":  "MPREb_kY08a14Ajbo"
+                                                 },
+                                       "telugu":  {
+                                                      "title":  "Mannimpu",
+                                                      "id":  "Eyw_iN85",
+                                                      "duration_sec":  316,
+                                                      "singers":  "Kalyan Chakravarthy, Devi Sri Prasad, Raghu Dixit",
+                                                      "album":  "Kanguva (Telugu)",
+                                                      "yt_id":  "97SrA4BkF2M",
+                                                      "album_id":  "60414155",
+                                                      "yt_album_id":  "MPREb_1RLH3Hbtg8Y"
+                                                  }
+                                   }
+                  },
+                  {
+                      "slug":  "kanga_kanguva",
+                      "canonical_title":  "Kanga Kanguva",
+                      "approx_duration_sec":  277,
+                      "versions":  {
+                                       "hindi":  {
+                                                     "title":  "Kanga Kanguva",
+                                                     "id":  "DiB7c6tg",
+                                                     "duration_sec":  277,
+                                                     "singers":  "Vimal Kashyap, Devi Sri Prasad, Nakash Aziz",
+                                                     "album":  "Kanguva (Hindi)",
+                                                     "yt_id":  "rugg-DGiST4",
+                                                     "album_id":  "60414165",
+                                                     "yt_album_id":  "MPREb_HbB0Z60XQJa"
+                                                 },
+                                       "kannada":  {
+                                                       "title":  "Kanga Kanguva",
+                                                       "id":  "tGtOwTcS",
+                                                       "duration_sec":  277,
+                                                       "singers":  "Varadaraj Chikkaballapura, Devi Sri Prasad, Santhosh",
+                                                       "album":  "Kanguva (Kannada)",
+                                                       "yt_id":  "1C42LLW8yRI",
+                                                       "album_id":  "60442403",
+                                                       "yt_album_id":  "MPREb_oWIj6JtGsRG"
+                                                   },
+                                       "malayalam":  {
+                                                         "title":  "Kanga Kanguva",
+                                                         "id":  "BhvXPvZB",
+                                                         "duration_sec":  277,
+                                                         "singers":  "Mankombu Gopalakrishnan, Devi Sri Prasad, Bharath K Rajesh",
+                                                         "album":  "Kanguva (Malayalam)",
+                                                         "yt_id":  "YPOlXKqJmMg",
+                                                         "album_id":  "60442954",
+                                                         "yt_album_id":  "MPREb_KPk4pqlvTuU"
+                                                     },
+                                       "tamil":  {
+                                                     "title":  "Kanga Kanguva",
+                                                     "id":  "NzYT6XDu",
+                                                     "duration_sec":  277,
+                                                     "singers":  "Madhan Karky, Devi Sri Prasad, Arunraja Kamaraj, Shenbagaraj Ganesalingam",
+                                                     "album":  "Kanguva (Tamil)",
+                                                     "yt_id":  "x4XyU8dys5M",
+                                                     "album_id":  "60414152",
+                                                     "yt_album_id":  "MPREb_kY08a14Ajbo"
+                                                 },
+                                       "telugu":  {
+                                                      "title":  "Kanga Kanguva",
+                                                      "id":  "mNvY-jKh",
+                                                      "duration_sec":  277,
+                                                      "singers":  "Rakendu Mouli, Devi Sri Prasad, Hemachandra Vedala, Sahiti",
+                                                      "album":  "Kanguva (Telugu)",
+                                                      "yt_id":  "im5lvX2BfMM",
+                                                      "album_id":  "60414155"
+                                                  }
+                                   }
+                  }
+              ],
+    "artwork":  {
+                    "tv_wide_url":  "https://image.tmdb.org/t/p/original/kW88HxGOB1nAZAK9k66vJtJC9GW.jpg",
+                    "tv_position":  "center",
+                    "phone_cover_url":  "https://image.tmdb.org/t/p/original/ouYiXM2jcZzFup39Y9iZ4EWUERP.jpg"
                 },
-                "kannada": {
-                    "title": "Fire Song",
-                    "id": "XYUyERbs",
-                    "duration_sec": 206,
-                    "singers": "Devi Sri Prasad",
-                    "album": "Kanguva (Kannada)",
-                    "yt_id": "ZVaUBMaurN0",
-                    "album_id": "60442403",
-                    "yt_album_id": "MPREb_oWIj6JtGsRG"
-                },
-                "malayalam": {
-                    "title": "Fire Song",
-                    "id": "biV2QQVP",
-                    "duration_sec": 206,
-                    "singers": "Devi Sri Prasad",
-                    "album": "Kanguva (Malayalam)",
-                    "yt_id": "1wyEREM-kFY",
-                    "album_id": "60442954",
-                    "yt_album_id": "MPREb_KPk4pqlvTuU"
-                },
-                "tamil": {
-                    "title": "Fire Song",
-                    "id": "ng4SpGI9",
-                    "duration_sec": 206,
-                    "singers": "Devi Sri Prasad, V.M. Mahalingam, Senthil Ganesh, Shenbagaraj Ganesalingam, Deepthi Suresh",
-                    "album": "Kanguva (Tamil)",
-                    "yt_id": "hrbcLbz162w",
-                    "album_id": "60414152"
-                },
-                "telugu": {
-                    "title": "Fire Song",
-                    "id": "r5kXugFK",
-                    "duration_sec": 206,
-                    "singers": "Devi Sri Prasad, Anurag Kulkarni, Deepthi Suresh",
-                    "album": "Kanguva (Telugu)",
-                    "yt_id": "C9DJHGsz3aQ",
-                    "album_id": "60414155",
-                    "yt_album_id": "MPREb_1RLH3Hbtg8Y"
-                }
-            }
-        },
-        {
-            "slug": "yolo",
-            "canonical_title": "Yolo",
-            "approx_duration_sec": 238,
-            "versions": {
-                "hindi": {
-                    "title": "Yolo",
-                    "id": "hWPqdBLr",
-                    "duration_sec": 238,
-                    "singers": "Mellow D, Devi Sri Prasad, Shilpa Rao",
-                    "album": "Kanguva (Hindi)",
-                    "yt_id": "VRwrIPd9gIw",
-                    "album_id": "60414165"
-                },
-                "kannada": {
-                    "title": "Yolo",
-                    "id": "j0UAhgNH",
-                    "duration_sec": 238,
-                    "singers": "Devi Sri Prasad, Nakul Abhyankar, Ranina Reddy",
-                    "album": "Kanguva (Kannada)",
-                    "yt_id": "HZTM2kPa0Qk",
-                    "album_id": "60442403",
-                    "yt_album_id": "MPREb_oWIj6JtGsRG"
-                },
-                "malayalam": {
-                    "title": "Yolo",
-                    "id": "NF8tf6a7",
-                    "duration_sec": 238,
-                    "singers": "Devi Sri Prasad, Yazin Nizar, Alex",
-                    "album": "Kanguva (Malayalam)",
-                    "yt_id": "cV69Os-N9OQ",
-                    "album_id": "60442954",
-                    "yt_album_id": "MPREb_KPk4pqlvTuU"
-                },
-                "tamil": {
-                    "title": "Yolo",
-                    "id": "6K9ZzBI1",
-                    "duration_sec": 238,
-                    "singers": "Devi Sri Prasad, Lavita Lobo",
-                    "album": "Kanguva (Tamil)",
-                    "yt_id": "XYzxYTBOo5o",
-                    "album_id": "60414152",
-                    "yt_album_id": "MPREb_kY08a14Ajbo"
-                },
-                "telugu": {
-                    "title": "Yolo",
-                    "id": "tUhpuE-9",
-                    "duration_sec": 238,
-                    "singers": "Rakendu Mouli, Devi Sri Prasad, Sagar, Shraddha Das",
-                    "album": "Kanguva (Telugu)",
-                    "yt_id": "XXVd_IL6ODY",
-                    "album_id": "60414155",
-                    "yt_album_id": "MPREb_1RLH3Hbtg8Y"
-                }
-            }
-        },
-        {
-            "slug": "naayak",
-            "canonical_title": "Naayak",
-            "approx_duration_sec": 192,
-            "versions": {
-                "hindi": {
-                    "title": "Naayak",
-                    "id": "3ooPDVvj",
-                    "duration_sec": 192,
-                    "singers": "Devi Sri Prasad, Aravind Srinivas, Deepak Blue, Shenbagaraj Ganesalingam, Narayanan Ravishankar, Govind Prasad, Shibi Srinivasan, Prasanna Adhisesha, Saisharan, Vikram Pitty, Abhijit Rao, Aparna Harikumar, Sushmita Narasimhan, Pavithra Chari, Lavita Lobo, Deepthi Suresh, Latha Krishna, Padmaja Srinivasan",
-                    "album": "Kanguva (Hindi)",
-                    "yt_id": "3IUh4T7XMCc",
-                    "album_id": "60414165",
-                    "yt_album_id": "MPREb_HbB0Z60XQJa"
-                },
-                "kannada": {
-                    "title": "Naayaka",
-                    "id": "swBOgU1H",
-                    "duration_sec": 192,
-                    "singers": "Varadaraj Chikkaballapura, Devi Sri Prasad, Aravind Srinivas, Deepak Blue, Shenbagaraj Ganesalingam, Narayanan Ravishankar, Govind Prasad, Shibi Srinivasan, Prasanna Adhisesha, Saisharan, Vikram Pitty, Abhijith Rao, Aparna Harikumar, Sushmita Narasimhan, Pavithra Chari, Lavita Lobo, Deepthi Suresh, Latha Krishna, Padmaja Srinivasan",
-                    "album": "Kanguva (Kannada)",
-                    "yt_id": "-NWq8_NIq5Q",
-                    "album_id": "60442403",
-                    "yt_album_id": "MPREb_oWIj6JtGsRG"
-                },
-                "malayalam": {
-                    "title": "Thalavane",
-                    "id": "taFvOIXv",
-                    "duration_sec": 192,
-                    "singers": "Mankombu Gopalakrishnan, Devi Sri Prasad, Aravind Srinivas, Deepak Blue, Shenbagaraj Ganesalingam, Narayanan Ravishankar, Govind Prasad, Shibi Srinivasan, Prasanna Adhisesha, Saisharan, Vikram Pitty, Abhijith Rao, Aparna Harikumar, Sushmita Narasimhan, Pavithra Chari, Lavita Lobo, Deepthi Suresh, Latha Krishna, Padmaja Srinivasan",
-                    "album": "Kanguva (Malayalam)",
-                    "yt_id": "GaRt0ST-rPU",
-                    "album_id": "60442954",
-                    "yt_album_id": "MPREb_KPk4pqlvTuU"
-                },
-                "tamil": {
-                    "title": "Thalaivane",
-                    "id": "20MBtPYS",
-                    "duration_sec": 192,
-                    "singers": "Madhan Karky, Devi Sri Prasad, Aravind Srinivas, Deepak Blue, Shenbagaraj Ganesalingam, Narayanan Ravishankar, Govind Prasad, Shibi Srinivasan, Prasanna Adhisesha, Saisharan, Vikram Pitty, Abhijith Rao, Aparna Harikumar, Sushmita Narasimhan, Pavithra Chari, Lavita Lobo, Deepthi Suresh, Latha Krishna, Padmaja Srinivasan",
-                    "album": "Kanguva (Tamil)",
-                    "yt_id": "S5hth_U2oBQ",
-                    "album_id": "60414152",
-                    "yt_album_id": "MPREb_kY08a14Ajbo"
-                },
-                "telugu": {
-                    "title": "Naayaka",
-                    "id": "nEAa18di",
-                    "duration_sec": 192,
-                    "singers": "Rakendu Mouli, Devi Sri Prasad, Aravind Srinivas, Deepak Blue, Shenbagaraj Ganesalingam, Narayanan Ravishankar, Govind Prasad, Shibi Srinivasan, Prasanna Adhisesha, Saisharan, Vikram Pitty, Abhijith Rao, Aparna Harikumar, Sushmita Narasimhan, Pavithra Chari, Lavita Lobo, Deepthi Suresh, Latha Krishna, Padmaja Srinivasan",
-                    "album": "Kanguva (Telugu)",
-                    "yt_id": "fDW03Lr8Tm4",
-                    "album_id": "60414155",
-                    "yt_album_id": "MPREb_1RLH3Hbtg8Y"
-                }
-            }
-        },
-        {
-            "slug": "maafi",
-            "canonical_title": "Maafi",
-            "approx_duration_sec": 316,
-            "versions": {
-                "hindi": {
-                    "title": "Maafi",
-                    "id": "QD5tZA-x",
-                    "duration_sec": 316,
-                    "singers": "Raqueeb Alam, Devi Sri Prasad, Nakash Aziz",
-                    "album": "Kanguva (Hindi)",
-                    "yt_id": "DQh9iqFaodg",
-                    "album_id": "60414165"
-                },
-                "kannada": {
-                    "title": "Mannisu",
-                    "id": "MpEtA0hx",
-                    "duration_sec": 316,
-                    "singers": "Varadaraj Chikkaballapura, Devi Sri Prasad, Raghu Dixit",
-                    "album": "Kanguva (Kannada)",
-                    "yt_id": "8ixV6LPBqr8",
-                    "album_id": "60442403",
-                    "yt_album_id": "MPREb_oWIj6JtGsRG"
-                },
-                "malayalam": {
-                    "title": "Maappu",
-                    "id": "35Xv1xkA",
-                    "duration_sec": 316,
-                    "singers": "Mankombu Gopalakrishnan, Devi Sri Prasad, Sarath Santosh",
-                    "album": "Kanguva (Malayalam)",
-                    "yt_id": "-1DUmq5OjoY",
-                    "album_id": "60442954",
-                    "yt_album_id": "MPREb_KPk4pqlvTuU"
-                },
-                "tamil": {
-                    "title": "Mannippu",
-                    "id": "vKRRYkz7",
-                    "duration_sec": 316,
-                    "singers": "Viveka, Devi Sri Prasad, Raghu Dixit",
-                    "album": "Kanguva (Tamil)",
-                    "yt_id": "lPt_Q56AZpY",
-                    "album_id": "60414152",
-                    "yt_album_id": "MPREb_kY08a14Ajbo"
-                },
-                "telugu": {
-                    "title": "Mannimpu",
-                    "id": "Eyw_iN85",
-                    "duration_sec": 316,
-                    "singers": "Kalyan Chakravarthy, Devi Sri Prasad, Raghu Dixit",
-                    "album": "Kanguva (Telugu)",
-                    "yt_id": "97SrA4BkF2M",
-                    "album_id": "60414155",
-                    "yt_album_id": "MPREb_1RLH3Hbtg8Y"
-                }
-            }
-        },
-        {
-            "slug": "kanga_kanguva",
-            "canonical_title": "Kanga Kanguva",
-            "approx_duration_sec": 277,
-            "versions": {
-                "hindi": {
-                    "title": "Kanga Kanguva",
-                    "id": "DiB7c6tg",
-                    "duration_sec": 277,
-                    "singers": "Vimal Kashyap, Devi Sri Prasad, Nakash Aziz",
-                    "album": "Kanguva (Hindi)",
-                    "yt_id": "rugg-DGiST4",
-                    "album_id": "60414165",
-                    "yt_album_id": "MPREb_HbB0Z60XQJa"
-                },
-                "kannada": {
-                    "title": "Kanga Kanguva",
-                    "id": "tGtOwTcS",
-                    "duration_sec": 277,
-                    "singers": "Varadaraj Chikkaballapura, Devi Sri Prasad, Santhosh",
-                    "album": "Kanguva (Kannada)",
-                    "yt_id": "1C42LLW8yRI",
-                    "album_id": "60442403",
-                    "yt_album_id": "MPREb_oWIj6JtGsRG"
-                },
-                "malayalam": {
-                    "title": "Kanga Kanguva",
-                    "id": "BhvXPvZB",
-                    "duration_sec": 277,
-                    "singers": "Mankombu Gopalakrishnan, Devi Sri Prasad, Bharath K Rajesh",
-                    "album": "Kanguva (Malayalam)",
-                    "yt_id": "YPOlXKqJmMg",
-                    "album_id": "60442954",
-                    "yt_album_id": "MPREb_KPk4pqlvTuU"
-                },
-                "tamil": {
-                    "title": "Kanga Kanguva",
-                    "id": "NzYT6XDu",
-                    "duration_sec": 277,
-                    "singers": "Madhan Karky, Devi Sri Prasad, Arunraja Kamaraj, Shenbagaraj Ganesalingam",
-                    "album": "Kanguva (Tamil)",
-                    "yt_id": "x4XyU8dys5M",
-                    "album_id": "60414152",
-                    "yt_album_id": "MPREb_kY08a14Ajbo"
-                },
-                "telugu": {
-                    "title": "Kanga Kanguva",
-                    "id": "mNvY-jKh",
-                    "duration_sec": 277,
-                    "singers": "Rakendu Mouli, Devi Sri Prasad, Hemachandra Vedala, Sahiti",
-                    "album": "Kanguva (Telugu)",
-                    "yt_id": "im5lvX2BfMM",
-                    "album_id": "60414155"
-                }
-            }
-        }
-    ],
-    "artwork": {
-        "tv_wide_url": "https://image.tmdb.org/t/p/original/kW88HxGOB1nAZAK9k66vJtJC9GW.jpg",
-        "tv_position": "center",
-        "phone_cover_url": "https://image.tmdb.org/t/p/original/ouYiXM2jcZzFup39Y9iZ4EWUERP.jpg"
-    }
+    "tmdb_id":  622792
 }

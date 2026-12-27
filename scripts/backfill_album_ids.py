@@ -153,7 +153,7 @@ def main() -> None:
             updated_files += 1
 
     print(f"Updated {updated_files} movie files.")
-    if has_more:
+    if has_more and updated_files > 0:
         MORE_FILE.write_text("more\n", encoding="utf-8")
         print(f"Remaining movies for next batch: {len(pending) - len(batch)}")
 

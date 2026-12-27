@@ -1,286 +1,287 @@
 {
-    "movie": "Chandramukhi 2",
-    "movie_slug": "chandramukhi_2",
-    "year": 2023,
-    "music_director": "M. M. Keeravani",
-    "languages": [
-        "tamil",
-        "telugu"
-    ],
-    "songs": [
-        {
-            "slug": "swagathaanjali",
-            "canonical_title": "Swagathaanjali",
-            "approx_duration_sec": 227,
-            "versions": {
-                "tamil": {
-                    "title": "Swagathaanjali",
-                    "id": "JcUfAQjd",
-                    "duration_sec": 227,
-                    "singers": "M.M. Keeravani, Sreenidhi Tirumala",
-                    "album": "Chandramukhi 2",
-                    "yt_id": "n9bxbHF4LkE",
-                    "album_id": "47814801",
-                    "yt_album_id": "MPREb_RqmgE6iTmgY"
+    "movie":  "Chandramukhi 2",
+    "movie_slug":  "chandramukhi_2",
+    "year":  2023,
+    "music_director":  "M. M. Keeravani",
+    "languages":  [
+                      "tamil",
+                      "telugu"
+                  ],
+    "songs":  [
+                  {
+                      "slug":  "swagathaanjali",
+                      "canonical_title":  "Swagathaanjali",
+                      "approx_duration_sec":  227,
+                      "versions":  {
+                                       "tamil":  {
+                                                     "title":  "Swagathaanjali",
+                                                     "id":  "JcUfAQjd",
+                                                     "duration_sec":  227,
+                                                     "singers":  "M.M. Keeravani, Sreenidhi Tirumala",
+                                                     "album":  "Chandramukhi 2",
+                                                     "yt_id":  "n9bxbHF4LkE",
+                                                     "album_id":  "47814801",
+                                                     "yt_album_id":  "MPREb_RqmgE6iTmgY"
+                                                 },
+                                       "telugu":  {
+                                                      "title":  "Aattanaayagi",
+                                                      "id":  "GzYOsXOu",
+                                                      "duration_sec":  228,
+                                                      "singers":  "M.M. Keeravani, Sreenidhi Tirumala, Madhan Karky",
+                                                      "album":  "Chandramukhi 2 (Telugu)",
+                                                      "yt_id":  "ZfdEijjDEM4",
+                                                      "album_id":  "47816348",
+                                                      "yt_album_id":  "MPREb_IgFR2pdh5fJ"
+                                                  }
+                                   }
+                  },
+                  {
+                      "slug":  "moruniye",
+                      "canonical_title":  "Moruniye",
+                      "approx_duration_sec":  265,
+                      "versions":  {
+                                       "tamil":  {
+                                                     "title":  "Moruniye",
+                                                     "id":  "JAhIXCr_",
+                                                     "duration_sec":  265,
+                                                     "singers":  "M.M. Keeravani, S.P. Charan, Harika Narayan",
+                                                     "album":  "Chandramukhi 2",
+                                                     "yt_id":  "z4l6jWDD0JY",
+                                                     "album_id":  "47814801"
+                                                 },
+                                       "telugu":  {
+                                                      "title":  "Moruniye",
+                                                      "id":  "weoPY_sd",
+                                                      "duration_sec":  265,
+                                                      "singers":  "M.M. Keeravani, S.P. Charan, Sreenidhi Tirumala",
+                                                      "album":  "Chandramukhi 2 (Telugu)",
+                                                      "yt_id":  "xGwZvvyYWZM",
+                                                      "album_id":  "47816348"
+                                                  }
+                                   }
+                  },
+                  {
+                      "slug":  "nee_kosame",
+                      "canonical_title":  "Nee Kosame",
+                      "approx_duration_sec":  162,
+                      "versions":  {
+                                       "tamil":  {
+                                                     "title":  "Nee Kosame",
+                                                     "id":  "1u_trEac",
+                                                     "duration_sec":  162,
+                                                     "singers":  "M.M. Keeravani, Mohana Bhogaraju",
+                                                     "album":  "Chandramukhi 2",
+                                                     "yt_id":  "zU1UjvIdXaw",
+                                                     "album_id":  "47814801"
+                                                 },
+                                       "telugu":  {
+                                                      "title":  "Nee Kaanave",
+                                                      "id":  "2BbpBi2x",
+                                                      "duration_sec":  162,
+                                                      "singers":  "M.M. Keeravani, Sony Komanduri, Madhan Karky",
+                                                      "album":  "Chandramukhi 2 (Telugu)",
+                                                      "yt_id":  "wm6I_coxggY",
+                                                      "album_id":  "47816348"
+                                                  }
+                                   }
+                  },
+                  {
+                      "slug":  "thori_bori",
+                      "canonical_title":  "Thori Bori",
+                      "approx_duration_sec":  268,
+                      "versions":  {
+                                       "tamil":  {
+                                                     "title":  "Thori Bori",
+                                                     "id":  "RX4351Iq",
+                                                     "duration_sec":  268,
+                                                     "singers":  "M.M. Keeravani, Haricharan, Amala Chebolu",
+                                                     "album":  "Chandramukhi 2",
+                                                     "yt_id":  "v9_PunPUhFk",
+                                                     "album_id":  "47814801",
+                                                     "yt_album_id":  "MPREb_wSjJF2tshuq"
+                                                 },
+                                       "telugu":  {
+                                                      "title":  "Thori Bori",
+                                                      "id":  "PYzieJGP",
+                                                      "duration_sec":  268,
+                                                      "singers":  "M.M. Keeravani, Arun Kaundinya, Amala Chebolu",
+                                                      "album":  "Chandramukhi 2 (Telugu)",
+                                                      "yt_id":  "7Cm9BBf3K1g",
+                                                      "album_id":  "47816348",
+                                                      "yt_album_id":  "MPREb_IgFR2pdh5fJ"
+                                                  }
+                                   }
+                  },
+                  {
+                      "slug":  "raa_raa_happy",
+                      "canonical_title":  "Raa Raa (Happy)",
+                      "approx_duration_sec":  156,
+                      "versions":  {
+                                       "tamil":  {
+                                                     "title":  "Raa Raa (Happy)",
+                                                     "id":  "Ghp59RuU",
+                                                     "duration_sec":  156,
+                                                     "singers":  "M.M. Keeravani, Ramya Behara",
+                                                     "album":  "Chandramukhi 2",
+                                                     "yt_id":  "s6CNP-pX1Dc",
+                                                     "album_id":  "47814801",
+                                                     "yt_album_id":  "MPREb_wSjJF2tshuq"
+                                                 },
+                                       "telugu":  {
+                                                      "title":  "Vaarai (Happy)",
+                                                      "id":  "9ANt04nj",
+                                                      "duration_sec":  156,
+                                                      "singers":  "M.M. Keeravani, Ramya Behara, Madhan Karky",
+                                                      "album":  "Chandramukhi 2 (Telugu)",
+                                                      "yt_id":  "6K9ouogdJ4o",
+                                                      "album_id":  "47816348",
+                                                      "yt_album_id":  "MPREb_IgFR2pdh5fJ"
+                                                  }
+                                   }
+                  },
+                  {
+                      "slug":  "podhum_podhum",
+                      "canonical_title":  "Podhum Podhum",
+                      "approx_duration_sec":  289,
+                      "versions":  {
+                                       "tamil":  {
+                                                     "title":  "Podhum Podhum",
+                                                     "id":  "kgJUrqqo",
+                                                     "duration_sec":  289,
+                                                     "singers":  "M.M. Keeravani, Pradeep Kumar, Aditi Bhavaraju",
+                                                     "album":  "Chandramukhi 2",
+                                                     "yt_id":  "oFaYguVk3pA",
+                                                     "album_id":  "47814801"
+                                                 },
+                                       "telugu":  {
+                                                      "title":  "Paadham Paadham",
+                                                      "id":  "4rRQeJ9Y",
+                                                      "duration_sec":  289,
+                                                      "singers":  "M.M. Keeravani, Sai Charan, Aditi Bhavaraju",
+                                                      "album":  "Chandramukhi 2 (Telugu)",
+                                                      "yt_id":  "zc2oBdgfxO8",
+                                                      "album_id":  "47816348",
+                                                      "yt_album_id":  "MPREb_IgFR2pdh5fJ"
+                                                  }
+                                   }
+                  },
+                  {
+                      "slug":  "ragalaya",
+                      "canonical_title":  "Ragalaya",
+                      "approx_duration_sec":  256,
+                      "versions":  {
+                                       "tamil":  {
+                                                     "title":  "Ragalaya",
+                                                     "id":  "5W7jAGE7",
+                                                     "duration_sec":  256,
+                                                     "singers":  "M.M. Keeravani, Niteesh Kondiparthi, Aditi Bhavaraju, Madhan Karky",
+                                                     "album":  "Chandramukhi 2",
+                                                     "yt_id":  "GLY8kZgK0SE",
+                                                     "album_id":  "47814801",
+                                                     "yt_album_id":  "MPREb_wSjJF2tshuq"
+                                                 },
+                                       "telugu":  {
+                                                      "title":  "Merupula",
+                                                      "id":  "AUBbzRtB",
+                                                      "duration_sec":  256,
+                                                      "singers":  "M.M. Keeravani, Niteesh Kondiparthi, Aditi Bhavaraju",
+                                                      "album":  "Chandramukhi 2 (Telugu)",
+                                                      "yt_id":  "SfYQTyBdCJU",
+                                                      "album_id":  "47816348",
+                                                      "yt_album_id":  "MPREb_IgFR2pdh5fJ"
+                                                  }
+                                   }
+                  },
+                  {
+                      "slug":  "raa_raa_angry",
+                      "canonical_title":  "Raa Raa (Angry)",
+                      "approx_duration_sec":  167,
+                      "versions":  {
+                                       "tamil":  {
+                                                     "title":  "Raa Raa (Angry)",
+                                                     "id":  "paEVIZf9",
+                                                     "duration_sec":  167,
+                                                     "singers":  "M.M. Keeravani, Ramya Behara",
+                                                     "album":  "Chandramukhi 2",
+                                                     "yt_id":  "2UfxJO_VYSE",
+                                                     "album_id":  "47814801"
+                                                 },
+                                       "telugu":  {
+                                                      "title":  "Vaarai (Angry)",
+                                                      "id":  "Sxi1cwMs",
+                                                      "duration_sec":  167,
+                                                      "singers":  "M.M. Keeravani, Ramya Behara, Madhan Karky",
+                                                      "album":  "Chandramukhi 2 (Telugu)",
+                                                      "yt_id":  "-SsTVpu_z7E",
+                                                      "album_id":  "47816348",
+                                                      "yt_album_id":  "MPREb_IgFR2pdh5fJ"
+                                                  }
+                                   }
+                  },
+                  {
+                      "slug":  "raa_raa_sad",
+                      "canonical_title":  "Raa Raa (Sad)",
+                      "approx_duration_sec":  160,
+                      "versions":  {
+                                       "tamil":  {
+                                                     "title":  "Raa Raa (Sad)",
+                                                     "id":  "Uu8ya8Kc",
+                                                     "duration_sec":  160,
+                                                     "singers":  "M.M. Keeravani, Ramya Behara",
+                                                     "album":  "Chandramukhi 2",
+                                                     "yt_id":  "vKdEk40DR7Y",
+                                                     "album_id":  "47814801",
+                                                     "yt_album_id":  "MPREb_wSjJF2tshuq"
+                                                 },
+                                       "telugu":  {
+                                                      "title":  "Vaarai (Sad)",
+                                                      "id":  "_Cz2uewP",
+                                                      "duration_sec":  160,
+                                                      "singers":  "M.M. Keeravani, Ramya Behara, Madhan Karky",
+                                                      "album":  "Chandramukhi 2 (Telugu)",
+                                                      "yt_id":  "-6m_5mm2hqs",
+                                                      "album_id":  "47816348",
+                                                      "yt_album_id":  "MPREb_IgFR2pdh5fJ"
+                                                  }
+                                   }
+                  },
+                  {
+                      "slug":  "mukhi_mukhi",
+                      "canonical_title":  "Mukhi Mukhi",
+                      "approx_duration_sec":  140,
+                      "versions":  {
+                                       "tamil":  {
+                                                     "title":  "Mukhi Mukhi",
+                                                     "id":  "9EnUzGAC",
+                                                     "duration_sec":  140,
+                                                     "singers":  "M.M. Keeravani, Aditya Iyengar",
+                                                     "album":  "Chandramukhi 2",
+                                                     "yt_id":  "R1QpdhXf2cE",
+                                                     "album_id":  "47814801",
+                                                     "yt_album_id":  "MPREb_wSjJF2tshuq"
+                                                 },
+                                       "telugu":  {
+                                                      "title":  "Mukhi Mukhi",
+                                                      "id":  "QeoUEE1C",
+                                                      "duration_sec":  140,
+                                                      "singers":  "M.M. Keeravani, Aditya Iyengar",
+                                                      "album":  "Chandramukhi 2 (Telugu)",
+                                                      "yt_id":  "or9ttR-cOPY",
+                                                      "album_id":  "47816348",
+                                                      "yt_album_id":  "MPREb_IgFR2pdh5fJ"
+                                                  }
+                                   }
+                  }
+              ],
+    "artwork":  {
+                    "tv_wide_url":  "https://image.tmdb.org/t/p/original/wzD00Glm5gwwY4qfMeKP2fdcvC0.jpg",
+                    "tv_position":  "center",
+                    "phone_cover_url":  "https://image.tmdb.org/t/p/original/9HRBgDDR0DvUhG01wSSRTYVXF2U.jpg",
+                    "phone_covers_by_lang":  {
+                                                 "tamil":  "https://image.tmdb.org/t/p/original/9HRBgDDR0DvUhG01wSSRTYVXF2U.jpg",
+                                                 "telugu":  "https://image.tmdb.org/t/p/original/ePHCfcJ6uEDOfyNDgI4WUDuN4GR.jpg",
+                                                 "hindi":  "https://image.tmdb.org/t/p/original/yK3kHXOSgb1OuACi36jLbuCLx5N.jpg"
+                                             }
                 },
-                "telugu": {
-                    "title": "Aattanaayagi",
-                    "id": "GzYOsXOu",
-                    "duration_sec": 228,
-                    "singers": "M.M. Keeravani, Sreenidhi Tirumala, Madhan Karky",
-                    "album": "Chandramukhi 2 (Telugu)",
-                    "yt_id": "ZfdEijjDEM4",
-                    "album_id": "47816348",
-                    "yt_album_id": "MPREb_IgFR2pdh5fJ"
-                }
-            }
-        },
-        {
-            "slug": "moruniye",
-            "canonical_title": "Moruniye",
-            "approx_duration_sec": 265,
-            "versions": {
-                "tamil": {
-                    "title": "Moruniye",
-                    "id": "JAhIXCr_",
-                    "duration_sec": 265,
-                    "singers": "M.M. Keeravani, S.P. Charan, Harika Narayan",
-                    "album": "Chandramukhi 2",
-                    "yt_id": "z4l6jWDD0JY",
-                    "album_id": "47814801"
-                },
-                "telugu": {
-                    "title": "Moruniye",
-                    "id": "weoPY_sd",
-                    "duration_sec": 265,
-                    "singers": "M.M. Keeravani, S.P. Charan, Sreenidhi Tirumala",
-                    "album": "Chandramukhi 2 (Telugu)",
-                    "yt_id": "xGwZvvyYWZM",
-                    "album_id": "47816348"
-                }
-            }
-        },
-        {
-            "slug": "nee_kosame",
-            "canonical_title": "Nee Kosame",
-            "approx_duration_sec": 162,
-            "versions": {
-                "tamil": {
-                    "title": "Nee Kosame",
-                    "id": "1u_trEac",
-                    "duration_sec": 162,
-                    "singers": "M.M. Keeravani, Mohana Bhogaraju",
-                    "album": "Chandramukhi 2",
-                    "yt_id": "zU1UjvIdXaw",
-                    "album_id": "47814801"
-                },
-                "telugu": {
-                    "title": "Nee Kaanave",
-                    "id": "2BbpBi2x",
-                    "duration_sec": 162,
-                    "singers": "M.M. Keeravani, Sony Komanduri, Madhan Karky",
-                    "album": "Chandramukhi 2 (Telugu)",
-                    "yt_id": "wm6I_coxggY",
-                    "album_id": "47816348"
-                }
-            }
-        },
-        {
-            "slug": "thori_bori",
-            "canonical_title": "Thori Bori",
-            "approx_duration_sec": 268,
-            "versions": {
-                "tamil": {
-                    "title": "Thori Bori",
-                    "id": "RX4351Iq",
-                    "duration_sec": 268,
-                    "singers": "M.M. Keeravani, Haricharan, Amala Chebolu",
-                    "album": "Chandramukhi 2",
-                    "yt_id": "v9_PunPUhFk",
-                    "album_id": "47814801",
-                    "yt_album_id": "MPREb_wSjJF2tshuq"
-                },
-                "telugu": {
-                    "title": "Thori Bori",
-                    "id": "PYzieJGP",
-                    "duration_sec": 268,
-                    "singers": "M.M. Keeravani, Arun Kaundinya, Amala Chebolu",
-                    "album": "Chandramukhi 2 (Telugu)",
-                    "yt_id": "7Cm9BBf3K1g",
-                    "album_id": "47816348",
-                    "yt_album_id": "MPREb_IgFR2pdh5fJ"
-                }
-            }
-        },
-        {
-            "slug": "raa_raa_happy",
-            "canonical_title": "Raa Raa (Happy)",
-            "approx_duration_sec": 156,
-            "versions": {
-                "tamil": {
-                    "title": "Raa Raa (Happy)",
-                    "id": "Ghp59RuU",
-                    "duration_sec": 156,
-                    "singers": "M.M. Keeravani, Ramya Behara",
-                    "album": "Chandramukhi 2",
-                    "yt_id": "s6CNP-pX1Dc",
-                    "album_id": "47814801",
-                    "yt_album_id": "MPREb_wSjJF2tshuq"
-                },
-                "telugu": {
-                    "title": "Vaarai (Happy)",
-                    "id": "9ANt04nj",
-                    "duration_sec": 156,
-                    "singers": "M.M. Keeravani, Ramya Behara, Madhan Karky",
-                    "album": "Chandramukhi 2 (Telugu)",
-                    "yt_id": "6K9ouogdJ4o",
-                    "album_id": "47816348",
-                    "yt_album_id": "MPREb_IgFR2pdh5fJ"
-                }
-            }
-        },
-        {
-            "slug": "podhum_podhum",
-            "canonical_title": "Podhum Podhum",
-            "approx_duration_sec": 289,
-            "versions": {
-                "tamil": {
-                    "title": "Podhum Podhum",
-                    "id": "kgJUrqqo",
-                    "duration_sec": 289,
-                    "singers": "M.M. Keeravani, Pradeep Kumar, Aditi Bhavaraju",
-                    "album": "Chandramukhi 2",
-                    "yt_id": "oFaYguVk3pA",
-                    "album_id": "47814801"
-                },
-                "telugu": {
-                    "title": "Paadham Paadham",
-                    "id": "4rRQeJ9Y",
-                    "duration_sec": 289,
-                    "singers": "M.M. Keeravani, Sai Charan, Aditi Bhavaraju",
-                    "album": "Chandramukhi 2 (Telugu)",
-                    "yt_id": "zc2oBdgfxO8",
-                    "album_id": "47816348",
-                    "yt_album_id": "MPREb_IgFR2pdh5fJ"
-                }
-            }
-        },
-        {
-            "slug": "ragalaya",
-            "canonical_title": "Ragalaya",
-            "approx_duration_sec": 256,
-            "versions": {
-                "tamil": {
-                    "title": "Ragalaya",
-                    "id": "5W7jAGE7",
-                    "duration_sec": 256,
-                    "singers": "M.M. Keeravani, Niteesh Kondiparthi, Aditi Bhavaraju, Madhan Karky",
-                    "album": "Chandramukhi 2",
-                    "yt_id": "GLY8kZgK0SE",
-                    "album_id": "47814801",
-                    "yt_album_id": "MPREb_wSjJF2tshuq"
-                },
-                "telugu": {
-                    "title": "Merupula",
-                    "id": "AUBbzRtB",
-                    "duration_sec": 256,
-                    "singers": "M.M. Keeravani, Niteesh Kondiparthi, Aditi Bhavaraju",
-                    "album": "Chandramukhi 2 (Telugu)",
-                    "yt_id": "SfYQTyBdCJU",
-                    "album_id": "47816348",
-                    "yt_album_id": "MPREb_IgFR2pdh5fJ"
-                }
-            }
-        },
-        {
-            "slug": "raa_raa_angry",
-            "canonical_title": "Raa Raa (Angry)",
-            "approx_duration_sec": 167,
-            "versions": {
-                "tamil": {
-                    "title": "Raa Raa (Angry)",
-                    "id": "paEVIZf9",
-                    "duration_sec": 167,
-                    "singers": "M.M. Keeravani, Ramya Behara",
-                    "album": "Chandramukhi 2",
-                    "yt_id": "2UfxJO_VYSE",
-                    "album_id": "47814801"
-                },
-                "telugu": {
-                    "title": "Vaarai (Angry)",
-                    "id": "Sxi1cwMs",
-                    "duration_sec": 167,
-                    "singers": "M.M. Keeravani, Ramya Behara, Madhan Karky",
-                    "album": "Chandramukhi 2 (Telugu)",
-                    "yt_id": "-SsTVpu_z7E",
-                    "album_id": "47816348",
-                    "yt_album_id": "MPREb_IgFR2pdh5fJ"
-                }
-            }
-        },
-        {
-            "slug": "raa_raa_sad",
-            "canonical_title": "Raa Raa (Sad)",
-            "approx_duration_sec": 160,
-            "versions": {
-                "tamil": {
-                    "title": "Raa Raa (Sad)",
-                    "id": "Uu8ya8Kc",
-                    "duration_sec": 160,
-                    "singers": "M.M. Keeravani, Ramya Behara",
-                    "album": "Chandramukhi 2",
-                    "yt_id": "vKdEk40DR7Y",
-                    "album_id": "47814801",
-                    "yt_album_id": "MPREb_wSjJF2tshuq"
-                },
-                "telugu": {
-                    "title": "Vaarai (Sad)",
-                    "id": "_Cz2uewP",
-                    "duration_sec": 160,
-                    "singers": "M.M. Keeravani, Ramya Behara, Madhan Karky",
-                    "album": "Chandramukhi 2 (Telugu)",
-                    "yt_id": "-6m_5mm2hqs",
-                    "album_id": "47816348",
-                    "yt_album_id": "MPREb_IgFR2pdh5fJ"
-                }
-            }
-        },
-        {
-            "slug": "mukhi_mukhi",
-            "canonical_title": "Mukhi Mukhi",
-            "approx_duration_sec": 140,
-            "versions": {
-                "tamil": {
-                    "title": "Mukhi Mukhi",
-                    "id": "9EnUzGAC",
-                    "duration_sec": 140,
-                    "singers": "M.M. Keeravani, Aditya Iyengar",
-                    "album": "Chandramukhi 2",
-                    "yt_id": "R1QpdhXf2cE",
-                    "album_id": "47814801",
-                    "yt_album_id": "MPREb_wSjJF2tshuq"
-                },
-                "telugu": {
-                    "title": "Mukhi Mukhi",
-                    "id": "QeoUEE1C",
-                    "duration_sec": 140,
-                    "singers": "M.M. Keeravani, Aditya Iyengar",
-                    "album": "Chandramukhi 2 (Telugu)",
-                    "yt_id": "or9ttR-cOPY",
-                    "album_id": "47816348",
-                    "yt_album_id": "MPREb_IgFR2pdh5fJ"
-                }
-            }
-        }
-    ],
-    "artwork": {
-        "tv_wide_url": "https://image.tmdb.org/t/p/original/wzD00Glm5gwwY4qfMeKP2fdcvC0.jpg",
-        "tv_position": "center",
-        "phone_cover_url": "https://image.tmdb.org/t/p/original/9HRBgDDR0DvUhG01wSSRTYVXF2U.jpg",
-        "phone_covers_by_lang": {
-            "tamil": "https://image.tmdb.org/t/p/original/9HRBgDDR0DvUhG01wSSRTYVXF2U.jpg",
-            "telugu": "https://image.tmdb.org/t/p/original/ePHCfcJ6uEDOfyNDgI4WUDuN4GR.jpg",
-            "hindi": "https://image.tmdb.org/t/p/original/yK3kHXOSgb1OuACi36jLbuCLx5N.jpg"
-        }
-    }
+    "tmdb_id":  987580
 }

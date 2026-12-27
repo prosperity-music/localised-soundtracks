@@ -1,359 +1,360 @@
 {
-    "movie": "Kalki 2898 AD",
-    "movie_slug": "kalki_2898_ad",
-    "year": 2024,
-    "music_director": "Santhosh Narayanan",
-    "languages": [
-        "hindi",
-        "kannada",
-        "malayalam",
-        "tamil",
-        "telugu"
-    ],
-    "songs": [
-        {
-            "slug": "bhairava_anthem",
-            "canonical_title": "Bhairava Anthem",
-            "approx_duration_sec": 161,
-            "versions": {
-                "hindi": {
-                    "title": "Bhairava Anthem",
-                    "id": "yK3EgZ5F",
-                    "duration_sec": 161,
-                    "singers": "Diljit Dosanjh, Vijaynarain, Santhosh Narayanan",
-                    "album": "Kalki 2898 AD (Hindi)",
-                    "yt_id": "aeRnQi8KxCg",
-                    "album_id": "56043571"
+    "movie":  "Kalki 2898 AD",
+    "movie_slug":  "kalki_2898_ad",
+    "year":  2024,
+    "music_director":  "Santhosh Narayanan",
+    "languages":  [
+                      "hindi",
+                      "kannada",
+                      "malayalam",
+                      "tamil",
+                      "telugu"
+                  ],
+    "songs":  [
+                  {
+                      "slug":  "bhairava_anthem",
+                      "canonical_title":  "Bhairava Anthem",
+                      "approx_duration_sec":  161,
+                      "versions":  {
+                                       "hindi":  {
+                                                     "title":  "Bhairava Anthem",
+                                                     "id":  "yK3EgZ5F",
+                                                     "duration_sec":  161,
+                                                     "singers":  "Diljit Dosanjh, Vijaynarain, Santhosh Narayanan",
+                                                     "album":  "Kalki 2898 AD (Hindi)",
+                                                     "yt_id":  "aeRnQi8KxCg",
+                                                     "album_id":  "56043571"
+                                                 },
+                                       "kannada":  {
+                                                       "title":  "Bhairava Anthem",
+                                                       "id":  "TnRnW1ej",
+                                                       "duration_sec":  149,
+                                                       "singers":  "Vijaynarain, Diljit Dosanjh, Santhosh Narayanan",
+                                                       "album":  "Kalki 2898 AD (Kannada)",
+                                                       "yt_id":  "urCpAuNiBy0",
+                                                       "album_id":  "56043526",
+                                                       "yt_album_id":  "MPREb_N5jYPFCs2Sw"
+                                                   },
+                                       "malayalam":  {
+                                                         "title":  "Bhairava Anthem",
+                                                         "id":  "Esdy6RkT",
+                                                         "duration_sec":  149,
+                                                         "singers":  "Vijaynarain, Diljit Dosanjh, Santhosh Narayanan",
+                                                         "album":  "Kalki 2898 AD (Malayalam)",
+                                                         "yt_id":  "B_WMury0VoY",
+                                                         "album_id":  "56043570",
+                                                         "yt_album_id":  "MPREb_f9QtVhj3jT9"
+                                                     },
+                                       "tamil":  {
+                                                     "title":  "Bhairava Anthem",
+                                                     "id":  "-5mEe27i",
+                                                     "duration_sec":  161,
+                                                     "singers":  "Diljit Dosanjh, Santhosh Narayanan",
+                                                     "album":  "Kalki 2898 AD (Tamil)",
+                                                     "yt_id":  "kxSp6zsTtkE",
+                                                     "album_id":  "56043525",
+                                                     "yt_album_id":  "MPREb_KMEhvfkAgXO"
+                                                 },
+                                       "telugu":  {
+                                                      "title":  "Bhairava Anthem",
+                                                      "id":  "-8TOSy-A",
+                                                      "duration_sec":  163,
+                                                      "singers":  "Diljit Dosanjh, Deepak Blue, Santhosh Narayanan",
+                                                      "album":  "Kalki 2898 AD (Telugu)",
+                                                      "yt_id":  "niUxZK12enc",
+                                                      "album_id":  "56042174",
+                                                      "yt_album_id":  "MPREb_Kke6sd0soTK"
+                                                  }
+                                   }
+                  },
+                  {
+                      "slug":  "theme_of_kalki",
+                      "canonical_title":  "Theme Of Kalki",
+                      "approx_duration_sec":  189,
+                      "versions":  {
+                                       "hindi":  {
+                                                     "title":  "Theme Of Kalki",
+                                                     "id":  "pNRsSrSf",
+                                                     "duration_sec":  189,
+                                                     "singers":  "Santhosh Narayanan, Gowtham Bharadwaj",
+                                                     "album":  "Kalki 2898 AD (Hindi)",
+                                                     "yt_id":  "4UU3bchBfBA",
+                                                     "album_id":  "56043571"
+                                                 },
+                                       "kannada":  {
+                                                       "title":  "Theme Of Kalki",
+                                                       "id":  "J19VbVFd",
+                                                       "duration_sec":  190,
+                                                       "singers":  "Santhosh Narayanan, Gowtham Bharadwaj",
+                                                       "album":  "Kalki 2898 AD (Kannada)",
+                                                       "yt_id":  "RZysj-443-8",
+                                                       "album_id":  "56043526"
+                                                   },
+                                       "malayalam":  {
+                                                         "title":  "Theme Of Kalki",
+                                                         "id":  "ky7qemmF",
+                                                         "duration_sec":  190,
+                                                         "singers":  "Santhosh Narayanan, Gowtham Bharadwaj",
+                                                         "album":  "Kalki 2898 AD (Malayalam)",
+                                                         "yt_id":  "mnFmpeQ3vTY",
+                                                         "album_id":  "56043570"
+                                                     },
+                                       "tamil":  {
+                                                     "title":  "Theme Of Kalki",
+                                                     "id":  "g3-yfWF4",
+                                                     "duration_sec":  189,
+                                                     "singers":  "Santhosh Narayanan, Ananthu, Gowtham Bharadwaj",
+                                                     "album":  "Kalki 2898 AD (Tamil)",
+                                                     "yt_id":  "CP6vDjbwqV0",
+                                                     "album_id":  "56043525"
+                                                 },
+                                       "telugu":  {
+                                                      "title":  "Theme Of Kalki",
+                                                      "id":  "sHSvIPoU",
+                                                      "duration_sec":  189,
+                                                      "singers":  "Santhosh Narayanan, Kala Bhairava, Ananthu, Gowtham Bharadwaj",
+                                                      "album":  "Kalki 2898 AD (Telugu)",
+                                                      "yt_id":  "RZysj-443-8",
+                                                      "album_id":  "56042174"
+                                                  }
+                                   },
+                      "tv_wide_url":  "https://image.tmdb.org/t/p/original/icYyEZFiyyYK02T8zKnGazExpSh.jpg",
+                      "tv_position":  "center"
+                  },
+                  {
+                      "slug":  "ta_takkara_complex_song",
+                      "canonical_title":  "Ta Takkara (Complex Song)",
+                      "approx_duration_sec":  207,
+                      "versions":  {
+                                       "hindi":  {
+                                                     "title":  "Ta Takkara (Complex Song)",
+                                                     "id":  "92jNDw3q",
+                                                     "duration_sec":  207,
+                                                     "singers":  "Sanjith Hegde, Dhee, Santhosh Narayanan",
+                                                     "album":  "Kalki 2898 AD (Hindi)",
+                                                     "yt_id":  "6I31BdvZPso",
+                                                     "album_id":  "56043571",
+                                                     "yt_album_id":  "MPREb_p9T7NicB54K"
+                                                 },
+                                       "kannada":  {
+                                                       "title":  "Ta Takkara (Complex Song)",
+                                                       "id":  "-p6421vS",
+                                                       "duration_sec":  207,
+                                                       "singers":  "Sanjith Hegde, Dhee, Santhosh Narayanan",
+                                                       "album":  "Kalki 2898 AD (Kannada)",
+                                                       "yt_id":  "TngtMXcrx1Q",
+                                                       "album_id":  "56043526",
+                                                       "yt_album_id":  "MPREb_9LOSMQ3YJYb"
+                                                   },
+                                       "malayalam":  {
+                                                         "title":  "Ta Takkara (Complex Song)",
+                                                         "id":  "G17z6AVp",
+                                                         "duration_sec":  207,
+                                                         "singers":  "Sanjith Hegde, Dhee, Santhosh Narayanan",
+                                                         "album":  "Kalki 2898 AD (Malayalam)",
+                                                         "yt_id":  "HCtQHdfL1-c",
+                                                         "album_id":  "56043570",
+                                                         "yt_album_id":  "MPREb_r7Mormfd7DY"
+                                                     },
+                                       "tamil":  {
+                                                     "title":  "Ta Takkara (Complex Song)",
+                                                     "id":  "bpafq5y0",
+                                                     "duration_sec":  207,
+                                                     "singers":  "Sanjith Hegde, Dhee, Santhosh Narayanan",
+                                                     "album":  "Kalki 2898 AD (Tamil)",
+                                                     "yt_id":  "xQsmKPbmzoI",
+                                                     "album_id":  "56043525",
+                                                     "yt_album_id":  "MPREb_fCfQrijfV9m"
+                                                 },
+                                       "telugu":  {
+                                                      "title":  "Ta Takkara (Complex Song)",
+                                                      "id":  "6igEkrZa",
+                                                      "duration_sec":  207,
+                                                      "singers":  "Sanjith Hegde, Dhee, Santhosh Narayanan",
+                                                      "album":  "Kalki 2898 AD (Telugu)",
+                                                      "yt_id":  "_bM3sOv2_Bk",
+                                                      "album_id":  "56042174",
+                                                      "yt_album_id":  "MPREb_evI5FOj1DtI"
+                                                  }
+                                   }
+                  },
+                  {
+                      "slug":  "hope_of_shambala",
+                      "canonical_title":  "Hope of Shambala",
+                      "approx_duration_sec":  102,
+                      "versions":  {
+                                       "hindi":  {
+                                                     "title":  "Hope of Shambala",
+                                                     "id":  "Fij1NV0l",
+                                                     "duration_sec":  102,
+                                                     "singers":  "Santhosh Narayanan, Pavithra Chari",
+                                                     "album":  "Kalki 2898 AD (Hindi)",
+                                                     "yt_id":  "4QZyI2K902I",
+                                                     "album_id":  "56043571",
+                                                     "yt_album_id":  "MPREb_XIOsCInuMON"
+                                                 },
+                                       "kannada":  {
+                                                       "title":  "Hope of Shambala",
+                                                       "id":  "WiHc4sIH",
+                                                       "duration_sec":  102,
+                                                       "singers":  "Santhosh Narayanan, Pavithra Chari",
+                                                       "album":  "Kalki 2898 AD (Kannada)",
+                                                       "yt_id":  "5EnjcRjTXf8",
+                                                       "album_id":  "56043526",
+                                                       "yt_album_id":  "MPREb_EnwrHiN7wBC"
+                                                   },
+                                       "malayalam":  {
+                                                         "title":  "Hope of Shambala",
+                                                         "id":  "J_CMTT7q",
+                                                         "duration_sec":  102,
+                                                         "singers":  "Santhosh Narayanan, Pavithra Chari",
+                                                         "album":  "Kalki 2898 AD (Malayalam)",
+                                                         "yt_id":  "QVArGkb7c7A",
+                                                         "album_id":  "56043570",
+                                                         "yt_album_id":  "MPREb_LqkH5omEdMb"
+                                                     },
+                                       "tamil":  {
+                                                     "title":  "Hope of Shambala",
+                                                     "id":  "Ua32xx_Y",
+                                                     "duration_sec":  105,
+                                                     "singers":  "Santhosh Narayanan, Meenakshi Santhosh",
+                                                     "album":  "Kalki 2898 AD (Tamil)",
+                                                     "yt_id":  "aKvSA_vNNUQ",
+                                                     "album_id":  "56043525"
+                                                 },
+                                       "telugu":  {
+                                                      "title":  "Hope of Shambala",
+                                                      "id":  "7wjAzxdf",
+                                                      "duration_sec":  102,
+                                                      "singers":  "Santhosh Narayanan, Shobana",
+                                                      "album":  "Kalki 2898 AD (Telugu)",
+                                                      "yt_id":  "oppcVR5UiPM",
+                                                      "album_id":  "56042174"
+                                                  }
+                                   },
+                      "tv_wide_url":  "https://image.tmdb.org/t/p/original/9g6G6ZxbdjqGgGK1TJqZrXwm6ET.jpg",
+                      "tv_position":  "center"
+                  },
+                  {
+                      "slug":  "keshava_madhava",
+                      "canonical_title":  "Keshava Madhava",
+                      "approx_duration_sec":  90,
+                      "versions":  {
+                                       "hindi":  {
+                                                     "title":  "Keshava Madhava",
+                                                     "id":  "I09Uky6E",
+                                                     "duration_sec":  90,
+                                                     "singers":  "Santhosh Narayanan, Amitabh Bachchan",
+                                                     "album":  "Kalki 2898 AD (Hindi)",
+                                                     "yt_id":  "2XO0S-fgW1c",
+                                                     "album_id":  "56043571"
+                                                 },
+                                       "kannada":  {
+                                                       "title":  "Keshava Madhava",
+                                                       "id":  "ABZNaHWA",
+                                                       "duration_sec":  90,
+                                                       "singers":  "Santhosh Narayanan, Amitabh Bachchan",
+                                                       "album":  "Kalki 2898 AD (Kannada)",
+                                                       "yt_id":  "-OVleKMhWzc",
+                                                       "album_id":  "56043526"
+                                                   },
+                                       "malayalam":  {
+                                                         "title":  "Keshava Madhava",
+                                                         "id":  "1ntpglB4",
+                                                         "duration_sec":  90,
+                                                         "singers":  "Santhosh Narayanan, Amitabh Bachchan",
+                                                         "album":  "Kalki 2898 AD (Malayalam)",
+                                                         "yt_id":  "aS5WsskCgIg",
+                                                         "album_id":  "56043570"
+                                                     },
+                                       "tamil":  {
+                                                     "title":  "Keshava Madhava",
+                                                     "id":  "mzlnsavi",
+                                                     "duration_sec":  90,
+                                                     "singers":  "Santhosh Narayanan, Amitabh Bachchan",
+                                                     "album":  "Kalki 2898 AD (Tamil)",
+                                                     "yt_id":  "ANg-Vjo7mrw",
+                                                     "album_id":  "56043525",
+                                                     "yt_album_id":  "MPREb_KMEhvfkAgXO"
+                                                 },
+                                       "telugu":  {
+                                                      "title":  "Keshava Madhava",
+                                                      "id":  "jW929Vyc",
+                                                      "duration_sec":  90,
+                                                      "singers":  "Santhosh Narayanan, Amitabh Bachchan",
+                                                      "album":  "Kalki 2898 AD (Telugu)",
+                                                      "yt_id":  "CorOoG0r5Xo",
+                                                      "album_id":  "56042174",
+                                                      "yt_album_id":  "MPREb_absDU8qBmlc"
+                                                  }
+                                   },
+                      "tv_wide_url":  "https://image.tmdb.org/t/p/original/x7f1n1ToNQTzQ26TCeplJTcG4Ht.jpg",
+                      "tv_position":  "center"
+                  },
+                  {
+                      "slug":  "bujji_theme",
+                      "canonical_title":  "Bujji Theme",
+                      "approx_duration_sec":  46,
+                      "versions":  {
+                                       "hindi":  {
+                                                     "title":  "Bujji Theme",
+                                                     "id":  "k34uhVrG",
+                                                     "duration_sec":  46,
+                                                     "singers":  "Santhosh Narayanan, Priya Ragu",
+                                                     "album":  "Kalki 2898 AD (Hindi)",
+                                                     "yt_id":  "LNhPjcUyCQ0",
+                                                     "album_id":  "56043571",
+                                                     "yt_album_id":  "MPREb_XIOsCInuMON"
+                                                 },
+                                       "kannada":  {
+                                                       "title":  "Bujji Theme",
+                                                       "id":  "odUd-uD9",
+                                                       "duration_sec":  46,
+                                                       "singers":  "Santhosh Narayanan, Priya Ragu",
+                                                       "album":  "Kalki 2898 AD (Kannada)",
+                                                       "yt_id":  "rxN-_ZU3u7o",
+                                                       "album_id":  "56043526",
+                                                       "yt_album_id":  "MPREb_1I6H1GdnzVF"
+                                                   },
+                                       "malayalam":  {
+                                                         "title":  "Bujji Theme",
+                                                         "id":  "mnUE2hEd",
+                                                         "duration_sec":  46,
+                                                         "singers":  "Santhosh Narayanan, Priya Ragu",
+                                                         "album":  "Kalki 2898 AD (Malayalam)",
+                                                         "yt_id":  "Ii0hKguvL30",
+                                                         "album_id":  "56043570",
+                                                         "yt_album_id":  "MPREb_XffL2YZQ51y"
+                                                     },
+                                       "tamil":  {
+                                                     "title":  "Bujji Theme",
+                                                     "id":  "3jX0ZokL",
+                                                     "duration_sec":  46,
+                                                     "singers":  "Santhosh Narayanan, Priya Ragu",
+                                                     "album":  "Kalki 2898 AD (Tamil)",
+                                                     "yt_id":  "9fEdprG4iy0",
+                                                     "album_id":  "56043525",
+                                                     "yt_album_id":  "MPREb_KMEhvfkAgXO"
+                                                 },
+                                       "telugu":  {
+                                                      "title":  "Bujji Theme",
+                                                      "id":  "y6vEaTbQ",
+                                                      "duration_sec":  46,
+                                                      "singers":  "Santhosh Narayanan, Priya Ragu",
+                                                      "album":  "Kalki 2898 AD (Telugu)",
+                                                      "yt_id":  "96VCz8l5t_w",
+                                                      "album_id":  "56042174",
+                                                      "yt_album_id":  "MPREb_absDU8qBmlc"
+                                                  }
+                                   },
+                      "tv_wide_url":  "https://image.tmdb.org/t/p/original/mo3kyCmGC902QuYSwDxPvPsmE59.jpg",
+                      "tv_position":  "center"
+                  }
+              ],
+    "artwork":  {
+                    "tv_wide_url":  "https://image.tmdb.org/t/p/original/tiR8FOx3I1x1HdBu3omVlrjHmdi.jpg",
+                    "tv_position":  "center",
+                    "phone_cover_url":  "https://image.tmdb.org/t/p/original/4P3K5medethmTlsuN7UN5bmnATq.jpg"
                 },
-                "kannada": {
-                    "title": "Bhairava Anthem",
-                    "id": "TnRnW1ej",
-                    "duration_sec": 149,
-                    "singers": "Vijaynarain, Diljit Dosanjh, Santhosh Narayanan",
-                    "album": "Kalki 2898 AD (Kannada)",
-                    "yt_id": "urCpAuNiBy0",
-                    "album_id": "56043526",
-                    "yt_album_id": "MPREb_N5jYPFCs2Sw"
-                },
-                "malayalam": {
-                    "title": "Bhairava Anthem",
-                    "id": "Esdy6RkT",
-                    "duration_sec": 149,
-                    "singers": "Vijaynarain, Diljit Dosanjh, Santhosh Narayanan",
-                    "album": "Kalki 2898 AD (Malayalam)",
-                    "yt_id": "B_WMury0VoY",
-                    "album_id": "56043570",
-                    "yt_album_id": "MPREb_f9QtVhj3jT9"
-                },
-                "tamil": {
-                    "title": "Bhairava Anthem",
-                    "id": "-5mEe27i",
-                    "duration_sec": 161,
-                    "singers": "Diljit Dosanjh, Santhosh Narayanan",
-                    "album": "Kalki 2898 AD (Tamil)",
-                    "yt_id": "kxSp6zsTtkE",
-                    "album_id": "56043525",
-                    "yt_album_id": "MPREb_KMEhvfkAgXO"
-                },
-                "telugu": {
-                    "title": "Bhairava Anthem",
-                    "id": "-8TOSy-A",
-                    "duration_sec": 163,
-                    "singers": "Diljit Dosanjh, Deepak Blue, Santhosh Narayanan",
-                    "album": "Kalki 2898 AD (Telugu)",
-                    "yt_id": "niUxZK12enc",
-                    "album_id": "56042174",
-                    "yt_album_id": "MPREb_Kke6sd0soTK"
-                }
-            }
-        },
-        {
-            "slug": "theme_of_kalki",
-            "canonical_title": "Theme Of Kalki",
-            "approx_duration_sec": 189,
-            "versions": {
-                "hindi": {
-                    "title": "Theme Of Kalki",
-                    "id": "pNRsSrSf",
-                    "duration_sec": 189,
-                    "singers": "Santhosh Narayanan, Gowtham Bharadwaj",
-                    "album": "Kalki 2898 AD (Hindi)",
-                    "yt_id": "4UU3bchBfBA",
-                    "album_id": "56043571"
-                },
-                "kannada": {
-                    "title": "Theme Of Kalki",
-                    "id": "J19VbVFd",
-                    "duration_sec": 190,
-                    "singers": "Santhosh Narayanan, Gowtham Bharadwaj",
-                    "album": "Kalki 2898 AD (Kannada)",
-                    "yt_id": "RZysj-443-8",
-                    "album_id": "56043526"
-                },
-                "malayalam": {
-                    "title": "Theme Of Kalki",
-                    "id": "ky7qemmF",
-                    "duration_sec": 190,
-                    "singers": "Santhosh Narayanan, Gowtham Bharadwaj",
-                    "album": "Kalki 2898 AD (Malayalam)",
-                    "yt_id": "mnFmpeQ3vTY",
-                    "album_id": "56043570"
-                },
-                "tamil": {
-                    "title": "Theme Of Kalki",
-                    "id": "g3-yfWF4",
-                    "duration_sec": 189,
-                    "singers": "Santhosh Narayanan, Ananthu, Gowtham Bharadwaj",
-                    "album": "Kalki 2898 AD (Tamil)",
-                    "yt_id": "CP6vDjbwqV0",
-                    "album_id": "56043525"
-                },
-                "telugu": {
-                    "title": "Theme Of Kalki",
-                    "id": "sHSvIPoU",
-                    "duration_sec": 189,
-                    "singers": "Santhosh Narayanan, Kala Bhairava, Ananthu, Gowtham Bharadwaj",
-                    "album": "Kalki 2898 AD (Telugu)",
-                    "yt_id": "RZysj-443-8",
-                    "album_id": "56042174"
-                }
-            },
-            "tv_wide_url": "https://image.tmdb.org/t/p/original/icYyEZFiyyYK02T8zKnGazExpSh.jpg",
-            "tv_position": "center"
-        },
-        {
-            "slug": "ta_takkara_complex_song",
-            "canonical_title": "Ta Takkara (Complex Song)",
-            "approx_duration_sec": 207,
-            "versions": {
-                "hindi": {
-                    "title": "Ta Takkara (Complex Song)",
-                    "id": "92jNDw3q",
-                    "duration_sec": 207,
-                    "singers": "Sanjith Hegde, Dhee, Santhosh Narayanan",
-                    "album": "Kalki 2898 AD (Hindi)",
-                    "yt_id": "6I31BdvZPso",
-                    "album_id": "56043571",
-                    "yt_album_id": "MPREb_p9T7NicB54K"
-                },
-                "kannada": {
-                    "title": "Ta Takkara (Complex Song)",
-                    "id": "-p6421vS",
-                    "duration_sec": 207,
-                    "singers": "Sanjith Hegde, Dhee, Santhosh Narayanan",
-                    "album": "Kalki 2898 AD (Kannada)",
-                    "yt_id": "TngtMXcrx1Q",
-                    "album_id": "56043526",
-                    "yt_album_id": "MPREb_9LOSMQ3YJYb"
-                },
-                "malayalam": {
-                    "title": "Ta Takkara (Complex Song)",
-                    "id": "G17z6AVp",
-                    "duration_sec": 207,
-                    "singers": "Sanjith Hegde, Dhee, Santhosh Narayanan",
-                    "album": "Kalki 2898 AD (Malayalam)",
-                    "yt_id": "HCtQHdfL1-c",
-                    "album_id": "56043570",
-                    "yt_album_id": "MPREb_r7Mormfd7DY"
-                },
-                "tamil": {
-                    "title": "Ta Takkara (Complex Song)",
-                    "id": "bpafq5y0",
-                    "duration_sec": 207,
-                    "singers": "Sanjith Hegde, Dhee, Santhosh Narayanan",
-                    "album": "Kalki 2898 AD (Tamil)",
-                    "yt_id": "xQsmKPbmzoI",
-                    "album_id": "56043525",
-                    "yt_album_id": "MPREb_fCfQrijfV9m"
-                },
-                "telugu": {
-                    "title": "Ta Takkara (Complex Song)",
-                    "id": "6igEkrZa",
-                    "duration_sec": 207,
-                    "singers": "Sanjith Hegde, Dhee, Santhosh Narayanan",
-                    "album": "Kalki 2898 AD (Telugu)",
-                    "yt_id": "_bM3sOv2_Bk",
-                    "album_id": "56042174",
-                    "yt_album_id": "MPREb_evI5FOj1DtI"
-                }
-            }
-        },
-        {
-            "slug": "hope_of_shambala",
-            "canonical_title": "Hope of Shambala",
-            "approx_duration_sec": 102,
-            "versions": {
-                "hindi": {
-                    "title": "Hope of Shambala",
-                    "id": "Fij1NV0l",
-                    "duration_sec": 102,
-                    "singers": "Santhosh Narayanan, Pavithra Chari",
-                    "album": "Kalki 2898 AD (Hindi)",
-                    "yt_id": "4QZyI2K902I",
-                    "album_id": "56043571",
-                    "yt_album_id": "MPREb_XIOsCInuMON"
-                },
-                "kannada": {
-                    "title": "Hope of Shambala",
-                    "id": "WiHc4sIH",
-                    "duration_sec": 102,
-                    "singers": "Santhosh Narayanan, Pavithra Chari",
-                    "album": "Kalki 2898 AD (Kannada)",
-                    "yt_id": "5EnjcRjTXf8",
-                    "album_id": "56043526",
-                    "yt_album_id": "MPREb_EnwrHiN7wBC"
-                },
-                "malayalam": {
-                    "title": "Hope of Shambala",
-                    "id": "J_CMTT7q",
-                    "duration_sec": 102,
-                    "singers": "Santhosh Narayanan, Pavithra Chari",
-                    "album": "Kalki 2898 AD (Malayalam)",
-                    "yt_id": "QVArGkb7c7A",
-                    "album_id": "56043570",
-                    "yt_album_id": "MPREb_LqkH5omEdMb"
-                },
-                "tamil": {
-                    "title": "Hope of Shambala",
-                    "id": "Ua32xx_Y",
-                    "duration_sec": 105,
-                    "singers": "Santhosh Narayanan, Meenakshi Santhosh",
-                    "album": "Kalki 2898 AD (Tamil)",
-                    "yt_id": "aKvSA_vNNUQ",
-                    "album_id": "56043525"
-                },
-                "telugu": {
-                    "title": "Hope of Shambala",
-                    "id": "7wjAzxdf",
-                    "duration_sec": 102,
-                    "singers": "Santhosh Narayanan, Shobana",
-                    "album": "Kalki 2898 AD (Telugu)",
-                    "yt_id": "oppcVR5UiPM",
-                    "album_id": "56042174"
-                }
-            },
-            "tv_wide_url": "https://image.tmdb.org/t/p/original/9g6G6ZxbdjqGgGK1TJqZrXwm6ET.jpg",
-            "tv_position": "center"
-        },
-        {
-            "slug": "keshava_madhava",
-            "canonical_title": "Keshava Madhava",
-            "approx_duration_sec": 90,
-            "versions": {
-                "hindi": {
-                    "title": "Keshava Madhava",
-                    "id": "I09Uky6E",
-                    "duration_sec": 90,
-                    "singers": "Santhosh Narayanan, Amitabh Bachchan",
-                    "album": "Kalki 2898 AD (Hindi)",
-                    "yt_id": "2XO0S-fgW1c",
-                    "album_id": "56043571"
-                },
-                "kannada": {
-                    "title": "Keshava Madhava",
-                    "id": "ABZNaHWA",
-                    "duration_sec": 90,
-                    "singers": "Santhosh Narayanan, Amitabh Bachchan",
-                    "album": "Kalki 2898 AD (Kannada)",
-                    "yt_id": "-OVleKMhWzc",
-                    "album_id": "56043526"
-                },
-                "malayalam": {
-                    "title": "Keshava Madhava",
-                    "id": "1ntpglB4",
-                    "duration_sec": 90,
-                    "singers": "Santhosh Narayanan, Amitabh Bachchan",
-                    "album": "Kalki 2898 AD (Malayalam)",
-                    "yt_id": "aS5WsskCgIg",
-                    "album_id": "56043570"
-                },
-                "tamil": {
-                    "title": "Keshava Madhava",
-                    "id": "mzlnsavi",
-                    "duration_sec": 90,
-                    "singers": "Santhosh Narayanan, Amitabh Bachchan",
-                    "album": "Kalki 2898 AD (Tamil)",
-                    "yt_id": "ANg-Vjo7mrw",
-                    "album_id": "56043525",
-                    "yt_album_id": "MPREb_KMEhvfkAgXO"
-                },
-                "telugu": {
-                    "title": "Keshava Madhava",
-                    "id": "jW929Vyc",
-                    "duration_sec": 90,
-                    "singers": "Santhosh Narayanan, Amitabh Bachchan",
-                    "album": "Kalki 2898 AD (Telugu)",
-                    "yt_id": "CorOoG0r5Xo",
-                    "album_id": "56042174",
-                    "yt_album_id": "MPREb_absDU8qBmlc"
-                }
-            },
-            "tv_wide_url": "https://image.tmdb.org/t/p/original/x7f1n1ToNQTzQ26TCeplJTcG4Ht.jpg",
-            "tv_position": "center"
-        },
-        {
-            "slug": "bujji_theme",
-            "canonical_title": "Bujji Theme",
-            "approx_duration_sec": 46,
-            "versions": {
-                "hindi": {
-                    "title": "Bujji Theme",
-                    "id": "k34uhVrG",
-                    "duration_sec": 46,
-                    "singers": "Santhosh Narayanan, Priya Ragu",
-                    "album": "Kalki 2898 AD (Hindi)",
-                    "yt_id": "LNhPjcUyCQ0",
-                    "album_id": "56043571",
-                    "yt_album_id": "MPREb_XIOsCInuMON"
-                },
-                "kannada": {
-                    "title": "Bujji Theme",
-                    "id": "odUd-uD9",
-                    "duration_sec": 46,
-                    "singers": "Santhosh Narayanan, Priya Ragu",
-                    "album": "Kalki 2898 AD (Kannada)",
-                    "yt_id": "rxN-_ZU3u7o",
-                    "album_id": "56043526",
-                    "yt_album_id": "MPREb_1I6H1GdnzVF"
-                },
-                "malayalam": {
-                    "title": "Bujji Theme",
-                    "id": "mnUE2hEd",
-                    "duration_sec": 46,
-                    "singers": "Santhosh Narayanan, Priya Ragu",
-                    "album": "Kalki 2898 AD (Malayalam)",
-                    "yt_id": "Ii0hKguvL30",
-                    "album_id": "56043570",
-                    "yt_album_id": "MPREb_XffL2YZQ51y"
-                },
-                "tamil": {
-                    "title": "Bujji Theme",
-                    "id": "3jX0ZokL",
-                    "duration_sec": 46,
-                    "singers": "Santhosh Narayanan, Priya Ragu",
-                    "album": "Kalki 2898 AD (Tamil)",
-                    "yt_id": "9fEdprG4iy0",
-                    "album_id": "56043525",
-                    "yt_album_id": "MPREb_KMEhvfkAgXO"
-                },
-                "telugu": {
-                    "title": "Bujji Theme",
-                    "id": "y6vEaTbQ",
-                    "duration_sec": 46,
-                    "singers": "Santhosh Narayanan, Priya Ragu",
-                    "album": "Kalki 2898 AD (Telugu)",
-                    "yt_id": "96VCz8l5t_w",
-                    "album_id": "56042174",
-                    "yt_album_id": "MPREb_absDU8qBmlc"
-                }
-            },
-            "tv_wide_url": "https://image.tmdb.org/t/p/original/mo3kyCmGC902QuYSwDxPvPsmE59.jpg",
-            "tv_position": "center"
-        }
-    ],
-    "artwork": {
-        "tv_wide_url": "https://image.tmdb.org/t/p/original/tiR8FOx3I1x1HdBu3omVlrjHmdi.jpg",
-        "tv_position": "center",
-        "phone_cover_url": "https://image.tmdb.org/t/p/original/4P3K5medethmTlsuN7UN5bmnATq.jpg"
-    }
+    "tmdb_id":  801688
 }
