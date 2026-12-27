@@ -22,7 +22,9 @@
                     "duration_sec": 213,
                     "singers": "Haripriya",
                     "album": "Kurup - Hindi",
-                    "yt_id": "HpJ2v6zv8KI"
+                    "yt_id": "HpJ2v6zv8KI",
+                    "album_id": "30600168",
+                    "yt_album_id": "MPREb_FOHlfP84YT9"
                 },
                 "kannada": {
                     "title": "Arerere Ragale",
@@ -30,7 +32,9 @@
                     "duration_sec": 213,
                     "singers": "Haripriya",
                     "album": "Kurup - Kannada",
-                    "yt_id": "t76OahaHJSk"
+                    "yt_id": "t76OahaHJSk",
+                    "album_id": "30600167",
+                    "yt_album_id": "MPREb_jhRdV26y70C"
                 },
                 "malayalam": {
                     "title": "PakalIravukal",
@@ -38,7 +42,8 @@
                     "duration_sec": 213,
                     "singers": "Neha Nair",
                     "album": "Kurup - Malayalam",
-                    "yt_id": "eC7ZXijy_8Y"
+                    "yt_id": "eC7ZXijy_8Y",
+                    "album_id": "30600170"
                 },
                 "tamil": {
                     "title": "Uravenum Vazhiyea",
@@ -46,7 +51,9 @@
                     "duration_sec": 213,
                     "singers": "Haripriya",
                     "album": "Kurup - Tamil",
-                    "yt_id": "4QhZ1F8BQp0"
+                    "yt_id": "4QhZ1F8BQp0",
+                    "album_id": "30600169",
+                    "yt_album_id": "MPREb_cpiIbkvujK4"
                 },
                 "telugu": {
                     "title": "Edi Paravasamo",
@@ -54,7 +61,9 @@
                     "duration_sec": 213,
                     "singers": "Haripriya",
                     "album": "Kurup - Telugu",
-                    "yt_id": "Yh3ATSUKLV4"
+                    "yt_id": "Yh3ATSUKLV4",
+                    "album_id": "30600171",
+                    "yt_album_id": "MPREb_jSVfrzW5jN9"
                 }
             }
         },
@@ -69,7 +78,8 @@
                     "duration_sec": 136,
                     "singers": "Deepak Blue",
                     "album": "Kurup - Hindi",
-                    "yt_id": "GBf_Hy0VBlE"
+                    "yt_id": "GBf_Hy0VBlE",
+                    "album_id": "30600168"
                 },
                 "kannada": {
                     "title": "Dingiri Dingale",
@@ -77,7 +87,8 @@
                     "duration_sec": 136,
                     "singers": "Deepak Blue",
                     "album": "Kurup - Kannada",
-                    "yt_id": "8g3cZjas-Pc"
+                    "yt_id": "8g3cZjas-Pc",
+                    "album_id": "30600167"
                 },
                 "malayalam": {
                     "title": "Dingiri Dingale",
@@ -85,7 +96,8 @@
                     "duration_sec": 180,
                     "singers": "Dulquer Salmaan",
                     "album": "Kurup - Malayalam",
-                    "yt_id": "JqjXnOgygmU"
+                    "yt_id": "JqjXnOgygmU",
+                    "album_id": "30600170"
                 },
                 "tamil": {
                     "title": "Dingiri Dingale",
@@ -93,7 +105,8 @@
                     "duration_sec": 136,
                     "singers": "Deepak Blue",
                     "album": "Kurup - Tamil",
-                    "yt_id": "WniBswLfjCA"
+                    "yt_id": "WniBswLfjCA",
+                    "album_id": "30600169"
                 },
                 "telugu": {
                     "title": "Dingiri Dingale",
@@ -101,7 +114,8 @@
                     "duration_sec": 136,
                     "singers": "Deepak Blue",
                     "album": "Kurup - Telugu",
-                    "yt_id": "h_Y9ltlcLnE"
+                    "yt_id": "h_Y9ltlcLnE",
+                    "album_id": "30600171"
                 }
             }
         },
@@ -116,7 +130,9 @@
                     "duration_sec": 136,
                     "singers": "Shenbagaraj Ganesalingam",
                     "album": "Kurup - Hindi",
-                    "yt_id": "eE_T-DcCTrE"
+                    "yt_id": "eE_T-DcCTrE",
+                    "album_id": "30600168",
+                    "yt_album_id": "MPREb_FOHlfP84YT9"
                 },
                 "kannada": {
                     "title": "Neeli Kadalina Taladi",
@@ -124,7 +140,9 @@
                     "duration_sec": 136,
                     "singers": "Shenbagaraj Ganesalingam",
                     "album": "Kurup - Kannada",
-                    "yt_id": "6Rfms5WFlqM"
+                    "yt_id": "6Rfms5WFlqM",
+                    "album_id": "30600167",
+                    "yt_album_id": "MPREb_clI6mb68mmb"
                 },
                 "malayalam": {
                     "title": "Neela Kadalin Adiyil",
@@ -132,7 +150,9 @@
                     "duration_sec": 136,
                     "singers": "Anand Sreeraj",
                     "album": "Kurup - Malayalam",
-                    "yt_id": "j9jX5PnolXc"
+                    "yt_id": "j9jX5PnolXc",
+                    "album_id": "30600170",
+                    "yt_album_id": "MPREb_dJcN3vBg8ei"
                 },
                 "tamil": {
                     "title": "Neela Kadalukkadiyil",
@@ -140,7 +160,8 @@
                     "duration_sec": 136,
                     "singers": "Shenbagaraj Ganesalingam",
                     "album": "Kurup - Tamil",
-                    "yt_id": "V8db1KEYL9c"
+                    "yt_id": "V8db1KEYL9c",
+                    "album_id": "30600169"
                 },
                 "telugu": {
                     "title": "Simhapujulu Ni Patti",
@@ -148,7 +169,9 @@
                     "duration_sec": 136,
                     "singers": "Shenbagaraj Ganesalingam",
                     "album": "Kurup - Telugu",
-                    "yt_id": "LuQaZ1ybEWo"
+                    "yt_id": "LuQaZ1ybEWo",
+                    "album_id": "30600171",
+                    "yt_album_id": "MPREb_FMP9wwRc0Lc"
                 }
             }
         },
@@ -163,7 +186,8 @@
                     "duration_sec": 229,
                     "singers": "Surmukhi Raman",
                     "album": "Kurup - Hindi",
-                    "yt_id": "ikZIvXJaNwk"
+                    "yt_id": "ikZIvXJaNwk",
+                    "album_id": "30600168"
                 },
                 "kannada": {
                     "title": "Aledaata Kaata",
@@ -171,7 +195,8 @@
                     "duration_sec": 228,
                     "singers": "Surmukhi Raman",
                     "album": "Kurup - Kannada",
-                    "yt_id": "YbCS67PNsZE"
+                    "yt_id": "YbCS67PNsZE",
+                    "album_id": "30600167"
                 },
                 "malayalam": {
                     "title": "Paathira Kaalam",
@@ -179,7 +204,9 @@
                     "duration_sec": 229,
                     "singers": "Tribemama Marykali",
                     "album": "Kurup - Malayalam",
-                    "yt_id": "bBtAHfAcj-g"
+                    "yt_id": "bBtAHfAcj-g",
+                    "album_id": "30600170",
+                    "yt_album_id": "MPREb_dJcN3vBg8ei"
                 },
                 "tamil": {
                     "title": "Kaar Kaala Velai",
@@ -187,7 +214,8 @@
                     "duration_sec": 228,
                     "singers": "Surmukhi Raman",
                     "album": "Kurup - Tamil",
-                    "yt_id": "-KgUvQYvL5M"
+                    "yt_id": "-KgUvQYvL5M",
+                    "album_id": "30600169"
                 },
                 "telugu": {
                     "title": "Anuvynakaalam",
@@ -195,7 +223,8 @@
                     "duration_sec": 229,
                     "singers": "Surmukhi Raman",
                     "album": "Kurup - Telugu",
-                    "yt_id": "G0EsrNOwzYg"
+                    "yt_id": "G0EsrNOwzYg",
+                    "album_id": "30600171"
                 }
             }
         },
@@ -210,7 +239,9 @@
                     "duration_sec": 132,
                     "singers": "Shenbagaraj Ganesalingam",
                     "album": "Kurup - Hindi",
-                    "yt_id": "rnTEBKRH7yA"
+                    "yt_id": "rnTEBKRH7yA",
+                    "album_id": "30600168",
+                    "yt_album_id": "MPREb_FOHlfP84YT9"
                 },
                 "kannada": {
                     "title": "Eni Beda",
@@ -218,7 +249,9 @@
                     "duration_sec": 132,
                     "singers": "Shenbagaraj Ganesalingam",
                     "album": "Kurup - Kannada",
-                    "yt_id": "HtIuMjEDGO4"
+                    "yt_id": "HtIuMjEDGO4",
+                    "album_id": "30600167",
+                    "yt_album_id": "MPREb_clI6mb68mmb"
                 },
                 "malayalam": {
                     "title": "Mele Theera",
@@ -226,7 +259,8 @@
                     "duration_sec": 132,
                     "singers": "Anand Sreeraj",
                     "album": "Kurup - Malayalam",
-                    "yt_id": "j9f7_M_QLzc"
+                    "yt_id": "j9f7_M_QLzc",
+                    "album_id": "30600170"
                 },
                 "tamil": {
                     "title": "Vanam Thaandi",
@@ -234,7 +268,9 @@
                     "duration_sec": 132,
                     "singers": "Shenbagaraj Ganesalingam",
                     "album": "Kurup - Tamil",
-                    "yt_id": "CGK3S70k1YU"
+                    "yt_id": "CGK3S70k1YU",
+                    "album_id": "30600169",
+                    "yt_album_id": "MPREb_0jCHdUWxEQi"
                 },
                 "telugu": {
                     "title": "Dhaarelekunna",
@@ -242,7 +278,9 @@
                     "duration_sec": 132,
                     "singers": "Shenbagaraj Ganesalingam",
                     "album": "Kurup - Telugu",
-                    "yt_id": "XmXsPv52vck"
+                    "yt_id": "XmXsPv52vck",
+                    "album_id": "30600171",
+                    "yt_album_id": "MPREb_FMP9wwRc0Lc"
                 }
             }
         },
@@ -257,7 +295,9 @@
                     "duration_sec": 249,
                     "singers": "Sushin Shyam",
                     "album": "Kurup - Malayalam",
-                    "yt_id": "ghrdg7K96dg"
+                    "yt_id": "ghrdg7K96dg",
+                    "album_id": "30600170",
+                    "yt_album_id": "MPREb_dJcN3vBg8ei"
                 }
             }
         },
@@ -272,7 +312,9 @@
                     "duration_sec": 102,
                     "singers": "Sushin Shyam",
                     "album": "Kurup - Malayalam",
-                    "yt_id": "kZWSYLVCdeE"
+                    "yt_id": "kZWSYLVCdeE",
+                    "album_id": "30600170",
+                    "yt_album_id": "MPREb_dJcN3vBg8ei"
                 }
             }
         },
@@ -287,7 +329,9 @@
                     "duration_sec": 194,
                     "singers": "Sushin Shyam",
                     "album": "Kurup - Malayalam",
-                    "yt_id": "NsjHeoBofvc"
+                    "yt_id": "NsjHeoBofvc",
+                    "album_id": "30600170",
+                    "yt_album_id": "MPREb_dJcN3vBg8ei"
                 }
             }
         },
@@ -302,7 +346,9 @@
                     "duration_sec": 209,
                     "singers": "Sushin Shyam",
                     "album": "Kurup - Malayalam",
-                    "yt_id": "6fXmz0iYZJQ"
+                    "yt_id": "6fXmz0iYZJQ",
+                    "album_id": "30600170",
+                    "yt_album_id": "MPREb_dJcN3vBg8ei"
                 }
             }
         },
@@ -317,7 +363,9 @@
                     "duration_sec": 464,
                     "singers": "Sushin Shyam",
                     "album": "Kurup - Malayalam",
-                    "yt_id": "P9VhiCKWoqU"
+                    "yt_id": "P9VhiCKWoqU",
+                    "album_id": "30600170",
+                    "yt_album_id": "MPREb_dJcN3vBg8ei"
                 }
             }
         },
@@ -332,7 +380,9 @@
                     "duration_sec": 134,
                     "singers": "Sushin Shyam",
                     "album": "Kurup - Malayalam",
-                    "yt_id": "2fr48aY4PKA"
+                    "yt_id": "2fr48aY4PKA",
+                    "album_id": "30600170",
+                    "yt_album_id": "MPREb_dJcN3vBg8ei"
                 }
             }
         },
@@ -347,7 +397,9 @@
                     "duration_sec": 40,
                     "singers": "Sushin Shyam",
                     "album": "Kurup - Malayalam",
-                    "yt_id": "c9dS-Qo3gnQ"
+                    "yt_id": "c9dS-Qo3gnQ",
+                    "album_id": "30600170",
+                    "yt_album_id": "MPREb_dJcN3vBg8ei"
                 }
             }
         },
@@ -362,7 +414,9 @@
                     "duration_sec": 222,
                     "singers": "Sushin Shyam",
                     "album": "Kurup - Malayalam",
-                    "yt_id": "B3sbxoLFzBU"
+                    "yt_id": "B3sbxoLFzBU",
+                    "album_id": "30600170",
+                    "yt_album_id": "MPREb_dJcN3vBg8ei"
                 }
             }
         },
@@ -377,7 +431,9 @@
                     "duration_sec": 93,
                     "singers": "Sushin Shyam",
                     "album": "Kurup - Malayalam",
-                    "yt_id": "y5TM7Z1cMec"
+                    "yt_id": "y5TM7Z1cMec",
+                    "album_id": "30600170",
+                    "yt_album_id": "MPREb_dJcN3vBg8ei"
                 }
             }
         },
@@ -392,7 +448,9 @@
                     "duration_sec": 440,
                     "singers": "Sushin Shyam",
                     "album": "Kurup - Malayalam",
-                    "yt_id": "6T32Mceef5Y"
+                    "yt_id": "6T32Mceef5Y",
+                    "album_id": "30600170",
+                    "yt_album_id": "MPREb_dJcN3vBg8ei"
                 }
             }
         },
@@ -407,7 +465,9 @@
                     "duration_sec": 59,
                     "singers": "Sushin Shyam",
                     "album": "Kurup - Malayalam",
-                    "yt_id": "hUz1L7oydIA"
+                    "yt_id": "hUz1L7oydIA",
+                    "album_id": "30600170",
+                    "yt_album_id": "MPREb_dJcN3vBg8ei"
                 }
             }
         },
@@ -422,7 +482,9 @@
                     "duration_sec": 261,
                     "singers": "Sushin Shyam",
                     "album": "Kurup - Malayalam",
-                    "yt_id": "qHLkReWq964"
+                    "yt_id": "qHLkReWq964",
+                    "album_id": "30600170",
+                    "yt_album_id": "MPREb_dJcN3vBg8ei"
                 }
             }
         },
@@ -437,7 +499,9 @@
                     "duration_sec": 228,
                     "singers": "Sushin Shyam",
                     "album": "Kurup - Malayalam",
-                    "yt_id": "vmMTxCwQc9Y"
+                    "yt_id": "vmMTxCwQc9Y",
+                    "album_id": "30600170",
+                    "yt_album_id": "MPREb_dJcN3vBg8ei"
                 }
             }
         },
@@ -452,7 +516,9 @@
                     "duration_sec": 80,
                     "singers": "Sushin Shyam",
                     "album": "Kurup - Malayalam",
-                    "yt_id": "z45hmZFINzI"
+                    "yt_id": "z45hmZFINzI",
+                    "album_id": "30600170",
+                    "yt_album_id": "MPREb_dJcN3vBg8ei"
                 }
             }
         },
@@ -467,7 +533,9 @@
                     "duration_sec": 350,
                     "singers": "Sushin Shyam",
                     "album": "Kurup - Malayalam",
-                    "yt_id": "tyRoruD4Y5A"
+                    "yt_id": "tyRoruD4Y5A",
+                    "album_id": "30600170",
+                    "yt_album_id": "MPREb_dJcN3vBg8ei"
                 }
             }
         },
@@ -482,7 +550,9 @@
                     "duration_sec": 232,
                     "singers": "Sushin Shyam",
                     "album": "Kurup - Malayalam",
-                    "yt_id": "2w9qJtqM_yI"
+                    "yt_id": "2w9qJtqM_yI",
+                    "album_id": "30600170",
+                    "yt_album_id": "MPREb_dJcN3vBg8ei"
                 }
             }
         }
