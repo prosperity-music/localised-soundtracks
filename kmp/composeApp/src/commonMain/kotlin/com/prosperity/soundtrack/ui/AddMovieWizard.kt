@@ -301,7 +301,7 @@ fun AddStep1SearchView(
         }
     }
 
-    LaunchedEffect(query, confirmedTmdb?.tmdbId) {
+    LaunchedEffect(query, confirmedTmdb?.tmdbId, selectedLangFilter) {
         if (confirmedTmdb == null) return@LaunchedEffect
         val q = query.trim()
         if (q.length < 2) {
@@ -312,6 +312,7 @@ fun AddStep1SearchView(
             ytmNextToken = null
             return@LaunchedEffect
         }
+        val saavnQ = if (selectedLangFilter == "all" || q.contains(selectedLangFilter, ignoreCase = true)) q else "$q $selectedLangFilter"
         kotlinx.coroutines.delay(250)
         loading = true
         errMsg = null
@@ -320,7 +321,7 @@ fun AddStep1SearchView(
         ytmNextToken = null
         try {
             val (jioRes, ytmRes) = coroutineScope {
-                val jioD = async { runCatching { SoundtrackApi.searchJioSaavnAlbumsPaged(q, 1) } }
+                val jioD = async { runCatching { SoundtrackApi.searchJioSaavnAlbumsPaged(saavnQ, 1) } }
                 val ytmD = async { runCatching { SoundtrackApi.searchYtmAlbumsPaged(q, null) } }
                 jioD.await() to ytmD.await()
             }
@@ -349,11 +350,12 @@ fun AddStep1SearchView(
         val sNext = saavnNextToken?.toIntOrNull()
         val yNext = ytmNextToken
         if (sNext == null && yNext == null) return
+        val saavnQ = if (selectedLangFilter == "all" || q.contains(selectedLangFilter, ignoreCase = true)) q else "$q $selectedLangFilter"
         scope.launch {
             loadingMore = true
             try {
                 val (jioRes, ytmRes) = coroutineScope {
-                    val jioD = if (sNext != null) async { runCatching { SoundtrackApi.searchJioSaavnAlbumsPaged(q, sNext) } } else null
+                    val jioD = if (sNext != null) async { runCatching { SoundtrackApi.searchJioSaavnAlbumsPaged(saavnQ, sNext) } } else null
                     val ytmD = if (yNext != null) async { runCatching { SoundtrackApi.searchYtmAlbumsPaged(q, yNext) } } else null
                     jioD?.await() to ytmD?.await()
                 }
