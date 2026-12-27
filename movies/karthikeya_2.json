@@ -19,7 +19,9 @@
                     "duration_sec": 218,
                     "singers": "Hymath Mohammed",
                     "album": "Karthikeya 2 - Hindi",
-                    "yt_id": "yieUXuGMkhk"
+                    "yt_id": "yieUXuGMkhk",
+                    "album_id": "38005749",
+                    "yt_album_id": "MPREb_70yLRp9XeXl"
                 },
                 "telugu": {
                     "title": "Adigaa",
@@ -27,7 +29,8 @@
                     "duration_sec": 219,
                     "singers": "Inno Genga",
                     "album": "Karthikeya 2",
-                    "yt_id": "W2oRLM5JGmA"
+                    "yt_id": "W2oRLM5JGmA",
+                    "album_id": "36409688"
                 }
             }
         },
@@ -42,7 +45,9 @@
                     "duration_sec": 171,
                     "singers": "Kala Bhairava",
                     "album": "Karthikeya 2 - Hindi",
-                    "yt_id": "W8RNR5a5UAg"
+                    "yt_id": "W8RNR5a5UAg",
+                    "album_id": "38005749",
+                    "yt_album_id": "MPREb_70yLRp9XeXl"
                 },
                 "telugu": {
                     "title": "Krishna Trance",
@@ -50,7 +55,9 @@
                     "duration_sec": 171,
                     "singers": "Kaala Bhairava",
                     "album": "Karthikeya 2",
-                    "yt_id": "l0V4aoIEaIE"
+                    "yt_id": "l0V4aoIEaIE",
+                    "album_id": "36409688",
+                    "yt_album_id": "MPREb_qwyMvaC75cp"
                 }
             }
         },
@@ -65,7 +72,8 @@
                     "duration_sec": 265,
                     "singers": "Aditya Iyengar",
                     "album": "Karthikeya 2 - Hindi",
-                    "yt_id": "8KeG1pamIHw"
+                    "yt_id": "8KeG1pamIHw",
+                    "album_id": "38005749"
                 },
                 "telugu": {
                     "title": "Prathi Udhayam",
@@ -73,7 +81,9 @@
                     "duration_sec": 266,
                     "singers": "Kala Bhairava",
                     "album": "Karthikeya 2",
-                    "yt_id": "vwRwuVnSPuA"
+                    "yt_id": "vwRwuVnSPuA",
+                    "album_id": "36409688",
+                    "yt_album_id": "MPREb_P4EKiEfqhal"
                 }
             }
         }

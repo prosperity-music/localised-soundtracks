@@ -26,7 +26,9 @@
                     "duration_sec": 245,
                     "singers": "Vijay Prakash, Mohan, Santhosh Venki, Vijay Aurs, Sachin Basrur, H. Shreenivas Moorthi, Puneeth Rudranag",
                     "album": "KGF - Chapter 1 (Kannada)",
-                    "yt_id": "0OSBi9P83Fw"
+                    "yt_id": "0OSBi9P83Fw",
+                    "album_id": "15409901",
+                    "yt_album_id": "MPREb_cWdFiggS0yU"
                 },
                 "hindi": {
                     "title": "Salaam Rocky Bhai",
@@ -37,7 +39,9 @@
                     "duration_sec": 245,
                     "singers": "Vijay Urs, Abhishek Chaithra Soman, Santhosh, Chethan Naik, Deepesh A K, Vijay Prakash, Renjith Unni, Balraj Jagadeesh Kumar, Madhwesh Bharadwaj, Mohan Krishna, H.S Srinivasa Murthy",
                     "album": "KGF Chapter 1",
-                    "yt_id": "nhX83V8LsiI"
+                    "yt_id": "nhX83V8LsiI",
+                    "album_id": "14724408",
+                    "yt_album_id": "MPREb_KkWuS3uhGVW"
                 },
                 "telugu": {
                     "title": "Salam Rocky Bhai (Telugu)",
@@ -45,7 +49,9 @@
                     "duration_sec": 245,
                     "singers": "Vijayprakash, Sri Krishna, Lokeshwar, Arun, Adithya, Ganta, Santhosh, Mohan, H Shreenivas, Vijay Urs",
                     "album": "KGF Chapter 1 (Telugu)",
-                    "yt_id": "cf0TEyrME_s"
+                    "yt_id": "cf0TEyrME_s",
+                    "album_id": "70257810",
+                    "yt_album_id": "MPREb_RS6YfcKCnE9"
                 },
                 "tamil": {
                     "title": "Salam Rocky Bhai (Tamil)",
@@ -53,7 +59,9 @@
                     "duration_sec": 245,
                     "singers": "Vijayprakash, Mohan Krishna, Santhosh, Renjith Unni, Balaraj Jagadeesh Kumar, Yogi Sekar, Hs Srinivas Murthy, Vijay Urs",
                     "album": "KGF Chapter 1 (Tamil)",
-                    "yt_id": "-NA1OU-Yh4k"
+                    "yt_id": "-NA1OU-Yh4k",
+                    "album_id": "70257809",
+                    "yt_album_id": "MPREb_zioO4vnLBqU"
                 },
                 "malayalam": {
                     "title": "Salam Rocky Bhai (Malayalam)",
@@ -64,7 +72,9 @@
                     "yt_id": "59HSQEkTrrA",
                     "alt_yt_ids": [
                         "sNxSwdc9HtY"
-                    ]
+                    ],
+                    "album_id": "70257808",
+                    "yt_album_id": "MPREb_imZwTvqbZA9"
                 }
             }
         },
@@ -83,7 +93,9 @@
                     "duration_sec": 160,
                     "singers": "Ananya Bhat",
                     "album": "KGF - Chapter 1 (Kannada)",
-                    "yt_id": "tWb5U7jEheo"
+                    "yt_id": "tWb5U7jEheo",
+                    "album_id": "15409901",
+                    "yt_album_id": "MPREb_cWdFiggS0yU"
                 },
                 "hindi": {
                     "title": "Kokh Ke Rath Mein",
@@ -94,7 +106,8 @@
                     "yt_id": "S-kMmgbNeWM",
                     "alt_yt_ids": [
                         "LRo39gQBL8Q"
-                    ]
+                    ],
+                    "album_id": "14724408"
                 },
                 "telugu": {
                     "title": "Tharagani Baruvaina",
@@ -105,7 +118,9 @@
                     "yt_id": "vpoN6rnQ220",
                     "alt_yt_ids": [
                         "dwyUj7QtwRU"
-                    ]
+                    ],
+                    "album_id": "70257810",
+                    "yt_album_id": "MPREb_S5N64kAwyoC"
                 },
                 "tamil": {
                     "title": "Karuvinil Enai",
@@ -113,7 +128,9 @@
                     "duration_sec": 160,
                     "singers": "Ananya Bhat",
                     "album": "KGF Chapter 1 (Tamil)",
-                    "yt_id": "cU7UGfVFJVw"
+                    "yt_id": "cU7UGfVFJVw",
+                    "album_id": "70257809",
+                    "yt_album_id": "MPREb_zioO4vnLBqU"
                 },
                 "malayalam": {
                     "title": "Garbhadinam",
@@ -124,7 +141,9 @@
                     "yt_id": "HkWQtuS6F0w",
                     "alt_yt_ids": [
                         "p2C40aHcnAA"
-                    ]
+                    ],
+                    "album_id": "70257808",
+                    "yt_album_id": "MPREb_imZwTvqbZA9"
                 }
             }
         },
@@ -143,7 +162,9 @@
                     "duration_sec": 210,
                     "singers": "Sachin, Santhosh, Mohan, Ananya Bhat, Vijay Aurs, Puneeth, H. Shreenivas",
                     "album": "KGF - Chapter 1 (Kannada)",
-                    "yt_id": "xlerLlEv69U"
+                    "yt_id": "xlerLlEv69U",
+                    "album_id": "15409901",
+                    "yt_album_id": "MPREb_cWdFiggS0yU"
                 },
                 "hindi": {
                     "title": "Ho Jaane Do Aar Paar",
@@ -154,7 +175,8 @@
                     "yt_id": "pCKqBHm7ze0",
                     "alt_yt_ids": [
                         "M4zq2Te8wNM"
-                    ]
+                    ],
+                    "album_id": "14724408"
                 },
                 "telugu": {
                     "title": "Evvadikevvadu Banisa",
@@ -165,7 +187,9 @@
                     "yt_id": "ro4gmh7ubEo",
                     "alt_yt_ids": [
                         "_GITdEF2oJA"
-                    ]
+                    ],
+                    "album_id": "70257810",
+                    "yt_album_id": "MPREb_S5N64kAwyoC"
                 },
                 "tamil": {
                     "title": "Veesum Soorai Katre",
@@ -173,7 +197,9 @@
                     "duration_sec": 210,
                     "singers": "Mohan Krishna, Santhosh, Renjith Unni, Balaraj Jagadeesh Kumar, Yogi Sekar, Hs Srinivas Murthy, Vijay Urs, Ananya Bhat",
                     "album": "KGF Chapter 1 (Tamil)",
-                    "yt_id": "veJnd3H3I7s"
+                    "yt_id": "veJnd3H3I7s",
+                    "album_id": "70257809",
+                    "yt_album_id": "MPREb_zioO4vnLBqU"
                 },
                 "malayalam": {
                     "title": "Shwasa Kattin",
@@ -184,7 +210,9 @@
                     "yt_id": "sANDnAmMxOY",
                     "alt_yt_ids": [
                         "_YM0kGgHFnY"
-                    ]
+                    ],
+                    "album_id": "70257808",
+                    "yt_album_id": "MPREb_imZwTvqbZA9"
                 }
             }
         },
@@ -206,7 +234,8 @@
                     "yt_id": "0Q2dLJhSezo",
                     "alt_yt_ids": [
                         "mN8UX_8aI4c"
-                    ]
+                    ],
+                    "album_id": "15409901"
                 },
                 "hindi": {
                     "title": "Sultan",
@@ -217,7 +246,8 @@
                     "yt_id": "Ek-2VWEvQkQ",
                     "alt_yt_ids": [
                         "MSqLO-uiqPk"
-                    ]
+                    ],
+                    "album_id": "14724408"
                 },
                 "telugu": {
                     "title": "Dheera Dheera (Telugu)",
@@ -228,7 +258,8 @@
                     "yt_id": "OSJDJOxvi4g",
                     "alt_yt_ids": [
                         "BNfGTRF-jrE"
-                    ]
+                    ],
+                    "album_id": "70257810"
                 },
                 "tamil": {
                     "title": "Dheera Dheera",
@@ -239,7 +270,8 @@
                     "yt_id": "sw7-jErlFG4",
                     "alt_yt_ids": [
                         "G5zIvIe_aC4"
-                    ]
+                    ],
+                    "album_id": "70257809"
                 },
                 "malayalam": {
                     "title": "Dheera Dheera (Malayalam)",
@@ -250,7 +282,9 @@
                     "yt_id": "yRt4fVfFgpM",
                     "alt_yt_ids": [
                         "NtaP_LzqrmE"
-                    ]
+                    ],
+                    "album_id": "70257808",
+                    "yt_album_id": "MPREb_imZwTvqbZA9"
                 }
             }
         },
@@ -269,7 +303,9 @@
                     "duration_sec": 110,
                     "singers": "Ananya Bhat, Abhinav Bhat",
                     "album": "KGF - Chapter 1 (Kannada)",
-                    "yt_id": "2ssAeAnuQ88"
+                    "yt_id": "2ssAeAnuQ88",
+                    "album_id": "15409901",
+                    "yt_album_id": "MPREb_cWdFiggS0yU"
                 },
                 "hindi": {
                     "title": "Sab Ke Sapnon Ki",
@@ -280,7 +316,8 @@
                     "yt_id": "nM_tu5hbXJA",
                     "alt_yt_ids": [
                         "SWJgic92Eoc"
-                    ]
+                    ],
+                    "album_id": "14724408"
                 },
                 "telugu": {
                     "title": "Alasina Aasalaku",
@@ -291,7 +328,9 @@
                     "yt_id": "wVbFyw3xzHc",
                     "alt_yt_ids": [
                         "dCcS3Omy8ws"
-                    ]
+                    ],
+                    "album_id": "70257810",
+                    "yt_album_id": "MPREb_S5N64kAwyoC"
                 },
                 "tamil": {
                     "title": "Koodi Kanavil",
@@ -299,7 +338,9 @@
                     "duration_sec": 111,
                     "singers": "Abhinav Bhat, Ananya Bhat",
                     "album": "KGF Chapter 1 (Tamil)",
-                    "yt_id": "3-epQgtL9MM"
+                    "yt_id": "3-epQgtL9MM",
+                    "album_id": "70257809",
+                    "yt_album_id": "MPREb_zioO4vnLBqU"
                 },
                 "malayalam": {
                     "title": "Koodi Kanavugal",
@@ -310,7 +351,9 @@
                     "yt_id": "tc11VWpE3gI",
                     "alt_yt_ids": [
                         "v78IzcYOr6o"
-                    ]
+                    ],
+                    "album_id": "70257808",
+                    "yt_album_id": "MPREb_imZwTvqbZA9"
                 }
             }
         },
@@ -331,7 +374,8 @@
                     "yt_id": "1BVgpX4w0Wk",
                     "alt_yt_ids": [
                         "nAPeKwl5GU0"
-                    ]
+                    ],
+                    "album_id": "14724408"
                 }
             }
         }

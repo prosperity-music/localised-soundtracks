@@ -22,7 +22,9 @@
                     "duration_sec": 281,
                     "singers": "B. Ajaneesh Loknath, Pramod Maravanthe, Vijay Prakash, Ananya Bhat, Nagraj Panar Valtur",
                     "album": "Kantara",
-                    "yt_id": "Rc_ejolwlD8"
+                    "yt_id": "Rc_ejolwlD8",
+                    "album_id": "39001051",
+                    "yt_album_id": "MPREb_swduO0rRIoq"
                 },
                 "telugu": {
                     "title": "Andhaala Nadhive",
@@ -30,7 +32,9 @@
                     "duration_sec": 281,
                     "singers": "B. Ajaneesh Loknath, Haricharan, Chinmayi Sripada, Bhaskarabhatla",
                     "album": "Kantara  - Telugu",
-                    "yt_id": "c496HgVtIjE"
+                    "yt_id": "c496HgVtIjE",
+                    "album_id": "39619777",
+                    "yt_album_id": "MPREb_XIWuHmVAe1D"
                 },
                 "tamil": {
                     "title": "He Semmandha Azhage",
@@ -38,7 +42,9 @@
                     "duration_sec": 284,
                     "singers": "B. Ajaneesh Loknath, Chinmayi Sripada, Haricharan, Pazhani Bharathi",
                     "album": "Kantara - Tamil",
-                    "yt_id": "ufvHrdzR2wQ"
+                    "yt_id": "ufvHrdzR2wQ",
+                    "album_id": "39624478",
+                    "yt_album_id": "MPREb_1rNqFHnc13T"
                 },
                 "malayalam": {
                     "title": "Chinkaarakkiliye",
@@ -46,7 +52,9 @@
                     "duration_sec": 282,
                     "singers": "B. Ajaneesh Loknath, Bhadra Rajin, Haricharan, Santhosh Varma",
                     "album": "Kantara",
-                    "yt_id": "dOvxMken_tY"
+                    "yt_id": "dOvxMken_tY",
+                    "album_id": "39523911",
+                    "yt_album_id": "MPREb_lF4SAABMDE8"
                 }
             }
         },
@@ -61,7 +69,9 @@
                     "duration_sec": 199,
                     "singers": "Rishab Shetty, Shashiraj Kavoor, B. Ajaneesh Loknath, Mime Ramdas",
                     "album": "Kantara",
-                    "yt_id": "f6wMp4Xeg8w"
+                    "yt_id": "f6wMp4Xeg8w",
+                    "album_id": "39001051",
+                    "yt_album_id": "MPREb_MC1JrFxU9Rj"
                 },
                 "hindi": {
                     "title": "Vaa Poruluya",
@@ -69,7 +79,9 @@
                     "duration_sec": 199,
                     "singers": "B. Ajaneesh Loknath, Mime Ramdas, Shashiraj Kavoor",
                     "album": "Kantara  - Hindi",
-                    "yt_id": "G_fgOJPGncU"
+                    "yt_id": "G_fgOJPGncU",
+                    "album_id": "39621698",
+                    "yt_album_id": "MPREb_91Dd7LjTdU8"
                 },
                 "tamil": {
                     "title": "Vaa Poruluya",
@@ -77,7 +89,9 @@
                     "duration_sec": 199,
                     "singers": "B. Ajaneesh Loknath, Mime Ramdas, Shashiraj Kavoor",
                     "album": "Kantara - Tamil",
-                    "yt_id": "YrIAk0cjAiQ"
+                    "yt_id": "YrIAk0cjAiQ",
+                    "album_id": "39624478",
+                    "yt_album_id": "MPREb_1rNqFHnc13T"
                 },
                 "malayalam": {
                     "title": "Vaa Poruluya",
@@ -85,7 +99,9 @@
                     "duration_sec": 199,
                     "singers": "B. Ajaneesh Loknath, Mime Ramdas, Shashiraj Kavoor",
                     "album": "Kantara",
-                    "yt_id": "NMDDpD80twE"
+                    "yt_id": "NMDDpD80twE",
+                    "album_id": "39523911",
+                    "yt_album_id": "MPREb_lF4SAABMDE8"
                 }
             }
         },
@@ -100,7 +116,9 @@
                     "duration_sec": 182,
                     "singers": "Trilok Trivikrama, B. Ajaneesh Loknath, Venkatesh D C",
                     "album": "Kantara",
-                    "yt_id": "VL_R0n294c8"
+                    "yt_id": "VL_R0n294c8",
+                    "album_id": "39001051",
+                    "yt_album_id": "MPREb_MC1JrFxU9Rj"
                 },
                 "hindi": {
                     "title": "Qismat Jo",
@@ -108,7 +126,9 @@
                     "duration_sec": 182,
                     "singers": "B. Ajaneesh Loknath, Venky DC, Arafat Mohamood",
                     "album": "Kantara  - Hindi",
-                    "yt_id": "AESAiO7mYgs"
+                    "yt_id": "AESAiO7mYgs",
+                    "album_id": "39621698",
+                    "yt_album_id": "MPREb_91Dd7LjTdU8"
                 },
                 "tamil": {
                     "title": "Manidhanin Payanathil",
@@ -116,7 +136,9 @@
                     "duration_sec": 186,
                     "singers": "B. Ajaneesh Loknath, Venky DC, Pazhani Bharathi",
                     "album": "Kantara - Tamil",
-                    "yt_id": "KqMmduHuOV0"
+                    "yt_id": "KqMmduHuOV0",
+                    "album_id": "39624478",
+                    "yt_album_id": "MPREb_1rNqFHnc13T"
                 },
                 "malayalam": {
                     "title": "Karishila Kollave",
@@ -124,7 +146,9 @@
                     "duration_sec": 185,
                     "singers": "B. Ajaneesh Loknath, Steven, Santhosh Varma",
                     "album": "Kantara",
-                    "yt_id": "dTnLoSYcxvI"
+                    "yt_id": "dTnLoSYcxvI",
+                    "album_id": "39523911",
+                    "yt_album_id": "MPREb_lF4SAABMDE8"
                 }
             }
         },
@@ -138,7 +162,8 @@
                     "id": "N3ZXcAxB",
                     "duration_sec": 276,
                     "singers": "Sai Vignesh, B. Ajaneesh Loknath, Shashiraj Kavoor",
-                    "album": "Kantara"
+                    "album": "Kantara",
+                    "album_id": "39001051"
                 },
                 "hindi": {
                     "title": "Varaha Roopam Daiva Va Rishtam",
@@ -146,7 +171,9 @@
                     "duration_sec": 276,
                     "singers": "B. Ajaneesh Loknath, Sai Vignesh, Shashiraj Kavoor",
                     "album": "Kantara  - Hindi",
-                    "yt_id": "AGGqBS5zcoY"
+                    "yt_id": "AGGqBS5zcoY",
+                    "album_id": "39621698",
+                    "yt_album_id": "MPREb_91Dd7LjTdU8"
                 },
                 "telugu": {
                     "title": "Varaha Roopam Daiva Va Rishtam",
@@ -154,7 +181,9 @@
                     "duration_sec": 272,
                     "singers": "B. Ajaneesh Loknath, Sai Vignesh, Shashiraj Kavoor",
                     "album": "Kantara  - Telugu",
-                    "yt_id": "YgmhfZrZeqg"
+                    "yt_id": "YgmhfZrZeqg",
+                    "album_id": "39619777",
+                    "yt_album_id": "MPREb_GtKnz7D2htC"
                 },
                 "tamil": {
                     "title": "Varaha Roopam Daiva Va Rishtam",
@@ -162,7 +191,9 @@
                     "duration_sec": 276,
                     "singers": "B. Ajaneesh Loknath, Sai Vignesh, Shashiraj Kavoor",
                     "album": "Kantara - Tamil",
-                    "yt_id": "egkU-6Jvj68"
+                    "yt_id": "egkU-6Jvj68",
+                    "album_id": "39624478",
+                    "yt_album_id": "MPREb_1rNqFHnc13T"
                 },
                 "malayalam": {
                     "title": "Varaha Roopam Daiva Va Rishtam",
@@ -170,7 +201,9 @@
                     "duration_sec": 276,
                     "singers": "B. Ajaneesh Loknath, Sai Vignesh, Shashiraj Kavoor",
                     "album": "Kantara",
-                    "yt_id": "LV2vhDy4CQc"
+                    "yt_id": "LV2vhDy4CQc",
+                    "album_id": "39523911",
+                    "yt_album_id": "MPREb_lF4SAABMDE8"
                 }
             }
         },
@@ -185,7 +218,9 @@
                     "duration_sec": 199,
                     "singers": "Shashiraj Kavoor, B. Ajaneesh Loknath, Mime Ramdas",
                     "album": "Kantara",
-                    "yt_id": "QAnTaU1-YsY"
+                    "yt_id": "QAnTaU1-YsY",
+                    "album_id": "39001051",
+                    "yt_album_id": "MPREb_i2pMaB9pxuB"
                 },
                 "hindi": {
                     "title": "Le Le Le Le Lega",
@@ -193,7 +228,9 @@
                     "duration_sec": 201,
                     "singers": "B. Ajaneesh Loknath, Shatadru Kabir, Arafat Mohamood",
                     "album": "Kantara  - Hindi",
-                    "yt_id": "pqrKwtaMn8c"
+                    "yt_id": "pqrKwtaMn8c",
+                    "album_id": "39621698",
+                    "yt_album_id": "MPREb_91Dd7LjTdU8"
                 },
                 "telugu": {
                     "title": "Vaa Poruluya",
@@ -201,7 +238,9 @@
                     "duration_sec": 192,
                     "singers": "B. Ajaneesh Loknath, Mime Ramdas, Shashiraj Kavoor",
                     "album": "Kantara  - Telugu",
-                    "yt_id": "umYJFvKe24E"
+                    "yt_id": "umYJFvKe24E",
+                    "album_id": "39619777",
+                    "yt_album_id": "MPREb_XIWuHmVAe1D"
                 },
                 "tamil": {
                     "title": "Aanamale Kaatukulla",
@@ -209,7 +248,9 @@
                     "duration_sec": 202,
                     "singers": "B. Ajaneesh Loknath, Gold Devaraj, Pazhani Bharathi",
                     "album": "Kantara - Tamil",
-                    "yt_id": "1IVtVY23u_I"
+                    "yt_id": "1IVtVY23u_I",
+                    "album_id": "39624478",
+                    "yt_album_id": "MPREb_1rNqFHnc13T"
                 },
                 "malayalam": {
                     "title": "Le le le le (Folk)",
@@ -217,7 +258,9 @@
                     "duration_sec": 197,
                     "singers": "Athul Narukara, B. Ajaneesh Loknath, Santhosh Varma",
                     "album": "Kantara",
-                    "yt_id": "-SkGthmHSQE"
+                    "yt_id": "-SkGthmHSQE",
+                    "album_id": "39523911",
+                    "yt_album_id": "MPREb_lF4SAABMDE8"
                 }
             }
         },
@@ -232,7 +275,9 @@
                     "duration_sec": 194,
                     "singers": "Shashiraj Kavoor, B. Ajaneesh Loknath, Mime Ramdas",
                     "album": "Kantara",
-                    "yt_id": "QAnTaU1-YsY"
+                    "yt_id": "QAnTaU1-YsY",
+                    "album_id": "39001051",
+                    "yt_album_id": "MPREb_i2pMaB9pxuB"
                 },
                 "telugu": {
                     "title": "Kaakulainaa Dhooraleni",
@@ -240,7 +285,9 @@
                     "duration_sec": 191,
                     "singers": "B. Ajaneesh Loknath, Hemanth Kumar, Bhaskarabhatla",
                     "album": "Kantara  - Telugu",
-                    "yt_id": "xCdgNojqGq4"
+                    "yt_id": "xCdgNojqGq4",
+                    "album_id": "39619777",
+                    "yt_album_id": "MPREb_XIWuHmVAe1D"
                 }
             }
         },
@@ -255,7 +302,9 @@
                     "duration_sec": 298,
                     "singers": "B. Ajaneesh Loknath, Chinmayi Sripada, Nakash Azeez, Arafat Mohamood",
                     "album": "Kantara  - Hindi",
-                    "yt_id": "zvhJqx9V-K4"
+                    "yt_id": "zvhJqx9V-K4",
+                    "album_id": "39621698",
+                    "yt_album_id": "MPREb_91Dd7LjTdU8"
                 }
             }
         },
@@ -270,7 +319,9 @@
                     "duration_sec": 177,
                     "singers": "B. Ajaneesh Loknath, Sri Krishna, Gosala Ramababu",
                     "album": "Kantara  - Telugu",
-                    "yt_id": "E3kKyKi_AG4"
+                    "yt_id": "E3kKyKi_AG4",
+                    "album_id": "39619777",
+                    "yt_album_id": "MPREb_XIWuHmVAe1D"
                 }
             }
         }

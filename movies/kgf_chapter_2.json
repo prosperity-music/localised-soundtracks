@@ -25,7 +25,9 @@
                     "yt_id": "ptyKtBzSlYg",
                     "alt_yt_ids": [
                         "f2dTfaNm4n4"
-                    ]
+                    ],
+                    "album_id": "67215348",
+                    "yt_album_id": "MPREb_LBLMuR1j3Q3"
                 },
                 "hindi": {
                     "title": "Toofan",
@@ -40,7 +42,9 @@
                     "alt_ids": [
                         "bGX4y_H0",
                         "nHPf1tEr"
-                    ]
+                    ],
+                    "album_id": "70264664",
+                    "yt_album_id": "MPREb_6HyEhsFpE9H"
                 },
                 "telugu": {
                     "title": "Toofan",
@@ -48,7 +52,9 @@
                     "duration_sec": 214,
                     "singers": "Sri Krishna, Prudhvi Chandra, Arun Kaundinya, Sai Charan, Santhosh, Mohan Krishna, Sachin Basrur, Ravi Basrur, Puneeth Rudranag, Harini Ivaturi",
                     "album": "KGF Chapter 2 - Telugu",
-                    "yt_id": "OaJYY23l2wU"
+                    "yt_id": "OaJYY23l2wU",
+                    "album_id": "67440921",
+                    "yt_album_id": "MPREb_90Hngvnyqps"
                 },
                 "tamil": {
                     "title": "Toofan",
@@ -56,7 +62,9 @@
                     "duration_sec": 214,
                     "singers": "Deepak Blue, Govind Prasad, Yogisekar, Mohan Krishna, Santhosh, Sachin Basrur, Ravi Basrur, Puneeth Rudranag, VAISH",
                     "album": "KGF Chapter 2 - Tamil",
-                    "yt_id": "Dcf6j8eVVH0"
+                    "yt_id": "Dcf6j8eVVH0",
+                    "album_id": "67441202",
+                    "yt_album_id": "MPREb_dZ5rcTc5NQH"
                 },
                 "malayalam": {
                     "title": "Toofan",
@@ -67,7 +75,9 @@
                     "yt_id": "1UjVv9ZIrQY",
                     "alt_yt_ids": [
                         "Ll23uAMG1gI"
-                    ]
+                    ],
+                    "album_id": "67441198",
+                    "yt_album_id": "MPREb_VSx9mfnghmt"
                 }
             }
         },
@@ -82,7 +92,9 @@
                     "duration_sec": 171,
                     "singers": "Suchetha Basrur",
                     "album": "KGF Chapter 2 - Kannada",
-                    "yt_id": "d2Y1qeB4414"
+                    "yt_id": "d2Y1qeB4414",
+                    "album_id": "67215348",
+                    "yt_album_id": "MPREb_LBLMuR1j3Q3"
                 },
                 "hindi": {
                     "title": "Falak Tu Garaj Tu",
@@ -97,7 +109,9 @@
                     "alt_ids": [
                         "yPcTEgZt",
                         "Oc4msCLx"
-                    ]
+                    ],
+                    "album_id": "70264664",
+                    "yt_album_id": "MPREb_6HyEhsFpE9H"
                 },
                 "telugu": {
                     "title": "Yadagara Yadagara",
@@ -105,7 +119,9 @@
                     "duration_sec": 171,
                     "singers": "Suchetha Basrur",
                     "album": "KGF Chapter 2 - Telugu",
-                    "yt_id": "fRUWxsp8q4o"
+                    "yt_id": "fRUWxsp8q4o",
+                    "album_id": "67440921",
+                    "yt_album_id": "MPREb_90Hngvnyqps"
                 },
                 "tamil": {
                     "title": "Agilam Nee",
@@ -113,7 +129,9 @@
                     "duration_sec": 171,
                     "singers": "Ananya Bhat",
                     "album": "KGF Chapter 2 - Tamil",
-                    "yt_id": "zeclVkOf2ow"
+                    "yt_id": "zeclVkOf2ow",
+                    "album_id": "67441202",
+                    "yt_album_id": "MPREb_dZ5rcTc5NQH"
                 },
                 "malayalam": {
                     "title": "Gaganam Nee",
@@ -124,7 +142,9 @@
                     "yt_id": "jvmXGOtZ86o",
                     "alt_yt_ids": [
                         "Fpjg1JdKbWY"
-                    ]
+                    ],
+                    "album_id": "67441198",
+                    "yt_album_id": "MPREb_VSx9mfnghmt"
                 }
             }
         },
@@ -142,7 +162,9 @@
                     "yt_id": "YBOUD_JKorg",
                     "alt_yt_ids": [
                         "Jdt3HEGiOyI"
-                    ]
+                    ],
+                    "album_id": "67215348",
+                    "yt_album_id": "MPREb_LBLMuR1j3Q3"
                 },
                 "hindi": {
                     "title": "Sulthan",
@@ -153,7 +175,9 @@
                     "yt_id": "B98G6AP1hcY",
                     "alt_ids": [
                         "EVZxV3Ua"
-                    ]
+                    ],
+                    "album_id": "70264664",
+                    "yt_album_id": "MPREb_6HyEhsFpE9H"
                 },
                 "telugu": {
                     "title": "Sulthana",
@@ -164,7 +188,9 @@
                     "yt_id": "lWi7KVs5few",
                     "alt_yt_ids": [
                         "LOXgP5KiJlg"
-                    ]
+                    ],
+                    "album_id": "67440921",
+                    "yt_album_id": "MPREb_90Hngvnyqps"
                 },
                 "tamil": {
                     "title": "Sulthana",
@@ -172,7 +198,9 @@
                     "duration_sec": 225,
                     "singers": "Deepak Blue, Govind Prasad, Yogisekar, Mohan Krishna, Santhosh, Sachin Basrur, Ravi Basrur, Puneeth Rudranag, Manish Dinakar, VAISH",
                     "album": "KGF Chapter 2 - Tamil",
-                    "yt_id": "bmPvGC6Paog"
+                    "yt_id": "bmPvGC6Paog",
+                    "album_id": "67441202",
+                    "yt_album_id": "MPREb_dZ5rcTc5NQH"
                 },
                 "malayalam": {
                     "title": "Sulthana",
@@ -180,7 +208,9 @@
                     "duration_sec": 225,
                     "singers": "Mohan Krishna, Anwar Sadath, M.T. Sruthikanth, Vipin Xavier, Prakash Mahadevan, Santhosh, Aishwarya Rangarajan",
                     "album": "KGF Chapter 2 - Malayalam",
-                    "yt_id": "JqTchi9Wpt8"
+                    "yt_id": "JqTchi9Wpt8",
+                    "album_id": "67441198",
+                    "yt_album_id": "MPREb_VSx9mfnghmt"
                 }
             }
         },
@@ -195,7 +225,9 @@
                     "duration_sec": 212,
                     "singers": "Ananya Bhat",
                     "album": "KGF Chapter 2 - Kannada",
-                    "yt_id": "gQXx1MhrQxE"
+                    "yt_id": "gQXx1MhrQxE",
+                    "album_id": "67215348",
+                    "yt_album_id": "MPREb_LBLMuR1j3Q3"
                 },
                 "hindi": {
                     "title": "Mehbooba",
@@ -206,7 +238,9 @@
                     "yt_id": "9tIuaNVMuN4",
                     "alt_ids": [
                         "Px4ijiYZ"
-                    ]
+                    ],
+                    "album_id": "70264664",
+                    "yt_album_id": "MPREb_6HyEhsFpE9H"
                 },
                 "telugu": {
                     "title": "Mehabooba",
@@ -214,7 +248,9 @@
                     "duration_sec": 212,
                     "singers": "Ananya Bhat",
                     "album": "KGF Chapter 2 - Telugu",
-                    "yt_id": "ENoW43PUu0k"
+                    "yt_id": "ENoW43PUu0k",
+                    "album_id": "67440921",
+                    "yt_album_id": "MPREb_90Hngvnyqps"
                 },
                 "tamil": {
                     "title": "Mehabooba",
@@ -222,7 +258,9 @@
                     "duration_sec": 212,
                     "singers": "Ananya Bhat",
                     "album": "KGF Chapter 2 - Tamil",
-                    "yt_id": "IftoSSU698k"
+                    "yt_id": "IftoSSU698k",
+                    "album_id": "67441202",
+                    "yt_album_id": "MPREb_dZ5rcTc5NQH"
                 },
                 "malayalam": {
                     "title": "Mehabooba",
@@ -230,7 +268,9 @@
                     "duration_sec": 212,
                     "singers": "Ananya Bhat",
                     "album": "KGF Chapter 2 - Malayalam",
-                    "yt_id": "QHSdQh9pL4g"
+                    "yt_id": "QHSdQh9pL4g",
+                    "album_id": "67441198",
+                    "yt_album_id": "MPREb_VSx9mfnghmt"
                 }
             }
         },
@@ -254,7 +294,9 @@
                     "yt_id": "pFYUqpLxlcw",
                     "alt_yt_ids": [
                         "PM8Mjiju3S8"
-                    ]
+                    ],
+                    "album_id": "34483028",
+                    "yt_album_id": "MPREb_ClSavsBaC2N"
                 },
                 "hindi": {
                     "title": "The Monster Song (From \"KGF Chapter 2 - Hindi\")",
@@ -270,7 +312,9 @@
                     "yt_id": "4JNrcJNNe6I",
                     "alt_yt_ids": [
                         "GREFHcWSols"
-                    ]
+                    ],
+                    "album_id": "34499165",
+                    "yt_album_id": "MPREb_GuSSG61wwmx"
                 },
                 "telugu": {
                     "title": "The Monster Song (From \"KGF Chapter 2 - Telugu\")",
@@ -286,7 +330,9 @@
                     "yt_id": "n-agfhroGgg",
                     "alt_yt_ids": [
                         "qPjl5FkFrCo"
-                    ]
+                    ],
+                    "album_id": "34499162",
+                    "yt_album_id": "MPREb_cu41tNVjBPv"
                 },
                 "tamil": {
                     "title": "The Monster Song (From \"KGF Chapter 2 - Tamil\")",
@@ -302,7 +348,9 @@
                     "yt_id": "nCnXUkGUxIQ",
                     "alt_yt_ids": [
                         "D4iyemnW2VM"
-                    ]
+                    ],
+                    "album_id": "34499157",
+                    "yt_album_id": "MPREb_8VB2nWTCCbC"
                 },
                 "malayalam": {
                     "title": "The Monster Song (From \"KGF Chapter 2 - Malayalam\")",
@@ -318,7 +366,9 @@
                     "yt_id": "DkawStsGmyY",
                     "alt_yt_ids": [
                         "d8ZNYvrMuSU"
-                    ]
+                    ],
+                    "album_id": "34499163",
+                    "yt_album_id": "MPREb_vfdRNifOpN9"
                 }
             }
         },
@@ -333,7 +383,8 @@
                     "duration_sec": 136,
                     "singers": "Ravi Basrur",
                     "album": "KGF Chapter 2 - Kannada",
-                    "yt_id": "kHR_35yn8lI"
+                    "yt_id": "kHR_35yn8lI",
+                    "yt_album_id": "MPREb_3JuW517soDD"
                 },
                 "hindi": {
                     "title": "Teaser Theme (From \"KGF Chapter 2 - Hindi\")",
@@ -341,7 +392,8 @@
                     "duration_sec": 136,
                     "singers": "Ravi Basrur",
                     "album": "KGF Chapter 2 - Hindi",
-                    "yt_id": "ZTvnBFQiGUI"
+                    "yt_id": "ZTvnBFQiGUI",
+                    "yt_album_id": "MPREb_QuLrHsP0aVe"
                 },
                 "telugu": {
                     "title": "Teaser Theme (From \"KGF Chapter 2 - Telugu\")",
@@ -349,7 +401,8 @@
                     "duration_sec": 136,
                     "singers": "Ravi Basrur",
                     "album": "KGF Chapter 2 - Telugu",
-                    "yt_id": "Y8jLoVf-6H0"
+                    "yt_id": "Y8jLoVf-6H0",
+                    "yt_album_id": "MPREb_RvxQerykDM3"
                 },
                 "tamil": {
                     "title": "Teaser Theme (From \"KGF Chapter 2 - Tamil\")",
@@ -357,7 +410,8 @@
                     "duration_sec": 136,
                     "singers": "Ravi Basrur",
                     "album": "KGF Chapter 2 - Tamil",
-                    "yt_id": "jlhFM15-PQc"
+                    "yt_id": "jlhFM15-PQc",
+                    "yt_album_id": "MPREb_XrAZyEppiBr"
                 },
                 "malayalam": {
                     "title": "Teaser Theme (From \"KGF Chapter 2 - Malayalam\")",
@@ -365,7 +419,8 @@
                     "duration_sec": 136,
                     "singers": "Ravi Basrur",
                     "album": "KGF Chapter 2 - Malayalam",
-                    "yt_id": "0Qa42aV0uk0"
+                    "yt_id": "0Qa42aV0uk0",
+                    "yt_album_id": "MPREb_pMMRu7PgJzK"
                 }
             }
         }
