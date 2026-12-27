@@ -1,0 +1,56 @@
+name: Backfill Album IDs
+
+on:
+  workflow_dispatch:
+    inputs:
+      batch_size:
+        description: "Movies to backfill per run (0 = all)"
+        required: false
+        default: "80"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: backfill-album-ids
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install ytmusicapi
+        run: pip install -U ytmusicapi
+
+      - name: Backfill album_id & yt_album_id
+        run: |
+          BS="${{ github.event.inputs.batch_size || '80' }}"
+          python scripts/backfill_album_ids.py --batch-size "$BS"
+          python scripts/build_bundle.py
+
+      - name: Commit & chain next batch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BS="${{ github.event.inputs.batch_size || '80' }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add movies/ db.min.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: backfill JioSaavn album_id & YTM yt_album_id"
+            git pull --rebase origin main
+            git push
+          fi
+          if [ -f .more_album_batches ]; then
+            rm -f .more_album_batches
+            gh workflow run backfill-album-ids.yml --repo "${{ github.repository }}" -f batch_size="$BS" || true
+          fi
