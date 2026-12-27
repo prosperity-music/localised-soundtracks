@@ -6,12 +6,13 @@ on:
       batch_size:
         description: "Songs to index per run"
         required: false
-        default: "120"
+        default: "300"
   schedule:
     - cron: "0 */4 * * *"
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: index-fingerprints
@@ -39,15 +40,22 @@ jobs:
 
       - name: Index batch & run auto-adjust check
         run: |
-          BS="${{ github.event.inputs.batch_size || '120' }}"
+          BS="${{ github.event.inputs.batch_size || '300' }}"
           python scripts/index_fingerprints.py --batch-size "$BS" --check-adjust
 
-      - name: Commit fingerprints.json
+      - name: Commit fingerprints.json & chain next batch
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          BS="${{ github.event.inputs.batch_size || '300' }}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add fingerprints.json
           if ! git diff --cached --quiet; then
             git commit -m "chore: update song beat fingerprints"
             git push
+          fi
+          if [ -f .more_fp_batches ]; then
+            rm -f .more_fp_batches
+            gh workflow run index-fingerprints.yml --repo "${{ github.repository }}" -f batch_size="$BS" || true
           fi

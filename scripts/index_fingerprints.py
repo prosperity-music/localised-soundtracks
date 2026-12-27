@@ -120,7 +120,12 @@ def main() -> None:
 
     FP_FILE.write_text(json.dumps(db, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     done_cnt = sum(1 for v in tracks.values() if v.get("fp"))
-    print(f"Saved {FP_FILE.name}: {done_cnt}/{total_songs} songs fingerprinted (+{processed} this run)")
+    remaining = max(0, total_songs - len(tracks))
+    print(f"Saved {FP_FILE.name}: {done_cnt}/{total_songs} songs fingerprinted (+{processed} this run, {remaining} remaining)")
+    if processed > 0 and remaining > 0:
+        Path(ROOT / ".more_fp_batches").write_text(str(remaining), encoding="utf-8")
+    else:
+        (ROOT / ".more_fp_batches").unlink(missing_ok=True)
 
     if args.check_adjust:
         print("\n--- Auto-Adjust / Duplicate Fingerprint Check ---")
