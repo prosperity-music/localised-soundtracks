@@ -70,6 +70,7 @@ import kotlinx.coroutines.delay
 @Composable
 fun SidebarPill(
     isTvFilter: Boolean,
+    isAddMode: Boolean = false,
     ghToken: String,
     ghUser: String,
     pendingCount: Int,
@@ -96,20 +97,20 @@ fun SidebarPill(
         SidebarIconButton(
             icon = Icons.Rounded.Movie,
             tooltip = "Movies",
-            active = !isTvFilter,
+            active = !isTvFilter && !isAddMode,
             onClick = onHome,
         )
         SidebarIconButton(
             icon = Icons.Rounded.MusicNote,
             tooltip = "Singles / Song TV Filter",
-            active = isTvFilter,
+            active = isTvFilter && !isAddMode,
             onClick = onToggleTv,
         )
         if (!com.prosperity.soundtrack.isWebPlatform) {
             SidebarIconButton(
                 icon = Icons.Rounded.Add,
                 tooltip = "Add Movie",
-                active = false,
+                active = isAddMode,
                 onClick = onAddMovie,
             )
             SidebarIconButton(
@@ -312,6 +313,7 @@ fun TopHeader(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
+                if (!isAddMode) {
                 // Search Pill
                 val placeholder = when {
                     isAddMode -> "Search album (e.g. King, RRR)..."
@@ -473,6 +475,7 @@ fun TopHeader(
                     }
                 }
                 }
+                } // end if (!isAddMode)
 
                 // Window Controls Pill (- O X) — Desktop only
                 if (!com.prosperity.soundtrack.isWebPlatform) {

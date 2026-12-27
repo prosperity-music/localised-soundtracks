@@ -73,6 +73,8 @@ fun LocalisedSoundtrackApp(
     var addSearchQuery by remember { mutableStateOf("") }
     var addYearFilter by remember { mutableStateOf("") }
     var addSelectedAlbums by remember { mutableStateOf<List<SelectedAlbumEntry>>(emptyList()) }
+    var confirmedTmdbItem by remember { mutableStateOf<TmdbMovieItem?>(null) }
+    var confirmedTmdbDetail by remember { mutableStateOf<TmdbMovieDetail?>(null) }
     var showInfoDialog by remember { mutableStateOf(false) }
     var infoMd by remember { mutableStateOf("") }
     var showContributionsDialog by remember { mutableStateOf(false) }
@@ -422,6 +424,17 @@ fun LocalisedSoundtrackApp(
                     query = addSearchQuery,
                     yearFilter = addYearFilter,
                     selectedAlbums = addSelectedAlbums,
+                    confirmedTmdb = confirmedTmdbItem,
+                    onConfirmTmdb = { tm ->
+                        confirmedTmdbItem = tm
+                        confirmedTmdbDetail = null
+                        if (tm != null) {
+                            scope.launch {
+                                confirmedTmdbDetail = runCatching { SoundtrackApi.getTmdbMovieDetail(tm.tmdbId) }.getOrNull()
+                            }
+                        }
+                    },
+                    onQueryChange = { addSearchQuery = it },
                     onToggleAlbum = { item ->
                         if (addSelectedAlbums.any { it.id == item.id }) {
                             addSelectedAlbums = addSelectedAlbums.filterNot { it.id == item.id }
@@ -494,6 +507,7 @@ fun LocalisedSoundtrackApp(
         // Left Floating Sidebar Pill
         SidebarPill(
             isTvFilter = onlySongTv,
+            isAddMode = isAddMode,
             ghToken = ghToken,
             ghUser = ghUser,
             pendingCount = pendingIssues.size,
@@ -507,6 +521,8 @@ fun LocalisedSoundtrackApp(
             onToggleTv = { isAddMode = false; onlySongTv = !onlySongTv },
             onAddMovie = {
                 reapplyIssue = null
+                confirmedTmdbItem = null
+                confirmedTmdbDetail = null
                 isAddMode = true
                 addWizardStep = AddWizardStep.SEARCH
                 addSearchQuery = ""
@@ -759,6 +775,7 @@ fun LocalisedSoundtrackApp(
                 selectedAlbums = addSelectedAlbums,
                 reapplyIssue = reapplyIssue,
                 existingMovies = movies,
+                confirmedTmdbDetail = confirmedTmdbDetail,
                 onUpdateAlbums = { addSelectedAlbums = it },
                 onStepChange = { addWizardStep = it },
                 onClose = {

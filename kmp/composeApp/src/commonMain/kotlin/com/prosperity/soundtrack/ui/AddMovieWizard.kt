@@ -17,6 +17,9 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -207,24 +210,46 @@ fun AddStep1SearchView(
     query: String,
     yearFilter: String,
     selectedAlbums: List<SelectedAlbumEntry>,
+    confirmedTmdb: TmdbMovieItem? = null,
+    onConfirmTmdb: (TmdbMovieItem?) -> Unit = {},
+    onQueryChange: (String) -> Unit = {},
     onToggleAlbum: (SearchAlbumResult) -> Unit,
     onRemoveSelected: (String) -> Unit,
     onNext: () -> Unit,
     onCancel: () -> Unit,
 ) {
+    val scope = rememberCoroutineScope()
+    var tmdbQuery by remember { mutableStateOf("") }
+    var tmdbResults by remember { mutableStateOf<List<TmdbMovieItem>>(emptyList()) }
+    var tmdbLoading by remember { mutableStateOf(false) }
+    var pendingConfirm by remember { mutableStateOf<TmdbMovieItem?>(null) }
+
     var saavnResults by remember { mutableStateOf<List<SearchAlbumResult>>(emptyList()) }
     var ytmResults by remember { mutableStateOf<List<SearchAlbumResult>>(emptyList()) }
     var loading by remember { mutableStateOf(false) }
     var errMsg by remember { mutableStateOf<String?>(null) }
 
-    LaunchedEffect(query) {
+    LaunchedEffect(tmdbQuery) {
+        val q = tmdbQuery.trim()
+        if (q.length < 2) {
+            tmdbResults = emptyList()
+            return@LaunchedEffect
+        }
+        kotlinx.coroutines.delay(320)
+        tmdbLoading = true
+        tmdbResults = runCatching { SoundtrackApi.searchTmdbMovies(q) }.getOrDefault(emptyList())
+        tmdbLoading = false
+    }
+
+    LaunchedEffect(query, confirmedTmdb?.tmdbId) {
+        if (confirmedTmdb == null) return@LaunchedEffect
         val q = query.trim()
         if (q.length < 2) {
             saavnResults = emptyList()
             ytmResults = emptyList()
             return@LaunchedEffect
         }
-        kotlinx.coroutines.delay(320)
+        kotlinx.coroutines.delay(250)
         loading = true
         errMsg = null
         try {
@@ -256,73 +281,262 @@ fun AddStep1SearchView(
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .padding(start = 96.dp, end = 96.dp, top = 6.dp, bottom = 100.dp),
-            verticalArrangement = Arrangement.spacedBy(18.dp),
-        ) {
-            if (loading) {
-                ShimmerAlbumGrid(modifier = Modifier.fillMaxWidth().heightIn(min = 620.dp))
-            }
-            if (errMsg != null) {
-                Text(errMsg!!, color = AppColors.DangerText, fontSize = 12.5.sp)
-            }
-
-            if (!loading && query.isBlank() && selectedAlbums.isEmpty()) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 48.dp)
-                        .clip(RoundedCornerShape(24.dp))
-                        .background(
-                            Brush.linearGradient(
-                                listOf(Color(0x6618182A), Color(0x441E1B3A))
-                            )
-                        )
-                        .border(1.dp, AppColors.Border, RoundedCornerShape(24.dp))
-                        .padding(44.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Box(
-                            modifier = Modifier
-                                .size(64.dp)
-                                .clip(CircleShape)
-                                .background(Brush.linearGradient(listOf(AppColors.Accent2, AppColors.Accent))),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Icon(Icons.Rounded.LibraryMusic, null, tint = Color.White, modifier = Modifier.size(32.dp))
+        if (confirmedTmdb == null) {
+            // TMDB Horizontal 2:3 Poster Swipe Line in Center
+            val rowState = rememberLazyListState()
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(start = 88.dp, end = 48.dp, bottom = 100.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                if (tmdbLoading) {
+                    CircularProgressIndicator(color = AppColors.Accent2, modifier = Modifier.size(34.dp))
+                } else if (tmdbResults.isNotEmpty()) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        GlassIconButton(Icons.Rounded.ChevronLeft, "Scroll Left") {
+                            scope.launch {
+                                val target = (rowState.firstVisibleItemIndex - 2).coerceAtLeast(0)
+                                rowState.animateScrollToItem(target)
+                            }
                         }
-                        Text("Pan-India Soundtrack Studio", color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
-                        Text(
-                            "Type a movie title in the search bar above (plus optional 4-digit Year) to discover JioSaavn & YT Music albums, auto-pair tracks, and verify beats.",
-                            color = AppColors.Muted,
-                            fontSize = 13.5.sp,
-                        )
+                        LazyRow(
+                            state = rowState,
+                            modifier = Modifier.weight(1f),
+                            horizontalArrangement = Arrangement.spacedBy(16.dp),
+                            contentPadding = PaddingValues(horizontal = 6.dp, vertical = 12.dp),
+                        ) {
+                            items(tmdbResults, key = { it.tmdbId }) { tm ->
+                                val interaction = remember { MutableInteractionSource() }
+                                val hovered by interaction.collectIsHoveredAsState()
+                                val scale by animateFloatAsState(
+                                    targetValue = if (hovered) 1.04f else 1f,
+                                    animationSpec = tween(160, easing = FastOutSlowInEasing),
+                                )
+                                Column(
+                                    modifier = Modifier
+                                        .width(185.dp)
+                                        .graphicsLayer { scaleX = scale; scaleY = scale }
+                                        .hoverable(interaction)
+                                        .pointerHoverIcon(PointerIcon.Hand)
+                                        .clickable { pendingConfirm = tm },
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                                ) {
+                                    Box(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .aspectRatio(2f / 3f)
+                                            .clip(RoundedCornerShape(14.dp))
+                                            .background(AppColors.Card)
+                                            .border(
+                                                1.5.dp,
+                                                if (hovered) Color(0xAAFFFFFF) else AppColors.BorderSoft,
+                                                RoundedCornerShape(14.dp),
+                                            ),
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        if (tm.posterUrl.isNotBlank()) {
+                                            AsyncImage(
+                                                model = tm.posterUrl,
+                                                contentDescription = tm.title,
+                                                contentScale = ContentScale.Crop,
+                                                modifier = Modifier.fillMaxSize(),
+                                            )
+                                        } else {
+                                            Icon(Icons.Rounded.Movie, null, tint = AppColors.Muted, modifier = Modifier.size(36.dp))
+                                        }
+                                    }
+                                    Text(
+                                        text = tm.title,
+                                        color = Color.White,
+                                        fontSize = 13.sp,
+                                        fontWeight = FontWeight.SemiBold,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
+                                    if (tm.year != null) {
+                                        Text("${tm.year}", color = AppColors.Muted, fontSize = 11.5.sp)
+                                    }
+                                }
+                            }
+                        }
+                        GlassIconButton(Icons.Rounded.ChevronRight, "Scroll Right") {
+                            scope.launch {
+                                val target = (rowState.firstVisibleItemIndex + 2).coerceAtMost((tmdbResults.size - 1).coerceAtLeast(0))
+                                rowState.animateScrollToItem(target)
+                            }
+                        }
                     }
                 }
             }
 
-            val combinedResults = remember(filteredSaavn, filteredYtm) { filteredSaavn + filteredYtm }
-            if (!loading && combinedResults.isNotEmpty()) {
-                AlbumSquareGrid(
-                    items = combinedResults,
-                    selectedIds = selectedAlbums.map { it.id }.toSet(),
-                    onClick = onToggleAlbum,
-                )
-            }
-        }
-
-        if (selectedAlbums.isNotEmpty()) {
-            FloatingNextPill(
-                selectedAlbums = selectedAlbums,
-                onNext = onNext,
+            // Bottom TMDB Search Bar (slightly above bottom)
+            Row(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
-                    .padding(bottom = 26.dp),
-            )
+                    .padding(bottom = 36.dp)
+                    .width(460.dp)
+                    .height(48.dp)
+                    .clip(RoundedCornerShape(999.dp))
+                    .background(Color(0xE6141524))
+                    .border(1.dp, AppColors.Border, RoundedCornerShape(999.dp))
+                    .padding(horizontal = 18.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Icon(Icons.Rounded.Search, contentDescription = null, tint = AppColors.Accent2, modifier = Modifier.size(20.dp))
+                Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
+                    if (tmdbQuery.isEmpty()) {
+                        Text("Search movie on TMDB (e.g. King)...", color = AppColors.Muted, fontSize = 14.sp)
+                    }
+                    androidx.compose.foundation.text.BasicTextField(
+                        value = tmdbQuery,
+                        onValueChange = { tmdbQuery = it },
+                        singleLine = true,
+                        textStyle = androidx.compose.ui.text.TextStyle(color = Color.White, fontSize = 14.sp),
+                        cursorBrush = androidx.compose.ui.graphics.SolidColor(AppColors.Accent2),
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+                if (tmdbQuery.isNotEmpty()) {
+                    Icon(
+                        Icons.Rounded.Close,
+                        contentDescription = "Clear",
+                        tint = AppColors.Muted,
+                        modifier = Modifier.size(18.dp).pointerHoverIcon(PointerIcon.Hand).clickable { tmdbQuery = "" },
+                    )
+                }
+            }
+
+            // Top-Right 6s Confirmation Popup
+            pendingConfirm?.let { tm ->
+                val timerProgress = remember(tm.tmdbId) { androidx.compose.animation.core.Animatable(1f) }
+                LaunchedEffect(tm.tmdbId) {
+                    timerProgress.snapTo(1f)
+                    timerProgress.animateTo(0f, tween(durationMillis = 6000, easing = LinearEasing))
+                    pendingConfirm = null
+                }
+                Column(
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(top = 12.dp, end = 24.dp)
+                        .width(340.dp)
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(Color(0xF5141524))
+                        .border(1.dp, AppColors.Border, RoundedCornerShape(16.dp))
+                        .padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    Text(
+                        "Are you sure you want to add \"${tm.title}${if (tm.year != null) " (${tm.year})" else ""}\" in DB?",
+                        color = Color.White,
+                        fontSize = 13.5.sp,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                    LinearProgressIndicator(
+                        progress = { timerProgress.value },
+                        modifier = Modifier.fillMaxWidth().height(4.dp).clip(RoundedCornerShape(999.dp)),
+                        color = AppColors.Accent2,
+                        trackColor = Color(0x22FFFFFF),
+                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.End,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        GlassButton(text = "Cancel", onClick = { pendingConfirm = null })
+                        Spacer(Modifier.width(8.dp))
+                        Button(
+                            onClick = {
+                                pendingConfirm = null
+                                onQueryChange(tm.title)
+                                onConfirmTmdb(tm)
+                            },
+                            shape = RoundedCornerShape(999.dp),
+                            colors = ButtonDefaults.buttonColors(containerColor = AppColors.Accent2),
+                        ) {
+                            Text("Yes, Add", color = Color.White, fontSize = 12.5.sp, fontWeight = FontWeight.Bold)
+                        }
+                    }
+                }
+            }
+        } else {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+                    .padding(start = 96.dp, end = 96.dp, top = 6.dp, bottom = 100.dp),
+                verticalArrangement = Arrangement.spacedBy(18.dp),
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                        GlassButton(text = "Change Movie", icon = Icons.Rounded.ChevronLeft, onClick = { onConfirmTmdb(null) })
+                        Text(
+                            "TMDB: ${confirmedTmdb.title}${if (confirmedTmdb.year != null) " (${confirmedTmdb.year})" else ""}",
+                            color = Color(0xFFD6E0FF),
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                    }
+                    Row(
+                        modifier = Modifier
+                            .width(280.dp)
+                            .height(38.dp)
+                            .clip(RoundedCornerShape(999.dp))
+                            .background(AppColors.Card)
+                            .border(1.dp, AppColors.Border, RoundedCornerShape(999.dp))
+                            .padding(horizontal = 14.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Icon(Icons.Rounded.Search, null, tint = AppColors.Muted, modifier = Modifier.size(16.dp))
+                        Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
+                            if (query.isEmpty()) Text("Refine JioSaavn / YTM query...", color = AppColors.Muted, fontSize = 12.5.sp)
+                            androidx.compose.foundation.text.BasicTextField(
+                                value = query,
+                                onValueChange = onQueryChange,
+                                singleLine = true,
+                                textStyle = androidx.compose.ui.text.TextStyle(color = Color.White, fontSize = 12.5.sp),
+                                cursorBrush = androidx.compose.ui.graphics.SolidColor(AppColors.Accent2),
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        }
+                    }
+                }
+                if (loading) {
+                    ShimmerAlbumGrid(modifier = Modifier.fillMaxWidth().heightIn(min = 620.dp))
+                }
+                if (errMsg != null) {
+                    Text(errMsg!!, color = AppColors.DangerText, fontSize = 12.5.sp)
+                }
+                val combinedResults = remember(filteredSaavn, filteredYtm) { filteredSaavn + filteredYtm }
+                if (!loading && combinedResults.isNotEmpty()) {
+                    AlbumSquareGrid(
+                        items = combinedResults,
+                        selectedIds = selectedAlbums.map { it.id }.toSet(),
+                        onClick = onToggleAlbum,
+                    )
+                }
+            }
+
+            if (selectedAlbums.isNotEmpty()) {
+                FloatingNextPill(
+                    selectedAlbums = selectedAlbums,
+                    onNext = onNext,
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .padding(bottom = 26.dp),
+                )
+            }
         }
     }
 }
@@ -650,6 +864,7 @@ fun AddMovieWizardOverlay(
     selectedAlbums: List<SelectedAlbumEntry>,
     reapplyIssue: UserContribution? = null,
     existingMovies: List<MovieEntry> = emptyList(),
+    confirmedTmdbDetail: TmdbMovieDetail? = null,
     onUpdateAlbums: (List<SelectedAlbumEntry>) -> Unit,
     onStepChange: (AddWizardStep) -> Unit,
     onClose: () -> Unit,
@@ -668,17 +883,35 @@ fun AddMovieWizardOverlay(
         onDispose { BeatMatcher.stopPlayback() }
     }
 
-    var movieName by remember(selectedAlbums, reapplyIssue?.number) {
-        mutableStateOf(reapplyDraft?.movieName ?: extractCleanMovieTitle(selectedAlbums.firstOrNull()?.title ?: ""))
+    var movieName by remember(selectedAlbums, reapplyIssue?.number, confirmedTmdbDetail?.tmdbId) {
+        mutableStateOf(
+            reapplyDraft?.movieName
+                ?: confirmedTmdbDetail?.title?.takeIf { it.isNotBlank() }
+                ?: extractCleanMovieTitle(selectedAlbums.firstOrNull()?.title ?: "")
+        )
     }
-    var yearStr by remember(selectedAlbums, reapplyIssue?.number) {
-        mutableStateOf(reapplyDraft?.yearStr ?: selectedAlbums.firstOrNull()?.year?.toString() ?: "")
+    var yearStr by remember(selectedAlbums, reapplyIssue?.number, confirmedTmdbDetail?.tmdbId) {
+        mutableStateOf(
+            reapplyDraft?.yearStr
+                ?: confirmedTmdbDetail?.year?.toString()
+                ?: selectedAlbums.firstOrNull()?.year?.toString()
+                ?: ""
+        )
     }
-    var musicDir by remember(selectedAlbums, reapplyIssue?.number) {
-        mutableStateOf(reapplyDraft?.musicDir ?: selectedAlbums.firstOrNull { it.album.musicDirector.isNotBlank() }?.album?.musicDirector ?: "")
+    var musicDir by remember(selectedAlbums, reapplyIssue?.number, confirmedTmdbDetail?.tmdbId) {
+        mutableStateOf(
+            reapplyDraft?.musicDir
+                ?: confirmedTmdbDetail?.musicDirector?.takeIf { it.isNotBlank() }
+                ?: selectedAlbums.firstOrNull { it.album.musicDirector.isNotBlank() }?.album?.musicDirector
+                ?: ""
+        )
     }
-    var phoneUrl by remember(reapplyIssue?.number) { mutableStateOf(reapplyDraft?.phoneUrl ?: "") }
-    var wideUrl by remember(reapplyIssue?.number) { mutableStateOf(reapplyDraft?.wideUrl ?: "") }
+    var phoneUrl by remember(reapplyIssue?.number, confirmedTmdbDetail?.tmdbId) {
+        mutableStateOf(reapplyDraft?.phoneUrl ?: confirmedTmdbDetail?.posters?.firstOrNull() ?: "")
+    }
+    var wideUrl by remember(reapplyIssue?.number, confirmedTmdbDetail?.tmdbId) {
+        mutableStateOf(reapplyDraft?.wideUrl ?: confirmedTmdbDetail?.backdrops?.firstOrNull() ?: "")
+    }
     var tvPosition by remember(reapplyIssue?.number) { mutableStateOf(reapplyDraft?.tvPosition ?: "center") }
     var alignStatusMsg by remember { mutableStateOf<String?>(null) }
     var showTmdbWebView by remember { mutableStateOf(false) }
