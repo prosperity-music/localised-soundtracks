@@ -320,7 +320,18 @@ fun LocalisedSoundtrackApp(
             langOk && tvOk && qOk
         }.sortedWith { a, b ->
             when (sortBy) {
-                SortOption.YEAR -> b.year.compareTo(a.year)
+                SortOption.YEAR -> {
+                    val aRecent = isRecentlyAdded(a)
+                    val bRecent = isRecentlyAdded(b)
+                    when {
+                        aRecent != bRecent -> if (bRecent) 1 else -1
+                        aRecent && bRecent -> (b.addedAt ?: 0L).compareTo(a.addedAt ?: 0L)
+                        else -> {
+                            val yCmp = b.year.compareTo(a.year)
+                            if (yCmp != 0) yCmp else (b.addedAt ?: 0L).compareTo(a.addedAt ?: 0L)
+                        }
+                    }
+                }
                 SortOption.NAME -> a.movie.compareTo(b.movie, ignoreCase = true)
                 SortOption.SONGS -> b.songs.size.compareTo(a.songs.size)
                 SortOption.LANGS -> b.languages.size.compareTo(a.languages.size)

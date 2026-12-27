@@ -209,6 +209,11 @@ fun isNewMovie(m: MovieEntry, nowMs: Long = currentTimeMillis()): Boolean {
     return (nowMs - added) <= 7L * 24 * 60 * 60 * 1000
 }
 
+fun isRecentlyAdded(m: MovieEntry, nowMs: Long = currentTimeMillis()): Boolean {
+    val added = m.addedAt ?: return false
+    return (nowMs - added) <= 48L * 60 * 60 * 1000
+}
+
 fun getMovieCoverEntries(m: MovieEntry, activeLang: String): List<Pair<String, String?>> {
     if (activeLang != "all" && activeLang != "__new__") {
         val u = tmdb(m.artwork?.phoneCoversByLang?.get(activeLang) ?: m.artwork?.phoneCoverUrl, "w500")
