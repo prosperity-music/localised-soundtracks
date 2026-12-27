@@ -222,6 +222,7 @@ fun AddStep1SearchView(
     var tmdbQuery by remember { mutableStateOf("") }
     var tmdbResults by remember { mutableStateOf<List<TmdbMovieItem>>(emptyList()) }
     var tmdbLoading by remember { mutableStateOf(false) }
+    var tmdbErr by remember { mutableStateOf<String?>(null) }
     var pendingConfirm by remember { mutableStateOf<TmdbMovieItem?>(null) }
 
     var saavnResults by remember { mutableStateOf<List<SearchAlbumResult>>(emptyList()) }
@@ -233,12 +234,21 @@ fun AddStep1SearchView(
         val q = tmdbQuery.trim()
         if (q.length < 2) {
             tmdbResults = emptyList()
+            tmdbErr = null
+            tmdbLoading = false
             return@LaunchedEffect
         }
-        kotlinx.coroutines.delay(320)
+        kotlinx.coroutines.delay(220)
         tmdbLoading = true
-        tmdbResults = runCatching { SoundtrackApi.searchTmdbMovies(q) }.getOrDefault(emptyList())
-        tmdbLoading = false
+        tmdbErr = null
+        try {
+            tmdbResults = SoundtrackApi.searchTmdbMovies(q)
+        } catch (e: Exception) {
+            tmdbResults = emptyList()
+            tmdbErr = e.message ?: "TMDB search failed"
+        } finally {
+            tmdbLoading = false
+        }
     }
 
     LaunchedEffect(query, confirmedTmdb?.tmdbId) {
@@ -291,7 +301,14 @@ fun AddStep1SearchView(
                 contentAlignment = Alignment.Center,
             ) {
                 if (tmdbLoading) {
-                    CircularProgressIndicator(color = AppColors.Accent2, modifier = Modifier.size(34.dp))
+                    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        CircularProgressIndicator(color = AppColors.Accent2, modifier = Modifier.size(34.dp))
+                        Text("Searching TMDB...", color = AppColors.Muted, fontSize = 12.5.sp)
+                    }
+                } else if (tmdbErr != null) {
+                    Text("TMDB Error: $tmdbErr", color = AppColors.DangerText, fontSize = 13.sp)
+                } else if (tmdbQuery.trim().length >= 2 && tmdbResults.isEmpty()) {
+                    Text("No TMDB movies found for \"${tmdbQuery.trim()}\"", color = AppColors.Muted, fontSize = 13.5.sp)
                 } else if (tmdbResults.isNotEmpty()) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),

@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Lightweight zero-dependency API server for Localised Soundtrack on Oracle VM."""
 
+import http.client
 import json
 import os
+import socket
 import time
 import urllib.parse
 import urllib.request
@@ -33,6 +35,13 @@ _rate_lock = Lock()
 _ip_hits: dict[str, deque[float]] = defaultdict(deque)
 _cache_lock = Lock()
 _cache: dict[str, tuple[float, object]] = {}
+
+
+# Force IPv4 so Oracle VM (no IPv6 egress) never stalls on IPv6 DNS results
+_orig_getaddrinfo = socket.getaddrinfo
+def _ipv4_getaddrinfo(host, port, family=0, type=0, proto=0, flags=0):
+    return _orig_getaddrinfo(host, port, socket.AF_INET, type, proto, flags)
+socket.getaddrinfo = _ipv4_getaddrinfo
 
 
 def check_rate_limit(ip: str) -> bool:
@@ -68,7 +77,7 @@ def cache_set(key: str, val: object) -> None:
 
 
 def safe_err(err: Exception) -> str:
-    msg = str(err)
+    msg = str(err) or type(err).__name__
     return msg.replace(TMDB_KEY, "***") if TMDB_KEY else msg
 
 
@@ -77,9 +86,16 @@ def tmdb_get(path: str) -> dict:
         raise RuntimeError("TMDB_API_KEY not configured on server")
     sep = "&" if "?" in path else "?"
     url = f"https://api.themoviedb.org/3{path}{sep}api_key={urllib.parse.quote(TMDB_KEY)}"
-    req = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=12) as res:
-        return json.loads(res.read().decode("utf-8"))
+    last_err: Exception | None = None
+    for _ in range(3):
+        try:
+            req = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": UA, "Connection": "close"})
+            with urllib.request.urlopen(req, timeout=8) as res:
+                return json.loads(res.read().decode("utf-8"))
+        except Exception as e:
+            last_err = e
+            time.sleep(0.15)
+    raise last_err  # type: ignore[misc]
 
 
 class Handler(BaseHTTPRequestHandler):
