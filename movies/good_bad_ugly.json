@@ -20,7 +20,8 @@
                     "duration_sec": 198,
                     "singers": "G.V. Prakash Kumar, Adhik Ravichandran",
                     "album": "Good Bad Ugly - Tamil",
-                    "yt_id": "kuZ-6jd82Go"
+                    "yt_id": "kuZ-6jd82Go",
+                    "album_id": "63653085"
                 },
                 "telugu": {
                     "title": "Og Sambavam",
@@ -28,7 +29,8 @@
                     "duration_sec": 196,
                     "singers": "Aravind Srinivas, Shenbagaraj Ganesalingam, Saisharan, Narayanan Ravishankar, Shridhar Ramesh",
                     "album": "Good Bad Ugly - Telugu",
-                    "yt_id": "tGzGZc9u43E"
+                    "yt_id": "tGzGZc9u43E",
+                    "album_id": "63729768"
                 },
                 "hindi": {
                     "title": "Og Sabko Bataa",
@@ -36,7 +38,8 @@
                     "duration_sec": 196,
                     "singers": "Aslam Abdul Majeed, Milan Joy, Soorya Shyam Gopal, Jasim Jamal, Arun Das",
                     "album": "Good Bad Ugly - Hindi",
-                    "yt_id": "TdDBkF9_Fa0"
+                    "yt_id": "TdDBkF9_Fa0",
+                    "album_id": "63789280"
                 }
             }
         },
@@ -51,7 +54,9 @@
                     "duration_sec": 240,
                     "singers": "Anirudh Ravichander, Paal Dabba",
                     "album": "Good Bad Ugly - Tamil",
-                    "yt_id": "bJ4zmj3iuOc"
+                    "yt_id": "bJ4zmj3iuOc",
+                    "album_id": "63653085",
+                    "yt_album_id": "MPREb_bxIqlL18rcK"
                 },
                 "telugu": {
                     "title": "God Bless U",
@@ -59,7 +64,9 @@
                     "duration_sec": 240,
                     "singers": "Nakash Aziz, Megh-Uh-Watt",
                     "album": "Good Bad Ugly - Telugu",
-                    "yt_id": "cS5ZQoT7xyY"
+                    "yt_id": "cS5ZQoT7xyY",
+                    "album_id": "63729768",
+                    "yt_album_id": "MPREb_7fOpGB0uYnb"
                 },
                 "hindi": {
                     "title": "God Bless U",
@@ -67,7 +74,9 @@
                     "duration_sec": 239,
                     "singers": "Nakash Aziz, Megh-Uh-Watt",
                     "album": "Good Bad Ugly - Hindi",
-                    "yt_id": "4EMNFt3wIqA"
+                    "yt_id": "4EMNFt3wIqA",
+                    "album_id": "63789280",
+                    "yt_album_id": "MPREb_DT03RxahnjD"
                 }
             }
         },
@@ -82,7 +91,8 @@
                     "duration_sec": 203,
                     "singers": "Darkkey",
                     "album": "Good Bad Ugly - Tamil",
-                    "yt_id": "5g6hWonqXr8"
+                    "yt_id": "5g6hWonqXr8",
+                    "album_id": "63653085"
                 },
                 "telugu": {
                     "title": "Ak - The Tiger",
@@ -90,14 +100,17 @@
                     "duration_sec": 203,
                     "singers": "Darkkey",
                     "album": "Good Bad Ugly - Telugu",
-                    "yt_id": "iPdhExjuByI"
+                    "yt_id": "iPdhExjuByI",
+                    "album_id": "63729768",
+                    "yt_album_id": "MPREb_bxIqlL18rcK"
                 },
                 "hindi": {
                     "title": "Ak - The Tiger",
                     "id": "WchRL3BR",
                     "duration_sec": 203,
                     "singers": "Darkkey",
-                    "album": "Good Bad Ugly - Hindi"
+                    "album": "Good Bad Ugly - Hindi",
+                    "album_id": "63789280"
                 }
             }
         },
@@ -112,7 +125,9 @@
                     "duration_sec": 194,
                     "singers": "Smith Asher, Nixen",
                     "album": "Good Bad Ugly - Tamil",
-                    "yt_id": "Xl_-mUERwsI"
+                    "yt_id": "Xl_-mUERwsI",
+                    "album_id": "63653085",
+                    "yt_album_id": "MPREb_bxIqlL18rcK"
                 },
                 "telugu": {
                     "title": "Rana Bhoomi",
@@ -120,7 +135,8 @@
                     "duration_sec": 194,
                     "singers": "Smith Asher, Nixen",
                     "album": "Good Bad Ugly - Telugu",
-                    "yt_id": "dMT4ctPtjc8"
+                    "yt_id": "dMT4ctPtjc8",
+                    "album_id": "63729768"
                 },
                 "hindi": {
                     "title": "Yalgaar",
@@ -128,7 +144,8 @@
                     "duration_sec": 194,
                     "singers": "Balram K",
                     "album": "Good Bad Ugly - Hindi",
-                    "yt_id": "d0V_LYaYOvM"
+                    "yt_id": "d0V_LYaYOvM",
+                    "album_id": "63789280"
                 }
             }
         }

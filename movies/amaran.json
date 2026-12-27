@@ -21,7 +21,9 @@
                     "duration_sec": 60,
                     "singers": "G.V. Prakash Kumar",
                     "album": "Amaran (Tamil)",
-                    "yt_id": "_od5NauWREU"
+                    "yt_id": "_od5NauWREU",
+                    "album_id": "59686460",
+                    "yt_album_id": "MPREb_dFu8XlR2IId"
                 },
                 "telugu": {
                     "title": "Sai Pallavi's Intro",
@@ -29,7 +31,9 @@
                     "duration_sec": 60,
                     "singers": "G.V. Prakash Kumar",
                     "album": "Amaran (Telugu)",
-                    "yt_id": "OLld_Fz6TJA"
+                    "yt_id": "OLld_Fz6TJA",
+                    "album_id": "59988760",
+                    "yt_album_id": "MPREb_xt3wPIojH8B"
                 },
                 "hindi": {
                     "title": "Sai Pallavi's Intro",
@@ -37,7 +41,9 @@
                     "duration_sec": 60,
                     "singers": "G.V. Prakash Kumar",
                     "album": "Amaran (Hindi)",
-                    "yt_id": "XJnb001DgT4"
+                    "yt_id": "XJnb001DgT4",
+                    "album_id": "59989062",
+                    "yt_album_id": "MPREb_84CZymAa702"
                 },
                 "kannada": {
                     "title": "Sai Pallavi's Intro",
@@ -45,7 +51,9 @@
                     "duration_sec": 60,
                     "singers": "G.V. Prakash Kumar",
                     "album": "Amaran (Kannada)",
-                    "yt_id": "nT2vqwAjl_c"
+                    "yt_id": "nT2vqwAjl_c",
+                    "album_id": "59921494",
+                    "yt_album_id": "MPREb_7a5wdUo0dlh"
                 }
             }
         },
@@ -60,7 +68,8 @@
                     "duration_sec": 229,
                     "singers": "Karthik Netha, G.V. Prakash Kumar, Haricharan, Shweta Mohan",
                     "album": "Amaran (Tamil)",
-                    "yt_id": "AY3Yea6hBbI"
+                    "yt_id": "AY3Yea6hBbI",
+                    "album_id": "59686460"
                 },
                 "telugu": {
                     "title": "Hey Rangule",
@@ -68,7 +77,9 @@
                     "duration_sec": 229,
                     "singers": "Ramajogayya Sastry, G.V. Prakash Kumar, Ramya Behara",
                     "album": "Amaran (Telugu)",
-                    "yt_id": "djIj6lch8yk"
+                    "yt_id": "djIj6lch8yk",
+                    "album_id": "59988760",
+                    "yt_album_id": "MPREb_xt3wPIojH8B"
                 },
                 "hindi": {
                     "title": "Hey Soniye",
@@ -76,7 +87,9 @@
                     "duration_sec": 229,
                     "singers": "Sajeev Sarathie, G.V. Prakash Kumar, Bharath Sajikumar, Sruthy Sivadas",
                     "album": "Amaran (Hindi)",
-                    "yt_id": "J-tJi4LLirY"
+                    "yt_id": "J-tJi4LLirY",
+                    "album_id": "59989062",
+                    "yt_album_id": "MPREb_84CZymAa702"
                 },
                 "kannada": {
                     "title": "Hey Kogile",
@@ -84,7 +97,9 @@
                     "duration_sec": 229,
                     "singers": "Varadaraj Chikkaballapura, G.V. Prakash Kumar, Bharath Sajikumar, Sruthy Sivadas",
                     "album": "Amaran (Kannada)",
-                    "yt_id": "-s8cbzGpGjs"
+                    "yt_id": "-s8cbzGpGjs",
+                    "album_id": "59921494",
+                    "yt_album_id": "MPREb_7a5wdUo0dlh"
                 }
             }
         },
@@ -99,7 +114,8 @@
                     "duration_sec": 213,
                     "singers": "Yugabharathi, G.V. Prakash Kumar, Kapil Kapilan, Rakshita Suresh",
                     "album": "Amaran (Tamil)",
-                    "yt_id": "2g9zQp0jruM"
+                    "yt_id": "2g9zQp0jruM",
+                    "album_id": "59686460"
                 },
                 "telugu": {
                     "title": "Vendiminnu Neevanta",
@@ -107,7 +123,8 @@
                     "duration_sec": 213,
                     "singers": "Ramajogayya Sastry, G.V. Prakash Kumar, Krishna Tejasvi, Sireesha Bhagavatula",
                     "album": "Amaran (Telugu)",
-                    "yt_id": "FKubCFJxqEg"
+                    "yt_id": "FKubCFJxqEg",
+                    "album_id": "59988760"
                 },
                 "hindi": {
                     "title": "Chand Mera Dil",
@@ -115,7 +132,9 @@
                     "duration_sec": 213,
                     "singers": "Sajeev Sarathie, G.V. Prakash Kumar, Bharath Sajikumar, Sruthy Sivadas",
                     "album": "Amaran (Hindi)",
-                    "yt_id": "WZpVlkIx1Q4"
+                    "yt_id": "WZpVlkIx1Q4",
+                    "album_id": "59989062",
+                    "yt_album_id": "MPREb_84CZymAa702"
                 },
                 "kannada": {
                     "title": "Belli Moda",
@@ -123,7 +142,9 @@
                     "duration_sec": 213,
                     "singers": "Varadaraj Chikkaballapura, G.V. Prakash Kumar, Bharath Sajikumar, Sruthy Sivadas",
                     "album": "Amaran (Kannada)",
-                    "yt_id": "4UWaFryTQYI"
+                    "yt_id": "4UWaFryTQYI",
+                    "album_id": "59921494",
+                    "yt_album_id": "MPREb_7a5wdUo0dlh"
                 }
             }
         },
@@ -138,7 +159,8 @@
                     "duration_sec": 193,
                     "singers": "Arivu, G.V. Prakash Kumar",
                     "album": "Amaran (Tamil)",
-                    "yt_id": "uEXtWevxn-E"
+                    "yt_id": "uEXtWevxn-E",
+                    "album_id": "59686460"
                 },
                 "telugu": {
                     "title": "Azadi",
@@ -146,7 +168,9 @@
                     "duration_sec": 195,
                     "singers": "Krishna Kanth, G.V. Prakash, Anand Sreeraj",
                     "album": "Amaran (Telugu)",
-                    "yt_id": "OS-BkpMnhg8"
+                    "yt_id": "OS-BkpMnhg8",
+                    "album_id": "59988760",
+                    "yt_album_id": "MPREb_xt3wPIojH8B"
                 },
                 "hindi": {
                     "title": "Azadi",
@@ -154,7 +178,9 @@
                     "duration_sec": 195,
                     "singers": "Sajeev Sarathie, G.V. Prakash, Anand Sreeraj",
                     "album": "Amaran (Hindi)",
-                    "yt_id": "_R7pouZGSpM"
+                    "yt_id": "_R7pouZGSpM",
+                    "album_id": "59989062",
+                    "yt_album_id": "MPREb_84CZymAa702"
                 },
                 "kannada": {
                     "title": "Azadi",
@@ -162,7 +188,9 @@
                     "duration_sec": 195,
                     "singers": "Varadaraj Chikkaballapura, G.V. Prakash Kumar, Anand Sreeraj",
                     "album": "Amaran (Kannada)",
-                    "yt_id": "UBkpHCiyU_o"
+                    "yt_id": "UBkpHCiyU_o",
+                    "album_id": "59921494",
+                    "yt_album_id": "MPREb_7a5wdUo0dlh"
                 }
             }
         },
@@ -177,7 +205,8 @@
                     "duration_sec": 210,
                     "singers": "Vivek, G.V. Prakash Kumar, Nakul Abhyankar, Ramya Bhat Abhyankar",
                     "album": "Amaran (Tamil)",
-                    "yt_id": "7h4FhEePjuU"
+                    "yt_id": "7h4FhEePjuU",
+                    "album_id": "59686460"
                 },
                 "telugu": {
                     "title": "Usure Usure",
@@ -185,7 +214,9 @@
                     "duration_sec": 210,
                     "singers": "Krishna Kanth, G.V. Prakash, Soorya Shyam Gopal, Swetha Ashok",
                     "album": "Amaran (Telugu)",
-                    "yt_id": "IllLc0XM8KY"
+                    "yt_id": "IllLc0XM8KY",
+                    "album_id": "59988760",
+                    "yt_album_id": "MPREb_rTdok6FVhpw"
                 },
                 "hindi": {
                     "title": "Mann Re Mann Re",
@@ -193,7 +224,9 @@
                     "duration_sec": 210,
                     "singers": "Sajeev Sarathie, G.V. Prakash Kumar, Soorya Shyam Gopal, Swetha Ashok",
                     "album": "Amaran (Hindi)",
-                    "yt_id": "v2GLl0MiSWM"
+                    "yt_id": "v2GLl0MiSWM",
+                    "album_id": "59989062",
+                    "yt_album_id": "MPREb_KNP6VFVNdg2"
                 },
                 "kannada": {
                     "title": "Usire Usire",
@@ -201,7 +234,9 @@
                     "duration_sec": 210,
                     "singers": "Varadaraj Chikkaballapura, G.V. Prakash Kumar, Soorya Shyam Gopal, Swetha Ashok",
                     "album": "Amaran (Kannada)",
-                    "yt_id": "MhrL5uwguqo"
+                    "yt_id": "MhrL5uwguqo",
+                    "album_id": "59921494",
+                    "yt_album_id": "MPREb_oH3EqUU0YDy"
                 }
             }
         },
@@ -216,7 +251,8 @@
                     "duration_sec": 286,
                     "singers": "Yugabharathi, G.V. Prakash Kumar, Faisal Razi",
                     "album": "Amaran (Tamil)",
-                    "yt_id": "uLfzcMceO1A"
+                    "yt_id": "uLfzcMceO1A",
+                    "album_id": "59686460"
                 },
                 "telugu": {
                     "title": "Vaane Vaane",
@@ -224,7 +260,8 @@
                     "duration_sec": 286,
                     "singers": "Krishna Kanth, G.V. Prakash",
                     "album": "Amaran (Telugu)",
-                    "yt_id": "v6xHFF8NLzs"
+                    "yt_id": "v6xHFF8NLzs",
+                    "album_id": "59988760"
                 },
                 "hindi": {
                     "title": "Jaage Jaage",
@@ -232,7 +269,9 @@
                     "duration_sec": 286,
                     "singers": "Sajeev Sarathie, G.V. Prakash",
                     "album": "Amaran (Hindi)",
-                    "yt_id": "CHVQxIhcyog"
+                    "yt_id": "CHVQxIhcyog",
+                    "album_id": "59989062",
+                    "yt_album_id": "MPREb_84CZymAa702"
                 },
                 "kannada": {
                     "title": "Maleye Maleye",
@@ -240,7 +279,9 @@
                     "duration_sec": 286,
                     "singers": "G.V. Prakash Kumar, Akhil Dev",
                     "album": "Amaran (Kannada)",
-                    "yt_id": "Na-VN4FirSY"
+                    "yt_id": "Na-VN4FirSY",
+                    "album_id": "59921494",
+                    "yt_album_id": "MPREb_7a5wdUo0dlh"
                 }
             }
         },
@@ -255,7 +296,9 @@
                     "duration_sec": 167,
                     "singers": "Arivu, G.V. Prakash Kumar",
                     "album": "Amaran (Tamil)",
-                    "yt_id": "Ckru003Qopg"
+                    "yt_id": "Ckru003Qopg",
+                    "album_id": "59686460",
+                    "yt_album_id": "MPREb_dFu8XlR2IId"
                 },
                 "telugu": {
                     "title": "Amara Samara",
@@ -263,7 +306,8 @@
                     "duration_sec": 167,
                     "singers": "Krishna Kanth, G.V. Prakash",
                     "album": "Amaran (Telugu)",
-                    "yt_id": "VN974lYTHfE"
+                    "yt_id": "VN974lYTHfE",
+                    "album_id": "59988760"
                 },
                 "hindi": {
                     "title": "Amara Samara",
@@ -271,7 +315,9 @@
                     "duration_sec": 167,
                     "singers": "Sajeev Sarathie, G.V. Prakash",
                     "album": "Amaran (Hindi)",
-                    "yt_id": "uwqdnOWxWJk"
+                    "yt_id": "uwqdnOWxWJk",
+                    "album_id": "59989062",
+                    "yt_album_id": "MPREb_84CZymAa702"
                 },
                 "kannada": {
                     "title": "Amara Samara",
@@ -279,7 +325,9 @@
                     "duration_sec": 167,
                     "singers": "G.V. Prakash Kumar, Anand Sreeraj",
                     "album": "Amaran (Kannada)",
-                    "yt_id": "95ZHvETypz4"
+                    "yt_id": "95ZHvETypz4",
+                    "album_id": "59921494",
+                    "yt_album_id": "MPREb_7a5wdUo0dlh"
                 }
             }
         },
@@ -294,7 +342,8 @@
                     "duration_sec": 232,
                     "singers": "Yugabharathi, G.V. Prakash Kumar, Saindhavi",
                     "album": "Amaran (Tamil)",
-                    "yt_id": "Nqwb-yupVR4"
+                    "yt_id": "Nqwb-yupVR4",
+                    "album_id": "59686460"
                 },
                 "telugu": {
                     "title": "Kalave",
@@ -302,7 +351,9 @@
                     "duration_sec": 232,
                     "singers": "Krishna Kanth, G.V. Prakash",
                     "album": "Amaran (Telugu)",
-                    "yt_id": "uKKFLPzjpaE"
+                    "yt_id": "uKKFLPzjpaE",
+                    "album_id": "59988760",
+                    "yt_album_id": "MPREb_xt3wPIojH8B"
                 },
                 "hindi": {
                     "title": "Hardam Hardam",
@@ -310,7 +361,9 @@
                     "duration_sec": 232,
                     "singers": "Sajeev Sarathie, G.V. Prakash",
                     "album": "Amaran (Hindi)",
-                    "yt_id": "jsigVpiizf4"
+                    "yt_id": "jsigVpiizf4",
+                    "album_id": "59989062",
+                    "yt_album_id": "MPREb_84CZymAa702"
                 },
                 "kannada": {
                     "title": "Kanase",
@@ -318,7 +371,8 @@
                     "duration_sec": 232,
                     "singers": "G.V. Prakash Kumar, Sruthy Sivadas",
                     "album": "Amaran (Kannada)",
-                    "yt_id": "DCt-gY-gSeE"
+                    "yt_id": "DCt-gY-gSeE",
+                    "album_id": "59921494"
                 }
             }
         }

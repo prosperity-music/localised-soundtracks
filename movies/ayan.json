@@ -24,7 +24,9 @@
                     "duration_sec": 325,
                     "singers": "Hariharan, Harris Jayaraj",
                     "album": "Ayan",
-                    "yt_id": "MIr1BGfFx2w"
+                    "yt_id": "MIr1BGfFx2w",
+                    "album_id": "34227319",
+                    "yt_album_id": "MPREb_DoUrEtKzUaa"
                 },
                 "telugu": {
                     "title": "Pela Pela",
@@ -32,7 +34,9 @@
                     "duration_sec": 324,
                     "singers": "Hariharan",
                     "album": "Veedokkade",
-                    "yt_id": "xM3xNHWvAqY"
+                    "yt_id": "xM3xNHWvAqY",
+                    "album_id": "56157554",
+                    "yt_album_id": "MPREb_CjA4oEoC71w"
                 }
             }
         },
@@ -47,7 +51,9 @@
                     "duration_sec": 344,
                     "singers": "Harish Raghavan, Mahathi, Harris Jayaraj, Vairamuthu",
                     "album": "Ayan",
-                    "yt_id": "T5tDmD2U4kI"
+                    "yt_id": "T5tDmD2U4kI",
+                    "album_id": "34227319",
+                    "yt_album_id": "MPREb_DoUrEtKzUaa"
                 },
                 "telugu": {
                     "title": "Nene Nene Needhanne",
@@ -55,7 +61,9 @@
                     "duration_sec": 344,
                     "singers": "Harish Raghavendra, Mahathi",
                     "album": "Veedokkade",
-                    "yt_id": "MzhQrm09VdE"
+                    "yt_id": "MzhQrm09VdE",
+                    "album_id": "56157554",
+                    "yt_album_id": "MPREb_CjA4oEoC71w"
                 }
             }
         },
@@ -70,7 +78,9 @@
                     "duration_sec": 319,
                     "singers": "Sayanora Philip, Devan Ekambaram, Harris Jayaraj",
                     "album": "Ayan",
-                    "yt_id": "0pl_M_KYt5c"
+                    "yt_id": "0pl_M_KYt5c",
+                    "album_id": "34227319",
+                    "yt_album_id": "MPREb_DoUrEtKzUaa"
                 },
                 "telugu": {
                     "title": "Honey Honey",
@@ -78,7 +88,8 @@
                     "duration_sec": 318,
                     "singers": "Sayanora Philip, Devan Ekambaram",
                     "album": "Veedokkade",
-                    "yt_id": "mQho6VHSzXQ"
+                    "yt_id": "mQho6VHSzXQ",
+                    "album_id": "56157554"
                 }
             }
         },
@@ -93,7 +104,9 @@
                     "duration_sec": 332,
                     "singers": "Karthik, Prashanthini, Harris Jayaraj",
                     "album": "Ayan",
-                    "yt_id": "ZlRqAJpqj30"
+                    "yt_id": "ZlRqAJpqj30",
+                    "album_id": "34227319",
+                    "yt_album_id": "MPREb_DoUrEtKzUaa"
                 },
                 "telugu": {
                     "title": "Oyaayiye aayiye",
@@ -101,7 +114,9 @@
                     "duration_sec": 339,
                     "singers": "Benny Dayal, Haricharan, Chinmayi Sripada",
                     "album": "Veedokkade",
-                    "yt_id": "hDYjPoNtUbI"
+                    "yt_id": "hDYjPoNtUbI",
+                    "album_id": "56157554",
+                    "yt_album_id": "MPREb_DoUrEtKzUaa"
                 }
             }
         },
@@ -116,7 +131,9 @@
                     "duration_sec": 149,
                     "singers": "Krish, Harris Jayaraj",
                     "album": "Ayan",
-                    "yt_id": "1Opl_u9GFus"
+                    "yt_id": "1Opl_u9GFus",
+                    "album_id": "34227319",
+                    "yt_album_id": "MPREb_DoUrEtKzUaa"
                 },
                 "telugu": {
                     "title": "Oh Super Nova",
@@ -124,7 +141,8 @@
                     "duration_sec": 150,
                     "singers": "Krish",
                     "album": "Veedokkade",
-                    "yt_id": "cVnCJ-lGoZk"
+                    "yt_id": "cVnCJ-lGoZk",
+                    "album_id": "56157554"
                 }
             }
         }

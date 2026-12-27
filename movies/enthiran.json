@@ -23,7 +23,8 @@
                     "yt_id": "IdveDKCYtI8",
                     "alt_yt_ids": [
                         "ru96FlB_OWQ"
-                    ]
+                    ],
+                    "album_id": "1215985"
                 },
                 "hindi": {
                     "title": "O Naye Insaan",
@@ -31,7 +32,9 @@
                     "duration_sec": 373,
                     "singers": "A.R. Rahman, Srinivas D, Khatija Rahman",
                     "album": "Robot",
-                    "yt_id": "-gP46-Z64Zc"
+                    "yt_id": "-gP46-Z64Zc",
+                    "album_id": "1143008",
+                    "yt_album_id": "MPREb_XUpXvP3Y0Iq"
                 },
                 "telugu": {
                     "title": "O Maramanishi",
@@ -39,7 +42,9 @@
                     "duration_sec": 371,
                     "singers": "D.Srinivas",
                     "album": "Robot",
-                    "yt_id": "3C6_AkgvMa8"
+                    "yt_id": "3C6_AkgvMa8",
+                    "album_id": "51515308",
+                    "yt_album_id": "MPREb_oyUd15pMNwx"
                 }
             },
             "tv_wide_url": "https://image.tmdb.org/t/p/original/3vhq6TXSJy4pcM156hlXDv5hQAI.jpg",
@@ -56,7 +61,9 @@
                     "duration_sec": 344,
                     "singers": "A.R. Rahman, Vijay Prakash, Shreya Ghoshal",
                     "album": "Enthiran",
-                    "yt_id": "BeEzpm8y4H4"
+                    "yt_id": "BeEzpm8y4H4",
+                    "album_id": "1215985",
+                    "yt_album_id": "MPREb_BDYhWp1BZup"
                 },
                 "hindi": {
                     "title": "Pagal Anukan",
@@ -64,7 +71,9 @@
                     "duration_sec": 346,
                     "singers": "A.R. Rahman, Mohit Chauhan, Shreya Ghoshal",
                     "album": "Robot",
-                    "yt_id": "0qNbSyP_PKY"
+                    "yt_id": "0qNbSyP_PKY",
+                    "album_id": "1143008",
+                    "yt_album_id": "MPREb_XUpXvP3Y0Iq"
                 },
                 "telugu": {
                     "title": "Neelo Valapu",
@@ -72,7 +81,9 @@
                     "duration_sec": 344,
                     "singers": "Vijay Prakash",
                     "album": "Robot",
-                    "yt_id": "QUam5-5rnPs"
+                    "yt_id": "QUam5-5rnPs",
+                    "album_id": "51515308",
+                    "yt_album_id": "MPREb_oyUd15pMNwx"
                 }
             },
             "tv_wide_url": "https://image.tmdb.org/t/p/original/1CCaainr5PEteuwNUbGlPdxYqhb.jpg",
@@ -92,7 +103,8 @@
                     "yt_id": "tR3PbDt5Q4Q",
                     "alt_yt_ids": [
                         "eU7xNtonBd0"
-                    ]
+                    ],
+                    "album_id": "1215985"
                 },
                 "hindi": {
                     "title": "Naina Miley",
@@ -100,7 +112,9 @@
                     "duration_sec": 316,
                     "singers": "A.R. Rahman, Suzanne D'Mello, Kash, Krissy",
                     "album": "Robot",
-                    "yt_id": "aCdHw9HStLI"
+                    "yt_id": "aCdHw9HStLI",
+                    "album_id": "1143008",
+                    "yt_album_id": "MPREb_XUpXvP3Y0Iq"
                 },
                 "telugu": {
                     "title": "Inumulo Oh Hrudayam",
@@ -111,7 +125,9 @@
                     "yt_id": "GkKu4xXxGbs",
                     "alt_yt_ids": [
                         "rn6GmQStrTA"
-                    ]
+                    ],
+                    "album_id": "51515308",
+                    "yt_album_id": "MPREb_oyUd15pMNwx"
                 }
             },
             "tv_wide_url": "https://image.tmdb.org/t/p/original/juSILHimTx8uA79Lm55SPWX80fV.jpg",
@@ -131,7 +147,8 @@
                     "yt_id": "oQLIg8VdkRc",
                     "alt_yt_ids": [
                         "rV_QiIgVOKo"
-                    ]
+                    ],
+                    "album_id": "1215985"
                 },
                 "hindi": {
                     "title": "Chitti Dance Showcase",
@@ -139,7 +156,9 @@
                     "duration_sec": 166,
                     "singers": "A.R. Rahman, Pradeep Vijay, Pravin Mani, Rags, Yogi B.",
                     "album": "Robot",
-                    "yt_id": "2JnNQFe5Mj8"
+                    "yt_id": "2JnNQFe5Mj8",
+                    "album_id": "1143008",
+                    "yt_album_id": "MPREb_XUpXvP3Y0Iq"
                 },
                 "telugu": {
                     "title": "Chitti Dance Showcase",
@@ -147,7 +166,9 @@
                     "duration_sec": 164,
                     "singers": "Yogi B",
                     "album": "Robot",
-                    "yt_id": "G1nXc0jK5tM"
+                    "yt_id": "G1nXc0jK5tM",
+                    "album_id": "51515308",
+                    "yt_album_id": "MPREb_oyUd15pMNwx"
                 }
             },
             "tv_wide_url": "https://image.tmdb.org/t/p/original/4Tn0nhoydbxMlHQQRylbUkt1QMQ.jpg",
@@ -164,7 +185,9 @@
                     "duration_sec": 318,
                     "singers": "A.R. Rahman, Hariharan, Sadhana Sargam",
                     "album": "Enthiran",
-                    "yt_id": "ZztlcejWob8"
+                    "yt_id": "ZztlcejWob8",
+                    "album_id": "1215985",
+                    "yt_album_id": "MPREb_BDYhWp1BZup"
                 },
                 "hindi": {
                     "title": "Arima Arima",
@@ -172,7 +195,9 @@
                     "duration_sec": 320,
                     "singers": "A.R. Rahman, Hariharan, Sadhana Sargam, Benny Dayal, Naresh Iyer",
                     "album": "Robot",
-                    "yt_id": "1X9NixSrdlA"
+                    "yt_id": "1X9NixSrdlA",
+                    "album_id": "1143008",
+                    "yt_album_id": "MPREb_XUpXvP3Y0Iq"
                 },
                 "telugu": {
                     "title": "Arima Arima",
@@ -180,7 +205,9 @@
                     "duration_sec": 319,
                     "singers": "Sadhana Sargam",
                     "album": "Robot",
-                    "yt_id": "4nyhiF9nJRM"
+                    "yt_id": "4nyhiF9nJRM",
+                    "album_id": "51515308",
+                    "yt_album_id": "MPREb_oyUd15pMNwx"
                 }
             },
             "tv_wide_url": "https://image.tmdb.org/t/p/original/i1sKGttxypARsAHmRZY7Y6NzYnv.jpg",
@@ -197,7 +224,9 @@
                     "duration_sec": 331,
                     "singers": "A.R. Rahman, Javed Ali, Chinmayi Sripada",
                     "album": "Enthiran",
-                    "yt_id": "OmRb3c7YT38"
+                    "yt_id": "OmRb3c7YT38",
+                    "album_id": "1215985",
+                    "yt_album_id": "MPREb_BDYhWp1BZup"
                 },
                 "hindi": {
                     "title": "Kilimanjaro",
@@ -205,7 +234,9 @@
                     "duration_sec": 330,
                     "singers": "A.R. Rahman, Javed Ali, Chinmayi Sripada, Clinton Cerejo",
                     "album": "Robot",
-                    "yt_id": "WYUtR8W_HMw"
+                    "yt_id": "WYUtR8W_HMw",
+                    "album_id": "1143008",
+                    "yt_album_id": "MPREb_XUpXvP3Y0Iq"
                 },
                 "telugu": {
                     "title": "Kilimanjaro",
@@ -213,7 +244,9 @@
                     "duration_sec": 330,
                     "singers": "Javed Ali",
                     "album": "Robot",
-                    "yt_id": "Q16njV-S0X0"
+                    "yt_id": "Q16njV-S0X0",
+                    "album_id": "51515308",
+                    "yt_album_id": "MPREb_oyUd15pMNwx"
                 }
             },
             "tv_wide_url": "https://image.tmdb.org/t/p/original/62Mf5e0DPa7nQNqmwmuktACu2Bl.jpg",
@@ -230,7 +263,9 @@
                     "duration_sec": 267,
                     "singers": "A.R. Rahman, Yogi B., Keerthi Sagathia, Swetha Mohan, Tanvi Shah",
                     "album": "Enthiran",
-                    "yt_id": "70QTYmOJrow"
+                    "yt_id": "70QTYmOJrow",
+                    "album_id": "1215985",
+                    "yt_album_id": "MPREb_BDYhWp1BZup"
                 },
                 "hindi": {
                     "title": "Boom Boom Robo Da",
@@ -238,7 +273,9 @@
                     "duration_sec": 266,
                     "singers": "A.R. Rahman, Rags, Yogi B., Madhushree, Kirthi Sagathia",
                     "album": "Robot",
-                    "yt_id": "jv1QlXw4-Sg"
+                    "yt_id": "jv1QlXw4-Sg",
+                    "album_id": "1143008",
+                    "yt_album_id": "MPREb_XUpXvP3Y0Iq"
                 },
                 "telugu": {
                     "title": "Boom Boom Robo Ra",
@@ -246,7 +283,9 @@
                     "duration_sec": 265,
                     "singers": "Yogi B",
                     "album": "Robot",
-                    "yt_id": "TcOWwPxrjKQ"
+                    "yt_id": "TcOWwPxrjKQ",
+                    "album_id": "51515308",
+                    "yt_album_id": "MPREb_oyUd15pMNwx"
                 }
             },
             "tv_wide_url": "https://image.tmdb.org/t/p/original/8yH9BymHHNu3QS5zJetbQjzWBk3.jpg",

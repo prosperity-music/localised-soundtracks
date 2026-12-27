@@ -19,7 +19,8 @@
                     "duration_sec": 278,
                     "singers": "A.R. Rahman, Arijit Singh, Irshad Kamil",
                     "album": "Chhaava",
-                    "yt_id": "d6KJkavA8zk"
+                    "yt_id": "d6KJkavA8zk",
+                    "album_id": "62010690"
                 },
                 "telugu": {
                     "title": "Praanamlo",
@@ -27,7 +28,9 @@
                     "duration_sec": 284,
                     "singers": "A.R. Rahman, Nitesh Aher",
                     "album": "Chhaava (Telugu)",
-                    "yt_id": "Lm_LWn79UcY"
+                    "yt_id": "Lm_LWn79UcY",
+                    "album_id": "63272586",
+                    "yt_album_id": "MPREb_rkYKfBKorsj"
                 }
             }
         },
@@ -42,7 +45,8 @@
                     "duration_sec": 279,
                     "singers": "A.R. Rahman, Vaishali Samant, Irshad Kamil, Kshitij Patwardhan",
                     "album": "Chhaava",
-                    "yt_id": "x2J1qbndOmU"
+                    "yt_id": "x2J1qbndOmU",
+                    "album_id": "62010690"
                 },
                 "telugu": {
                     "title": "Jai Shambho",
@@ -50,7 +54,9 @@
                     "duration_sec": 279,
                     "singers": "A.R. Rahman, Anurag Kulkarni, Vaishali Samant",
                     "album": "Chhaava (Telugu)",
-                    "yt_id": "5pc_aa9hGm0"
+                    "yt_id": "5pc_aa9hGm0",
+                    "album_id": "63272586",
+                    "yt_album_id": "MPREb_rkYKfBKorsj"
                 }
             }
         },
@@ -65,7 +71,8 @@
                     "duration_sec": 308,
                     "singers": "A.R. Rahman, Hiral Viradia, Irshad Kamil",
                     "album": "Chhaava",
-                    "yt_id": "EncO-P7RlN8"
+                    "yt_id": "EncO-P7RlN8",
+                    "album_id": "62010690"
                 },
                 "telugu": {
                     "title": "O Veeruda",
@@ -73,7 +80,9 @@
                     "duration_sec": 305,
                     "singers": "A.R. Rahman, Hiral Viradia, Sarath Santosh",
                     "album": "Chhaava (Telugu)",
-                    "yt_id": "6aRkEfYVydU"
+                    "yt_id": "6aRkEfYVydU",
+                    "album_id": "63272586",
+                    "yt_album_id": "MPREb_rkYKfBKorsj"
                 }
             }
         },
@@ -88,7 +97,8 @@
                     "duration_sec": 185,
                     "singers": "A.R. Rahman, Jonita Gandhi, Seeta Qasemie, Irshad Kamil",
                     "album": "Chhaava",
-                    "yt_id": "lg134BgcT7g"
+                    "yt_id": "lg134BgcT7g",
+                    "album_id": "62010690"
                 },
                 "telugu": {
                     "title": "Jeevinchaali",
@@ -96,7 +106,9 @@
                     "duration_sec": 185,
                     "singers": "A.R. Rahman, Sireesha Bhagavatula",
                     "album": "Chhaava (Telugu)",
-                    "yt_id": "axZaf_E6LHM"
+                    "yt_id": "axZaf_E6LHM",
+                    "album_id": "63272586",
+                    "yt_album_id": "MPREb_rkYKfBKorsj"
                 }
             }
         },
@@ -111,7 +123,9 @@
                     "duration_sec": 192,
                     "singers": "A.R. Rahman, MC Heam, Nakul Abhyankar",
                     "album": "Chhaava",
-                    "yt_id": "Pfa_9TKYYrw"
+                    "yt_id": "Pfa_9TKYYrw",
+                    "album_id": "62010690",
+                    "yt_album_id": "MPREb_R7H6BsmjCT3"
                 },
                 "telugu": {
                     "title": "The Roar",
@@ -119,7 +133,8 @@
                     "duration_sec": 192,
                     "singers": "A.R. Rahman, MC Heam, Nakul Abhyankar",
                     "album": "Chhaava (Telugu)",
-                    "yt_id": "QJ-K7baBp_E"
+                    "yt_id": "QJ-K7baBp_E",
+                    "album_id": "63272586"
                 }
             }
         },
@@ -134,7 +149,9 @@
                     "duration_sec": 180,
                     "singers": "A.R. Rahman, Nakul Abhyankar, Kshitij Patwardhan",
                     "album": "Chhaava",
-                    "yt_id": "JFBZkEkkzTc"
+                    "yt_id": "JFBZkEkkzTc",
+                    "album_id": "62010690",
+                    "yt_album_id": "MPREb_R7H6BsmjCT3"
                 },
                 "telugu": {
                     "title": "Rudra",
@@ -142,7 +159,8 @@
                     "duration_sec": 180,
                     "singers": "A.R. Rahman, Nakul Abhyankar, Kshitij Patwardhan",
                     "album": "Chhaava (Telugu)",
-                    "yt_id": "Q8bEkg_7EMI"
+                    "yt_id": "Q8bEkg_7EMI",
+                    "album_id": "63272586"
                 }
             }
         },
@@ -157,7 +175,9 @@
                     "duration_sec": 203,
                     "singers": "A.R. Rahman, Mahsa Ahmadi, Nooshin Ghayoor",
                     "album": "Chhaava",
-                    "yt_id": "3EOig1C_gCA"
+                    "yt_id": "3EOig1C_gCA",
+                    "album_id": "62010690",
+                    "yt_album_id": "MPREb_R7H6BsmjCT3"
                 },
                 "telugu": {
                     "title": "The Crown",
@@ -165,7 +185,9 @@
                     "duration_sec": 203,
                     "singers": "A.R. Rahman, Mahsa Ahmadi, Nooshin Ghayoor",
                     "album": "Chhaava (Telugu)",
-                    "yt_id": "2H3iusj9YhQ"
+                    "yt_id": "2H3iusj9YhQ",
+                    "album_id": "63272586",
+                    "yt_album_id": "MPREb_rkYKfBKorsj"
                 }
             }
         }

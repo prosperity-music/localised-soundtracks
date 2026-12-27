@@ -20,7 +20,8 @@
                     "duration_sec": 327,
                     "singers": "Javed Ali",
                     "album": "Ghajini",
-                    "yt_id": "clzuRgaV5dw"
+                    "yt_id": "clzuRgaV5dw",
+                    "album_id": "1027872"
                 }
             }
         },
@@ -35,7 +36,8 @@
                     "duration_sec": 226,
                     "singers": "Suzanne D'Mello",
                     "album": "Ghajini",
-                    "yt_id": "tVdnEbRKfK0"
+                    "yt_id": "tVdnEbRKfK0",
+                    "album_id": "1027872"
                 }
             }
         },
@@ -50,7 +52,8 @@
                     "duration_sec": 343,
                     "singers": "Benny Dayal, Shreya Ghoshal",
                     "album": "Ghajini",
-                    "yt_id": "uC1iJcYOyeY"
+                    "yt_id": "uC1iJcYOyeY",
+                    "album_id": "1027872"
                 }
             }
         },
@@ -65,7 +68,8 @@
                     "duration_sec": 311,
                     "singers": "Karthik",
                     "album": "Ghajini",
-                    "yt_id": "ME7yIky1pgI"
+                    "yt_id": "ME7yIky1pgI",
+                    "album_id": "1027872"
                 }
             }
         },
@@ -80,7 +84,8 @@
                     "duration_sec": 268,
                     "singers": "Shreya Ghoshal",
                     "album": "Ghajini",
-                    "yt_id": "ORiC-DAahuM"
+                    "yt_id": "ORiC-DAahuM",
+                    "album_id": "1027872"
                 },
                 "tamil": {
                     "title": "Rangola",
@@ -88,7 +93,8 @@
                     "duration_sec": 267,
                     "singers": "Sujata, Shankar Mahadevan",
                     "album": "Ghajini",
-                    "yt_id": "HSi2eMAIuVU"
+                    "yt_id": "HSi2eMAIuVU",
+                    "album_id": "1137173"
                 }
             }
         },
@@ -103,7 +109,9 @@
                     "duration_sec": 241,
                     "singers": "A.R. Rahman",
                     "album": "Ghajini",
-                    "yt_id": "C_yKDS0I9Xs"
+                    "yt_id": "C_yKDS0I9Xs",
+                    "album_id": "1027872",
+                    "yt_album_id": "MPREb_KmUBoQvRtYh"
                 }
             }
         },
@@ -118,7 +126,8 @@
                     "duration_sec": 355,
                     "singers": "Karthik",
                     "album": "Ghajini",
-                    "yt_id": "oZxg1hbl_64"
+                    "yt_id": "oZxg1hbl_64",
+                    "album_id": "1137173"
                 }
             }
         },
@@ -133,7 +142,8 @@
                     "duration_sec": 253,
                     "singers": "Mathangi, Naghul",
                     "album": "Ghajini",
-                    "yt_id": "1YFieEbynsI"
+                    "yt_id": "1YFieEbynsI",
+                    "album_id": "1137173"
                 }
             }
         },
@@ -148,7 +158,8 @@
                     "duration_sec": 319,
                     "singers": "Bombay Jayashri, Sriram Parthasarathi",
                     "album": "Ghajini",
-                    "yt_id": "8e3DeXyhrgs"
+                    "yt_id": "8e3DeXyhrgs",
+                    "album_id": "1137173"
                 }
             }
         },
@@ -163,7 +174,8 @@
                     "duration_sec": 291,
                     "singers": "Anubama",
                     "album": "Ghajini",
-                    "yt_id": "tevq5oyuPc0"
+                    "yt_id": "tevq5oyuPc0",
+                    "album_id": "1137173"
                 }
             }
         },
@@ -178,7 +190,8 @@
                     "duration_sec": 353,
                     "singers": "Karthik, Harris Jayaraj",
                     "album": "Ghajini",
-                    "yt_id": "2IFs-OOTQ4k"
+                    "yt_id": "2IFs-OOTQ4k",
+                    "album_id": "1027871"
                 }
             }
         },
@@ -193,7 +206,9 @@
                     "duration_sec": 316,
                     "singers": "Harish Raghavendra, Bombay Jayashri, Harris Jayaraj",
                     "album": "Ghajini",
-                    "yt_id": "zYSa88KMcXA"
+                    "yt_id": "zYSa88KMcXA",
+                    "album_id": "1027871",
+                    "yt_album_id": "MPREb_TKYhkg07Y0f"
                 }
             }
         },
@@ -208,7 +223,8 @@
                     "duration_sec": 289,
                     "singers": "Annupamaa, Harris Jayaraj",
                     "album": "Ghajini",
-                    "yt_id": "ghLmyw4Y0QA"
+                    "yt_id": "ghLmyw4Y0QA",
+                    "album_id": "1027871"
                 }
             }
         },
@@ -223,7 +239,9 @@
                     "duration_sec": 262,
                     "singers": "Tippu, Sujatha Mohan, Ranjith, Suchitra, Harris Jayaraj",
                     "album": "Ghajini",
-                    "yt_id": "8pIn_DUQKhA"
+                    "yt_id": "8pIn_DUQKhA",
+                    "album_id": "1027871",
+                    "yt_album_id": "MPREb_TKYhkg07Y0f"
                 }
             }
         },
@@ -238,7 +256,8 @@
                     "duration_sec": 249,
                     "singers": "Mathangi, Nakkhul, Harris Jayaraj",
                     "album": "Ghajini",
-                    "yt_id": "pPK_GtvAg_8"
+                    "yt_id": "pPK_GtvAg_8",
+                    "album_id": "1027871"
                 }
             }
         }

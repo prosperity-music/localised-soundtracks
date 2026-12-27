@@ -21,7 +21,9 @@
                     "duration_sec": 253,
                     "singers": "M.M. Keeravani, Deepu, G. Sahithi",
                     "album": "Eega",
-                    "yt_id": "enSDuuxhPvY"
+                    "yt_id": "enSDuuxhPvY",
+                    "album_id": "1026523",
+                    "yt_album_id": "MPREb_EgPP4sBZUNj"
                 },
                 "hindi": {
                     "title": "Are Are Are",
@@ -29,7 +31,9 @@
                     "duration_sec": 251,
                     "singers": "KK, G. Sahithi",
                     "album": "Makkhi",
-                    "yt_id": "Xry7b2yX2kM"
+                    "yt_id": "Xry7b2yX2kM",
+                    "album_id": "1078572",
+                    "yt_album_id": "MPREb_x5ZGQl7bxc6"
                 },
                 "malayalam": {
                     "title": "Ada Adadadadaa",
@@ -37,7 +41,9 @@
                     "duration_sec": 186,
                     "singers": "M.M. Keeravani, Vidhu Prathap, Sahithi",
                     "album": "Eecha",
-                    "yt_id": "KH_WxeLYldY"
+                    "yt_id": "KH_WxeLYldY",
+                    "album_id": "55478088",
+                    "yt_album_id": "MPREb_guRfVLdWNM0"
                 },
                 "tamil": {
                     "title": "Veesum Velichathile",
@@ -45,7 +51,8 @@
                     "duration_sec": 186,
                     "singers": "M.M. Keeravani",
                     "album": "Naan Ee",
-                    "yt_id": "1pPTmgP37ho"
+                    "yt_id": "1pPTmgP37ho",
+                    "yt_album_id": "MPREb_4WsS35FSoOY"
                 }
             }
         },
@@ -60,7 +67,9 @@
                     "duration_sec": 287,
                     "singers": "M.M. Keeravani, Deepu, Rahul Sipligunj, Sravana Bhargavi, Chaitra",
                     "album": "Eega",
-                    "yt_id": "b_iY05yarww"
+                    "yt_id": "b_iY05yarww",
+                    "album_id": "1026523",
+                    "yt_album_id": "MPREb_EgPP4sBZUNj"
                 },
                 "hindi": {
                     "title": "Naam Apun Ka Jaani",
@@ -71,7 +80,8 @@
                     "yt_id": "QUdcKaGm8CI",
                     "alt_yt_ids": [
                         "SQjASaMjBEc"
-                    ]
+                    ],
+                    "album_id": "1078572"
                 },
                 "malayalam": {
                     "title": "Eecha Eecha",
@@ -79,7 +89,9 @@
                     "duration_sec": 287,
                     "singers": "M.M. Keeravani, K.G. Ranganath",
                     "album": "Eecha",
-                    "yt_id": "7YDS0ER5xCw"
+                    "yt_id": "7YDS0ER5xCw",
+                    "album_id": "55478088",
+                    "yt_album_id": "MPREb_guRfVLdWNM0"
                 },
                 "tamil": {
                     "title": "Eedaa Eedaa",
@@ -87,7 +99,8 @@
                     "duration_sec": 287,
                     "singers": "M.M. Keeravani",
                     "album": "Naan Ee",
-                    "yt_id": "sCpLh2B2A-o"
+                    "yt_id": "sCpLh2B2A-o",
+                    "yt_album_id": "MPREb_4WsS35FSoOY"
                 }
             }
         },
@@ -105,7 +118,8 @@
                     "yt_id": "Ha9stsbmreI",
                     "alt_yt_ids": [
                         "rITYGpveYtg"
-                    ]
+                    ],
+                    "album_id": "1026523"
                 },
                 "hindi": {
                     "title": "Thoda Hans Ke",
@@ -116,7 +130,8 @@
                     "yt_id": "2TT8O803TRE",
                     "alt_yt_ids": [
                         "KgUTvXcIngs"
-                    ]
+                    ],
+                    "album_id": "1078572"
                 },
                 "malayalam": {
                     "title": "Konjam",
@@ -124,7 +139,9 @@
                     "duration_sec": 242,
                     "singers": "M.M. Keeravani, Sudeep Kumar",
                     "album": "Eecha",
-                    "yt_id": "h7V0xXIFXXQ"
+                    "yt_id": "h7V0xXIFXXQ",
+                    "album_id": "55478088",
+                    "yt_album_id": "MPREb_guRfVLdWNM0"
                 },
                 "tamil": {
                     "title": "Konjam Konjam",
@@ -132,7 +149,8 @@
                     "duration_sec": 242,
                     "singers": "M.M. Keeravani",
                     "album": "Naan Ee",
-                    "yt_id": "9rKM8dqHvtk"
+                    "yt_id": "9rKM8dqHvtk",
+                    "yt_album_id": "MPREb_4WsS35FSoOY"
                 }
             }
         },
@@ -150,7 +168,8 @@
                     "yt_id": "b1MjBfLA4XE",
                     "alt_yt_ids": [
                         "E6M-_6LBxv8"
-                    ]
+                    ],
+                    "album_id": "1026523"
                 },
                 "hindi": {
                     "title": "Lava Lava",
@@ -158,7 +177,9 @@
                     "duration_sec": 232,
                     "singers": "Anuj Gurwara",
                     "album": "Makkhi",
-                    "yt_id": "m1wj-ONBSDA"
+                    "yt_id": "m1wj-ONBSDA",
+                    "album_id": "1078572",
+                    "yt_album_id": "MPREb_x5ZGQl7bxc6"
                 },
                 "malayalam": {
                     "title": "Laava",
@@ -166,7 +187,9 @@
                     "duration_sec": 231,
                     "singers": "M.M. Keeravani, Achu",
                     "album": "Eecha",
-                    "yt_id": "Oc-7aPuT0ig"
+                    "yt_id": "Oc-7aPuT0ig",
+                    "album_id": "55478088",
+                    "yt_album_id": "MPREb_guRfVLdWNM0"
                 },
                 "tamil": {
                     "title": "Lava Lava",
@@ -174,7 +197,8 @@
                     "duration_sec": 231,
                     "singers": "M.M. Keeravani",
                     "album": "Naan Ee",
-                    "yt_id": "Sps-o0wcnrs"
+                    "yt_id": "Sps-o0wcnrs",
+                    "yt_album_id": "MPREb_4WsS35FSoOY"
                 }
             }
         },
@@ -189,7 +213,9 @@
                     "duration_sec": 260,
                     "singers": "M.M. Keeravani, Deepu, Rahul Sipligunj, Sravana Bhargavi, Chaitra",
                     "album": "Eega",
-                    "yt_id": "eToQtLP6jm0"
+                    "yt_id": "eToQtLP6jm0",
+                    "album_id": "1026523",
+                    "yt_album_id": "MPREb_EgPP4sBZUNj"
                 },
                 "hindi": {
                     "title": "Naam Apun Ka Jaani (Remix By G. Jeevan Babu)",
@@ -197,7 +223,9 @@
                     "duration_sec": 259,
                     "singers": "Deepu, Rahul Sipligunj",
                     "album": "Makkhi",
-                    "yt_id": "g20Pt32KBrU"
+                    "yt_id": "g20Pt32KBrU",
+                    "album_id": "1078572",
+                    "yt_album_id": "MPREb_x5ZGQl7bxc6"
                 },
                 "malayalam": {
                     "title": "Eecha Eecha (Remix)",
@@ -205,7 +233,9 @@
                     "duration_sec": 259,
                     "singers": "M.M. Keeravani, K.G. Ranjith",
                     "album": "Eecha",
-                    "yt_id": "E7cH4vraP_g"
+                    "yt_id": "E7cH4vraP_g",
+                    "album_id": "55478088",
+                    "yt_album_id": "MPREb_guRfVLdWNM0"
                 },
                 "tamil": {
                     "title": "Eedaa Eedaa Remix",
@@ -213,7 +243,8 @@
                     "duration_sec": 259,
                     "singers": "M.M. Keeravani",
                     "album": "Naan Ee",
-                    "yt_id": "o32hZ5cWw2Q"
+                    "yt_id": "o32hZ5cWw2Q",
+                    "yt_album_id": "MPREb_4WsS35FSoOY"
                 }
             }
         },
@@ -228,7 +259,9 @@
                     "duration_sec": 168,
                     "singers": "Kaala Bhairava",
                     "album": "Makkhi",
-                    "yt_id": "Nr1Ho1am3S0"
+                    "yt_id": "Nr1Ho1am3S0",
+                    "album_id": "1078572",
+                    "yt_album_id": "MPREb_x5ZGQl7bxc6"
                 }
             }
         }

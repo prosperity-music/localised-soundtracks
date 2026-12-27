@@ -19,7 +19,9 @@
                     "duration_sec": 251,
                     "singers": "Yuvan Shankar Raja, Asal Kolar, Arun Kaundinya",
                     "album": "Custody  (Tamil)",
-                    "yt_id": "LTa4XRw5v0g"
+                    "yt_id": "LTa4XRw5v0g",
+                    "album_id": "45315151",
+                    "yt_album_id": "MPREb_Vw8T2J3lCtK"
                 },
                 "telugu": {
                     "title": "Head Up High",
@@ -27,7 +29,9 @@
                     "duration_sec": 251,
                     "singers": "Yuvan Shankar Raja, Asal Kolar, Arun Kaundinya",
                     "album": "Custody  (Telugu)",
-                    "yt_id": "SccfwlMe4lE"
+                    "yt_id": "SccfwlMe4lE",
+                    "album_id": "45315150",
+                    "yt_album_id": "MPREb_rfn6qX97lzg"
                 }
             }
         },
@@ -42,7 +46,8 @@
                     "duration_sec": 250,
                     "singers": "Yuvan Shankar Raja, Kapil Kapilan",
                     "album": "Custody  (Tamil)",
-                    "yt_id": "16frQEcxeeY"
+                    "yt_id": "16frQEcxeeY",
+                    "album_id": "45315151"
                 },
                 "telugu": {
                     "title": "Timeless Love",
@@ -50,7 +55,8 @@
                     "duration_sec": 252,
                     "singers": "Yuvan Shankar Raja, Kapil Kapilan",
                     "album": "Custody  (Telugu)",
-                    "yt_id": "2bLSKJa-ZPE"
+                    "yt_id": "2bLSKJa-ZPE",
+                    "album_id": "45315150"
                 }
             }
         },
@@ -65,7 +71,8 @@
                     "duration_sec": 198,
                     "singers": "Yuvan Shankar Raja, Premgi, M M Manasi",
                     "album": "Custody  (Tamil)",
-                    "yt_id": "nScQeqLq7ts"
+                    "yt_id": "nScQeqLq7ts",
+                    "album_id": "45315151"
                 },
                 "telugu": {
                     "title": "Ammo Nee Rukkumini",
@@ -73,7 +80,8 @@
                     "duration_sec": 198,
                     "singers": "Yuvan Shankar Raja Premgi, M M Manasi",
                     "album": "Custody  (Telugu)",
-                    "yt_id": "HLrsaNTKxoo"
+                    "yt_id": "HLrsaNTKxoo",
+                    "album_id": "45315150"
                 }
             }
         },
@@ -88,7 +96,8 @@
                     "duration_sec": 205,
                     "singers": "Yuvan Shankar Raja, Vijay Yesudas",
                     "album": "Custody  (Tamil)",
-                    "yt_id": "Sp6xHA_1bSI"
+                    "yt_id": "Sp6xHA_1bSI",
+                    "album_id": "45315151"
                 },
                 "telugu": {
                     "title": "Anna Thammulante",
@@ -96,7 +105,8 @@
                     "duration_sec": 203,
                     "singers": "Yuvan Shankar Raja, Vijay Yesudas",
                     "album": "Custody  (Telugu)",
-                    "yt_id": "t2TaRuolBVI"
+                    "yt_id": "t2TaRuolBVI",
+                    "album_id": "45315150"
                 }
             }
         }

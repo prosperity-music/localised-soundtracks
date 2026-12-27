@@ -19,7 +19,8 @@
                     "duration_sec": 231,
                     "singers": "Mahati Swara Sagar, Revanth",
                     "album": "Bholaa Shankar",
-                    "yt_id": "91RtI6ZG2bc"
+                    "yt_id": "91RtI6ZG2bc",
+                    "album_id": "45733720"
                 },
                 "hindi": {
                     "title": "Bholaa Mania",
@@ -27,7 +28,8 @@
                     "duration_sec": 229,
                     "singers": "Revanth, Mahati Swara Sagar",
                     "album": "Bholaa Shankar (Hindi)",
-                    "yt_id": "Mc5mlYrYHMk"
+                    "yt_id": "Mc5mlYrYHMk",
+                    "album_id": "49423066"
                 }
             }
         },
@@ -42,7 +44,8 @@
                     "duration_sec": 200,
                     "singers": "Mahati Swara Sagar, Anurag Kulkarni, Mangli",
                     "album": "Bholaa Shankar",
-                    "yt_id": "cJeb5_XljVo"
+                    "yt_id": "cJeb5_XljVo",
+                    "album_id": "45733720"
                 },
                 "hindi": {
                     "title": "Jam Jam Jajjanaka",
@@ -50,7 +53,8 @@
                     "duration_sec": 203,
                     "singers": "Vinayak Satish Kumar, Mahati Swara Sagar, Sindhuja Srinivasan",
                     "album": "Bholaa Shankar (Hindi)",
-                    "yt_id": "j6hCv-EgIhU"
+                    "yt_id": "j6hCv-EgIhU",
+                    "album_id": "49423066"
                 }
             }
         },
@@ -65,7 +69,8 @@
                     "duration_sec": 213,
                     "singers": "Sanjana Kalmanje, Mahati Swara Sagar, Vijay Prakash",
                     "album": "Bholaa Shankar",
-                    "yt_id": "MQ8y6-7-fbY"
+                    "yt_id": "MQ8y6-7-fbY",
+                    "album_id": "45733720"
                 }
             }
         },
@@ -80,7 +85,8 @@
                     "duration_sec": 158,
                     "singers": "Feroz Israel, Asura, Nawab Gang",
                     "album": "Bholaa Shankar",
-                    "yt_id": "Abi-IIhyE9Q"
+                    "yt_id": "Abi-IIhyE9Q",
+                    "album_id": "45733720"
                 }
             }
         },
@@ -95,7 +101,8 @@
                     "duration_sec": 201,
                     "singers": "Rahul Sipligunj",
                     "album": "Bholaa Shankar",
-                    "yt_id": "QNIG-MXgMeQ"
+                    "yt_id": "QNIG-MXgMeQ",
+                    "album_id": "45733720"
                 }
             }
         },
@@ -110,7 +117,8 @@
                     "duration_sec": 182,
                     "singers": "Mahati Swara Sagar, Ganta Ritesh, Sravana Bhargavi",
                     "album": "Bholaa Shankar (Hindi)",
-                    "yt_id": "eHZWHvZlF2o"
+                    "yt_id": "eHZWHvZlF2o",
+                    "album_id": "49423066"
                 }
             }
         },
@@ -125,7 +133,9 @@
                     "duration_sec": 194,
                     "singers": "Vinayaka Satish Kumar",
                     "album": "Bholaa Shankar (Hindi)",
-                    "yt_id": "KiH8XbGNh-8"
+                    "yt_id": "KiH8XbGNh-8",
+                    "album_id": "49423066",
+                    "yt_album_id": "MPREb_jokct52qxFC"
                 }
             }
         }

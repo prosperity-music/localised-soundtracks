@@ -19,7 +19,9 @@
                     "duration_sec": 335,
                     "singers": "Srikrishna, Khushi Murali, Naga Sahithi, Renuka",
                     "album": "Arundhati",
-                    "yt_id": "ANVLoJL1WrE"
+                    "yt_id": "ANVLoJL1WrE",
+                    "album_id": "68911599",
+                    "yt_album_id": "MPREb_zcJqSfPkRDU"
                 }
             }
         },
@@ -34,7 +36,9 @@
                     "duration_sec": 325,
                     "singers": "K. S. Chithra",
                     "album": "Arundhati",
-                    "yt_id": "anI2wzn7cv8"
+                    "yt_id": "anI2wzn7cv8",
+                    "album_id": "68911599",
+                    "yt_album_id": "MPREb_zcJqSfPkRDU"
                 }
             }
         },
@@ -49,7 +53,9 @@
                     "duration_sec": 468,
                     "singers": "Kailash Kher",
                     "album": "Arundhati",
-                    "yt_id": "dBvPwgJOTQg"
+                    "yt_id": "dBvPwgJOTQg",
+                    "album_id": "68911599",
+                    "yt_album_id": "MPREb_zcJqSfPkRDU"
                 }
             }
         },
@@ -64,7 +70,8 @@
                     "duration_sec": 313,
                     "singers": "Karunya",
                     "album": "Arundhati",
-                    "yt_id": "40fRlwoJ0yw"
+                    "yt_id": "40fRlwoJ0yw",
+                    "album_id": "68911599"
                 }
             }
         },
@@ -79,7 +86,9 @@
                     "duration_sec": 139,
                     "singers": "Koti",
                     "album": "Arundhati",
-                    "yt_id": "eU_9poXGbck"
+                    "yt_id": "eU_9poXGbck",
+                    "album_id": "68911599",
+                    "yt_album_id": "MPREb_zcJqSfPkRDU"
                 }
             }
         },
@@ -94,7 +103,9 @@
                     "duration_sec": 155,
                     "singers": "Koti",
                     "album": "Arundhati",
-                    "yt_id": "QPEOklMws5E"
+                    "yt_id": "QPEOklMws5E",
+                    "album_id": "68911599",
+                    "yt_album_id": "MPREb_zcJqSfPkRDU"
                 }
             }
         },
@@ -109,7 +120,9 @@
                     "duration_sec": 83,
                     "singers": "Koti",
                     "album": "Arundhati",
-                    "yt_id": "Sfu9GbCllmQ"
+                    "yt_id": "Sfu9GbCllmQ",
+                    "album_id": "68911599",
+                    "yt_album_id": "MPREb_zcJqSfPkRDU"
                 }
             }
         },
@@ -124,7 +137,9 @@
                     "duration_sec": 119,
                     "singers": "Kailash Kher",
                     "album": "Arundhathee",
-                    "yt_id": "xXTs6y4ByVs"
+                    "yt_id": "xXTs6y4ByVs",
+                    "album_id": "16041101",
+                    "yt_album_id": "MPREb_TaLEBBCL0qU"
                 }
             }
         },
@@ -138,7 +153,8 @@
                     "id": "opjt6FSu",
                     "duration_sec": 269,
                     "singers": "Koti",
-                    "album": "Arundhathee"
+                    "album": "Arundhathee",
+                    "album_id": "16041101"
                 }
             }
         },
@@ -153,7 +169,9 @@
                     "duration_sec": 195,
                     "singers": "Tippu, Saindhavi",
                     "album": "Arundhathee",
-                    "yt_id": "UBwh89VuRbk"
+                    "yt_id": "UBwh89VuRbk",
+                    "album_id": "16041101",
+                    "yt_album_id": "MPREb_TaLEBBCL0qU"
                 }
             }
         },
@@ -168,7 +186,9 @@
                     "duration_sec": 292,
                     "singers": "Kailash Kher",
                     "album": "Arundhathee",
-                    "yt_id": "Dy68jT4XPcM"
+                    "yt_id": "Dy68jT4XPcM",
+                    "album_id": "16041101",
+                    "yt_album_id": "MPREb_TaLEBBCL0qU"
                 }
             }
         },
@@ -182,7 +202,8 @@
                     "id": "lRXAFJtN",
                     "duration_sec": 107,
                     "singers": "Kalpana",
-                    "album": "Arundhathee"
+                    "album": "Arundhathee",
+                    "album_id": "16041101"
                 }
             }
         }

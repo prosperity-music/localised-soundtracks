@@ -21,7 +21,8 @@
                     "duration_sec": 281,
                     "singers": "Vijay, Yuvan Shankar Raja",
                     "album": "The Greatest Of All Time - (Tamil)",
-                    "yt_id": "5GSt99nxiJQ"
+                    "yt_id": "5GSt99nxiJQ",
+                    "album_id": "57687828"
                 },
                 "telugu": {
                     "title": "Whistle Aesko",
@@ -29,7 +30,8 @@
                     "duration_sec": 281,
                     "singers": "Yuvan Shankar Raja, Nakash Aziz",
                     "album": "The Greatest Of All Time - (Telugu)",
-                    "yt_id": "ygq_g7ceook"
+                    "yt_id": "ygq_g7ceook",
+                    "album_id": "57687825"
                 },
                 "hindi": {
                     "title": "Whistle Podu",
@@ -37,7 +39,8 @@
                     "duration_sec": 281,
                     "singers": "Yuvan Shankar Raja, Nakash Aziz",
                     "album": "Thalapathy Is The G.O.A.T.",
-                    "yt_id": "I6IjLMuXMSQ"
+                    "yt_id": "I6IjLMuXMSQ",
+                    "album_id": "57687812"
                 },
                 "kannada": {
                     "title": "Visil Podu",
@@ -45,7 +48,8 @@
                     "duration_sec": 280,
                     "singers": "Shibi Srinivasan, Devu Tresa",
                     "album": "The Greatest Of All Time",
-                    "yt_id": "yLgzmBkPBrw"
+                    "yt_id": "yLgzmBkPBrw",
+                    "album_id": "60053167"
                 }
             }
         },
@@ -60,7 +64,8 @@
                     "duration_sec": 269,
                     "singers": "Vijay, Yuvan Shankar Raja, Raja Bhavatharini",
                     "album": "The Greatest Of All Time - (Tamil)",
-                    "yt_id": "EBHfq2oov2I"
+                    "yt_id": "EBHfq2oov2I",
+                    "album_id": "57687828"
                 },
                 "telugu": {
                     "title": "Ninnu Kanna Kanulae",
@@ -68,7 +73,8 @@
                     "duration_sec": 270,
                     "singers": "Yuvan Shankar Raja, SP Charan, Chitra",
                     "album": "The Greatest Of All Time - (Telugu)",
-                    "yt_id": "FZWQrrVf2cY"
+                    "yt_id": "FZWQrrVf2cY",
+                    "album_id": "57687825"
                 },
                 "hindi": {
                     "title": "Chhoti Chhoti Aankhen",
@@ -76,7 +82,8 @@
                     "duration_sec": 270,
                     "singers": "Yuvan Shankar Raja, Javed Ali, Chitra",
                     "album": "Thalapathy Is The G.O.A.T.",
-                    "yt_id": "fI12fr4Gysg"
+                    "yt_id": "fI12fr4Gysg",
+                    "album_id": "57687812"
                 },
                 "kannada": {
                     "title": "Muddu Muddu",
@@ -84,7 +91,8 @@
                     "duration_sec": 270,
                     "singers": "Devu Tresa, Sreekanth",
                     "album": "The Greatest Of All Time",
-                    "yt_id": "bDi_q6bf3ig"
+                    "yt_id": "bDi_q6bf3ig",
+                    "album_id": "60053167"
                 }
             }
         },
@@ -99,7 +107,9 @@
                     "duration_sec": 250,
                     "singers": "Yuvan Shankar Raja, Vrusha Balu",
                     "album": "The Greatest Of All Time - (Tamil)",
-                    "yt_id": "Yi0JZ_8l9AA"
+                    "yt_id": "Yi0JZ_8l9AA",
+                    "album_id": "57687828",
+                    "yt_album_id": "MPREb_Bfgp0gSR04b"
                 },
                 "telugu": {
                     "title": "Spark",
@@ -107,7 +117,8 @@
                     "duration_sec": 250,
                     "singers": "Yuvan Shankar Raja, Vrusha Balu",
                     "album": "The Greatest Of All Time - (Telugu)",
-                    "yt_id": "59IT8YKrN-o"
+                    "yt_id": "59IT8YKrN-o",
+                    "album_id": "57687825"
                 },
                 "hindi": {
                     "title": "Spark",
@@ -115,7 +126,9 @@
                     "duration_sec": 250,
                     "singers": "Yuvan Shankar Raja, Kunal Ganjawala, Vrusha Balu",
                     "album": "Thalapathy Is The G.O.A.T.",
-                    "yt_id": "3qbrfp4c9bk"
+                    "yt_id": "3qbrfp4c9bk",
+                    "album_id": "57687812",
+                    "yt_album_id": "MPREb_G4RIwYMdFLk"
                 },
                 "kannada": {
                     "title": "Spark",
@@ -123,7 +136,9 @@
                     "duration_sec": 250,
                     "singers": "Shibi Srinivasan, Reshma Shyam",
                     "album": "The Greatest Of All Time",
-                    "yt_id": "v7T7IxUbKIE"
+                    "yt_id": "v7T7IxUbKIE",
+                    "album_id": "60053167",
+                    "yt_album_id": "MPREb_odPQrlJ8loL"
                 }
             }
         },
@@ -138,7 +153,9 @@
                     "duration_sec": 212,
                     "singers": "Yuvan Shankar Raja, Shenbagaraj Ganesalingam, Velu, Sam, Narayanan Ravishankar",
                     "album": "The Greatest Of All Time - (Tamil)",
-                    "yt_id": "mElU4aFcy2Q"
+                    "yt_id": "mElU4aFcy2Q",
+                    "album_id": "57687828",
+                    "yt_album_id": "MPREb_Bfgp0gSR04b"
                 },
                 "telugu": {
                     "title": "Masthie",
@@ -146,7 +163,9 @@
                     "duration_sec": 212,
                     "singers": "Yuvan Shankar Raja, Shenbagaraj Ganesalingam, Velu, Sam, Narayanan Ravishankar",
                     "album": "The Greatest Of All Time - (Telugu)",
-                    "yt_id": "aiJekPGZXCs"
+                    "yt_id": "aiJekPGZXCs",
+                    "album_id": "57687825",
+                    "yt_album_id": "MPREb_sGdcsYA6iyS"
                 },
                 "hindi": {
                     "title": "Aaya",
@@ -154,7 +173,8 @@
                     "duration_sec": 212,
                     "singers": "Yuvan Shankar Raja, Vrusha Balu",
                     "album": "Thalapathy Is The G.O.A.T.",
-                    "yt_id": "IZHGcU0U_W0"
+                    "yt_id": "IZHGcU0U_W0",
+                    "album_id": "57687812"
                 },
                 "kannada": {
                     "title": "Makka",
@@ -162,7 +182,9 @@
                     "duration_sec": 210,
                     "singers": "Shibi Srinivasan",
                     "album": "The Greatest Of All Time",
-                    "yt_id": "rHMDNRMtlac"
+                    "yt_id": "rHMDNRMtlac",
+                    "album_id": "60053167",
+                    "yt_album_id": "MPREb_odPQrlJ8loL"
                 }
             },
             "tv_wide_url": "https://image.tmdb.org/t/p/original/5B0koej1juwlTdGUSsfScT2cXZU.jpg",

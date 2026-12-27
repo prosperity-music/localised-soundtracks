@@ -19,7 +19,8 @@
                     "duration_sec": 267,
                     "singers": "Thaman S, Shreya Ghoshal, Chiranjeevi, Salman Khan",
                     "album": "God Father (Telugu)",
-                    "yt_id": "NCtr6zKDoX4"
+                    "yt_id": "NCtr6zKDoX4",
+                    "album_id": "38806334"
                 },
                 "hindi": {
                     "title": "Thaar Maar Thakkar Maar",
@@ -27,7 +28,8 @@
                     "duration_sec": 267,
                     "singers": "Shreya Ghoshal, Chiranjeevi, Salman Khan",
                     "album": "God Father (Hindi)",
-                    "yt_id": ""
+                    "yt_id": "",
+                    "album_id": "39009903"
                 }
             }
         },
@@ -42,7 +44,8 @@
                     "duration_sec": 197,
                     "singers": "Thaman S, Sri Krishna, Prudhvi Chandra, Chiranjeevi, Salman Khan",
                     "album": "God Father (Telugu)",
-                    "yt_id": "7Oj9cqYFMdw"
+                    "yt_id": "7Oj9cqYFMdw",
+                    "album_id": "38806334"
                 },
                 "hindi": {
                     "title": "Dekho Dekho",
@@ -50,7 +53,8 @@
                     "duration_sec": 197,
                     "singers": "Saicharan Bhaskaruni, Ritesh G Rao, Chiranjeevi, Salman Khan",
                     "album": "God Father (Hindi)",
-                    "yt_id": "WgDSfes0mb0"
+                    "yt_id": "WgDSfes0mb0",
+                    "album_id": "39009903"
                 }
             }
         },
@@ -65,7 +69,8 @@
                     "duration_sec": 165,
                     "singers": "Thaman S, Chiranjeevi, Salman Khan",
                     "album": "God Father (Telugu)",
-                    "yt_id": "qhNKSGPa7zs"
+                    "yt_id": "qhNKSGPa7zs",
+                    "album_id": "38806334"
                 },
                 "hindi": {
                     "title": "God Father Title Song",
@@ -73,7 +78,8 @@
                     "duration_sec": 165,
                     "singers": "Thaman S, Chiranjeevi, Salman Khan",
                     "album": "God Father (Hindi)",
-                    "yt_id": "c0cw0BO4_8Y"
+                    "yt_id": "c0cw0BO4_8Y",
+                    "album_id": "39009903"
                 }
             }
         },
@@ -88,7 +94,8 @@
                     "duration_sec": 218,
                     "singers": "Thaman S, Blaaze, Damini Bhatla, Chiranjeevi, Salman Khan",
                     "album": "God Father (Telugu)",
-                    "yt_id": "TVWwbPdnQsU"
+                    "yt_id": "TVWwbPdnQsU",
+                    "album_id": "38806334"
                 },
                 "hindi": {
                     "title": "Blast Baby",
@@ -96,7 +103,8 @@
                     "duration_sec": 218,
                     "singers": "Blaaze, Pratyusha Pallapothula, Chiranjeevi, Salman Khan",
                     "album": "God Father (Hindi)",
-                    "yt_id": ""
+                    "yt_id": "",
+                    "album_id": "39009903"
                 }
             }
         },
@@ -111,7 +119,8 @@
                     "duration_sec": 249,
                     "singers": "Thaman S, Sreerama Chandra, Chiranjeevi, Salman Khan",
                     "album": "God Father (Telugu)",
-                    "yt_id": "5Pe56uSj7ns"
+                    "yt_id": "5Pe56uSj7ns",
+                    "album_id": "38806334"
                 },
                 "hindi": {
                     "title": "Chalo Chalore Sainiko",
@@ -119,7 +128,9 @@
                     "duration_sec": 249,
                     "singers": "Sreerama Chandra, Chiranjeevi, Salman Khan",
                     "album": "God Father (Hindi)",
-                    "yt_id": "3jax5GoF-Rw"
+                    "yt_id": "3jax5GoF-Rw",
+                    "album_id": "39009903",
+                    "yt_album_id": "MPREb_cUU6B7lVJZj"
                 }
             }
         },
@@ -134,7 +145,8 @@
                     "duration_sec": 180,
                     "singers": "Thaman S, Vaishnavi Kovvuri, Chiranjeevi, Salman Khan",
                     "album": "God Father (Telugu)",
-                    "yt_id": "oV5uIDhebmg"
+                    "yt_id": "oV5uIDhebmg",
+                    "album_id": "38806334"
                 },
                 "hindi": {
                     "title": "Thu Hi Hai",
@@ -142,7 +154,8 @@
                     "duration_sec": 180,
                     "singers": "Vaishnavi Kovvuri, Chiranjeevi, Salman Khan",
                     "album": "God Father (Hindi)",
-                    "yt_id": ""
+                    "yt_id": "",
+                    "album_id": "39009903"
                 }
             }
         }

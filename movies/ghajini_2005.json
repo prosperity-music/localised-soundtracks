@@ -24,7 +24,9 @@
                     "duration_sec": 355,
                     "singers": "Karthik",
                     "album": "Ghajini",
-                    "yt_id": "7cO_n-T8RjE"
+                    "yt_id": "7cO_n-T8RjE",
+                    "album_id": "1137173",
+                    "yt_album_id": "MPREb_qBvi1VZp3De"
                 },
                 "telugu": {
                     "title": "Oka Maru Kalisina Andam",
@@ -32,7 +34,9 @@
                     "duration_sec": 353,
                     "singers": "Karthik, Harris Jayaraj",
                     "album": "Ghajini",
-                    "yt_id": "oCl23ws1KtU"
+                    "yt_id": "oCl23ws1KtU",
+                    "album_id": "1027871",
+                    "yt_album_id": "MPREb_TKYhkg07Y0f"
                 }
             }
         },
@@ -47,7 +51,9 @@
                     "duration_sec": 253,
                     "singers": "Mathangi, Naghul",
                     "album": "Ghajini",
-                    "yt_id": "urMaU_5E8eU"
+                    "yt_id": "urMaU_5E8eU",
+                    "album_id": "1137173",
+                    "yt_album_id": "MPREb_qBvi1VZp3De"
                 },
                 "telugu": {
                     "title": "X Pichi Y Pichi",
@@ -55,7 +61,9 @@
                     "duration_sec": 249,
                     "singers": "Mathangi, Nakkhul, Harris Jayaraj",
                     "album": "Ghajini",
-                    "yt_id": "06eRt3zAWhE"
+                    "yt_id": "06eRt3zAWhE",
+                    "album_id": "1027871",
+                    "yt_album_id": "MPREb_TKYhkg07Y0f"
                 }
             }
         },
@@ -70,7 +78,9 @@
                     "duration_sec": 319,
                     "singers": "Bombay Jayashri, Sriram Parthasarathi",
                     "album": "Ghajini",
-                    "yt_id": "0VBDXF-nQEk"
+                    "yt_id": "0VBDXF-nQEk",
+                    "album_id": "1137173",
+                    "yt_album_id": "MPREb_qBvi1VZp3De"
                 },
                 "telugu": {
                     "title": "Hrudayam Ekkadunnadi",
@@ -78,7 +88,9 @@
                     "duration_sec": 316,
                     "singers": "Harish Raghavendra, Bombay Jayashri, Harris Jayaraj",
                     "album": "Ghajini",
-                    "yt_id": "zYSa88KMcXA"
+                    "yt_id": "zYSa88KMcXA",
+                    "album_id": "1027871",
+                    "yt_album_id": "MPREb_TKYhkg07Y0f"
                 }
             }
         },
@@ -93,7 +105,8 @@
                     "duration_sec": 291,
                     "singers": "Anubama",
                     "album": "Ghajini",
-                    "yt_id": "AB7XKPKMEw0"
+                    "yt_id": "AB7XKPKMEw0",
+                    "album_id": "1137173"
                 },
                 "telugu": {
                     "title": "Rahtulla Rahtulla",
@@ -101,7 +114,8 @@
                     "duration_sec": 289,
                     "singers": "Annupamaa, Harris Jayaraj",
                     "album": "Ghajini",
-                    "yt_id": "HiDLQ9Dy6nU"
+                    "yt_id": "HiDLQ9Dy6nU",
+                    "album_id": "1027871"
                 }
             }
         },
@@ -116,7 +130,8 @@
                     "duration_sec": 267,
                     "singers": "Sujata, Shankar Mahadevan",
                     "album": "Ghajini",
-                    "yt_id": "iP86tGd_LBo"
+                    "yt_id": "iP86tGd_LBo",
+                    "album_id": "1137173"
                 },
                 "telugu": {
                     "title": "Rangola Ola",
@@ -124,7 +139,9 @@
                     "duration_sec": 262,
                     "singers": "Tippu, Sujatha Mohan, Ranjith, Suchitra, Harris Jayaraj",
                     "album": "Ghajini",
-                    "yt_id": "W7cN5zbgF0w"
+                    "yt_id": "W7cN5zbgF0w",
+                    "album_id": "1027871",
+                    "yt_album_id": "MPREb_qBvi1VZp3De"
                 }
             }
         }

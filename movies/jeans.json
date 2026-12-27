@@ -20,7 +20,9 @@
                     "duration_sec": 333,
                     "singers": "A.R. Rahman, Hariharan, Anuradha Sriram",
                     "album": "Jeans",
-                    "yt_id": "CWj7jT3nR5E"
+                    "yt_id": "CWj7jT3nR5E",
+                    "album_id": "1133744",
+                    "yt_album_id": "MPREb_WfLi9Te9gtJ"
                 },
                 "hindi": {
                     "title": "Tauba Tauba",
@@ -28,7 +30,9 @@
                     "duration_sec": 332,
                     "singers": "Hariharan, Anuradha Sriram",
                     "album": "Jeans",
-                    "yt_id": "UNxyOPcVYzg"
+                    "yt_id": "UNxyOPcVYzg",
+                    "album_id": "1032278",
+                    "yt_album_id": "MPREb_Noyq8dZA8Jr"
                 },
                 "telugu": {
                     "title": "Priya",
@@ -39,7 +43,8 @@
                     "yt_id": "CAyvx_OLI_Q",
                     "alt_yt_ids": [
                         "96IhVBLMAE8"
-                    ]
+                    ],
+                    "album_id": "1032280"
                 }
             }
         },
@@ -54,7 +59,9 @@
                     "duration_sec": 293,
                     "singers": "A.R. Rahman",
                     "album": "Jeans",
-                    "yt_id": "uPe6WMo55WU"
+                    "yt_id": "uPe6WMo55WU",
+                    "album_id": "1133744",
+                    "yt_album_id": "MPREb_WfLi9Te9gtJ"
                 },
                 "hindi": {
                     "title": "Columbaus",
@@ -62,7 +69,9 @@
                     "duration_sec": 294,
                     "singers": "Sonu Nigam",
                     "album": "Jeans",
-                    "yt_id": "WIlyI9U3PbQ"
+                    "yt_id": "WIlyI9U3PbQ",
+                    "album_id": "1032278",
+                    "yt_album_id": "MPREb_Noyq8dZA8Jr"
                 },
                 "telugu": {
                     "title": "Columbus",
@@ -70,7 +79,9 @@
                     "duration_sec": 296,
                     "singers": "Siva Ganesh",
                     "album": "Jeans",
-                    "yt_id": "pcriSRHbYfg"
+                    "yt_id": "pcriSRHbYfg",
+                    "album_id": "1032280",
+                    "yt_album_id": "MPREb_Sek1jOvlEun"
                 }
             }
         },
@@ -85,7 +96,9 @@
                     "duration_sec": 430,
                     "singers": "P. Unnikrishnan, Pallavi, A.R. Rahman",
                     "album": "Jeans",
-                    "yt_id": "8haXxnwWCBs"
+                    "yt_id": "8haXxnwWCBs",
+                    "album_id": "1133744",
+                    "yt_album_id": "MPREb_WfLi9Te9gtJ"
                 },
                 "hindi": {
                     "title": "Hai Rabba",
@@ -93,7 +106,9 @@
                     "duration_sec": 434,
                     "singers": "Udit Narayan, Kavita Krishnamurthy",
                     "album": "Jeans",
-                    "yt_id": "ZbmHjwlGSjI"
+                    "yt_id": "ZbmHjwlGSjI",
+                    "album_id": "1032278",
+                    "yt_album_id": "MPREb_Noyq8dZA8Jr"
                 },
                 "telugu": {
                     "title": "Hayirabba",
@@ -101,7 +116,9 @@
                     "duration_sec": 434,
                     "singers": "P. Unnikrishnan, S.P. Pallavi",
                     "album": "Jeans",
-                    "yt_id": "1v4itfYmpEY"
+                    "yt_id": "1v4itfYmpEY",
+                    "album_id": "1032280",
+                    "yt_album_id": "MPREb_Sek1jOvlEun"
                 }
             }
         },
@@ -116,7 +133,9 @@
                     "duration_sec": 310,
                     "singers": "A.R. Rahman, Nithyasree Mahadevan",
                     "album": "Jeans",
-                    "yt_id": "QCBRrOKsiH8"
+                    "yt_id": "QCBRrOKsiH8",
+                    "album_id": "1133744",
+                    "yt_album_id": "MPREb_WfLi9Te9gtJ"
                 },
                 "hindi": {
                     "title": "Kehta Hai Dil Mera",
@@ -127,7 +146,8 @@
                     "yt_id": "IkxWgayMzXk",
                     "alt_yt_ids": [
                         "suzV_wXe_Y0"
-                    ]
+                    ],
+                    "album_id": "1032278"
                 },
                 "telugu": {
                     "title": "Kannulatho Choseve",
@@ -135,7 +155,9 @@
                     "duration_sec": 313,
                     "singers": "Nithyasree Mahadevan",
                     "album": "Jeans",
-                    "yt_id": "_cHZsELTwzI"
+                    "yt_id": "_cHZsELTwzI",
+                    "album_id": "1032280",
+                    "yt_album_id": "MPREb_Sek1jOvlEun"
                 }
             }
         },
@@ -150,7 +172,9 @@
                     "duration_sec": 414,
                     "singers": "A.R. Rahman, Sujatha Mohan, P. Unnikrishnan",
                     "album": "Jeans",
-                    "yt_id": "QmeNUVWir-k"
+                    "yt_id": "QmeNUVWir-k",
+                    "album_id": "1133744",
+                    "yt_album_id": "MPREb_WfLi9Te9gtJ"
                 },
                 "hindi": {
                     "title": "Ajooba",
@@ -158,7 +182,9 @@
                     "duration_sec": 415,
                     "singers": "Hariharan, Sadhana Sargam",
                     "album": "Jeans",
-                    "yt_id": "QBxol6H70S4"
+                    "yt_id": "QBxol6H70S4",
+                    "album_id": "1032278",
+                    "yt_album_id": "MPREb_Noyq8dZA8Jr"
                 },
                 "telugu": {
                     "title": "Poovullo Daagunna",
@@ -166,7 +192,9 @@
                     "duration_sec": 417,
                     "singers": "P. Unnikrishnan, Sujatha Mohan",
                     "album": "Jeans",
-                    "yt_id": "2ddx2jlPPjw"
+                    "yt_id": "2ddx2jlPPjw",
+                    "album_id": "1032280",
+                    "yt_album_id": "MPREb_Sek1jOvlEun"
                 }
             }
         },
@@ -181,7 +209,9 @@
                     "duration_sec": 349,
                     "singers": "A.R. Rahman, Harini, Sonu Nigam, Shahul Hameed, Sangeetha Rajeshwaran",
                     "album": "Jeans",
-                    "yt_id": "QNjCPC0VAf4"
+                    "yt_id": "QNjCPC0VAf4",
+                    "album_id": "1133744",
+                    "yt_album_id": "MPREb_WfLi9Te9gtJ"
                 },
                 "hindi": {
                     "title": "Kehne Do Dadi",
@@ -189,7 +219,9 @@
                     "duration_sec": 351,
                     "singers": "Sonu Nigam, Kavita Paudwal, Sukhwinder Singh, Sangeeta",
                     "album": "Jeans",
-                    "yt_id": "2A6nJ-x62Lk"
+                    "yt_id": "2A6nJ-x62Lk",
+                    "album_id": "1032278",
+                    "yt_album_id": "MPREb_Noyq8dZA8Jr"
                 },
                 "telugu": {
                     "title": "Raave Naa Chaliyaa",
@@ -197,7 +229,9 @@
                     "duration_sec": 350,
                     "singers": "Sonu Nigam, Harini",
                     "album": "Jeans",
-                    "yt_id": "Bjk1ThOAYSQ"
+                    "yt_id": "Bjk1ThOAYSQ",
+                    "album_id": "1032280",
+                    "yt_album_id": "MPREb_Sek1jOvlEun"
                 }
             }
         }

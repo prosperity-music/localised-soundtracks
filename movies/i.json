@@ -19,7 +19,8 @@
                     "id": "A3wgmkxR",
                     "duration_sec": 306,
                     "singers": "Kabilan, A.R. Rahman, Anirudh Ravichander, Neeti Mohan",
-                    "album": "I"
+                    "album": "I",
+                    "album_id": "1197391"
                 },
                 "telugu": {
                     "title": "Pareshanayya",
@@ -27,7 +28,9 @@
                     "duration_sec": 305,
                     "singers": "A.R. Rahman, Vijay Prakash, Neeti Mohan",
                     "album": "I - Manoharudu",
-                    "yt_id": "H7App-e1SpA"
+                    "yt_id": "H7App-e1SpA",
+                    "album_id": "1217168",
+                    "yt_album_id": "MPREb_c988mKAwUUt"
                 },
                 "hindi": {
                     "title": "Tu Chale",
@@ -35,7 +38,8 @@
                     "duration_sec": 309,
                     "singers": "A.R. Rahman, Arijit Singh, Shreya Ghoshal",
                     "album": "I",
-                    "yt_id": "iMuZRXsE7KI"
+                    "yt_id": "iMuZRXsE7KI",
+                    "album_id": "1216576"
                 }
             }
         },
@@ -50,7 +54,9 @@
                     "duration_sec": 354,
                     "singers": "Kabilan, A.R. Rahman, Sid Sriram, Sunitha Sarathy",
                     "album": "I",
-                    "yt_id": "THHyfxCGs8A"
+                    "yt_id": "THHyfxCGs8A",
+                    "album_id": "1197391",
+                    "yt_album_id": "MPREb_LUMsMVOIsWW"
                 },
                 "telugu": {
                     "title": "Nuvvunte Naa Jathagaa",
@@ -58,14 +64,16 @@
                     "duration_sec": 352,
                     "singers": "A.R. Rahman, Sid Sriram, Issrath Quadhri, Ramajogayya Sastry",
                     "album": "I - Manoharudu",
-                    "yt_id": "Zc7SeDL-0uE"
+                    "yt_id": "Zc7SeDL-0uE",
+                    "album_id": "1217168"
                 },
                 "hindi": {
                     "title": "Tum Todo Na (Male Version)",
                     "id": "JIfoUpQz",
                     "duration_sec": 350,
                     "singers": "A.R. Rahman, Ash King, Sunidhi Chauhan",
-                    "album": "I"
+                    "album": "I",
+                    "album_id": "1216576"
                 }
             }
         },
@@ -79,7 +87,8 @@
                     "id": "MVVLEXUq",
                     "duration_sec": 284,
                     "singers": "Madhan Karky, A.R. Rahman, Nikhita Gandhi",
-                    "album": "I"
+                    "album": "I",
+                    "album_id": "1197391"
                 },
                 "telugu": {
                     "title": "Ladiyo",
@@ -87,7 +96,8 @@
                     "duration_sec": 283,
                     "singers": "A.R. Rahman, Nikhita Gandhi",
                     "album": "I - Manoharudu",
-                    "yt_id": "ZHiT2bb83NE"
+                    "yt_id": "ZHiT2bb83NE",
+                    "album_id": "1217168"
                 }
             }
         },
@@ -101,7 +111,8 @@
                     "id": "xPfYbSX7",
                     "duration_sec": 308,
                     "singers": "Madhan Karky, A.R. Rahman, Haricharan, Shreya Ghoshal",
-                    "album": "I"
+                    "album": "I",
+                    "album_id": "1197391"
                 },
                 "telugu": {
                     "title": "Poolane Kunukeyamantaa",
@@ -109,7 +120,8 @@
                     "duration_sec": 308,
                     "singers": "A.R. Rahman, Haricharan, Shreya Ghoshal, Anantha Sriram",
                     "album": "I - Manoharudu",
-                    "yt_id": "cjoz0FZ-wWs"
+                    "yt_id": "cjoz0FZ-wWs",
+                    "album_id": "1217168"
                 }
             }
         },
@@ -123,7 +135,8 @@
                     "id": "DKrH3--M",
                     "duration_sec": 336,
                     "singers": "Madhan Karky, A.R. Rahman, Aditya Rao, Natalie Ram",
-                    "album": "I"
+                    "album": "I",
+                    "album_id": "1197391"
                 },
                 "telugu": {
                     "title": "Ayila Ayila",
@@ -131,7 +144,8 @@
                     "duration_sec": 336,
                     "singers": "A.R. Rahman, Haricharan, Natalie Ram",
                     "album": "I - Manoharudu",
-                    "yt_id": "kd6nTOkw4lY"
+                    "yt_id": "kd6nTOkw4lY",
+                    "album_id": "1217168"
                 }
             }
         },
@@ -145,7 +159,8 @@
                     "id": "cxzpfGr_",
                     "duration_sec": 254,
                     "singers": "A.R. Rahman, Chinmayi, Sid Sriram",
-                    "album": "I"
+                    "album": "I",
+                    "album_id": "1197391"
                 },
                 "telugu": {
                     "title": "Nuvvunte Naa Jathagaa (Reprise)",
@@ -153,14 +168,16 @@
                     "duration_sec": 255,
                     "singers": "A.R. Rahman, Issrath Quadhri, Sid Sriram",
                     "album": "I - Manoharudu",
-                    "yt_id": "JEMw4gpkjgo"
+                    "yt_id": "JEMw4gpkjgo",
+                    "album_id": "1217168"
                 },
                 "hindi": {
                     "title": "Tum Todo Na (Female Version)",
                     "id": "zG6JX-Sa",
                     "duration_sec": 253,
                     "singers": "A.R. Rahman, Bela Shende, Ash King",
-                    "album": "I"
+                    "album": "I",
+                    "album_id": "1216576"
                 }
             }
         },
@@ -174,7 +191,8 @@
                     "id": "usssDkpU",
                     "duration_sec": 201,
                     "singers": "A.R. Rahman, Anirudh Ravichander, Neeti Mohan",
-                    "album": "I"
+                    "album": "I",
+                    "album_id": "1197391"
                 },
                 "telugu": {
                     "title": "Pareshanayya (Remix)",
@@ -182,14 +200,17 @@
                     "duration_sec": 203,
                     "singers": "A.R. Rahman, Vijay Prakash, Neeti Mohan",
                     "album": "I - Manoharudu",
-                    "yt_id": "kBM7TwpGRxc"
+                    "yt_id": "kBM7TwpGRxc",
+                    "album_id": "1217168",
+                    "yt_album_id": "MPREb_c988mKAwUUt"
                 },
                 "hindi": {
                     "title": "Issak Taari (Remix Version)",
                     "id": "wHWOir5s",
                     "duration_sec": 205,
                     "singers": "A.R. Rahman, Nakash Aziz, Neeti Mohan",
-                    "album": "I"
+                    "album": "I",
+                    "album_id": "1216576"
                 }
             }
         },
@@ -204,7 +225,8 @@
                     "duration_sec": 301,
                     "singers": "A.R. Rahman, Nakash Aziz, Neeti Mohan",
                     "album": "I",
-                    "yt_id": "YWZR2hcCo1A"
+                    "yt_id": "YWZR2hcCo1A",
+                    "album_id": "1216576"
                 }
             }
         },
@@ -219,7 +241,8 @@
                     "duration_sec": 279,
                     "singers": "A.R. Rahman, Nikhita Gandhi",
                     "album": "I",
-                    "yt_id": "S8FZ0sxsLpI"
+                    "yt_id": "S8FZ0sxsLpI",
+                    "album_id": "1216576"
                 }
             }
         }

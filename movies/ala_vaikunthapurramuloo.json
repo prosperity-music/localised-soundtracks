@@ -22,7 +22,9 @@
                     "duration_sec": 219,
                     "singers": "Sid Sriram",
                     "album": "Ala Vaikunthapurramuloo",
-                    "yt_id": "XqcUyvTSJzE"
+                    "yt_id": "XqcUyvTSJzE",
+                    "album_id": "17435036",
+                    "yt_album_id": "MPREb_HvkCGrHIae2"
                 },
                 "malayalam": {
                     "title": "Samajavaragamana",
@@ -30,7 +32,9 @@
                     "duration_sec": 219,
                     "singers": "Vijay Yesudas",
                     "album": "Angu Vaikuntapurathu",
-                    "yt_id": "hA5NmblnuII"
+                    "yt_id": "hA5NmblnuII",
+                    "album_id": "17889636",
+                    "yt_album_id": "MPREb_LaR8RqfOMA4"
                 },
                 "tamil": {
                     "title": "Samajavaragamana",
@@ -38,7 +42,9 @@
                     "duration_sec": 214,
                     "singers": "Sathyaprakash D",
                     "album": "Vaikundapuram",
-                    "yt_id": "STjfrROx2o4"
+                    "yt_id": "STjfrROx2o4",
+                    "album_id": "58704151",
+                    "yt_album_id": "MPREb_CvqGHFvquDU"
                 },
                 "kannada": {
                     "title": "Samajavaragamana",
@@ -46,7 +52,9 @@
                     "duration_sec": 215,
                     "singers": "Sanjith Hegde",
                     "album": "Haage Vaikunthapuradalli",
-                    "yt_id": "rKRrmDfViL4"
+                    "yt_id": "rKRrmDfViL4",
+                    "album_id": "25526966",
+                    "yt_album_id": "MPREb_DIAIj5ywCvY"
                 },
                 "hindi": {
                     "title": "Samajavaragamana (Hindi)",
@@ -69,7 +77,9 @@
                     "duration_sec": 245,
                     "singers": "Anurag Kulkarni, Mangli",
                     "album": "Ala Vaikunthapurramuloo",
-                    "yt_id": "RA2aqPOGvT0"
+                    "yt_id": "RA2aqPOGvT0",
+                    "album_id": "17435036",
+                    "yt_album_id": "MPREb_HvkCGrHIae2"
                 },
                 "malayalam": {
                     "title": "Aanddava Aanddava",
@@ -77,7 +87,9 @@
                     "duration_sec": 244,
                     "singers": "Hanuman, Nayana Shruthi Gayatri",
                     "album": "Angu Vaikuntapurathu",
-                    "yt_id": "oYgKOg6iBaw"
+                    "yt_id": "oYgKOg6iBaw",
+                    "album_id": "17889636",
+                    "yt_album_id": "MPREb_LaR8RqfOMA4"
                 },
                 "tamil": {
                     "title": "Buntu Vayasu 22",
@@ -85,7 +97,9 @@
                     "duration_sec": 262,
                     "singers": "Karthik, M. M. Manasi",
                     "album": "Vaikundapuram",
-                    "yt_id": "fqtQQgohSYw"
+                    "yt_id": "fqtQQgohSYw",
+                    "album_id": "58704151",
+                    "yt_album_id": "MPREb_CvqGHFvquDU"
                 },
                 "kannada": {
                     "title": "Ramulo Ramula",
@@ -93,7 +107,9 @@
                     "duration_sec": 268,
                     "singers": "Dhanunjay, Sameera Bharadwaj",
                     "album": "Haage Vaikunthapuradalli",
-                    "yt_id": "tLUyePvb1BU"
+                    "yt_id": "tLUyePvb1BU",
+                    "album_id": "25526966",
+                    "yt_album_id": "MPREb_DIAIj5ywCvY"
                 },
                 "hindi": {
                     "title": "Ramuloo Ramulaa (Hindi)",
@@ -118,7 +134,9 @@
                     "duration_sec": 228,
                     "singers": "Roll Rida, Rahul Nambiar, Lady Kash, Rahul Sipligunj, Blaaze",
                     "album": "Ala Vaikunthapurramuloo",
-                    "yt_id": "-6CZzbSE9kw"
+                    "yt_id": "-6CZzbSE9kw",
+                    "album_id": "17435036",
+                    "yt_album_id": "MPREb_HvkCGrHIae2"
                 },
                 "malayalam": {
                     "title": "OMG Daddy",
@@ -126,7 +144,9 @@
                     "duration_sec": 220,
                     "singers": "Rahul Nambiar, Nayana Shruthi Gayatri, Blaaze",
                     "album": "Angu Vaikuntapurathu",
-                    "yt_id": "Fzvw3c5Gqag"
+                    "yt_id": "Fzvw3c5Gqag",
+                    "album_id": "17889636",
+                    "yt_album_id": "MPREb_LaR8RqfOMA4"
                 },
                 "tamil": {
                     "title": "Omg Daddy",
@@ -134,7 +154,9 @@
                     "duration_sec": 222,
                     "singers": "Rahul Nambiar, Rita",
                     "album": "Vaikundapuram",
-                    "yt_id": "FumiMF-oLUM"
+                    "yt_id": "FumiMF-oLUM",
+                    "album_id": "58704151",
+                    "yt_album_id": "MPREb_CvqGHFvquDU"
                 },
                 "kannada": {
                     "title": "OMG Daddy",
@@ -142,7 +164,9 @@
                     "duration_sec": 227,
                     "singers": "Prasad, Sai Charan, Harini Ivaturi",
                     "album": "Haage Vaikunthapuradalli",
-                    "yt_id": "Lw4sUD3aQPg"
+                    "yt_id": "Lw4sUD3aQPg",
+                    "album_id": "25526966",
+                    "yt_album_id": "MPREb_DIAIj5ywCvY"
                 },
                 "hindi": {
                     "title": "OMG Daddy (Hindi)",
@@ -167,7 +191,9 @@
                     "duration_sec": 198,
                     "singers": "Armaan Malik",
                     "album": "Ala Vaikunthapurramuloo",
-                    "yt_id": "qcnBJetqa7c"
+                    "yt_id": "qcnBJetqa7c",
+                    "album_id": "17435036",
+                    "yt_album_id": "MPREb_HvkCGrHIae2"
                 },
                 "malayalam": {
                     "title": "Kutti Bomma",
@@ -175,7 +201,9 @@
                     "duration_sec": 194,
                     "singers": "Sri Krishna",
                     "album": "Angu Vaikuntapurathu",
-                    "yt_id": "VMRTMRltErQ"
+                    "yt_id": "VMRTMRltErQ",
+                    "album_id": "17889636",
+                    "yt_album_id": "MPREb_LaR8RqfOMA4"
                 },
                 "tamil": {
                     "title": "Putta Bomma",
@@ -183,7 +211,9 @@
                     "duration_sec": 193,
                     "singers": "Karthik",
                     "album": "Vaikundapuram",
-                    "yt_id": "lkaiZlefQng"
+                    "yt_id": "lkaiZlefQng",
+                    "album_id": "58704151",
+                    "yt_album_id": "MPREb_CvqGHFvquDU"
                 },
                 "kannada": {
                     "title": "Putta Bombe",
@@ -191,7 +221,9 @@
                     "duration_sec": 194,
                     "singers": "Deepak Subramaniam",
                     "album": "Haage Vaikunthapuradalli",
-                    "yt_id": "yGSOwpX50FY"
+                    "yt_id": "yGSOwpX50FY",
+                    "album_id": "25526966",
+                    "yt_album_id": "MPREb_DIAIj5ywCvY"
                 },
                 "hindi": {
                     "title": "Butta Bomma (Hindi)",
@@ -216,7 +248,9 @@
                     "duration_sec": 241,
                     "singers": "Shreya Ghoshal",
                     "album": "Ala Vaikunthapurramuloo",
-                    "yt_id": "m3giNlpLjKs"
+                    "yt_id": "m3giNlpLjKs",
+                    "album_id": "17435036",
+                    "yt_album_id": "MPREb_HvkCGrHIae2"
                 }
             }
         },
@@ -231,7 +265,9 @@
                     "duration_sec": 193,
                     "singers": "Sri Krishna, Priya Sisters",
                     "album": "Ala Vaikunthapurramuloo",
-                    "yt_id": "lSEDRhFFd0g"
+                    "yt_id": "lSEDRhFFd0g",
+                    "album_id": "17435036",
+                    "yt_album_id": "MPREb_HvkCGrHIae2"
                 },
                 "malayalam": {
                     "title": "Itho Vaikuddapuramallo",
@@ -239,7 +275,9 @@
                     "duration_sec": 194,
                     "singers": "Priya Sisters, Saketh Komanduri",
                     "album": "Angu Vaikuntapurathu",
-                    "yt_id": "taROmgngDzI"
+                    "yt_id": "taROmgngDzI",
+                    "album_id": "17889636",
+                    "yt_album_id": "MPREb_LaR8RqfOMA4"
                 },
                 "tamil": {
                     "title": "Vaikundapurathilae",
@@ -247,7 +285,9 @@
                     "duration_sec": 160,
                     "singers": "M.L.R. Karthikeyan",
                     "album": "Vaikundapuram",
-                    "yt_id": "DJoRhDhj9yY"
+                    "yt_id": "DJoRhDhj9yY",
+                    "album_id": "58704151",
+                    "yt_album_id": "MPREb_CvqGHFvquDU"
                 },
                 "kannada": {
                     "title": "Haage Vaikunthapuradalli",
@@ -255,7 +295,9 @@
                     "duration_sec": 160,
                     "singers": "Sri Krishna",
                     "album": "Haage Vaikunthapuradalli",
-                    "yt_id": "Px4ttJOanoo"
+                    "yt_id": "Px4ttJOanoo",
+                    "album_id": "25526966",
+                    "yt_album_id": "MPREb_DIAIj5ywCvY"
                 }
             },
             "tv_wide_url": "https://image.tmdb.org/t/p/original/vTVyYIXTrZZ13czwQMWeInYGS5f.jpg",
@@ -272,7 +314,9 @@
                     "duration_sec": 186,
                     "singers": "Sooranna, Saketh Komanduri",
                     "album": "Ala Vaikunthapurramuloo",
-                    "yt_id": "ee4Oc9mhaoY"
+                    "yt_id": "ee4Oc9mhaoY",
+                    "album_id": "17435036",
+                    "yt_album_id": "MPREb_HvkCGrHIae2"
                 },
                 "tamil": {
                     "title": "Chinnavaru Sirapputhan",
@@ -280,7 +324,9 @@
                     "duration_sec": 203,
                     "singers": "V.M. Mahalingam, Karthik",
                     "album": "Vaikundapuram",
-                    "yt_id": "mHeE5NDqgcE"
+                    "yt_id": "mHeE5NDqgcE",
+                    "album_id": "58704151",
+                    "yt_album_id": "MPREb_CvqGHFvquDU"
                 },
                 "kannada": {
                     "title": "Sithrala Sirapadu",
@@ -288,7 +334,9 @@
                     "duration_sec": 302,
                     "singers": "Sampath",
                     "album": "Haage Vaikunthapuradalli",
-                    "yt_id": "PQiUfVTSZ_Y"
+                    "yt_id": "PQiUfVTSZ_Y",
+                    "album_id": "25526966",
+                    "yt_album_id": "MPREb_DIAIj5ywCvY"
                 },
                 "hindi": {
                     "title": "Jigarwala (Sittharala Sirapadu Hindi)",

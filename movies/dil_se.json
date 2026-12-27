@@ -19,7 +19,9 @@
                     "duration_sec": 410,
                     "singers": "Sukhwinder Singh, Sapna Awasthi",
                     "album": "Dil Se",
-                    "yt_id": "9MX-QejdVaQ"
+                    "yt_id": "9MX-QejdVaQ",
+                    "album_id": "1025683",
+                    "yt_album_id": "MPREb_DFHGzeiRf7Y"
                 },
                 "tamil": {
                     "title": "Thayya Thayya - 1",
@@ -27,7 +29,9 @@
                     "duration_sec": 410,
                     "singers": "A.R. Rahman, Hariharan, Shubha",
                     "album": "Uyire",
-                    "yt_id": "w3u96fzy-5g"
+                    "yt_id": "w3u96fzy-5g",
+                    "album_id": "1133912",
+                    "yt_album_id": "MPREb_dwOYwwS0Qnt"
                 }
             }
         },
@@ -42,7 +46,9 @@
                     "duration_sec": 303,
                     "singers": "Lata Mangeshkar, M.G. Sreekumar",
                     "album": "Dil Se",
-                    "yt_id": "qaMQNwBhghA"
+                    "yt_id": "qaMQNwBhghA",
+                    "album_id": "1025683",
+                    "yt_album_id": "MPREb_DFHGzeiRf7Y"
                 },
                 "tamil": {
                     "title": "Nenjinile",
@@ -50,7 +56,8 @@
                     "duration_sec": 303,
                     "singers": "A.R. Rahman, S. Janaki",
                     "album": "Uyire",
-                    "yt_id": "UWaotTkNCPk"
+                    "yt_id": "UWaotTkNCPk",
+                    "album_id": "1133912"
                 }
             }
         },
@@ -65,7 +72,8 @@
                     "duration_sec": 402,
                     "singers": "A.R. Rahman, Anuradha, Anupama",
                     "album": "Dil Se",
-                    "yt_id": "B1-jJ5ST1aQ"
+                    "yt_id": "B1-jJ5ST1aQ",
+                    "album_id": "1025683"
                 }
             }
         },
@@ -80,7 +88,8 @@
                     "duration_sec": 345,
                     "singers": "Udit Narayan, Mahalakshmi Iyer",
                     "album": "Dil Se",
-                    "yt_id": "TdUu05Svkl8"
+                    "yt_id": "TdUu05Svkl8",
+                    "album_id": "1025683"
                 },
                 "tamil": {
                     "title": "Poongatrile",
@@ -88,7 +97,8 @@
                     "duration_sec": 341,
                     "singers": "A.R. Rahman, Swarnalatha, Unni Menon",
                     "album": "Uyire",
-                    "yt_id": "YMpdgQXfymk"
+                    "yt_id": "YMpdgQXfymk",
+                    "album_id": "1133912"
                 }
             }
         },
@@ -103,7 +113,8 @@
                     "duration_sec": 274,
                     "singers": "Sukhwinder Singh",
                     "album": "Dil Se",
-                    "yt_id": "SthPfdRyi4Y"
+                    "yt_id": "SthPfdRyi4Y",
+                    "album_id": "1025683"
                 },
                 "tamil": {
                     "title": "Thayya Thayya",
@@ -111,7 +122,9 @@
                     "duration_sec": 255,
                     "singers": "A.R. Rahman, Sukhwinder Singh, Shubha",
                     "album": "Uyire",
-                    "yt_id": "C4vcqr0Tnf0"
+                    "yt_id": "C4vcqr0Tnf0",
+                    "album_id": "1133912",
+                    "yt_album_id": "MPREb_dwOYwwS0Qnt"
                 }
             }
         },
@@ -126,7 +139,9 @@
                     "duration_sec": 443,
                     "singers": "Sonu Nigam, Kavita Krishnamurthy",
                     "album": "Dil Se",
-                    "yt_id": "_5b4BnwEzcw"
+                    "yt_id": "_5b4BnwEzcw",
+                    "album_id": "1025683",
+                    "yt_album_id": "MPREb_DFHGzeiRf7Y"
                 },
                 "tamil": {
                     "title": "Ennuyire",
@@ -134,7 +149,9 @@
                     "duration_sec": 443,
                     "singers": "A.R. Rahman, Sujata, Srinivas",
                     "album": "Uyire",
-                    "yt_id": "JpeG_addtv4"
+                    "yt_id": "JpeG_addtv4",
+                    "album_id": "1133912",
+                    "yt_album_id": "MPREb_dwOYwwS0Qnt"
                 }
             }
         },
@@ -149,7 +166,9 @@
                     "duration_sec": 408,
                     "singers": "A.R. Rahman, Febi",
                     "album": "Uyire",
-                    "yt_id": "-RtnP5P8WL8"
+                    "yt_id": "-RtnP5P8WL8",
+                    "album_id": "1133912",
+                    "yt_album_id": "MPREb_dwOYwwS0Qnt"
                 }
             }
         }

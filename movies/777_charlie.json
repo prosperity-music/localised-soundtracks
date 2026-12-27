@@ -1,480 +1,574 @@
-﻿{
-    "movie":  "777 Charlie",
-    "movie_slug":  "777_charlie",
-    "year":  2022,
-    "music_director":  "Nobin Paul",
-    "languages":  [
-                      "hindi",
-                      "kannada",
-                      "malayalam",
-                      "tamil",
-                      "telugu"
-                  ],
-    "artwork":  {
-                    "tv_wide_url":  "https://image.tmdb.org/t/p/original/3Sdi32wfIIOtDz1hYik6bGe1iWC.jpg",
-                    "tv_position":  "left",
-                    "phone_cover_url":  "https://image.tmdb.org/t/p/original/hQh7xrfudzFNpyi3O9LETWIRj15.jpg",
-                    "phone_covers_by_lang":  {
-                                                 "hindi":  "https://image.tmdb.org/t/p/original/672ObvXhKf4LH8LFBE4QiqQu2TL.jpg",
-                                                 "kannada":  "https://image.tmdb.org/t/p/original/hQh7xrfudzFNpyi3O9LETWIRj15.jpg",
-                                                 "malayalam":  "https://image.tmdb.org/t/p/original/jPbGlq9VAwraqJVxcJOQpqr68WX.jpg",
-                                                 "tamil":  "https://image.tmdb.org/t/p/original/cbuLpqYQ0p9D9u6y0MOU2bjJieY.jpg",
-                                                 "telugu":  "https://image.tmdb.org/t/p/original/jLMUxtmk987b3ZnKijEDvQHGHfm.jpg"
-                                             }
+{
+    "movie": "777 Charlie",
+    "movie_slug": "777_charlie",
+    "year": 2022,
+    "music_director": "Nobin Paul",
+    "languages": [
+        "hindi",
+        "kannada",
+        "malayalam",
+        "tamil",
+        "telugu"
+    ],
+    "artwork": {
+        "tv_wide_url": "https://image.tmdb.org/t/p/original/3Sdi32wfIIOtDz1hYik6bGe1iWC.jpg",
+        "tv_position": "left",
+        "phone_cover_url": "https://image.tmdb.org/t/p/original/hQh7xrfudzFNpyi3O9LETWIRj15.jpg",
+        "phone_covers_by_lang": {
+            "hindi": "https://image.tmdb.org/t/p/original/672ObvXhKf4LH8LFBE4QiqQu2TL.jpg",
+            "kannada": "https://image.tmdb.org/t/p/original/hQh7xrfudzFNpyi3O9LETWIRj15.jpg",
+            "malayalam": "https://image.tmdb.org/t/p/original/jPbGlq9VAwraqJVxcJOQpqr68WX.jpg",
+            "tamil": "https://image.tmdb.org/t/p/original/cbuLpqYQ0p9D9u6y0MOU2bjJieY.jpg",
+            "telugu": "https://image.tmdb.org/t/p/original/jLMUxtmk987b3ZnKijEDvQHGHfm.jpg"
+        }
+    },
+    "songs": [
+        {
+            "slug": "life_of_charlie",
+            "canonical_title": "Life Of Charlie",
+            "approx_duration_sec": 87,
+            "versions": {
+                "hindi": {
+                    "title": "Life Of Charlie",
+                    "id": "AmXqjlTv",
+                    "duration_sec": 87,
+                    "singers": "Shiny Das, Nobin Paul, Shubham Roy",
+                    "album": "777 Charlie  [Hindi Version]",
+                    "yt_id": "lCyNEfAkaag",
+                    "album_id": "47319189",
+                    "yt_album_id": "MPREb_DlwITCcZjlT"
                 },
-    "songs":  [
-                  {
-                      "slug":  "life_of_charlie",
-                      "canonical_title":  "Life Of Charlie",
-                      "approx_duration_sec":  87,
-                      "versions":  {
-                                       "hindi":  {
-                                                     "title":  "Life Of Charlie",
-                                                     "id":  "AmXqjlTv",
-                                                     "duration_sec":  87,
-                                                     "singers":  "Shiny Das, Nobin Paul, Shubham Roy",
-                                                     "album":  "777 Charlie  [Hindi Version]",
-                                                     "yt_id":  "lCyNEfAkaag"
-                                                 },
-                                       "kannada":  {
-                                                       "title":  "Life Of Charlie",
-                                                       "id":  "ciSvsORH",
-                                                       "duration_sec":  87,
-                                                       "singers":  "Nagarjun Sharma, Nobin Paul, Shubham Roy",
-                                                       "album":  "777 Charlie  [Kannada Version]",
-                                                       "yt_id":  "gwArhbXlkOE"
-                                                   },
-                                       "malayalam":  {
-                                                         "title":  "Life Of Charlie",
-                                                         "id":  "lbpbtkB2",
-                                                         "duration_sec":  87,
-                                                         "singers":  "Adithyan V K, Nobin Paul, Vineeth Sreenivasan",
-                                                         "album":  "777 Charlie  [Malayalam Version]",
-                                                         "yt_id":  "8L2jLIV-Qjo"
-                                                     },
-                                       "tamil":  {
-                                                     "title":  "Life Of Charlie",
-                                                     "id":  "DlBlOOUl",
-                                                     "duration_sec":  87,
-                                                     "singers":  "Madhurakavi, Nobin Paul, Karthik",
-                                                     "album":  "777 Charlie  [Tamil Version]",
-                                                     "yt_id":  "61YwQtSbGE0"
-                                                 },
-                                       "telugu":  {
-                                                      "title":  "Life Of Charlie",
-                                                      "id":  "Ey2jr8zn",
-                                                      "duration_sec":  87,
-                                                      "singers":  "Anirudh Shandilya Maramraju, Nobin Paul, Karthik",
-                                                      "album":  "777 Charlie  [Telugu Version]",
-                                                      "yt_id":  "8S6QIzrpEPc"
-                                                  }
-                                   }
-                  },
-                  {
-                      "slug":  "torture_song",
-                      "canonical_title":  "Torture Song",
-                      "approx_duration_sec":  310,
-                      "versions":  {
-                                       "hindi":  {
-                                                     "title":  "Torture Song",
-                                                     "id":  "MUHXCbHZ",
-                                                     "duration_sec":  310,
-                                                     "singers":  "Shiny Das, Nobin Paul, Swaroop Khan",
-                                                     "album":  "777 Charlie  [Hindi Version]",
-                                                     "yt_id":  "j5SNxdi0Xxc"
-                                                 },
-                                       "kannada":  {
-                                                       "title":  "Torture Song",
-                                                       "id":  "bun3Gzl2",
-                                                       "duration_sec":  311,
-                                                       "singers":  "Nagarjun Sharma, Nobin Paul, Vijay Prakash",
-                                                       "album":  "777 Charlie  [Kannada Version]",
-                                                       "yt_id":  "8jZFsAvauyQ"
-                                                   },
-                                       "malayalam":  {
-                                                         "title":  "Torture Song",
-                                                         "id":  "1RpbDe2Y",
-                                                         "duration_sec":  310,
-                                                         "singers":  "Adithyan V K, Akhil M Bose, Nobin Paul, Jassie Gift",
-                                                         "album":  "777 Charlie  [Malayalam Version]",
-                                                         "yt_id":  "MndCtCZEnZg"
-                                                     },
-                                       "tamil":  {
-                                                     "title":  "Torture Song",
-                                                     "id":  "Ys-7k-Tu",
-                                                     "duration_sec":  310,
-                                                     "singers":  "Madhurakavi, Nobin Paul, Gana Balachandar",
-                                                     "album":  "777 Charlie  [Tamil Version]",
-                                                     "yt_id":  "amldiVc65sM"
-                                                 },
-                                       "telugu":  {
-                                                      "title":  "Torture Song",
-                                                      "id":  "VUH25Z7a",
-                                                      "duration_sec":  310,
-                                                      "singers":  "Battu Vijay Kumar, Nobin Paul, Ram Miriyala",
-                                                      "album":  "777 Charlie  [Telugu Version]",
-                                                      "yt_id":  "3LN6tNTOEUE"
-                                                  }
-                                   }
-                  },
-                  {
-                      "slug":  "journey_song",
-                      "canonical_title":  "Journey Song",
-                      "approx_duration_sec":  188,
-                      "versions":  {
-                                       "hindi":  {
-                                                     "title":  "Journey Song",
-                                                     "id":  "oQcyXQwn",
-                                                     "duration_sec":  188,
-                                                     "singers":  "Mansa Pandey, Nobin Paul, Swaroop Khan, Abhinandan Mahishale",
-                                                     "album":  "777 Charlie  [Hindi Version]",
-                                                     "yt_id":  "8cVskALlvns"
-                                                 },
-                                       "kannada":  {
-                                                       "title":  "Journey Song",
-                                                       "id":  "bM4fBZvW",
-                                                       "duration_sec":  188,
-                                                       "singers":  "Kiran Kaverappa, Nobin Paul, Jassie Gift, Abhinandan Mahishale",
-                                                       "album":  "777 Charlie  [Kannada Version]",
-                                                       "yt_id":  "9XLNKqJMUZg"
-                                                   },
-                                       "malayalam":  {
-                                                         "title":  "Journey Song",
-                                                         "id":  "KaYXkv-X",
-                                                         "duration_sec":  188,
-                                                         "singers":  "Titto P Thankachen, Nobin Paul, Jassie Gift, Akshay Anilkumar",
-                                                         "album":  "777 Charlie  [Malayalam Version]",
-                                                         "yt_id":  "QcQwG94uQiA"
-                                                     },
-                                       "tamil":  {
-                                                     "title":  "Journey Song",
-                                                     "id":  "3AbuI9CA",
-                                                     "duration_sec":  188,
-                                                     "singers":  "Mohan Rajan, Nobin Paul, Jassie Gift, Aravind Karneeswaran",
-                                                     "album":  "777 Charlie  [Tamil Version]",
-                                                     "yt_id":  "XXFUVbd0u8U"
-                                                 },
-                                       "telugu":  {
-                                                      "title":  "Journey Song",
-                                                      "id":  "MSVYYnJZ",
-                                                      "duration_sec":  188,
-                                                      "singers":  "Battu Vijay Kumar, Nobin Paul, Ram Miriyala, Abhinandan Mahishale",
-                                                      "album":  "777 Charlie  [Telugu Version]",
-                                                      "yt_id":  "gnRxVUYCGPI"
-                                                  }
-                                   }
-                  },
-                  {
-                      "slug":  "mere_yaara",
-                      "canonical_title":  "Mere Yaara",
-                      "approx_duration_sec":  240,
-                      "versions":  {
-                                       "hindi":  {
-                                                     "title":  "Mere Yaara",
-                                                     "id":  "PJlZzj9B",
-                                                     "duration_sec":  240,
-                                                     "singers":  "Shiny Das, Nobin Paul, Sai Veda Vagdevi",
-                                                     "album":  "777 Charlie  [Hindi Version]",
-                                                     "yt_id":  "SMGiv_iu6QY"
-                                                 },
-                                       "kannada":  {
-                                                       "title":  "Sahapaati",
-                                                       "id":  "Caol3EVz",
-                                                       "duration_sec":  240,
-                                                       "singers":  "Kiran Kaverappa, Nagarjun Sharma, Keerthan Bhandary, Saiesh Poi Panandikar, Nobin Paul, Aarna Shetty",
-                                                       "album":  "777 Charlie  [Kannada Version]",
-                                                       "yt_id":  "YLnbMz33M4k"
-                                                   },
-                                       "malayalam":  {
-                                                         "title":  "En Sarwame",
-                                                         "id":  "j6V1vyiO",
-                                                         "duration_sec":  240,
-                                                         "singers":  "Manu Manjith, Titto P Thankachen, Akhil M Bose, Aadi, Saiesh Poi Panandikar, Nobin Paul, Alexis D\u0027souza, Ananya",
-                                                         "album":  "777 Charlie  [Malayalam Version]",
-                                                         "yt_id":  "u2-h79YL23w"
-                                                     },
-                                       "tamil":  {
-                                                     "title":  "Anbu Thoza",
-                                                     "id":  "hEPhDC_o",
-                                                     "duration_sec":  240,
-                                                     "singers":  "Muthamil, Saiesh Poi Panandikar, Alexis D\u0027souza, Nobin Paul, Mohan Rajan, Madhurakavi, Sai Veda Vagdevi",
-                                                     "album":  "777 Charlie  [Tamil Version]",
-                                                     "yt_id":  "9aRoFFu9s7I"
-                                                 },
-                                       "telugu":  {
-                                                      "title":  "Sahachari",
-                                                      "id":  "azctoMk0",
-                                                      "duration_sec":  240,
-                                                      "singers":  "Battu Vijay Kumar, Poorna Chary, Nagarjun Sharma, Anirudh Shandilya Maramraju, Saiesh Poi Panandikar, Nobin Paul, Alexis D\u0027souza, Sai Veda Vagdevi",
-                                                      "album":  "777 Charlie  [Telugu Version]",
-                                                      "yt_id":  "JgoTJ5HzkOg"
-                                                  }
-                                   }
-                  },
-                  {
-                      "slug":  "bonding_song",
-                      "canonical_title":  "Bonding Song",
-                      "approx_duration_sec":  268,
-                      "versions":  {
-                                       "hindi":  {
-                                                     "title":  "Bonding Song",
-                                                     "id":  "EJ6UoKJw",
-                                                     "duration_sec":  268,
-                                                     "singers":  "Kartika Nainan Dubey, Nobin Paul, Virashish Thapa",
-                                                     "album":  "777 Charlie  [Hindi Version]",
-                                                     "yt_id":  "tN8xwBVUJ5I"
-                                                 },
-                                       "kannada":  {
-                                                       "title":  "Bonding Song",
-                                                       "id":  "mMAaiSpA",
-                                                       "duration_sec":  268,
-                                                       "singers":  "Nagarjun Sharma, Nobin Paul, Pancham Jeeva",
-                                                       "album":  "777 Charlie  [Kannada Version]",
-                                                       "yt_id":  "wyGy3nCqYfg"
-                                                   },
-                                       "malayalam":  {
-                                                         "title":  "Bonding Song",
-                                                         "id":  "mbqSfS3D",
-                                                         "duration_sec":  268,
-                                                         "singers":  "Akhil M Bose, Nobin Paul, Vineeth Sreenivasan",
-                                                         "album":  "777 Charlie  [Malayalam Version]",
-                                                         "yt_id":  "PD7S85gCefU"
-                                                     },
-                                       "tamil":  {
-                                                     "title":  "Bonding Song",
-                                                     "id":  "H7GKNirp",
-                                                     "duration_sec":  268,
-                                                     "singers":  "Madhurakavi, Nobin Paul, Haricharan",
-                                                     "album":  "777 Charlie  [Tamil Version]",
-                                                     "yt_id":  "Jm8NX1eRRrs"
-                                                 },
-                                       "telugu":  {
-                                                      "title":  "Bonding Song",
-                                                      "id":  "XwqDgbPR",
-                                                      "duration_sec":  268,
-                                                      "singers":  "Nagarjun Sharma, Nobin Paul, Haricharan",
-                                                      "album":  "777 Charlie  [Telugu Version]",
-                                                      "yt_id":  "VPFccwqSkeQ"
-                                                  }
-                                   }
-                  },
-                  {
-                      "slug":  "the_hymn_of_dharma",
-                      "canonical_title":  "The Hymn Of Dharma",
-                      "approx_duration_sec":  288,
-                      "versions":  {
-                                       "hindi":  {
-                                                     "title":  "The Hymn Of Dharma",
-                                                     "id":  "jv-oiVf5",
-                                                     "duration_sec":  288,
-                                                     "singers":  "Mansa Pandey, Nobin Paul, Shubham Roy",
-                                                     "album":  "777 Charlie  [Hindi Version]",
-                                                     "yt_id":  "gdwCevEY3KI"
-                                                 },
-                                       "kannada":  {
-                                                       "title":  "The Hymn Of Dharma",
-                                                       "id":  "A6AAED5w",
-                                                       "duration_sec":  288,
-                                                       "singers":  "Nagarjun Sharma, Nobin Paul, KS Harisankar",
-                                                       "album":  "777 Charlie  [Kannada Version]",
-                                                       "yt_id":  "BThKHLf-qPI"
-                                                   },
-                                       "malayalam":  {
-                                                         "title":  "The Hymn Of Dharma",
-                                                         "id":  "nOG2ROmC",
-                                                         "duration_sec":  288,
-                                                         "singers":  "Titto P Thankachen, Nobin Paul, KS Harisankar",
-                                                         "album":  "777 Charlie  [Malayalam Version]",
-                                                         "yt_id":  "i78RX_oOegg"
-                                                     },
-                                       "tamil":  {
-                                                     "title":  "The Hymn Of Dharma",
-                                                     "id":  "cLmWJBrR",
-                                                     "duration_sec":  288,
-                                                     "singers":  "Muthamil, Nobin Paul, KS Harisankar",
-                                                     "album":  "777 Charlie  [Tamil Version]",
-                                                     "yt_id":  "8s8N2_obnxg"
-                                                 },
-                                       "telugu":  {
-                                                      "title":  "The Hymn Of Dharma",
-                                                      "id":  "fSVhj2zn",
-                                                      "duration_sec":  288,
-                                                      "singers":  "Battu Vijay Kumar, Nobin Paul, KS Harisankar",
-                                                      "album":  "777 Charlie  [Telugu Version]",
-                                                      "yt_id":  "kkFT8pIgdFE"
-                                                  }
-                                   }
-                  },
-                  {
-                      "slug":  "theher_jaa",
-                      "canonical_title":  "Theher Jaa",
-                      "approx_duration_sec":  276,
-                      "versions":  {
-                                       "hindi":  {
-                                                     "title":  "Theher Jaa",
-                                                     "id":  "oaE0cK8e",
-                                                     "duration_sec":  276,
-                                                     "singers":  "Kartika Nainan Dubey, Nobin Paul, Javed Ali",
-                                                     "album":  "777 Charlie  [Hindi Version]",
-                                                     "yt_id":  "5EwtDZ6teKU"
-                                                 },
-                                       "kannada":  {
-                                                       "title":  "Beelkoduge",
-                                                       "id":  "GmwoGt7h",
-                                                       "duration_sec":  276,
-                                                       "singers":  "Kiran Kaverappa, Nobin Paul, Jimmy Francis John",
-                                                       "album":  "777 Charlie  [Kannada Version]",
-                                                       "yt_id":  "jdDhO8yoCWM"
-                                                   },
-                                       "malayalam":  {
-                                                         "title":  "Chirakatuveeneedum",
-                                                         "id":  "pAk582iD",
-                                                         "duration_sec":  276,
-                                                         "singers":  "Manu Manjith, Nobin Paul, Jimmy Francis John",
-                                                         "album":  "777 Charlie  [Malayalam Version]",
-                                                         "yt_id":  "nzfwiNhaYFo"
-                                                     },
-                                       "tamil":  {
-                                                     "title":  "Aayiram Uravukal",
-                                                     "id":  "qGx14T9I",
-                                                     "duration_sec":  276,
-                                                     "singers":  "Nobin Paul, Mohan Rajan, Jimmy Francis John",
-                                                     "album":  "777 Charlie  [Tamil Version]",
-                                                     "yt_id":  "UGLH404KgoM"
-                                                 },
-                                       "telugu":  {
-                                                      "title":  "Veedkolu",
-                                                      "id":  "tRgUg3mp",
-                                                      "duration_sec":  276,
-                                                      "singers":  "Nobin Paul, Battu Vijay Kumar, Jimmy Francis John",
-                                                      "album":  "777 Charlie  [Telugu Version]",
-                                                      "yt_id":  "nLxJSzEQuA8"
-                                                  }
-                                   }
-                  },
-                  {
-                      "slug":  "o_ga",
-                      "canonical_title":  "O\u0027GA",
-                      "approx_duration_sec":  153,
-                      "versions":  {
-                                       "hindi":  {
-                                                     "title":  "O\u0027GA",
-                                                     "id":  "ZQEaevZK",
-                                                     "duration_sec":  153,
-                                                     "singers":  "Saiesh Poi Panandikar, Nobin Paul, Dhiti S Lotlikar",
-                                                     "album":  "777 Charlie  [Hindi Version]",
-                                                     "yt_id":  "Ym09WjJFIPo"
-                                                 },
-                                       "kannada":  {
-                                                       "title":  "O\u0027GA",
-                                                       "id":  "Ey7NyAr3",
-                                                       "duration_sec":  153,
-                                                       "singers":  "Saiesh Poi Panandikar, Nobin Paul, Dhiti S Lotlikar",
-                                                       "album":  "777 Charlie  [Kannada Version]",
-                                                       "yt_id":  "HmILsWFjuyA"
-                                                   },
-                                       "malayalam":  {
-                                                         "title":  "O\u0027GA",
-                                                         "id":  "4AGd9siv",
-                                                         "duration_sec":  153,
-                                                         "singers":  "Saiesh Poi Panandikar, Nobin Paul, Dhiti S Lotlikar",
-                                                         "album":  "777 Charlie  [Malayalam Version]",
-                                                         "yt_id":  "4mZXdMrDkWQ"
-                                                     },
-                                       "tamil":  {
-                                                     "title":  "O\u0027GA",
-                                                     "id":  "82tOwyzO",
-                                                     "duration_sec":  153,
-                                                     "singers":  "Saiesh Poi Panandikar, Nobin Paul, Dhiti S Lotlikar",
-                                                     "album":  "777 Charlie  [Tamil Version]",
-                                                     "yt_id":  "86vjeIhASEE"
-                                                 },
-                                       "telugu":  {
-                                                      "title":  "O\u0027GA",
-                                                      "id":  "vwHExEfI",
-                                                      "duration_sec":  153,
-                                                      "singers":  "Saiesh Poi Panandikar, Nobin Paul, Dhiti S Lotlikar",
-                                                      "album":  "777 Charlie  [Telugu Version]",
-                                                      "yt_id":  "vhieghsJiw4"
-                                                  }
-                                   }
-                  },
-                  {
-                      "slug":  "kattey_song",
-                      "canonical_title":  "Kattey Song",
-                      "approx_duration_sec":  97,
-                      "versions":  {
-                                       "hindi":  {
-                                                     "title":  "Kattey Song",
-                                                     "id":  "JEyfNx8Q",
-                                                     "duration_sec":  97,
-                                                     "singers":  "Nobin Paul, Madhuri Seshadri",
-                                                     "album":  "777 Charlie  [Hindi Version]",
-                                                     "yt_id":  "s19eJWS4xG0"
-                                                 },
-                                       "kannada":  {
-                                                       "title":  "Kattey Song",
-                                                       "id":  "ETLdCc-C",
-                                                       "duration_sec":  97,
-                                                       "singers":  "Nobin Paul, Madhuri Seshadri",
-                                                       "album":  "777 Charlie  [Kannada Version]",
-                                                       "yt_id":  "UlVjAlE-Hjg"
-                                                   },
-                                       "malayalam":  {
-                                                         "title":  "Kattey Song",
-                                                         "id":  "LR4DOD4z",
-                                                         "duration_sec":  97,
-                                                         "singers":  "Nobin Paul, Madhuri Seshadri",
-                                                         "album":  "777 Charlie  [Malayalam Version]",
-                                                         "yt_id":  "Gs6zwpCeh7s"
-                                                     },
-                                       "tamil":  {
-                                                     "title":  "Kattey Song",
-                                                     "id":  "IGuEYFTa",
-                                                     "duration_sec":  97,
-                                                     "singers":  "Nobin Paul, Madhuri Seshadri",
-                                                     "album":  "777 Charlie  [Tamil Version]",
-                                                     "yt_id":  "OcWsrnZRXEw"
-                                                 },
-                                       "telugu":  {
-                                                      "title":  "Kattey Song",
-                                                      "id":  "Wrhwh26Z",
-                                                      "duration_sec":  97,
-                                                      "singers":  "Nobin Paul, Madhuri Seshadri",
-                                                      "album":  "777 Charlie  [Telugu Version]",
-                                                      "yt_id":  "PZlIiWrYzCI"
-                                                  }
-                                   }
-                  },
-                  {
-                      "slug":  "life_of_dharma_teaser",
-                      "canonical_title":  "Life Of Dharma (Teaser)",
-                      "approx_duration_sec":  33,
-                      "versions":  {
-                                       "kannada":  {
-                                                       "title":  "Life Of Dharma (Teaser)",
-                                                       "id":  "WT0zgeFB",
-                                                       "duration_sec":  33,
-                                                       "singers":  "Kiranraj K, Nobin Paul",
-                                                       "album":  "777 Charlie  [Kannada Version]",
-                                                       "yt_id":  "p4CYBV2wi0s"
-                                                   }
-                                   }
-                  },
-                  {
-                      "slug":  "escape_song",
-                      "canonical_title":  "Escape Song",
-                      "approx_duration_sec":  194,
-                      "versions":  {
-                                       "kannada":  {
-                                                       "title":  "Escape Song",
-                                                       "id":  "WhESLxWD",
-                                                       "duration_sec":  194,
-                                                       "singers":  "Alexis D\u0027souza, Nobin Paul, Lonnie Park",
-                                                       "album":  "777 Charlie  [Kannada Version]",
-                                                       "yt_id":  "9dyDpq0SwPo"
-                                                   }
-                                   }
-                  }
-              ]
+                "kannada": {
+                    "title": "Life Of Charlie",
+                    "id": "ciSvsORH",
+                    "duration_sec": 87,
+                    "singers": "Nagarjun Sharma, Nobin Paul, Shubham Roy",
+                    "album": "777 Charlie  [Kannada Version]",
+                    "yt_id": "gwArhbXlkOE",
+                    "album_id": "47318869",
+                    "yt_album_id": "MPREb_UOwRGknCdAv"
+                },
+                "malayalam": {
+                    "title": "Life Of Charlie",
+                    "id": "lbpbtkB2",
+                    "duration_sec": 87,
+                    "singers": "Adithyan V K, Nobin Paul, Vineeth Sreenivasan",
+                    "album": "777 Charlie  [Malayalam Version]",
+                    "yt_id": "8L2jLIV-Qjo",
+                    "album_id": "47318886",
+                    "yt_album_id": "MPREb_9YdAGvF4orq"
+                },
+                "tamil": {
+                    "title": "Life Of Charlie",
+                    "id": "DlBlOOUl",
+                    "duration_sec": 87,
+                    "singers": "Madhurakavi, Nobin Paul, Karthik",
+                    "album": "777 Charlie  [Tamil Version]",
+                    "yt_id": "61YwQtSbGE0",
+                    "album_id": "47319086",
+                    "yt_album_id": "MPREb_lxf70ee2cTn"
+                },
+                "telugu": {
+                    "title": "Life Of Charlie",
+                    "id": "Ey2jr8zn",
+                    "duration_sec": 87,
+                    "singers": "Anirudh Shandilya Maramraju, Nobin Paul, Karthik",
+                    "album": "777 Charlie  [Telugu Version]",
+                    "yt_id": "8S6QIzrpEPc",
+                    "album_id": "47319080",
+                    "yt_album_id": "MPREb_GMYoSSfINPz"
+                }
+            }
+        },
+        {
+            "slug": "torture_song",
+            "canonical_title": "Torture Song",
+            "approx_duration_sec": 310,
+            "versions": {
+                "hindi": {
+                    "title": "Torture Song",
+                    "id": "MUHXCbHZ",
+                    "duration_sec": 310,
+                    "singers": "Shiny Das, Nobin Paul, Swaroop Khan",
+                    "album": "777 Charlie  [Hindi Version]",
+                    "yt_id": "j5SNxdi0Xxc",
+                    "album_id": "47319189",
+                    "yt_album_id": "MPREb_DlwITCcZjlT"
+                },
+                "kannada": {
+                    "title": "Torture Song",
+                    "id": "bun3Gzl2",
+                    "duration_sec": 311,
+                    "singers": "Nagarjun Sharma, Nobin Paul, Vijay Prakash",
+                    "album": "777 Charlie  [Kannada Version]",
+                    "yt_id": "8jZFsAvauyQ",
+                    "album_id": "47318869",
+                    "yt_album_id": "MPREb_UOwRGknCdAv"
+                },
+                "malayalam": {
+                    "title": "Torture Song",
+                    "id": "1RpbDe2Y",
+                    "duration_sec": 310,
+                    "singers": "Adithyan V K, Akhil M Bose, Nobin Paul, Jassie Gift",
+                    "album": "777 Charlie  [Malayalam Version]",
+                    "yt_id": "MndCtCZEnZg",
+                    "album_id": "47318886",
+                    "yt_album_id": "MPREb_9YdAGvF4orq"
+                },
+                "tamil": {
+                    "title": "Torture Song",
+                    "id": "Ys-7k-Tu",
+                    "duration_sec": 310,
+                    "singers": "Madhurakavi, Nobin Paul, Gana Balachandar",
+                    "album": "777 Charlie  [Tamil Version]",
+                    "yt_id": "amldiVc65sM",
+                    "album_id": "47319086",
+                    "yt_album_id": "MPREb_lxf70ee2cTn"
+                },
+                "telugu": {
+                    "title": "Torture Song",
+                    "id": "VUH25Z7a",
+                    "duration_sec": 310,
+                    "singers": "Battu Vijay Kumar, Nobin Paul, Ram Miriyala",
+                    "album": "777 Charlie  [Telugu Version]",
+                    "yt_id": "3LN6tNTOEUE",
+                    "album_id": "47319080",
+                    "yt_album_id": "MPREb_GMYoSSfINPz"
+                }
+            }
+        },
+        {
+            "slug": "journey_song",
+            "canonical_title": "Journey Song",
+            "approx_duration_sec": 188,
+            "versions": {
+                "hindi": {
+                    "title": "Journey Song",
+                    "id": "oQcyXQwn",
+                    "duration_sec": 188,
+                    "singers": "Mansa Pandey, Nobin Paul, Swaroop Khan, Abhinandan Mahishale",
+                    "album": "777 Charlie  [Hindi Version]",
+                    "yt_id": "8cVskALlvns",
+                    "album_id": "47319189",
+                    "yt_album_id": "MPREb_DlwITCcZjlT"
+                },
+                "kannada": {
+                    "title": "Journey Song",
+                    "id": "bM4fBZvW",
+                    "duration_sec": 188,
+                    "singers": "Kiran Kaverappa, Nobin Paul, Jassie Gift, Abhinandan Mahishale",
+                    "album": "777 Charlie  [Kannada Version]",
+                    "yt_id": "9XLNKqJMUZg",
+                    "album_id": "47318869",
+                    "yt_album_id": "MPREb_UOwRGknCdAv"
+                },
+                "malayalam": {
+                    "title": "Journey Song",
+                    "id": "KaYXkv-X",
+                    "duration_sec": 188,
+                    "singers": "Titto P Thankachen, Nobin Paul, Jassie Gift, Akshay Anilkumar",
+                    "album": "777 Charlie  [Malayalam Version]",
+                    "yt_id": "QcQwG94uQiA",
+                    "album_id": "47318886",
+                    "yt_album_id": "MPREb_9YdAGvF4orq"
+                },
+                "tamil": {
+                    "title": "Journey Song",
+                    "id": "3AbuI9CA",
+                    "duration_sec": 188,
+                    "singers": "Mohan Rajan, Nobin Paul, Jassie Gift, Aravind Karneeswaran",
+                    "album": "777 Charlie  [Tamil Version]",
+                    "yt_id": "XXFUVbd0u8U",
+                    "album_id": "47319086",
+                    "yt_album_id": "MPREb_lxf70ee2cTn"
+                },
+                "telugu": {
+                    "title": "Journey Song",
+                    "id": "MSVYYnJZ",
+                    "duration_sec": 188,
+                    "singers": "Battu Vijay Kumar, Nobin Paul, Ram Miriyala, Abhinandan Mahishale",
+                    "album": "777 Charlie  [Telugu Version]",
+                    "yt_id": "gnRxVUYCGPI",
+                    "album_id": "47319080",
+                    "yt_album_id": "MPREb_GMYoSSfINPz"
+                }
+            }
+        },
+        {
+            "slug": "mere_yaara",
+            "canonical_title": "Mere Yaara",
+            "approx_duration_sec": 240,
+            "versions": {
+                "hindi": {
+                    "title": "Mere Yaara",
+                    "id": "PJlZzj9B",
+                    "duration_sec": 240,
+                    "singers": "Shiny Das, Nobin Paul, Sai Veda Vagdevi",
+                    "album": "777 Charlie  [Hindi Version]",
+                    "yt_id": "SMGiv_iu6QY",
+                    "album_id": "47319189",
+                    "yt_album_id": "MPREb_DlwITCcZjlT"
+                },
+                "kannada": {
+                    "title": "Sahapaati",
+                    "id": "Caol3EVz",
+                    "duration_sec": 240,
+                    "singers": "Kiran Kaverappa, Nagarjun Sharma, Keerthan Bhandary, Saiesh Poi Panandikar, Nobin Paul, Aarna Shetty",
+                    "album": "777 Charlie  [Kannada Version]",
+                    "yt_id": "YLnbMz33M4k",
+                    "album_id": "47318869",
+                    "yt_album_id": "MPREb_UOwRGknCdAv"
+                },
+                "malayalam": {
+                    "title": "En Sarwame",
+                    "id": "j6V1vyiO",
+                    "duration_sec": 240,
+                    "singers": "Manu Manjith, Titto P Thankachen, Akhil M Bose, Aadi, Saiesh Poi Panandikar, Nobin Paul, Alexis D'souza, Ananya",
+                    "album": "777 Charlie  [Malayalam Version]",
+                    "yt_id": "u2-h79YL23w",
+                    "album_id": "47318886",
+                    "yt_album_id": "MPREb_9YdAGvF4orq"
+                },
+                "tamil": {
+                    "title": "Anbu Thoza",
+                    "id": "hEPhDC_o",
+                    "duration_sec": 240,
+                    "singers": "Muthamil, Saiesh Poi Panandikar, Alexis D'souza, Nobin Paul, Mohan Rajan, Madhurakavi, Sai Veda Vagdevi",
+                    "album": "777 Charlie  [Tamil Version]",
+                    "yt_id": "9aRoFFu9s7I",
+                    "album_id": "47319086",
+                    "yt_album_id": "MPREb_lxf70ee2cTn"
+                },
+                "telugu": {
+                    "title": "Sahachari",
+                    "id": "azctoMk0",
+                    "duration_sec": 240,
+                    "singers": "Battu Vijay Kumar, Poorna Chary, Nagarjun Sharma, Anirudh Shandilya Maramraju, Saiesh Poi Panandikar, Nobin Paul, Alexis D'souza, Sai Veda Vagdevi",
+                    "album": "777 Charlie  [Telugu Version]",
+                    "yt_id": "JgoTJ5HzkOg",
+                    "album_id": "47319080",
+                    "yt_album_id": "MPREb_GMYoSSfINPz"
+                }
+            }
+        },
+        {
+            "slug": "bonding_song",
+            "canonical_title": "Bonding Song",
+            "approx_duration_sec": 268,
+            "versions": {
+                "hindi": {
+                    "title": "Bonding Song",
+                    "id": "EJ6UoKJw",
+                    "duration_sec": 268,
+                    "singers": "Kartika Nainan Dubey, Nobin Paul, Virashish Thapa",
+                    "album": "777 Charlie  [Hindi Version]",
+                    "yt_id": "tN8xwBVUJ5I",
+                    "album_id": "47319189",
+                    "yt_album_id": "MPREb_DlwITCcZjlT"
+                },
+                "kannada": {
+                    "title": "Bonding Song",
+                    "id": "mMAaiSpA",
+                    "duration_sec": 268,
+                    "singers": "Nagarjun Sharma, Nobin Paul, Pancham Jeeva",
+                    "album": "777 Charlie  [Kannada Version]",
+                    "yt_id": "wyGy3nCqYfg",
+                    "album_id": "47318869",
+                    "yt_album_id": "MPREb_UOwRGknCdAv"
+                },
+                "malayalam": {
+                    "title": "Bonding Song",
+                    "id": "mbqSfS3D",
+                    "duration_sec": 268,
+                    "singers": "Akhil M Bose, Nobin Paul, Vineeth Sreenivasan",
+                    "album": "777 Charlie  [Malayalam Version]",
+                    "yt_id": "PD7S85gCefU",
+                    "album_id": "47318886",
+                    "yt_album_id": "MPREb_9YdAGvF4orq"
+                },
+                "tamil": {
+                    "title": "Bonding Song",
+                    "id": "H7GKNirp",
+                    "duration_sec": 268,
+                    "singers": "Madhurakavi, Nobin Paul, Haricharan",
+                    "album": "777 Charlie  [Tamil Version]",
+                    "yt_id": "Jm8NX1eRRrs",
+                    "album_id": "47319086",
+                    "yt_album_id": "MPREb_lxf70ee2cTn"
+                },
+                "telugu": {
+                    "title": "Bonding Song",
+                    "id": "XwqDgbPR",
+                    "duration_sec": 268,
+                    "singers": "Nagarjun Sharma, Nobin Paul, Haricharan",
+                    "album": "777 Charlie  [Telugu Version]",
+                    "yt_id": "VPFccwqSkeQ",
+                    "album_id": "47319080",
+                    "yt_album_id": "MPREb_GMYoSSfINPz"
+                }
+            }
+        },
+        {
+            "slug": "the_hymn_of_dharma",
+            "canonical_title": "The Hymn Of Dharma",
+            "approx_duration_sec": 288,
+            "versions": {
+                "hindi": {
+                    "title": "The Hymn Of Dharma",
+                    "id": "jv-oiVf5",
+                    "duration_sec": 288,
+                    "singers": "Mansa Pandey, Nobin Paul, Shubham Roy",
+                    "album": "777 Charlie  [Hindi Version]",
+                    "yt_id": "gdwCevEY3KI",
+                    "album_id": "47319189",
+                    "yt_album_id": "MPREb_DlwITCcZjlT"
+                },
+                "kannada": {
+                    "title": "The Hymn Of Dharma",
+                    "id": "A6AAED5w",
+                    "duration_sec": 288,
+                    "singers": "Nagarjun Sharma, Nobin Paul, KS Harisankar",
+                    "album": "777 Charlie  [Kannada Version]",
+                    "yt_id": "BThKHLf-qPI",
+                    "album_id": "47318869",
+                    "yt_album_id": "MPREb_UOwRGknCdAv"
+                },
+                "malayalam": {
+                    "title": "The Hymn Of Dharma",
+                    "id": "nOG2ROmC",
+                    "duration_sec": 288,
+                    "singers": "Titto P Thankachen, Nobin Paul, KS Harisankar",
+                    "album": "777 Charlie  [Malayalam Version]",
+                    "yt_id": "i78RX_oOegg",
+                    "album_id": "47318886",
+                    "yt_album_id": "MPREb_9YdAGvF4orq"
+                },
+                "tamil": {
+                    "title": "The Hymn Of Dharma",
+                    "id": "cLmWJBrR",
+                    "duration_sec": 288,
+                    "singers": "Muthamil, Nobin Paul, KS Harisankar",
+                    "album": "777 Charlie  [Tamil Version]",
+                    "yt_id": "8s8N2_obnxg",
+                    "album_id": "47319086",
+                    "yt_album_id": "MPREb_lxf70ee2cTn"
+                },
+                "telugu": {
+                    "title": "The Hymn Of Dharma",
+                    "id": "fSVhj2zn",
+                    "duration_sec": 288,
+                    "singers": "Battu Vijay Kumar, Nobin Paul, KS Harisankar",
+                    "album": "777 Charlie  [Telugu Version]",
+                    "yt_id": "kkFT8pIgdFE",
+                    "album_id": "47319080",
+                    "yt_album_id": "MPREb_GMYoSSfINPz"
+                }
+            }
+        },
+        {
+            "slug": "theher_jaa",
+            "canonical_title": "Theher Jaa",
+            "approx_duration_sec": 276,
+            "versions": {
+                "hindi": {
+                    "title": "Theher Jaa",
+                    "id": "oaE0cK8e",
+                    "duration_sec": 276,
+                    "singers": "Kartika Nainan Dubey, Nobin Paul, Javed Ali",
+                    "album": "777 Charlie  [Hindi Version]",
+                    "yt_id": "5EwtDZ6teKU",
+                    "album_id": "47319189",
+                    "yt_album_id": "MPREb_DlwITCcZjlT"
+                },
+                "kannada": {
+                    "title": "Beelkoduge",
+                    "id": "GmwoGt7h",
+                    "duration_sec": 276,
+                    "singers": "Kiran Kaverappa, Nobin Paul, Jimmy Francis John",
+                    "album": "777 Charlie  [Kannada Version]",
+                    "yt_id": "jdDhO8yoCWM",
+                    "album_id": "47318869",
+                    "yt_album_id": "MPREb_UOwRGknCdAv"
+                },
+                "malayalam": {
+                    "title": "Chirakatuveeneedum",
+                    "id": "pAk582iD",
+                    "duration_sec": 276,
+                    "singers": "Manu Manjith, Nobin Paul, Jimmy Francis John",
+                    "album": "777 Charlie  [Malayalam Version]",
+                    "yt_id": "nzfwiNhaYFo",
+                    "album_id": "47318886",
+                    "yt_album_id": "MPREb_9YdAGvF4orq"
+                },
+                "tamil": {
+                    "title": "Aayiram Uravukal",
+                    "id": "qGx14T9I",
+                    "duration_sec": 276,
+                    "singers": "Nobin Paul, Mohan Rajan, Jimmy Francis John",
+                    "album": "777 Charlie  [Tamil Version]",
+                    "yt_id": "UGLH404KgoM",
+                    "album_id": "47319086",
+                    "yt_album_id": "MPREb_lxf70ee2cTn"
+                },
+                "telugu": {
+                    "title": "Veedkolu",
+                    "id": "tRgUg3mp",
+                    "duration_sec": 276,
+                    "singers": "Nobin Paul, Battu Vijay Kumar, Jimmy Francis John",
+                    "album": "777 Charlie  [Telugu Version]",
+                    "yt_id": "nLxJSzEQuA8",
+                    "album_id": "47319080",
+                    "yt_album_id": "MPREb_GMYoSSfINPz"
+                }
+            }
+        },
+        {
+            "slug": "o_ga",
+            "canonical_title": "O'GA",
+            "approx_duration_sec": 153,
+            "versions": {
+                "hindi": {
+                    "title": "O'GA",
+                    "id": "ZQEaevZK",
+                    "duration_sec": 153,
+                    "singers": "Saiesh Poi Panandikar, Nobin Paul, Dhiti S Lotlikar",
+                    "album": "777 Charlie  [Hindi Version]",
+                    "yt_id": "Ym09WjJFIPo",
+                    "album_id": "47319189",
+                    "yt_album_id": "MPREb_DlwITCcZjlT"
+                },
+                "kannada": {
+                    "title": "O'GA",
+                    "id": "Ey7NyAr3",
+                    "duration_sec": 153,
+                    "singers": "Saiesh Poi Panandikar, Nobin Paul, Dhiti S Lotlikar",
+                    "album": "777 Charlie  [Kannada Version]",
+                    "yt_id": "HmILsWFjuyA",
+                    "album_id": "47318869",
+                    "yt_album_id": "MPREb_UOwRGknCdAv"
+                },
+                "malayalam": {
+                    "title": "O'GA",
+                    "id": "4AGd9siv",
+                    "duration_sec": 153,
+                    "singers": "Saiesh Poi Panandikar, Nobin Paul, Dhiti S Lotlikar",
+                    "album": "777 Charlie  [Malayalam Version]",
+                    "yt_id": "4mZXdMrDkWQ",
+                    "album_id": "47318886",
+                    "yt_album_id": "MPREb_9YdAGvF4orq"
+                },
+                "tamil": {
+                    "title": "O'GA",
+                    "id": "82tOwyzO",
+                    "duration_sec": 153,
+                    "singers": "Saiesh Poi Panandikar, Nobin Paul, Dhiti S Lotlikar",
+                    "album": "777 Charlie  [Tamil Version]",
+                    "yt_id": "86vjeIhASEE",
+                    "album_id": "47319086",
+                    "yt_album_id": "MPREb_lxf70ee2cTn"
+                },
+                "telugu": {
+                    "title": "O'GA",
+                    "id": "vwHExEfI",
+                    "duration_sec": 153,
+                    "singers": "Saiesh Poi Panandikar, Nobin Paul, Dhiti S Lotlikar",
+                    "album": "777 Charlie  [Telugu Version]",
+                    "yt_id": "vhieghsJiw4",
+                    "album_id": "47319080",
+                    "yt_album_id": "MPREb_GMYoSSfINPz"
+                }
+            }
+        },
+        {
+            "slug": "kattey_song",
+            "canonical_title": "Kattey Song",
+            "approx_duration_sec": 97,
+            "versions": {
+                "hindi": {
+                    "title": "Kattey Song",
+                    "id": "JEyfNx8Q",
+                    "duration_sec": 97,
+                    "singers": "Nobin Paul, Madhuri Seshadri",
+                    "album": "777 Charlie  [Hindi Version]",
+                    "yt_id": "s19eJWS4xG0",
+                    "album_id": "47319189",
+                    "yt_album_id": "MPREb_DlwITCcZjlT"
+                },
+                "kannada": {
+                    "title": "Kattey Song",
+                    "id": "ETLdCc-C",
+                    "duration_sec": 97,
+                    "singers": "Nobin Paul, Madhuri Seshadri",
+                    "album": "777 Charlie  [Kannada Version]",
+                    "yt_id": "UlVjAlE-Hjg",
+                    "album_id": "47318869",
+                    "yt_album_id": "MPREb_UOwRGknCdAv"
+                },
+                "malayalam": {
+                    "title": "Kattey Song",
+                    "id": "LR4DOD4z",
+                    "duration_sec": 97,
+                    "singers": "Nobin Paul, Madhuri Seshadri",
+                    "album": "777 Charlie  [Malayalam Version]",
+                    "yt_id": "Gs6zwpCeh7s",
+                    "album_id": "47318886",
+                    "yt_album_id": "MPREb_9YdAGvF4orq"
+                },
+                "tamil": {
+                    "title": "Kattey Song",
+                    "id": "IGuEYFTa",
+                    "duration_sec": 97,
+                    "singers": "Nobin Paul, Madhuri Seshadri",
+                    "album": "777 Charlie  [Tamil Version]",
+                    "yt_id": "OcWsrnZRXEw",
+                    "album_id": "47319086",
+                    "yt_album_id": "MPREb_lxf70ee2cTn"
+                },
+                "telugu": {
+                    "title": "Kattey Song",
+                    "id": "Wrhwh26Z",
+                    "duration_sec": 97,
+                    "singers": "Nobin Paul, Madhuri Seshadri",
+                    "album": "777 Charlie  [Telugu Version]",
+                    "yt_id": "PZlIiWrYzCI",
+                    "album_id": "47319080",
+                    "yt_album_id": "MPREb_GMYoSSfINPz"
+                }
+            }
+        },
+        {
+            "slug": "life_of_dharma_teaser",
+            "canonical_title": "Life Of Dharma (Teaser)",
+            "approx_duration_sec": 33,
+            "versions": {
+                "kannada": {
+                    "title": "Life Of Dharma (Teaser)",
+                    "id": "WT0zgeFB",
+                    "duration_sec": 33,
+                    "singers": "Kiranraj K, Nobin Paul",
+                    "album": "777 Charlie  [Kannada Version]",
+                    "yt_id": "p4CYBV2wi0s",
+                    "album_id": "47318869",
+                    "yt_album_id": "MPREb_UOwRGknCdAv"
+                }
+            }
+        },
+        {
+            "slug": "escape_song",
+            "canonical_title": "Escape Song",
+            "approx_duration_sec": 194,
+            "versions": {
+                "kannada": {
+                    "title": "Escape Song",
+                    "id": "WhESLxWD",
+                    "duration_sec": 194,
+                    "singers": "Alexis D'souza, Nobin Paul, Lonnie Park",
+                    "album": "777 Charlie  [Kannada Version]",
+                    "yt_id": "9dyDpq0SwPo",
+                    "album_id": "47318869",
+                    "yt_album_id": "MPREb_UOwRGknCdAv"
+                }
+            }
+        }
+    ]
 }

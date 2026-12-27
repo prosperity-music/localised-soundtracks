@@ -20,7 +20,9 @@
                     "duration_sec": 228,
                     "singers": "Himesh Reshammiya, Mahalakshmi Iyer",
                     "album": "Dhasavathaaram",
-                    "yt_id": "f2s3Kp8OBBk"
+                    "yt_id": "f2s3Kp8OBBk",
+                    "album_id": "1025391",
+                    "yt_album_id": "MPREb_FVg3kGesblv"
                 },
                 "telugu": {
                     "title": "Oh Sanam Ho Sanam (DJ Mix)",
@@ -28,7 +30,9 @@
                     "duration_sec": 227,
                     "singers": "Himesh Reshammiya, Shaan, Mahalakshmi Iyer",
                     "album": "Dhasavathaaram (Telugu)",
-                    "yt_id": "ZvtozvWZaiI"
+                    "yt_id": "ZvtozvWZaiI",
+                    "album_id": "10563424",
+                    "yt_album_id": "MPREb_4WC5V8QZNxN"
                 },
                 "hindi": {
                     "title": "Oh Sanam Ho Sanam (Remix)",
@@ -36,7 +40,9 @@
                     "duration_sec": 227,
                     "singers": "Himesh Reshammiya, Shaan, Mahalakshmi Iyer",
                     "album": "Dashavtar - Hindi",
-                    "yt_id": "OJhNfDu6_xw"
+                    "yt_id": "OJhNfDu6_xw",
+                    "album_id": "2765392",
+                    "yt_album_id": "MPREb_OzMXCEoQNbE"
                 }
             }
         },
@@ -51,7 +57,9 @@
                     "duration_sec": 306,
                     "singers": "Himesh Reshammiya, Pop Shalini",
                     "album": "Dhasavathaaram",
-                    "yt_id": "Wv0B0fp-Di0"
+                    "yt_id": "Wv0B0fp-Di0",
+                    "album_id": "1025391",
+                    "yt_album_id": "MPREb_FVg3kGesblv"
                 },
                 "telugu": {
                     "title": "Ka Katukaki",
@@ -59,7 +67,9 @@
                     "duration_sec": 306,
                     "singers": "Himesh Reshammiya, Pop Shalini",
                     "album": "Dhasavathaaram (Telugu)",
-                    "yt_id": "3_jbJP3bppI"
+                    "yt_id": "3_jbJP3bppI",
+                    "album_id": "10563424",
+                    "yt_album_id": "MPREb_4WC5V8QZNxN"
                 },
                 "hindi": {
                     "title": "Hey Black Ho Ya White",
@@ -67,7 +77,9 @@
                     "duration_sec": 306,
                     "singers": "Himesh Reshammiya, Pop Shalini",
                     "album": "Dashavtar - Hindi",
-                    "yt_id": "9lPk5U6gtF0"
+                    "yt_id": "9lPk5U6gtF0",
+                    "album_id": "2765392",
+                    "yt_album_id": "MPREb_OzMXCEoQNbE"
                 }
             }
         },
@@ -82,7 +94,9 @@
                     "duration_sec": 392,
                     "singers": "Himesh Reshammiya, Sadhana Sargam, Kamal Haasan",
                     "album": "Dhasavathaaram",
-                    "yt_id": "FcjIuYTg8jk"
+                    "yt_id": "FcjIuYTg8jk",
+                    "album_id": "1025391",
+                    "yt_album_id": "MPREb_FVg3kGesblv"
                 },
                 "telugu": {
                     "title": "Mukundha Mukundha",
@@ -90,7 +104,9 @@
                     "duration_sec": 392,
                     "singers": "Himesh Reshammiya, Sadhana Sargam, Kamal Haasan",
                     "album": "Dhasavathaaram (Telugu)",
-                    "yt_id": "BkC8rOLBAL0"
+                    "yt_id": "BkC8rOLBAL0",
+                    "album_id": "10563424",
+                    "yt_album_id": "MPREb_4WC5V8QZNxN"
                 },
                 "hindi": {
                     "title": "Mukundha Mukundha",
@@ -98,7 +114,9 @@
                     "duration_sec": 392,
                     "singers": "Kamal Haasan, Himesh Reshammiya, Sadhana Sargam",
                     "album": "Dashavtar - Hindi",
-                    "yt_id": "Rz4kmZi4qO8"
+                    "yt_id": "Rz4kmZi4qO8",
+                    "album_id": "2765392",
+                    "yt_album_id": "MPREb_OzMXCEoQNbE"
                 }
             }
         },
@@ -113,7 +131,8 @@
                     "duration_sec": 331,
                     "singers": "Himesh Reshammiya, Mahalakshmi Iyer, Kamal Haasan",
                     "album": "Dhasavathaaram",
-                    "yt_id": "syMgzlRjNPU"
+                    "yt_id": "syMgzlRjNPU",
+                    "album_id": "1025391"
                 },
                 "telugu": {
                     "title": "Oh Sanam Ho Sanam",
@@ -121,7 +140,9 @@
                     "duration_sec": 331,
                     "singers": "Himesh Reshammiya, Shaan, Mahalakshmi Iyer",
                     "album": "Dhasavathaaram (Telugu)",
-                    "yt_id": "BJierTnygHw"
+                    "yt_id": "BJierTnygHw",
+                    "album_id": "10563424",
+                    "yt_album_id": "MPREb_4WC5V8QZNxN"
                 },
                 "hindi": {
                     "title": "Oh Sanam Ho Sanam",
@@ -129,7 +150,9 @@
                     "duration_sec": 331,
                     "singers": "Himesh Reshammiya, Shaan, Mahalakshmi Iyer",
                     "album": "Dashavtar - Hindi",
-                    "yt_id": "5np0XY6fKz0"
+                    "yt_id": "5np0XY6fKz0",
+                    "album_id": "2765392",
+                    "yt_album_id": "MPREb_OzMXCEoQNbE"
                 }
             }
         },
@@ -144,7 +167,9 @@
                     "duration_sec": 334,
                     "singers": "Himesh Reshammiya, Vinit",
                     "album": "Dhasavathaaram",
-                    "yt_id": "RyJSQEgIwz4"
+                    "yt_id": "RyJSQEgIwz4",
+                    "album_id": "1025391",
+                    "yt_album_id": "MPREb_FVg3kGesblv"
                 },
                 "telugu": {
                     "title": "Loka Nayakuda (Come Dance With Me)",
@@ -152,7 +177,9 @@
                     "duration_sec": 334,
                     "singers": "Himesh Reshammiya, Vineet Singh",
                     "album": "Dhasavathaaram (Telugu)",
-                    "yt_id": "s5eIYoz2ZL4"
+                    "yt_id": "s5eIYoz2ZL4",
+                    "album_id": "10563424",
+                    "yt_album_id": "MPREb_4WC5V8QZNxN"
                 },
                 "hindi": {
                     "title": "Koi Tumsa (Come Dance with Me)",
@@ -160,7 +187,9 @@
                     "duration_sec": 334,
                     "singers": "Himesh Reshammiya, Vineeth Sreenivasan",
                     "album": "Dashavtar - Hindi",
-                    "yt_id": "VXKw4VJE9Kc"
+                    "yt_id": "VXKw4VJE9Kc",
+                    "album_id": "2765392",
+                    "yt_album_id": "MPREb_OzMXCEoQNbE"
                 }
             }
         },
@@ -175,7 +204,9 @@
                     "duration_sec": 328,
                     "singers": "Himesh Reshammiya, Hariharan",
                     "album": "Dhasavathaaram",
-                    "yt_id": "fYamfEDX-QU"
+                    "yt_id": "fYamfEDX-QU",
+                    "album_id": "1025391",
+                    "yt_album_id": "MPREb_FVg3kGesblv"
                 },
                 "telugu": {
                     "title": "Rayini Maatram",
@@ -183,7 +214,9 @@
                     "duration_sec": 328,
                     "singers": "Himesh Reshammiya, Hariharan",
                     "album": "Dhasavathaaram (Telugu)",
-                    "yt_id": "DrLzxztUxlQ"
+                    "yt_id": "DrLzxztUxlQ",
+                    "album_id": "10563424",
+                    "yt_album_id": "MPREb_4WC5V8QZNxN"
                 },
                 "hindi": {
                     "title": "Om Namo Narayan",
@@ -191,7 +224,9 @@
                     "duration_sec": 328,
                     "singers": "Himesh Reshammiya, Hariharan",
                     "album": "Dashavtar - Hindi",
-                    "yt_id": "VBQwOoE9JeQ"
+                    "yt_id": "VBQwOoE9JeQ",
+                    "album_id": "2765392",
+                    "yt_album_id": "MPREb_OzMXCEoQNbE"
                 }
             }
         }

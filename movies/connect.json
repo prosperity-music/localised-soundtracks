@@ -20,7 +20,9 @@
                     "duration_sec": 255,
                     "singers": "Prithvi Chandrasekhar, Uthara Unnikrishnan, Unnikrishnan",
                     "album": "Naan Varaigira Vaanam (From \"Connect\")",
-                    "yt_id": "y5em_c9KLbY"
+                    "yt_id": "y5em_c9KLbY",
+                    "album_id": "40871735",
+                    "yt_album_id": "MPREb_ORBLIch4MdL"
                 },
                 "telugu": {
                     "title": "Nay Geesina Gaganam (From \"Connect (Telugu)\")",
@@ -28,7 +30,9 @@
                     "duration_sec": 255,
                     "singers": "Prithvi Chandrasekhar, Uthara Unnikrishnan, Unnikrishnan",
                     "album": "Nay Geesina Gaganam (From \"Connect (Telugu)\")",
-                    "yt_id": "fgGb-Is01Jw"
+                    "yt_id": "fgGb-Is01Jw",
+                    "album_id": "40871754",
+                    "yt_album_id": "MPREb_dRMiojXZf8v"
                 },
                 "hindi": {
                     "title": "Ye Neela Neela Ambar (From \"Connect\")",
@@ -36,7 +40,9 @@
                     "duration_sec": 252,
                     "singers": "Haniya Nafisa, Benny Dayal, Prithvi Chandrasekhar",
                     "album": "Ye Neela Neela Ambar (From \"Connect\")",
-                    "yt_id": "lHe0pw4hF5E"
+                    "yt_id": "lHe0pw4hF5E",
+                    "album_id": "41216866",
+                    "yt_album_id": "MPREb_uCOqSNBjWVU"
                 }
             }
         }

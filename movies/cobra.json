@@ -21,7 +21,9 @@
                     "duration_sec": 283,
                     "singers": "A.R. Rahman, Nakul Abhyankar, Shreya Ghoshal",
                     "album": "Cobra",
-                    "yt_id": "o5pomckzzTs"
+                    "yt_id": "o5pomckzzTs",
+                    "album_id": "36403892",
+                    "yt_album_id": "MPREb_6Na4TpYjHHE"
                 },
                 "kannada": {
                     "title": "Dumbi Dumbi",
@@ -29,7 +31,9 @@
                     "duration_sec": 286,
                     "singers": "A.R. Rahman, Shreya Ghoshal, Nakul Abhyankar",
                     "album": "Cobra (Kannada)",
-                    "yt_id": "oBSVaq6kKmk"
+                    "yt_id": "oBSVaq6kKmk",
+                    "album_id": "37873770",
+                    "yt_album_id": "MPREb_s3S3IMFuDVb"
                 },
                 "malayalam": {
                     "title": "Thumbi Thullal (Malayalam)",
@@ -37,7 +41,9 @@
                     "duration_sec": 285,
                     "singers": "A.R. Rahman, Shreya Ghoshal, Sreekanth Hariharan",
                     "album": "Cobra (Malayalam)",
-                    "yt_id": "dtK-4Oh7qlk"
+                    "yt_id": "dtK-4Oh7qlk",
+                    "album_id": "37873837",
+                    "yt_album_id": "MPREb_oskLkprvi5g"
                 }
             }
         },
@@ -52,7 +58,9 @@
                     "duration_sec": 259,
                     "singers": "A.R. Rahman, Vagu Mazan, thoughtsfornow, Pa. Vijay",
                     "album": "Cobra",
-                    "yt_id": "lBLCFRWK4XE"
+                    "yt_id": "lBLCFRWK4XE",
+                    "album_id": "36403892",
+                    "yt_album_id": "MPREb_6Na4TpYjHHE"
                 },
                 "telugu": {
                     "title": "Adheeraa (Telugu)",
@@ -60,7 +68,9 @@
                     "duration_sec": 264,
                     "singers": "A.R. Rahman, Haripriya, Nakul Abhyankar",
                     "album": "Cobra (Telugu)",
-                    "yt_id": "lnbgClD_IY8"
+                    "yt_id": "lnbgClD_IY8",
+                    "album_id": "37873769",
+                    "yt_album_id": "MPREb_aHwtohf1ccb"
                 },
                 "kannada": {
                     "title": "Adheeraa (Kannada)",
@@ -68,7 +78,9 @@
                     "duration_sec": 263,
                     "singers": "A.R. Rahman, Lavita Lobo, Suryansh, thoughtsfornow",
                     "album": "Cobra (Kannada)",
-                    "yt_id": "Am6517Hjs1A"
+                    "yt_id": "Am6517Hjs1A",
+                    "album_id": "37873770",
+                    "yt_album_id": "MPREb_s3S3IMFuDVb"
                 }
             }
         },
@@ -83,7 +95,9 @@
                     "duration_sec": 313,
                     "singers": "A.R. Rahman",
                     "album": "Cobra",
-                    "yt_id": "E42oAwz6TG4"
+                    "yt_id": "E42oAwz6TG4",
+                    "album_id": "36403892",
+                    "yt_album_id": "MPREb_6Na4TpYjHHE"
                 },
                 "telugu": {
                     "title": "Kanusaigatho",
@@ -91,7 +105,9 @@
                     "duration_sec": 313,
                     "singers": "A.R. Rahman, Sarthak Kalyani",
                     "album": "Cobra (Telugu)",
-                    "yt_id": "wbWx5NXQgyU"
+                    "yt_id": "wbWx5NXQgyU",
+                    "album_id": "37873769",
+                    "yt_album_id": "MPREb_aHwtohf1ccb"
                 },
                 "kannada": {
                     "title": "Usiradagide",
@@ -99,7 +115,9 @@
                     "duration_sec": 313,
                     "singers": "A.R. Rahman, Abhijith Rao",
                     "album": "Cobra (Kannada)",
-                    "yt_id": "DymoMPQ4nUE"
+                    "yt_id": "DymoMPQ4nUE",
+                    "album_id": "37873770",
+                    "yt_album_id": "MPREb_s3S3IMFuDVb"
                 },
                 "malayalam": {
                     "title": "Chiriyazhakumaay",
@@ -107,7 +125,9 @@
                     "duration_sec": 314,
                     "singers": "A.R. Rahman, Sreekanth Hariharan",
                     "album": "Cobra (Malayalam)",
-                    "yt_id": "W1bJi7K8_NQ"
+                    "yt_id": "W1bJi7K8_NQ",
+                    "album_id": "37873837",
+                    "yt_album_id": "MPREb_m8lRuZ35bcm"
                 }
             }
         },
@@ -122,7 +142,8 @@
                     "duration_sec": 216,
                     "singers": "A.R. Rahman, Sarthak Kalyani, Mira Sengupta",
                     "album": "Cobra",
-                    "yt_id": "yu6hq-nTqMA"
+                    "yt_id": "yu6hq-nTqMA",
+                    "album_id": "36403892"
                 },
                 "telugu": {
                     "title": "Tharangini (Telugu)",
@@ -130,7 +151,9 @@
                     "duration_sec": 216,
                     "singers": "A.R. Rahman, Sarthak Kalyani, Mira Sengupta",
                     "album": "Cobra (Telugu)",
-                    "yt_id": "dE_SeA2daXI"
+                    "yt_id": "dE_SeA2daXI",
+                    "album_id": "37873769",
+                    "yt_album_id": "MPREb_aHwtohf1ccb"
                 },
                 "kannada": {
                     "title": "Tharangini (Kannada)",
@@ -138,7 +161,9 @@
                     "duration_sec": 217,
                     "singers": "A.R. Rahman, Sarthak Kalyani, Mira Sengupta",
                     "album": "Cobra (Kannada)",
-                    "yt_id": "MdHgTEoAvYk"
+                    "yt_id": "MdHgTEoAvYk",
+                    "album_id": "37873770",
+                    "yt_album_id": "MPREb_s3S3IMFuDVb"
                 },
                 "malayalam": {
                     "title": "Tharangini (Malayalam)",
@@ -146,7 +171,9 @@
                     "duration_sec": 216,
                     "singers": "A.R. Rahman, Sarthak Kalyani, Mira Sengupta",
                     "album": "Cobra (Malayalam)",
-                    "yt_id": "5Sk2M3sF8E0"
+                    "yt_id": "5Sk2M3sF8E0",
+                    "album_id": "37873837",
+                    "yt_album_id": "MPREb_m8lRuZ35bcm"
                 }
             }
         },
@@ -161,7 +188,9 @@
                     "duration_sec": 208,
                     "singers": "A.R. Rahman, Rakshita Suresh",
                     "album": "Cobra",
-                    "yt_id": "RiYgTLpnD8o"
+                    "yt_id": "RiYgTLpnD8o",
+                    "album_id": "36403892",
+                    "yt_album_id": "MPREb_6Na4TpYjHHE"
                 },
                 "telugu": {
                     "title": "Yalo Yedu Sundara",
@@ -169,7 +198,9 @@
                     "duration_sec": 208,
                     "singers": "A.R. Rahman, Sireesha Bhagavatula",
                     "album": "Cobra (Telugu)",
-                    "yt_id": "y6EMZvDKhzA"
+                    "yt_id": "y6EMZvDKhzA",
+                    "album_id": "37873769",
+                    "yt_album_id": "MPREb_aHwtohf1ccb"
                 },
                 "kannada": {
                     "title": "O Marisimhave",
@@ -177,7 +208,9 @@
                     "duration_sec": 204,
                     "singers": "A.R. Rahman, Keerthana Vaidyanathan",
                     "album": "Cobra (Kannada)",
-                    "yt_id": "r_mOB_CTg3w"
+                    "yt_id": "r_mOB_CTg3w",
+                    "album_id": "37873770",
+                    "yt_album_id": "MPREb_s3S3IMFuDVb"
                 },
                 "malayalam": {
                     "title": "Kanne Kanivazhame",
@@ -185,7 +218,9 @@
                     "duration_sec": 205,
                     "singers": "A.R. Rahman, Parvathy Jayadevan",
                     "album": "Cobra (Malayalam)",
-                    "yt_id": "hUcnYvtfuwc"
+                    "yt_id": "hUcnYvtfuwc",
+                    "album_id": "37873837",
+                    "yt_album_id": "MPREb_m8lRuZ35bcm"
                 }
             }
         },
@@ -200,7 +235,8 @@
                     "duration_sec": 288,
                     "singers": "A.R. Rahman, Shreya Ghoshal, Nakul Abhyankar",
                     "album": "Cobra (Telugu)",
-                    "yt_id": "Dj6DPX53Vfk"
+                    "yt_id": "Dj6DPX53Vfk",
+                    "album_id": "37873769"
                 }
             }
         },
@@ -215,7 +251,9 @@
                     "duration_sec": 264,
                     "singers": "A.R. Rahman, Luksimi Sivaneswaralingam, Sreekanth Hariharan, thoughtsfornow",
                     "album": "Cobra (Malayalam)",
-                    "yt_id": "rtjB3g_HsIw"
+                    "yt_id": "rtjB3g_HsIw",
+                    "album_id": "37873837",
+                    "yt_album_id": "MPREb_m8lRuZ35bcm"
                 }
             }
         }

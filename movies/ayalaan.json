@@ -19,7 +19,9 @@
                     "duration_sec": 254,
                     "singers": "A.R. Rahman",
                     "album": "Ayalaan",
-                    "yt_id": "aegxlUBjHOc"
+                    "yt_id": "aegxlUBjHOc",
+                    "album_id": "51017600",
+                    "yt_album_id": "MPREb_rRkGJGJy16z"
                 },
                 "telugu": {
                     "title": "Vera Level Chinna",
@@ -27,7 +29,9 @@
                     "duration_sec": 257,
                     "singers": "A.R. Rahman, Sarath Santosh",
                     "album": "Ayalaan (Telugu)",
-                    "yt_id": "Z8YKUkv6gXM"
+                    "yt_id": "Z8YKUkv6gXM",
+                    "album_id": "51375471",
+                    "yt_album_id": "MPREb_nX7hLYyiIEC"
                 }
             }
         },
@@ -42,7 +46,9 @@
                     "duration_sec": 267,
                     "singers": "A.R. Rahman, Hriday Gattani, Naresh Iyer",
                     "album": "Ayalaan",
-                    "yt_id": "lART3ik4ux8"
+                    "yt_id": "lART3ik4ux8",
+                    "album_id": "51017600",
+                    "yt_album_id": "MPREb_rRkGJGJy16z"
                 },
                 "telugu": {
                     "title": "Ayalaa Ayalaa",
@@ -50,7 +56,9 @@
                     "duration_sec": 267,
                     "singers": "A.R. Rahman, Anurag Kulkarni, Sanjith Hegde",
                     "album": "Ayalaan (Telugu)",
-                    "yt_id": "rEw8I9Kbw1Y"
+                    "yt_id": "rEw8I9Kbw1Y",
+                    "album_id": "51375471",
+                    "yt_album_id": "MPREb_nX7hLYyiIEC"
                 }
             }
         },
@@ -65,7 +73,8 @@
                     "duration_sec": 235,
                     "singers": "A.R. Rahman, Mohit Chauhan, Nakul Abhyankar",
                     "album": "Ayalaan",
-                    "yt_id": "qPgaS666B10"
+                    "yt_id": "qPgaS666B10",
+                    "album_id": "51017600"
                 },
                 "telugu": {
                     "title": "Suro Suro",
@@ -73,7 +82,8 @@
                     "duration_sec": 231,
                     "singers": "A.R. Rahman, Nakul Abhyankar",
                     "album": "Ayalaan (Telugu)",
-                    "yt_id": "XFwqFTmqVLg"
+                    "yt_id": "XFwqFTmqVLg",
+                    "album_id": "51375471"
                 }
             }
         },
@@ -88,7 +98,9 @@
                     "duration_sec": 235,
                     "singers": "A.R. Rahman, A.R. Ameen",
                     "album": "Ayalaan",
-                    "yt_id": "hP5UotSuCSg"
+                    "yt_id": "hP5UotSuCSg",
+                    "album_id": "51017600",
+                    "yt_album_id": "MPREb_rRkGJGJy16z"
                 },
                 "telugu": {
                     "title": "Maanja",
@@ -96,7 +108,9 @@
                     "duration_sec": 232,
                     "singers": "A.R. Rahman, A.R. Ameen",
                     "album": "Ayalaan (Telugu)",
-                    "yt_id": "GwuQNISfLVE"
+                    "yt_id": "GwuQNISfLVE",
+                    "album_id": "51375471",
+                    "yt_album_id": "MPREb_nX7hLYyiIEC"
                 }
             }
         },
@@ -111,7 +125,9 @@
                     "duration_sec": 205,
                     "singers": "A.R. Rahman, Sanjith Hegde, Shashaa Tirupati",
                     "album": "Ayalaan",
-                    "yt_id": "4WM5xMxYmoI"
+                    "yt_id": "4WM5xMxYmoI",
+                    "album_id": "51017600",
+                    "yt_album_id": "MPREb_rRkGJGJy16z"
                 }
             }
         },
@@ -126,7 +142,9 @@
                     "duration_sec": 213,
                     "singers": "A.R. Rahman, Sanjith Hegde, Shashaa Tirupati",
                     "album": "Ayalaan (Telugu)",
-                    "yt_id": "mfDY7n1lQMM"
+                    "yt_id": "mfDY7n1lQMM",
+                    "album_id": "51375471",
+                    "yt_album_id": "MPREb_nX7hLYyiIEC"
                 }
             }
         }

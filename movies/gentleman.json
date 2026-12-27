@@ -25,7 +25,9 @@
                     "duration_sec": 314,
                     "singers": "S.P. Balasubrahmanyam, S. Janaki",
                     "album": "Gentleman",
-                    "yt_id": "COUg_KSHxtc"
+                    "yt_id": "COUg_KSHxtc",
+                    "album_id": "50791288",
+                    "yt_album_id": "MPREb_P3VXnibMfSp"
                 },
                 "telugu": {
                     "title": "Kontegadni Kattuko",
@@ -33,7 +35,9 @@
                     "duration_sec": 312,
                     "singers": "S.P. Balasubrahmanyam, S. Janaki",
                     "album": "Gentleman",
-                    "yt_id": "6ENiPG3lhio"
+                    "yt_id": "6ENiPG3lhio",
+                    "album_id": "69164876",
+                    "yt_album_id": "MPREb_QuUmQSlnXGK"
                 },
                 "hindi": {
                     "title": "Chik Pika Rika Boom Bole",
@@ -41,7 +45,9 @@
                     "duration_sec": 326,
                     "singers": "Suresh Peters",
                     "album": "The Gentleman",
-                    "yt_id": "Pdd7Ga44aPc"
+                    "yt_id": "Pdd7Ga44aPc",
+                    "album_id": "1066903",
+                    "yt_album_id": "MPREb_OcB1H6AtodT"
                 }
             }
         },
@@ -56,7 +62,8 @@
                     "duration_sec": 243,
                     "singers": "S.P. Balasubrahmanyam, Sujatha Mohan",
                     "album": "Gentleman",
-                    "yt_id": "BthWzOAihkk"
+                    "yt_id": "BthWzOAihkk",
+                    "album_id": "50791288"
                 },
                 "telugu": {
                     "title": "Naa Intimundunna",
@@ -64,7 +71,8 @@
                     "duration_sec": 243,
                     "singers": "S.P. Balasubrahmanyam, Sujatha Mohan",
                     "album": "Gentleman",
-                    "yt_id": "v-QrEWJrjzE"
+                    "yt_id": "v-QrEWJrjzE",
+                    "album_id": "69164876"
                 }
             }
         },
@@ -79,7 +87,9 @@
                     "duration_sec": 321,
                     "singers": "Sure Peters, Nil",
                     "album": "Gentleman",
-                    "yt_id": "LOEqPkq8_vw"
+                    "yt_id": "LOEqPkq8_vw",
+                    "album_id": "50791288",
+                    "yt_album_id": "MPREb_P3VXnibMfSp"
                 },
                 "telugu": {
                     "title": "Chiku Buku Raile",
@@ -87,7 +97,8 @@
                     "duration_sec": 320,
                     "singers": "Suresh Peters, Mst.G.V.Prakash Kumar",
                     "album": "Gentleman",
-                    "yt_id": "W9sIKRhHqGo"
+                    "yt_id": "W9sIKRhHqGo",
+                    "album_id": "69164876"
                 }
             }
         },
@@ -102,7 +113,8 @@
                     "duration_sec": 267,
                     "singers": "Min Mini",
                     "album": "Gentleman",
-                    "yt_id": "onFDJgYy9BQ"
+                    "yt_id": "onFDJgYy9BQ",
+                    "album_id": "50791288"
                 },
                 "telugu": {
                     "title": "Mavele Mavele",
@@ -110,7 +122,9 @@
                     "duration_sec": 266,
                     "singers": "Minmini",
                     "album": "Gentleman",
-                    "yt_id": "-qPtuCfu95Q"
+                    "yt_id": "-qPtuCfu95Q",
+                    "album_id": "69164876",
+                    "yt_album_id": "MPREb_QuUmQSlnXGK"
                 }
             }
         },
@@ -125,7 +139,9 @@
                     "duration_sec": 280,
                     "singers": "Shahul Hameed, Swarnalatha",
                     "album": "Gentleman",
-                    "yt_id": "3EK9NKtGZ8k"
+                    "yt_id": "3EK9NKtGZ8k",
+                    "album_id": "50791288",
+                    "yt_album_id": "MPREb_P3VXnibMfSp"
                 },
                 "telugu": {
                     "title": "Mudinepalli",
@@ -133,7 +149,9 @@
                     "duration_sec": 282,
                     "singers": "Sahul Hameed, Swarnalatha, Malgudi Shubha",
                     "album": "Gentleman",
-                    "yt_id": "QLlXLpin8n8"
+                    "yt_id": "QLlXLpin8n8",
+                    "album_id": "69164876",
+                    "yt_album_id": "MPREb_QuUmQSlnXGK"
                 },
                 "hindi": {
                     "title": "Aashiqui Mein Had Se",
@@ -141,7 +159,8 @@
                     "duration_sec": 285,
                     "singers": "Vinod Rathod, Sadhana Sargam",
                     "album": "The Gentleman",
-                    "yt_id": "R_3pbXYDxIw"
+                    "yt_id": "R_3pbXYDxIw",
+                    "album_id": "1066903"
                 }
             }
         }

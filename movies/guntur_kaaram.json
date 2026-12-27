@@ -22,7 +22,8 @@
                     "duration_sec": 206,
                     "singers": "Thaman S, Sanjith Hegde",
                     "album": "Guntur Kaaram",
-                    "yt_id": "9w20rGRhek0"
+                    "yt_id": "9w20rGRhek0",
+                    "album_id": "49567583"
                 },
                 "hindi": {
                     "title": "Dum Masala",
@@ -30,7 +31,9 @@
                     "duration_sec": 216,
                     "singers": "Lk Laxmikant, Swati Sharma, Stuti Sinha",
                     "album": "Guntur Kaaram - Hindi",
-                    "yt_id": "Vc9K0kxM4Z0"
+                    "yt_id": "Vc9K0kxM4Z0",
+                    "album_id": "67096208",
+                    "yt_album_id": "MPREb_YEt6DFLrUds"
                 }
             }
         },
@@ -45,7 +48,8 @@
                     "duration_sec": 156,
                     "singers": "Thaman S, Shilpa Rao",
                     "album": "Guntur Kaaram",
-                    "yt_id": "4QxB7LmfpA4"
+                    "yt_id": "4QxB7LmfpA4",
+                    "album_id": "49567583"
                 },
                 "hindi": {
                     "title": "Oh My Baby",
@@ -53,7 +57,9 @@
                     "duration_sec": 163,
                     "singers": "Swati Sharma",
                     "album": "Guntur Kaaram - Hindi",
-                    "yt_id": "oxc8O4um-4A"
+                    "yt_id": "oxc8O4um-4A",
+                    "album_id": "67096208",
+                    "yt_album_id": "MPREb_YEt6DFLrUds"
                 },
                 "tamil": {
                     "title": "Oh My Baby",
@@ -61,7 +67,9 @@
                     "duration_sec": 163,
                     "singers": "Nincy Vincent",
                     "album": "Guntur Kaaram (Tamil)",
-                    "yt_id": "JssNu6wVgM4"
+                    "yt_id": "JssNu6wVgM4",
+                    "album_id": "52218472",
+                    "yt_album_id": "MPREb_VDeJif6d7mb"
                 },
                 "kannada": {
                     "title": "Mama Eshtadru",
@@ -69,7 +77,8 @@
                     "duration_sec": 152,
                     "singers": "Madhwesh Bharadwaj",
                     "album": "Guntur Kaaram (Kannada)",
-                    "yt_id": "ZRuK6b_0arQ"
+                    "yt_id": "ZRuK6b_0arQ",
+                    "album_id": "52232325"
                 },
                 "malayalam": {
                     "title": "Oh My Baby",
@@ -77,7 +86,9 @@
                     "duration_sec": 163,
                     "singers": "Nincy Vincent",
                     "album": "Guntur Kaaram (Malayalam)",
-                    "yt_id": "K-aRny1tymQ"
+                    "yt_id": "K-aRny1tymQ",
+                    "album_id": "52232388",
+                    "yt_album_id": "MPREb_k0HovKs73aE"
                 }
             }
         },
@@ -92,7 +103,8 @@
                     "duration_sec": 216,
                     "singers": "Mahesh Babu, Thaman S, Sri Krishna, Sahithi Chaganti",
                     "album": "Guntur Kaaram",
-                    "yt_id": "gh3FyLT7WVg"
+                    "yt_id": "gh3FyLT7WVg",
+                    "album_id": "49567583"
                 },
                 "hindi": {
                     "title": "Kurchi Madathapetti",
@@ -100,7 +112,9 @@
                     "duration_sec": 258,
                     "singers": "Stuti Sinha, Lk Laxmikant",
                     "album": "Guntur Kaaram - Hindi",
-                    "yt_id": "Kl90RLqohh8"
+                    "yt_id": "Kl90RLqohh8",
+                    "album_id": "67096208",
+                    "yt_album_id": "MPREb_YEt6DFLrUds"
                 },
                 "tamil": {
                     "title": "Dam Masala",
@@ -108,7 +122,9 @@
                     "duration_sec": 216,
                     "singers": "Manu, Nincy Vincent",
                     "album": "Guntur Kaaram (Tamil)",
-                    "yt_id": "nCTAutYojoU"
+                    "yt_id": "nCTAutYojoU",
+                    "album_id": "52218472",
+                    "yt_album_id": "MPREb_VDeJif6d7mb"
                 },
                 "kannada": {
                     "title": "Huttinindalene",
@@ -116,7 +132,9 @@
                     "duration_sec": 215,
                     "singers": "Surabhi Bharadwaj, Madhwesh Bharadwaj, Abhishek M R",
                     "album": "Guntur Kaaram (Kannada)",
-                    "yt_id": "SJkLG0qETn4"
+                    "yt_id": "SJkLG0qETn4",
+                    "album_id": "52232325",
+                    "yt_album_id": "MPREb_QEWzhwidW4R"
                 },
                 "malayalam": {
                     "title": "Dam Masala",
@@ -124,7 +142,9 @@
                     "duration_sec": 217,
                     "singers": "Manu, Nincy Vincent",
                     "album": "Guntur Kaaram (Malayalam)",
-                    "yt_id": "uGz7XKVxRYY"
+                    "yt_id": "uGz7XKVxRYY",
+                    "album_id": "52232388",
+                    "yt_album_id": "MPREb_k0HovKs73aE"
                 }
             },
             "tv_wide_url": "https://image.tmdb.org/t/p/original/4tHGHjTGRYbiLIHqHdAyhLMnWuh.jpg",
@@ -141,7 +161,8 @@
                     "duration_sec": 151,
                     "singers": "Thaman S, Sri Krishna, Ramachari, Rahul Sipligunj",
                     "album": "Guntur Kaaram",
-                    "yt_id": "5yPO5lFeAIE"
+                    "yt_id": "5yPO5lFeAIE",
+                    "album_id": "49567583"
                 },
                 "hindi": {
                     "title": "Hoonadhe Aaj",
@@ -149,7 +170,8 @@
                     "duration_sec": 154,
                     "singers": "Lk Laxmikant",
                     "album": "Guntur Kaaram - Hindi",
-                    "yt_id": "ZRuK6b_0arQ"
+                    "yt_id": "ZRuK6b_0arQ",
+                    "album_id": "67096208"
                 },
                 "tamil": {
                     "title": "Mama Engitte",
@@ -157,7 +179,9 @@
                     "duration_sec": 153,
                     "singers": "Manu",
                     "album": "Guntur Kaaram (Tamil)",
-                    "yt_id": "qS50xL-92vk"
+                    "yt_id": "qS50xL-92vk",
+                    "album_id": "52218472",
+                    "yt_album_id": "MPREb_VDeJif6d7mb"
                 },
                 "malayalam": {
                     "title": "Mama Song",
@@ -165,7 +189,9 @@
                     "duration_sec": 153,
                     "singers": "Manu, Nincy Vincent",
                     "album": "Guntur Kaaram (Malayalam)",
-                    "yt_id": "L72vRR-41jo"
+                    "yt_id": "L72vRR-41jo",
+                    "album_id": "52232388",
+                    "yt_album_id": "MPREb_k0HovKs73aE"
                 }
             }
         },
@@ -180,7 +206,8 @@
                     "duration_sec": 155,
                     "singers": "Mahesh Babu, Thaman S, Gotte Kanakavva",
                     "album": "Guntur Kaaram",
-                    "yt_id": "mvJ_hB2ddRw"
+                    "yt_id": "mvJ_hB2ddRw",
+                    "album_id": "49567583"
                 },
                 "kannada": {
                     "title": "Ramana Aei",
@@ -188,7 +215,9 @@
                     "duration_sec": 163,
                     "singers": "Surbhi Puranik",
                     "album": "Guntur Kaaram (Kannada)",
-                    "yt_id": "0ZgOh2cbAxk"
+                    "yt_id": "0ZgOh2cbAxk",
+                    "album_id": "52232325",
+                    "yt_album_id": "MPREb_QEWzhwidW4R"
                 }
             }
         },
@@ -203,7 +232,8 @@
                     "duration_sec": 242,
                     "singers": "Thaman S, Vishal Mishra",
                     "album": "Guntur Kaaram",
-                    "yt_id": "l_tfVbSJd6s"
+                    "yt_id": "l_tfVbSJd6s",
+                    "album_id": "49567583"
                 }
             }
         },
@@ -218,7 +248,9 @@
                     "duration_sec": 161,
                     "singers": "Swati Sharma",
                     "album": "Guntur Kaaram - Hindi",
-                    "yt_id": "C4wmHytWNkc"
+                    "yt_id": "C4wmHytWNkc",
+                    "album_id": "67096208",
+                    "yt_album_id": "MPREb_YEt6DFLrUds"
                 }
             }
         },
@@ -233,7 +265,8 @@
                     "duration_sec": 257,
                     "singers": "Manu, Nincy Vincent",
                     "album": "Guntur Kaaram (Tamil)",
-                    "yt_id": "qSc_sjKBdX0"
+                    "yt_id": "qSc_sjKBdX0",
+                    "album_id": "52218472"
                 },
                 "malayalam": {
                     "title": "Madthapetti",
@@ -241,7 +274,9 @@
                     "duration_sec": 258,
                     "singers": "Manu, Nincy Vincent",
                     "album": "Guntur Kaaram (Malayalam)",
-                    "yt_id": "mYwhfmwcQBQ"
+                    "yt_id": "mYwhfmwcQBQ",
+                    "album_id": "52232388",
+                    "yt_album_id": "MPREb_k0HovKs73aE"
                 }
             }
         },
@@ -256,7 +291,9 @@
                     "duration_sec": 161,
                     "singers": "Nincy Vincent",
                     "album": "Guntur Kaaram (Tamil)",
-                    "yt_id": "Tb4kgIgnHbk"
+                    "yt_id": "Tb4kgIgnHbk",
+                    "album_id": "52218472",
+                    "yt_album_id": "MPREb_VDeJif6d7mb"
                 },
                 "malayalam": {
                     "title": "Ramana Hey",
@@ -264,7 +301,9 @@
                     "duration_sec": 162,
                     "singers": "Nincy Vincent",
                     "album": "Guntur Kaaram (Malayalam)",
-                    "yt_id": "sNalajdb6KE"
+                    "yt_id": "sNalajdb6KE",
+                    "album_id": "52232388",
+                    "yt_album_id": "MPREb_k0HovKs73aE"
                 }
             }
         },
@@ -279,7 +318,9 @@
                     "duration_sec": 163,
                     "singers": "Surabhi Bharadwaj",
                     "album": "Guntur Kaaram (Kannada)",
-                    "yt_id": "OcvCpmzwwQE"
+                    "yt_id": "OcvCpmzwwQE",
+                    "album_id": "52232325",
+                    "yt_album_id": "MPREb_QEWzhwidW4R"
                 }
             }
         },
@@ -294,7 +335,9 @@
                     "duration_sec": 258,
                     "singers": "Surabhi Bharadwaj, Abhishek M R",
                     "album": "Guntur Kaaram (Kannada)",
-                    "yt_id": "sK_7d8Yi09U"
+                    "yt_id": "sK_7d8Yi09U",
+                    "album_id": "52232325",
+                    "yt_album_id": "MPREb_QEWzhwidW4R"
                 }
             }
         }

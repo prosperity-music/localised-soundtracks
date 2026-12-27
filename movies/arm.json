@@ -19,7 +19,9 @@
                     "duration_sec": 106,
                     "singers": "Dhibu Ninan Thomas, Charu Hariharan",
                     "album": "ARM (Original Motion Picture Soundtrack)",
-                    "yt_id": "957sE8XFQc8"
+                    "yt_id": "957sE8XFQc8",
+                    "album_id": "57654315",
+                    "yt_album_id": "MPREb_CCjkmlQax8G"
                 },
                 "tamil": {
                     "title": "Kaariruttinil Oar Kolamboli",
@@ -27,7 +29,9 @@
                     "duration_sec": 106,
                     "singers": "Deepak Blue, Charu Hariharan",
                     "album": "ARM (Tamil) (Original Motion Picture Soundtrack)",
-                    "yt_id": "yMRDPcGIdwY"
+                    "yt_id": "yMRDPcGIdwY",
+                    "album_id": "57654317",
+                    "yt_album_id": "MPREb_0L1tFM5lGmP"
                 }
             }
         },
@@ -42,7 +46,9 @@
                     "duration_sec": 249,
                     "singers": "Vaikom Vijayalakshmi",
                     "album": "ARM (Original Motion Picture Soundtrack)",
-                    "yt_id": "J-TWZ3LRUBk"
+                    "yt_id": "J-TWZ3LRUBk",
+                    "album_id": "57654315",
+                    "yt_album_id": "MPREb_CCjkmlQax8G"
                 },
                 "tamil": {
                     "title": "Andhi Vaanil",
@@ -50,7 +56,9 @@
                     "duration_sec": 249,
                     "singers": "Sinduri Vishal",
                     "album": "ARM (Tamil) (Original Motion Picture Soundtrack)",
-                    "yt_id": "XRNju2nXkH4"
+                    "yt_id": "XRNju2nXkH4",
+                    "album_id": "57654317",
+                    "yt_album_id": "MPREb_0L1tFM5lGmP"
                 }
             }
         },
@@ -65,7 +73,9 @@
                     "duration_sec": 65,
                     "singers": "Aravind Srinivas",
                     "album": "ARM (Original Motion Picture Soundtrack)",
-                    "yt_id": "uTkY4E_PQXI"
+                    "yt_id": "uTkY4E_PQXI",
+                    "album_id": "57654315",
+                    "yt_album_id": "MPREb_CCjkmlQax8G"
                 },
                 "tamil": {
                     "title": "Kaattarin Magane",
@@ -73,7 +83,9 @@
                     "duration_sec": 64,
                     "singers": "Shenbagaraj Ganesalingam",
                     "album": "ARM (Tamil) (Original Motion Picture Soundtrack)",
-                    "yt_id": "_C1byjIFpDw"
+                    "yt_id": "_C1byjIFpDw",
+                    "album_id": "57654317",
+                    "yt_album_id": "MPREb_0L1tFM5lGmP"
                 }
             }
         },
@@ -88,7 +100,9 @@
                     "duration_sec": 271,
                     "singers": "KS Harisankar, Anila Rajeev",
                     "album": "ARM (Original Motion Picture Soundtrack)",
-                    "yt_id": "OWAgnqa4IyU"
+                    "yt_id": "OWAgnqa4IyU",
+                    "album_id": "57654315",
+                    "yt_album_id": "MPREb_CCjkmlQax8G"
                 },
                 "tamil": {
                     "title": "Kiliye",
@@ -96,7 +110,9 @@
                     "duration_sec": 271,
                     "singers": "Kapil Kapilan, Anila Rajeev",
                     "album": "ARM (Tamil) (Original Motion Picture Soundtrack)",
-                    "yt_id": "qT0MOytkT3A"
+                    "yt_id": "qT0MOytkT3A",
+                    "album_id": "57654317",
+                    "yt_album_id": "MPREb_0L1tFM5lGmP"
                 }
             }
         },
@@ -111,7 +127,9 @@
                     "duration_sec": 281,
                     "singers": "Adithya K N, Adarsh P A",
                     "album": "ARM (Original Motion Picture Soundtrack)",
-                    "yt_id": "WjpPCtMX59M"
+                    "yt_id": "WjpPCtMX59M",
+                    "album_id": "57654315",
+                    "yt_album_id": "MPREb_CCjkmlQax8G"
                 },
                 "tamil": {
                     "title": "Bhairavan Pattu",
@@ -122,7 +140,9 @@
                     "yt_id": "0So6hWlprZU",
                     "alt_ids": [
                         "R1ILV_ek"
-                    ]
+                    ],
+                    "album_id": "57654317",
+                    "yt_album_id": "MPREb_0L1tFM5lGmP"
                 }
             }
         },
@@ -136,7 +156,8 @@
                     "id": "TjQgOmcP",
                     "duration_sec": 249,
                     "singers": "Dhibu Ninan Thomas",
-                    "album": "ARM (Original Motion Picture Soundtrack)"
+                    "album": "ARM (Original Motion Picture Soundtrack)",
+                    "album_id": "57654315"
                 }
             }
         },
@@ -150,7 +171,8 @@
                     "id": "aZCVUX3-",
                     "duration_sec": 274,
                     "singers": "Dhibu Ninan Thomas",
-                    "album": "ARM (Original Motion Picture Soundtrack)"
+                    "album": "ARM (Original Motion Picture Soundtrack)",
+                    "album_id": "57654315"
                 }
             }
         },
@@ -164,7 +186,8 @@
                     "id": "MDT2iIda",
                     "duration_sec": 90,
                     "singers": "KS Harisankar",
-                    "album": "ARM (Original Motion Picture Soundtrack)"
+                    "album": "ARM (Original Motion Picture Soundtrack)",
+                    "album_id": "57654315"
                 }
             }
         }

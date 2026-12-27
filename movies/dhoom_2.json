@@ -20,7 +20,8 @@
                     "duration_sec": 294,
                     "singers": "Pritam, Sunidhi Chauhan, Sameer",
                     "album": "Dhoom:2",
-                    "yt_id": "J2Bh68GTUOU"
+                    "yt_id": "J2Bh68GTUOU",
+                    "album_id": "1025465"
                 },
                 "tamil": {
                     "title": "Crazy Aanene (Tamil)",
@@ -28,7 +29,9 @@
                     "duration_sec": 294,
                     "singers": "Pritam, Sunidhi Chauhan, Piraisoodan",
                     "album": "Dhoom:2 - Tamil",
-                    "yt_id": "4EInyXg_cDw"
+                    "yt_id": "4EInyXg_cDw",
+                    "album_id": "1025475",
+                    "yt_album_id": "MPREb_QpXbht9eQH5"
                 },
                 "telugu": {
                     "title": "Crazy Ayyane (Telugu)",
@@ -36,7 +39,8 @@
                     "duration_sec": 294,
                     "singers": "Pritam, Sunidhi Chauhan, Rajshri Sudhakar",
                     "album": "Dhoom:2 - Telugu",
-                    "yt_id": "EVNFnp9AfTc"
+                    "yt_id": "EVNFnp9AfTc",
+                    "album_id": "1025476"
                 }
             }
         },
@@ -51,7 +55,8 @@
                     "duration_sec": 317,
                     "singers": "Pritam, Alisha Chinai, KK, Sameer",
                     "album": "Dhoom:2",
-                    "yt_id": "TWcSSDtSz0o"
+                    "yt_id": "TWcSSDtSz0o",
+                    "album_id": "1025465"
                 },
                 "tamil": {
                     "title": "Touch Me (Tamil)",
@@ -59,7 +64,9 @@
                     "duration_sec": 317,
                     "singers": "Pritam, Kunal Ganjawala, Gayatri Ganjawala, Piraisoodan",
                     "album": "Dhoom:2 - Tamil",
-                    "yt_id": "bOpTgGMEgC0"
+                    "yt_id": "bOpTgGMEgC0",
+                    "album_id": "1025475",
+                    "yt_album_id": "MPREb_QpXbht9eQH5"
                 },
                 "telugu": {
                     "title": "Touch Me (Telugu)",
@@ -67,7 +74,8 @@
                     "duration_sec": 317,
                     "singers": "Pritam, Kunal Ganjawala, Gayatri Ganjawala, Rajshri Sudhakar",
                     "album": "Dhoom:2 - Telugu",
-                    "yt_id": "nyARTYYKoms"
+                    "yt_id": "nyARTYYKoms",
+                    "album_id": "1025476"
                 }
             }
         },
@@ -82,7 +90,9 @@
                     "duration_sec": 274,
                     "singers": "Pritam, Sonu Nigam, Bipasha Basu, Sameer",
                     "album": "Dhoom:2",
-                    "yt_id": "_K8IuOA4jgA"
+                    "yt_id": "_K8IuOA4jgA",
+                    "album_id": "1025465",
+                    "yt_album_id": "MPREb_RF7QcmCtpkZ"
                 },
                 "tamil": {
                     "title": "My Name Is Ali (Tamil)",
@@ -90,7 +100,9 @@
                     "duration_sec": 274,
                     "singers": "Pritam, Javed Ali, Bipasha Basu, Piraisoodan",
                     "album": "Dhoom:2 - Tamil",
-                    "yt_id": "-4NrvUlxMLA"
+                    "yt_id": "-4NrvUlxMLA",
+                    "album_id": "1025475",
+                    "yt_album_id": "MPREb_QpXbht9eQH5"
                 },
                 "telugu": {
                     "title": "My Name Is Ali (Telugu)",
@@ -98,7 +110,9 @@
                     "duration_sec": 274,
                     "singers": "Pritam, Javed Ali, Bipasha Basu, Rajshri Sudhakar",
                     "album": "Dhoom:2 - Telugu",
-                    "yt_id": "XlGP9u6a7ms"
+                    "yt_id": "XlGP9u6a7ms",
+                    "album_id": "1025476",
+                    "yt_album_id": "MPREb_xJZNJ3w4CCR"
                 }
             }
         },
@@ -113,7 +127,9 @@
                     "duration_sec": 304,
                     "singers": "Pritam, Mahalakshmi Iyer, Suzanne D'Mello, Jolly Mukherjee, Sukhbir, Soham Chakraborty, Sameer",
                     "album": "Dhoom:2",
-                    "yt_id": "K0nO0SJA27Q"
+                    "yt_id": "K0nO0SJA27Q",
+                    "album_id": "1025465",
+                    "yt_album_id": "MPREb_RF7QcmCtpkZ"
                 },
                 "tamil": {
                     "title": "Kadal Kadal Thedi (Tamil)",
@@ -121,7 +137,9 @@
                     "duration_sec": 304,
                     "singers": "Pritam, Mahalakshmi Iyer, Suzanne D'Mello, Jojo Mukherjee, Gopal Rao, R.Vijay Prakash, Piraisoodan",
                     "album": "Dhoom:2 - Tamil",
-                    "yt_id": "beTzt_iDYc8"
+                    "yt_id": "beTzt_iDYc8",
+                    "album_id": "1025475",
+                    "yt_album_id": "MPREb_QpXbht9eQH5"
                 },
                 "telugu": {
                     "title": "Rajukunna Segalalona (Telugu)",
@@ -129,7 +147,9 @@
                     "duration_sec": 304,
                     "singers": "Pritam, Mahalakshmi Iyer, Suzanne D'Mello, Jojo Mukherjee, Gopal Rao, R.Vijay Prakash, Rajshri Sudhakar",
                     "album": "Dhoom:2 - Telugu",
-                    "yt_id": "uPmFdggQYOk"
+                    "yt_id": "uPmFdggQYOk",
+                    "album_id": "1025476",
+                    "yt_album_id": "MPREb_xJZNJ3w4CCR"
                 }
             }
         },
@@ -144,7 +164,9 @@
                     "duration_sec": 301,
                     "singers": "Pritam, Vishal Dadlani, Dominique Cerejo, Asif Ali Baig",
                     "album": "Dhoom:2",
-                    "yt_id": "Ddy-KpIU8xU"
+                    "yt_id": "Ddy-KpIU8xU",
+                    "album_id": "1025465",
+                    "yt_album_id": "MPREb_RF7QcmCtpkZ"
                 },
                 "tamil": {
                     "title": "Dhoom Again (Tamil)",
@@ -152,7 +174,9 @@
                     "duration_sec": 301,
                     "singers": "Pritam, Vishal Dadlani, Dominique Cerejo, Asif Ali Baig",
                     "album": "Dhoom:2 - Tamil",
-                    "yt_id": "Rt2kuY-KqbY"
+                    "yt_id": "Rt2kuY-KqbY",
+                    "album_id": "1025475",
+                    "yt_album_id": "MPREb_QpXbht9eQH5"
                 },
                 "telugu": {
                     "title": "Dhoom Again (Telugu)",
@@ -160,7 +184,9 @@
                     "duration_sec": 301,
                     "singers": "Pritam, Vishal Dadlani, Dominique Cerejo, Asif Ali Baig",
                     "album": "Dhoom:2 - Telugu",
-                    "yt_id": "VlTsFKx-MMs"
+                    "yt_id": "VlTsFKx-MMs",
+                    "album_id": "1025476",
+                    "yt_album_id": "MPREb_xJZNJ3w4CCR"
                 }
             }
         },
@@ -175,7 +201,8 @@
                     "duration_sec": 237,
                     "singers": "Pritam, Sunidhi Chauhan, Sameer",
                     "album": "Dhoom:2",
-                    "yt_id": "C0toSl4FAKM"
+                    "yt_id": "C0toSl4FAKM",
+                    "album_id": "1025465"
                 },
                 "tamil": {
                     "title": "Crazy Remix (Tamil)",
@@ -183,7 +210,9 @@
                     "duration_sec": 237,
                     "singers": "Pritam, Sunidhi Chauhan, Piraisoodan",
                     "album": "Dhoom:2 - Tamil",
-                    "yt_id": "br-ws_YxsPc"
+                    "yt_id": "br-ws_YxsPc",
+                    "album_id": "1025475",
+                    "yt_album_id": "MPREb_QpXbht9eQH5"
                 },
                 "telugu": {
                     "title": "Crazy Remix (Telugu)",
@@ -191,7 +220,9 @@
                     "duration_sec": 237,
                     "singers": "Pritam, Sunidhi Chauhan, Rajshri Sudhakar",
                     "album": "Dhoom:2 - Telugu",
-                    "yt_id": "SyP9qg85UGU"
+                    "yt_id": "SyP9qg85UGU",
+                    "album_id": "1025476",
+                    "yt_album_id": "MPREb_xJZNJ3w4CCR"
                 }
             }
         }

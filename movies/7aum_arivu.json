@@ -24,7 +24,9 @@
                     "duration_sec": 336,
                     "singers": "Harris Jayaraj, Benny Dayal, Suchitra",
                     "album": "7th Sense",
-                    "yt_id": "ev_KqKmmNlc"
+                    "yt_id": "ev_KqKmmNlc",
+                    "album_id": "1121794",
+                    "yt_album_id": "MPREb_PQSIqxReeej"
                 },
                 "tamil": {
                     "title": "Oh Ringa Ringa",
@@ -32,7 +34,9 @@
                     "duration_sec": 334,
                     "singers": "Harris Jayaraj, Roshan, Jerry John",
                     "album": "7 Aum Arivu",
-                    "yt_id": "ev_KqKmmNlc"
+                    "yt_id": "ev_KqKmmNlc",
+                    "album_id": "12449226",
+                    "yt_album_id": "MPREb_PQSIqxReeej"
                 }
             }
         },
@@ -47,7 +51,8 @@
                     "duration_sec": 373,
                     "singers": "Harris Jayaraj, Karthik, Megha, Bhuvana Chandra",
                     "album": "7th Sense",
-                    "yt_id": "JaFZE7kFnpc"
+                    "yt_id": "JaFZE7kFnpc",
+                    "album_id": "1121794"
                 },
                 "tamil": {
                     "title": "Mun Andhi",
@@ -55,7 +60,8 @@
                     "duration_sec": 374,
                     "singers": "Harris Jayaraj, Karthik",
                     "album": "7 Aum Arivu",
-                    "yt_id": "7fFFbFp8nOg"
+                    "yt_id": "7fFFbFp8nOg",
+                    "album_id": "12449226"
                 }
             }
         },
@@ -70,7 +76,9 @@
                     "duration_sec": 322,
                     "singers": "Harris Jayaraj, Vijay Prakash, Karthik, Pop Shalini, Rita",
                     "album": "7th Sense",
-                    "yt_id": "hytmqGxd9QE"
+                    "yt_id": "hytmqGxd9QE",
+                    "album_id": "1121794",
+                    "yt_album_id": "MPREb_PQSIqxReeej"
                 },
                 "tamil": {
                     "title": "Yellae Lama",
@@ -78,7 +86,9 @@
                     "duration_sec": 321,
                     "singers": "Harris Jayaraj, Vijay Prakash, Karthik, Shruti Haasan, Pop Shalini",
                     "album": "7 Aum Arivu",
-                    "yt_id": "hytmqGxd9QE"
+                    "yt_id": "hytmqGxd9QE",
+                    "album_id": "12449226",
+                    "yt_album_id": "MPREb_PQSIqxReeej"
                 }
             }
         },
@@ -93,7 +103,9 @@
                     "duration_sec": 367,
                     "singers": "Harris Jayaraj, S.P. Balasubrahmanyam, Swetha Mohan",
                     "album": "7th Sense",
-                    "yt_id": "I2_x_GM1DVI"
+                    "yt_id": "I2_x_GM1DVI",
+                    "album_id": "1121794",
+                    "yt_album_id": "MPREb_PsfMiME3QG8"
                 },
                 "tamil": {
                     "title": "Yamma Yamma",
@@ -101,7 +113,9 @@
                     "duration_sec": 366,
                     "singers": "Harris Jayaraj, S.P. Balasubrahmanyam",
                     "album": "7 Aum Arivu",
-                    "yt_id": "3ICjj_2-r9Q"
+                    "yt_id": "3ICjj_2-r9Q",
+                    "album_id": "12449226",
+                    "yt_album_id": "MPREb_PQSIqxReeej"
                 }
             }
         },
@@ -116,7 +130,9 @@
                     "duration_sec": 296,
                     "singers": "Harris Jayaraj, Balram, Naresh Iyer, Suchith Suresan",
                     "album": "7th Sense",
-                    "yt_id": "mcaRmabOgXk"
+                    "yt_id": "mcaRmabOgXk",
+                    "album_id": "1121794",
+                    "yt_album_id": "MPREb_PsfMiME3QG8"
                 },
                 "tamil": {
                     "title": "Innum Enna Thozha",
@@ -124,7 +140,9 @@
                     "duration_sec": 298,
                     "singers": "Harris Jayaraj, Balram",
                     "album": "7 Aum Arivu",
-                    "yt_id": "jDRd5QOPxi8"
+                    "yt_id": "jDRd5QOPxi8",
+                    "album_id": "12449226",
+                    "yt_album_id": "MPREb_k8EPnrDS3ga"
                 }
             }
         },
@@ -139,7 +157,8 @@
                     "duration_sec": 194,
                     "singers": "Harris Jayaraj, Hao Wang, Sunitha Sarathy",
                     "album": "7th Sense",
-                    "yt_id": "pXTCrhUFbX4"
+                    "yt_id": "pXTCrhUFbX4",
+                    "album_id": "1121794"
                 },
                 "tamil": {
                     "title": "The Rise of Damo (Mandarin)",
@@ -147,7 +166,8 @@
                     "duration_sec": 196,
                     "singers": "Harris Jayaraj, Hao Wang",
                     "album": "7 Aum Arivu",
-                    "yt_id": "pXTCrhUFbX4"
+                    "yt_id": "pXTCrhUFbX4",
+                    "album_id": "12449226"
                 }
             }
         }

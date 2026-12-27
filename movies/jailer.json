@@ -28,7 +28,9 @@
                     ],
                     "alt_ids": [
                         "aX5LBX0y"
-                    ]
+                    ],
+                    "album_id": "47094777",
+                    "yt_album_id": "MPREb_hDownqZHLSw"
                 },
                 "telugu": {
                     "title": "Kaavaali",
@@ -42,7 +44,9 @@
                     ],
                     "alt_ids": [
                         "Dm5YYdu3"
-                    ]
+                    ],
+                    "album_id": "47448663",
+                    "yt_album_id": "MPREb_QjtBfEGSYsw"
                 },
                 "hindi": {
                     "title": "Tu Aa Dilbara",
@@ -56,7 +60,9 @@
                     ],
                     "alt_ids": [
                         "i9omgubY"
-                    ]
+                    ],
+                    "album_id": "47448795",
+                    "yt_album_id": "MPREb_DM3Mv8OMJKL"
                 },
                 "kannada": {
                     "title": "Kaavaalaayya",
@@ -67,7 +73,9 @@
                     "yt_id": "FYk--vrTPPA",
                     "alt_ids": [
                         "YjCJ_azh"
-                    ]
+                    ],
+                    "album_id": "47447574",
+                    "yt_album_id": "MPREb_WqTh2TqB4Wl"
                 },
                 "malayalam": {
                     "title": "Kaavaalaa",
@@ -78,7 +86,8 @@
                     "yt_id": "SsNxaqLDqas",
                     "alt_yt_ids": [
                         "b0wL6IHTu-k"
-                    ]
+                    ],
+                    "album_id": "47447518"
                 }
             },
             "tv_wide_url": "https://image.tmdb.org/t/p/original/f7gXpQTIfeEydbT1hAgyJx5N577.jpg",
@@ -95,7 +104,9 @@
                     "duration_sec": 62,
                     "singers": "Anirudh Ravichander",
                     "album": "Jailer",
-                    "yt_id": "BJXT3L1U5C0"
+                    "yt_id": "BJXT3L1U5C0",
+                    "album_id": "47094777",
+                    "yt_album_id": "MPREb_hDownqZHLSw"
                 },
                 "telugu": {
                     "title": "Jailer Theme (Instrumental)",
@@ -103,7 +114,9 @@
                     "duration_sec": 62,
                     "singers": "Anirudh Ravichander",
                     "album": "Jailer",
-                    "yt_id": "NdqJdi4yWP4"
+                    "yt_id": "NdqJdi4yWP4",
+                    "album_id": "47448663",
+                    "yt_album_id": "MPREb_QjtBfEGSYsw"
                 },
                 "hindi": {
                     "title": "Jailer Theme (Instrumental)",
@@ -111,7 +124,9 @@
                     "duration_sec": 62,
                     "singers": "Anirudh Ravichander",
                     "album": "Rajini The Jailer",
-                    "yt_id": "Uh04_Ja8660"
+                    "yt_id": "Uh04_Ja8660",
+                    "album_id": "47448795",
+                    "yt_album_id": "MPREb_DM3Mv8OMJKL"
                 },
                 "kannada": {
                     "title": "Jailer Theme (Instrumental)",
@@ -119,7 +134,9 @@
                     "duration_sec": 62,
                     "singers": "Anirudh Ravichander",
                     "album": "Jailer",
-                    "yt_id": "KTSDul9TWSY"
+                    "yt_id": "KTSDul9TWSY",
+                    "album_id": "47447574",
+                    "yt_album_id": "MPREb_WqTh2TqB4Wl"
                 },
                 "malayalam": {
                     "title": "Jailer Theme (Instrumental)",
@@ -127,7 +144,9 @@
                     "duration_sec": 62,
                     "singers": "Anirudh Ravichander",
                     "album": "Rajini The Jailer",
-                    "yt_id": "7whdrxj2E8c"
+                    "yt_id": "7whdrxj2E8c",
+                    "album_id": "47447518",
+                    "yt_album_id": "MPREb_rvzGEFnkztW"
                 }
             },
             "tv_wide_url": "https://image.tmdb.org/t/p/original/rN29dcmlTstzFGp5AQ2RSZAXqDh.jpg",
@@ -144,7 +163,9 @@
                     "duration_sec": 252,
                     "singers": "Vishal Mishra, Anirudh Ravichander, Vignesh Shivan",
                     "album": "Jailer",
-                    "yt_id": "OUgdp6vHgug"
+                    "yt_id": "OUgdp6vHgug",
+                    "album_id": "47094777",
+                    "yt_album_id": "MPREb_hDownqZHLSw"
                 },
                 "telugu": {
                     "title": "Bandhamele",
@@ -152,7 +173,9 @@
                     "duration_sec": 252,
                     "singers": "P V N S Rohit, Krishna Kanth",
                     "album": "Jailer",
-                    "yt_id": "pdD6BGK7TqM"
+                    "yt_id": "pdD6BGK7TqM",
+                    "album_id": "47448663",
+                    "yt_album_id": "MPREb_QjtBfEGSYsw"
                 },
                 "hindi": {
                     "title": "Tu Mera Hai",
@@ -160,7 +183,9 @@
                     "duration_sec": 252,
                     "singers": "P V N S Rohit, Raqueeb Alam",
                     "album": "Rajini The Jailer",
-                    "yt_id": "6CBfZTBYk3o"
+                    "yt_id": "6CBfZTBYk3o",
+                    "album_id": "47448795",
+                    "yt_album_id": "MPREb_DM3Mv8OMJKL"
                 },
                 "kannada": {
                     "title": "Bandhaviduve",
@@ -168,7 +193,9 @@
                     "duration_sec": 252,
                     "singers": "P V N S Rohit, Varadaraj Chikkaballapura",
                     "album": "Jailer",
-                    "yt_id": "kSrW17r-PGY"
+                    "yt_id": "kSrW17r-PGY",
+                    "album_id": "47447574",
+                    "yt_album_id": "MPREb_WqTh2TqB4Wl"
                 },
                 "malayalam": {
                     "title": "Vennilavin",
@@ -176,7 +203,9 @@
                     "duration_sec": 252,
                     "singers": "P V N S Rohit, Deepak Ram",
                     "album": "Rajini The Jailer",
-                    "yt_id": "Bc9S0RYBt7U"
+                    "yt_id": "Bc9S0RYBt7U",
+                    "album_id": "47447518",
+                    "yt_album_id": "MPREb_rvzGEFnkztW"
                 }
             },
             "tv_wide_url": "https://image.tmdb.org/t/p/original/pCPoq0MBmBeZ7TXa74eTArFJ9v3.jpg",
@@ -193,7 +222,9 @@
                     "duration_sec": 102,
                     "singers": "Anirudh Ravichander",
                     "album": "Jailer",
-                    "yt_id": "memR20guMYQ"
+                    "yt_id": "memR20guMYQ",
+                    "album_id": "47094777",
+                    "yt_album_id": "MPREb_hDownqZHLSw"
                 },
                 "telugu": {
                     "title": "Muthuvel Pandian Theme (Instrumental)",
@@ -201,7 +232,9 @@
                     "duration_sec": 102,
                     "singers": "Anirudh Ravichander",
                     "album": "Jailer",
-                    "yt_id": "WoRTwCKUxNA"
+                    "yt_id": "WoRTwCKUxNA",
+                    "album_id": "47448663",
+                    "yt_album_id": "MPREb_QjtBfEGSYsw"
                 },
                 "hindi": {
                     "title": "Muthuvel Pandian Theme (Instrumental)",
@@ -209,7 +242,9 @@
                     "duration_sec": 102,
                     "singers": "Anirudh Ravichander",
                     "album": "Rajini The Jailer",
-                    "yt_id": "CjdVPGaQh7A"
+                    "yt_id": "CjdVPGaQh7A",
+                    "album_id": "47448795",
+                    "yt_album_id": "MPREb_DM3Mv8OMJKL"
                 },
                 "kannada": {
                     "title": "Muthuvel Pandian Theme (Instrumental)",
@@ -217,7 +252,9 @@
                     "duration_sec": 102,
                     "singers": "Anirudh Ravichander",
                     "album": "Jailer",
-                    "yt_id": "JxDM6CY5Q-g"
+                    "yt_id": "JxDM6CY5Q-g",
+                    "album_id": "47447574",
+                    "yt_album_id": "MPREb_WqTh2TqB4Wl"
                 },
                 "malayalam": {
                     "title": "Muthuvel Pandian Theme (Instrumental)",
@@ -225,7 +262,9 @@
                     "duration_sec": 102,
                     "singers": "Anirudh Ravichander",
                     "album": "Rajini The Jailer",
-                    "yt_id": "z2AmpiOmR7s"
+                    "yt_id": "z2AmpiOmR7s",
+                    "album_id": "47447518",
+                    "yt_album_id": "MPREb_rvzGEFnkztW"
                 }
             },
             "tv_wide_url": "https://image.tmdb.org/t/p/original/16WwdRcb4QgA2FSDgsSlC1yklTV.jpg",
@@ -245,7 +284,9 @@
                     "yt_id": "WAG_nw7BG4M",
                     "alt_yt_ids": [
                         "DsjRNPrvq6U"
-                    ]
+                    ],
+                    "album_id": "47094777",
+                    "yt_album_id": "MPREb_hDownqZHLSw"
                 },
                 "telugu": {
                     "title": "Hukum",
@@ -259,7 +300,9 @@
                     ],
                     "alt_ids": [
                         "unPkX21N"
-                    ]
+                    ],
+                    "album_id": "47448663",
+                    "yt_album_id": "MPREb_QjtBfEGSYsw"
                 },
                 "hindi": {
                     "title": "Hukum",
@@ -273,7 +316,9 @@
                     ],
                     "alt_ids": [
                         "Am7b55aX"
-                    ]
+                    ],
+                    "album_id": "47448795",
+                    "yt_album_id": "MPREb_DM3Mv8OMJKL"
                 },
                 "kannada": {
                     "title": "Hukum",
@@ -284,7 +329,9 @@
                     "yt_id": "cx4l-U9BIt8",
                     "alt_ids": [
                         "S6EMwepH"
-                    ]
+                    ],
+                    "album_id": "47447574",
+                    "yt_album_id": "MPREb_WqTh2TqB4Wl"
                 },
                 "malayalam": {
                     "title": "Hukum",
@@ -292,7 +339,9 @@
                     "duration_sec": 207,
                     "singers": "Arjun Vijay, Deepak Ram",
                     "album": "Rajini The Jailer",
-                    "yt_id": "Dc6461bg3CE"
+                    "yt_id": "Dc6461bg3CE",
+                    "album_id": "47447518",
+                    "yt_album_id": "MPREb_rvzGEFnkztW"
                 }
             },
             "tv_wide_url": "https://image.tmdb.org/t/p/original/ownDZBS9ecoPbWjW5V5L8jknGF.jpg",
@@ -309,7 +358,9 @@
                     "duration_sec": 43,
                     "singers": "Anirudh Ravichander",
                     "album": "Jailer",
-                    "yt_id": "tN7w-E2dQH0"
+                    "yt_id": "tN7w-E2dQH0",
+                    "album_id": "47094777",
+                    "yt_album_id": "MPREb_hDownqZHLSw"
                 },
                 "telugu": {
                     "title": "Jailer Drill (Instrumental)",
@@ -317,7 +368,9 @@
                     "duration_sec": 43,
                     "singers": "Anirudh Ravichander",
                     "album": "Jailer",
-                    "yt_id": "_aAmxDYgrlo"
+                    "yt_id": "_aAmxDYgrlo",
+                    "album_id": "47448663",
+                    "yt_album_id": "MPREb_QjtBfEGSYsw"
                 },
                 "hindi": {
                     "title": "Jailer Drill (Instrumental)",
@@ -325,7 +378,9 @@
                     "duration_sec": 43,
                     "singers": "Anirudh Ravichander",
                     "album": "Rajini The Jailer",
-                    "yt_id": "6D6bYVRzV_c"
+                    "yt_id": "6D6bYVRzV_c",
+                    "album_id": "47448795",
+                    "yt_album_id": "MPREb_DM3Mv8OMJKL"
                 },
                 "kannada": {
                     "title": "Jailer Drill (Instrumental)",
@@ -333,7 +388,9 @@
                     "duration_sec": 43,
                     "singers": "Anirudh Ravichander",
                     "album": "Jailer",
-                    "yt_id": "CP79fp-BkF4"
+                    "yt_id": "CP79fp-BkF4",
+                    "album_id": "47447574",
+                    "yt_album_id": "MPREb_WqTh2TqB4Wl"
                 },
                 "malayalam": {
                     "title": "Jailer Drill (Instrumental)",
@@ -341,7 +398,9 @@
                     "duration_sec": 43,
                     "singers": "Anirudh Ravichander",
                     "album": "Rajini The Jailer",
-                    "yt_id": "HHm4LIWEnE4"
+                    "yt_id": "HHm4LIWEnE4",
+                    "album_id": "47447518",
+                    "yt_album_id": "MPREb_rvzGEFnkztW"
                 }
             },
             "tv_wide_url": "https://image.tmdb.org/t/p/original/szMb7vUUufcxCVrMGq95jplSRQR.jpg",
@@ -364,7 +423,9 @@
                     ],
                     "alt_ids": [
                         "sS-Nxjz8"
-                    ]
+                    ],
+                    "album_id": "47094777",
+                    "yt_album_id": "MPREb_hDownqZHLSw"
                 },
                 "telugu": {
                     "title": "Jujubee",
@@ -372,7 +433,9 @@
                     "duration_sec": 167,
                     "singers": "Anirudh Ravichander, Sahithi Chaganti, Anantha Krishnan, Srinivasa Mouli",
                     "album": "Jailer",
-                    "yt_id": "BrPjVUN4myc"
+                    "yt_id": "BrPjVUN4myc",
+                    "album_id": "47448663",
+                    "yt_album_id": "MPREb_QjtBfEGSYsw"
                 },
                 "hindi": {
                     "title": "Jujubee",
@@ -380,7 +443,9 @@
                     "duration_sec": 167,
                     "singers": "Anirudh Ravichander, Sahithi Chaganti, Anantha Krishnan, Raqueeb Alam",
                     "album": "Rajini The Jailer",
-                    "yt_id": "nI1wwCSZ4t8"
+                    "yt_id": "nI1wwCSZ4t8",
+                    "album_id": "47448795",
+                    "yt_album_id": "MPREb_DM3Mv8OMJKL"
                 },
                 "kannada": {
                     "title": "Jujubee",
@@ -388,7 +453,9 @@
                     "duration_sec": 167,
                     "singers": "Anirudh Ravichander, Sahithi Chaganti, Anantha Krishnan, Varadaraj Chikkaballapura",
                     "album": "Jailer",
-                    "yt_id": "asVfa1AE1dg"
+                    "yt_id": "asVfa1AE1dg",
+                    "album_id": "47447574",
+                    "yt_album_id": "MPREb_WqTh2TqB4Wl"
                 },
                 "malayalam": {
                     "title": "Jujubee",
@@ -396,7 +463,9 @@
                     "duration_sec": 167,
                     "singers": "Anirudh Ravichander, Sahithi Chaganti, Anantha Krishnan, Deepak Ram",
                     "album": "Rajini The Jailer",
-                    "yt_id": "jmJnqRuefNo"
+                    "yt_id": "jmJnqRuefNo",
+                    "album_id": "47447518",
+                    "yt_album_id": "MPREb_rvzGEFnkztW"
                 }
             },
             "tv_wide_url": "https://image.tmdb.org/t/p/original/6CXaXS7XNdRYpzoMWROwvzNqgkk.jpg",
@@ -413,7 +482,9 @@
                     "duration_sec": 77,
                     "singers": "Anirudh Ravichander",
                     "album": "Jailer",
-                    "yt_id": "UBIA4p_Sgqk"
+                    "yt_id": "UBIA4p_Sgqk",
+                    "album_id": "47094777",
+                    "yt_album_id": "MPREb_hDownqZHLSw"
                 }
             },
             "tv_wide_url": "https://image.tmdb.org/t/p/original/brm2ICsd3V6F82jmRKfPMwpR6Lc.jpg",

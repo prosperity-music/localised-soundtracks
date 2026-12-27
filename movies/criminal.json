@@ -24,14 +24,16 @@
                     "duration_sec": 297,
                     "singers": "Vennelakanti, S.P.Balasubramanyam, Chitra",
                     "album": "Criminal (Original Motion Picture Soundtrack)",
-                    "yt_id": "411ABiQq5m0"
+                    "yt_id": "411ABiQq5m0",
+                    "album_id": "63128207"
                 },
                 "hindi": {
                     "title": "Kisi Ka Tu Ho Ja",
                     "id": "rSe-JmWB",
                     "duration_sec": 301,
                     "singers": "M. M. Keeravani, Abhijeet, K. S. Chithra",
-                    "album": "Criminal"
+                    "album": "Criminal",
+                    "album_id": "1067273"
                 }
             }
         },
@@ -46,14 +48,16 @@
                     "duration_sec": 372,
                     "singers": "Seetharama Shastry, S.P.Balasubramanyam, Chitra",
                     "album": "Criminal (Original Motion Picture Soundtrack)",
-                    "yt_id": "KH4JOBftMXA"
+                    "yt_id": "KH4JOBftMXA",
+                    "album_id": "63128207"
                 },
                 "hindi": {
                     "title": "Tu Mile Dil Khile (Male)",
                     "id": "2O-lHnSy",
                     "duration_sec": 379,
                     "singers": "M. M. Keeravani, Kumar Sanu",
-                    "album": "Criminal"
+                    "album": "Criminal",
+                    "album_id": "1067273"
                 }
             }
         },
@@ -68,14 +72,16 @@
                     "duration_sec": 298,
                     "singers": "Seetharama Shastry, S.P.Balasubramanyam, Chitra",
                     "album": "Criminal (Original Motion Picture Soundtrack)",
-                    "yt_id": "KH4JOBftMXA"
+                    "yt_id": "KH4JOBftMXA",
+                    "album_id": "63128207"
                 },
                 "hindi": {
                     "title": "Kimti Kimti Hai Zindagi",
                     "id": "wSTVIic_",
                     "duration_sec": 302,
                     "singers": "M. M. Keeravani, S.P. Balasubrahmanyam, K. S. Chithra",
-                    "album": "Criminal"
+                    "album": "Criminal",
+                    "album_id": "1067273"
                 }
             }
         },
@@ -90,14 +96,16 @@
                     "duration_sec": 289,
                     "singers": "Vennelakanti, S.P.Balasubramanyam, Chitra",
                     "album": "Criminal (Original Motion Picture Soundtrack)",
-                    "yt_id": "CD2FNQ_vaOM"
+                    "yt_id": "CD2FNQ_vaOM",
+                    "album_id": "63128207"
                 },
                 "hindi": {
                     "title": "Mujhko Chhupa Le",
                     "id": "KRJh7fHQ",
                     "duration_sec": 290,
                     "singers": "M. M. Keeravani, Kumar Sanu, Alisha Chinai",
-                    "album": "Criminal"
+                    "album": "Criminal",
+                    "album_id": "1067273"
                 }
             }
         },
@@ -112,14 +120,16 @@
                     "duration_sec": 373,
                     "singers": "M.M.Keeravani, Seetharama Shastry, Chitra",
                     "album": "Criminal (Original Motion Picture Soundtrack)",
-                    "yt_id": "KH4JOBftMXA"
+                    "yt_id": "KH4JOBftMXA",
+                    "album_id": "63128207"
                 },
                 "hindi": {
                     "title": "Tu Mile Dil Khile (Duet)",
                     "id": "gd0DSoSC",
                     "duration_sec": 364,
                     "singers": "M. M. Keeravani, Kumar Sanu, Alka Yagnik",
-                    "album": "Criminal"
+                    "album": "Criminal",
+                    "album_id": "1067273"
                 }
             }
         },
@@ -134,14 +144,16 @@
                     "duration_sec": 304,
                     "singers": "Seetharama Shastry, S.P.Balasubramanyam, Chitra, Sujatha Mohan",
                     "album": "Criminal (Original Motion Picture Soundtrack)",
-                    "yt_id": "KH4JOBftMXA"
+                    "yt_id": "KH4JOBftMXA",
+                    "album_id": "63128207"
                 },
                 "hindi": {
                     "title": "Janu Janu Janu",
                     "id": "7PbXf8sM",
                     "duration_sec": 311,
                     "singers": "M. M. Keeravani, Kumar Sanu, Alka Yagnik",
-                    "album": "Criminal"
+                    "album": "Criminal",
+                    "album_id": "1067273"
                 }
             }
         }

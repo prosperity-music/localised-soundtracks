@@ -19,7 +19,8 @@
                     "duration_sec": 364,
                     "singers": "A.R. Rahman, Shashaa Tirupati",
                     "album": "Bigil",
-                    "yt_id": "IiUNRYQ1Cak"
+                    "yt_id": "IiUNRYQ1Cak",
+                    "album_id": "17334386"
                 },
                 "telugu": {
                     "title": "Sivangivey",
@@ -27,7 +28,9 @@
                     "duration_sec": 364,
                     "singers": "A.R. Rahman, Shashaa Tirupati, Sarath Santosh",
                     "album": "Whistle",
-                    "yt_id": "duKrQ7T3jcQ"
+                    "yt_id": "duKrQ7T3jcQ",
+                    "album_id": "17717396",
+                    "yt_album_id": "MPREb_tr5X0eJf1gR"
                 }
             }
         },
@@ -42,7 +45,8 @@
                     "duration_sec": 246,
                     "singers": "Vijay, A.R. Rahman, Vivek",
                     "album": "Bigil",
-                    "yt_id": "rtd_VveAEaI"
+                    "yt_id": "rtd_VveAEaI",
+                    "album_id": "17334386"
                 },
                 "telugu": {
                     "title": "Verrekkiddam",
@@ -50,7 +54,9 @@
                     "duration_sec": 245,
                     "singers": "A.R. Rahman, Revanth",
                     "album": "Whistle",
-                    "yt_id": "m3cyhStxnHU"
+                    "yt_id": "m3cyhStxnHU",
+                    "album_id": "17717396",
+                    "yt_album_id": "MPREb_tr5X0eJf1gR"
                 }
             }
         },
@@ -65,7 +71,8 @@
                     "duration_sec": 266,
                     "singers": "A.R. Rahman, Sreekanth Hariharan, Madhura Dhara Talluri, Vivek",
                     "album": "Bigil",
-                    "yt_id": "IdDaf8Rr33E"
+                    "yt_id": "IdDaf8Rr33E",
+                    "album_id": "17334386"
                 },
                 "telugu": {
                     "title": "Neethone",
@@ -73,7 +80,9 @@
                     "duration_sec": 265,
                     "singers": "A.R. Rahman, Anurag Kulkarni, Madhura Dhara Talluri",
                     "album": "Whistle",
-                    "yt_id": "uHjY2CKE-cc"
+                    "yt_id": "uHjY2CKE-cc",
+                    "album_id": "17717396",
+                    "yt_album_id": "MPREb_tr5X0eJf1gR"
                 }
             }
         },
@@ -88,7 +97,9 @@
                     "duration_sec": 261,
                     "singers": "A.R. Rahman, Chinmayi, Madhura Dhara Talluri, Sireesha Bhagavatula, Akshara, Vithusayni",
                     "album": "Bigil",
-                    "yt_id": "5pfLlFfaMWU"
+                    "yt_id": "5pfLlFfaMWU",
+                    "album_id": "17334386",
+                    "yt_album_id": "MPREb_9m8tlI0e7FJ"
                 },
                 "telugu": {
                     "title": "Maanini",
@@ -96,7 +107,9 @@
                     "duration_sec": 261,
                     "singers": "A.R. Rahman, Chinmayi, Madhura Dhara Talluri, Sireesha Bhagavatula",
                     "album": "Whistle",
-                    "yt_id": "tu_gqfxjrL4"
+                    "yt_id": "tu_gqfxjrL4",
+                    "album_id": "17717396",
+                    "yt_album_id": "MPREb_tr5X0eJf1gR"
                 }
             }
         },
@@ -111,7 +124,8 @@
                     "duration_sec": 122,
                     "singers": "A.R. Rahman",
                     "album": "Bigil",
-                    "yt_id": "wHhUta4UAq0"
+                    "yt_id": "wHhUta4UAq0",
+                    "album_id": "17334386"
                 },
                 "telugu": {
                     "title": "Whistlu Whistlu Whistluma",
@@ -119,7 +133,9 @@
                     "duration_sec": 122,
                     "singers": "A.R. Rahman",
                     "album": "Whistle",
-                    "yt_id": "PruY7YIo9YE"
+                    "yt_id": "PruY7YIo9YE",
+                    "album_id": "17717396",
+                    "yt_album_id": "MPREb_tr5X0eJf1gR"
                 }
             }
         }

@@ -20,7 +20,8 @@
                     "duration_sec": 264,
                     "singers": "Anirudh Ravichander, Irshad Kamil",
                     "album": "Jawan",
-                    "yt_id": "AQEc4BwX6dk"
+                    "yt_id": "AQEc4BwX6dk",
+                    "album_id": "48037104"
                 }
             },
             "tv_wide_url": "https://image.tmdb.org/t/p/original/hO9WUuMcJZdsCOr9QWQxi7FP3pK.jpg",
@@ -37,7 +38,8 @@
                     "duration_sec": 200,
                     "singers": "Anirudh Ravichander, Arijit Singh, Shilpa Rao",
                     "album": "Jawan",
-                    "yt_id": "VAdGW7QDJiU"
+                    "yt_id": "VAdGW7QDJiU",
+                    "album_id": "48037104"
                 },
                 "tamil": {
                     "title": "Hayyoda",
@@ -45,7 +47,9 @@
                     "duration_sec": 200,
                     "singers": "Anirudh Ravichander, Priya Mali",
                     "album": "Jawan (TAMIL)",
-                    "yt_id": "xsZPbX_vUJE"
+                    "yt_id": "xsZPbX_vUJE",
+                    "album_id": "48037317",
+                    "yt_album_id": "MPREb_r6U06x8ZZyP"
                 },
                 "telugu": {
                     "title": "Chalona",
@@ -53,7 +57,9 @@
                     "duration_sec": 200,
                     "singers": "Anirudh Ravichander, Adithya RK, Priya Mali",
                     "album": "Jawan  (TELUGU)",
-                    "yt_id": "BwsChOvEkLQ"
+                    "yt_id": "BwsChOvEkLQ",
+                    "album_id": "48037305",
+                    "yt_album_id": "MPREb_ahKgAjIUA3z"
                 }
             },
             "tv_wide_url": "https://image.tmdb.org/t/p/original/yYbNd0BShuTwhzLPB2pC4wSrluw.jpg",
@@ -70,7 +76,8 @@
                     "duration_sec": 202,
                     "singers": "Anirudh Ravichander, Vishal Dadlani, Shilpa Rao",
                     "album": "Jawan",
-                    "yt_id": "ohS06vkHjLE"
+                    "yt_id": "ohS06vkHjLE",
+                    "album_id": "48037104"
                 },
                 "tamil": {
                     "title": "Not Ramaiya Vastavaiya",
@@ -78,7 +85,9 @@
                     "duration_sec": 202,
                     "singers": "Anirudh Ravichander, Sreerama Chandra, Rakshita Suresh",
                     "album": "Jawan (TAMIL)",
-                    "yt_id": "Pl9Ddheyr5M"
+                    "yt_id": "Pl9Ddheyr5M",
+                    "album_id": "48037317",
+                    "yt_album_id": "MPREb_r6U06x8ZZyP"
                 },
                 "telugu": {
                     "title": "Not Ramaiya Vastavaiya",
@@ -86,7 +95,9 @@
                     "duration_sec": 202,
                     "singers": "Anirudh Ravichander, Sreerama Chandra, Rakshita Suresh",
                     "album": "Jawan  (TELUGU)",
-                    "yt_id": "RYErWwKbJHU"
+                    "yt_id": "RYErWwKbJHU",
+                    "album_id": "48037305",
+                    "yt_album_id": "MPREb_ahKgAjIUA3z"
                 }
             }
         },
@@ -101,7 +112,8 @@
                     "duration_sec": 278,
                     "singers": "Anirudh Ravichander, Deepthi Suresh, Irshad Kamil",
                     "album": "Jawan",
-                    "yt_id": "cTtUOtiVUXQ"
+                    "yt_id": "cTtUOtiVUXQ",
+                    "album_id": "48037104"
                 },
                 "tamil": {
                     "title": "Aararaari Raaro",
@@ -109,7 +121,9 @@
                     "duration_sec": 278,
                     "singers": "Anirudh Ravichander, Deepthi Suresh, Vivek",
                     "album": "Jawan (TAMIL)",
-                    "yt_id": "-iLuJMLnQow"
+                    "yt_id": "-iLuJMLnQow",
+                    "album_id": "48037317",
+                    "yt_album_id": "MPREb_r6U06x8ZZyP"
                 },
                 "telugu": {
                     "title": "Nallaani Cheekatilo",
@@ -117,7 +131,9 @@
                     "duration_sec": 278,
                     "singers": "Anirudh Ravichander, Deepthi Suresh, Chandrabose",
                     "album": "Jawan  (TELUGU)",
-                    "yt_id": "2d5Mv5BSaYw"
+                    "yt_id": "2d5Mv5BSaYw",
+                    "album_id": "48037305",
+                    "yt_album_id": "MPREb_ahKgAjIUA3z"
                 }
             }
         },
@@ -132,7 +148,9 @@
                     "duration_sec": 188,
                     "singers": "Anirudh Ravichander, Raja Kumari",
                     "album": "Jawan",
-                    "yt_id": "ml7gXEeudg0"
+                    "yt_id": "ml7gXEeudg0",
+                    "album_id": "48037104",
+                    "yt_album_id": "MPREb_QmMgtDGWdpN"
                 },
                 "tamil": {
                     "title": "Jawan Title Track",
@@ -140,7 +158,9 @@
                     "duration_sec": 188,
                     "singers": "Anirudh Ravichander, Raja Kumari",
                     "album": "Jawan (TAMIL)",
-                    "yt_id": "kr7y45z4sjw"
+                    "yt_id": "kr7y45z4sjw",
+                    "album_id": "48037317",
+                    "yt_album_id": "MPREb_r6U06x8ZZyP"
                 },
                 "telugu": {
                     "title": "Jawan Title Track",
@@ -148,7 +168,9 @@
                     "duration_sec": 188,
                     "singers": "Anirudh Ravichander, Raja Kumari",
                     "album": "Jawan  (TELUGU)",
-                    "yt_id": "TY6_-djUEdU"
+                    "yt_id": "TY6_-djUEdU",
+                    "album_id": "48037305",
+                    "yt_album_id": "MPREb_ahKgAjIUA3z"
                 }
             }
         },
@@ -163,7 +185,8 @@
                     "duration_sec": 195,
                     "singers": "Anirudh Ravichander, Arijit Singh, Jonita Gandhi, Badshah, Kumaar",
                     "album": "Jawan",
-                    "yt_id": "RpC85RO0okA"
+                    "yt_id": "RpC85RO0okA",
+                    "album_id": "48037104"
                 },
                 "tamil": {
                     "title": "Pattasa",
@@ -171,7 +194,9 @@
                     "duration_sec": 195,
                     "singers": "Anirudh Ravichander, Nakash Aziz, Jonita Gandhi, Arivu, Vivek",
                     "album": "Jawan (TAMIL)",
-                    "yt_id": "tufVk3he9jg"
+                    "yt_id": "tufVk3he9jg",
+                    "album_id": "48037317",
+                    "yt_album_id": "MPREb_r6U06x8ZZyP"
                 },
                 "telugu": {
                     "title": "Galatta",
@@ -179,7 +204,9 @@
                     "duration_sec": 195,
                     "singers": "Anirudh Ravichander, Nakash Aziz, Jonita Gandhi, Arivu, Chandrabose",
                     "album": "Jawan  (TELUGU)",
-                    "yt_id": "5Wq880BI8AU"
+                    "yt_id": "5Wq880BI8AU",
+                    "album_id": "48037305",
+                    "yt_album_id": "MPREb_ahKgAjIUA3z"
                 }
             }
         },
@@ -194,7 +221,9 @@
                     "duration_sec": 200,
                     "singers": "Anirudh Ravichander, Grini, Jamila El Badaoui",
                     "album": "Jawan",
-                    "yt_id": "MwxcOFnnc78"
+                    "yt_id": "MwxcOFnnc78",
+                    "album_id": "48037104",
+                    "yt_album_id": "MPREb_QmMgtDGWdpN"
                 }
             },
             "tv_wide_url": "https://image.tmdb.org/t/p/original/yYbNd0BShuTwhzLPB2pC4wSrluw.jpg",
@@ -211,7 +240,9 @@
                     "duration_sec": 252,
                     "singers": "Anirudh Ravichander, Vivek",
                     "album": "Jawan (TAMIL)",
-                    "yt_id": "TDKJtZm-ATQ"
+                    "yt_id": "TDKJtZm-ATQ",
+                    "album_id": "48037317",
+                    "yt_album_id": "MPREb_r6U06x8ZZyP"
                 }
             }
         },
@@ -226,7 +257,9 @@
                     "duration_sec": 252,
                     "singers": "Anirudh Ravichander, Chandrabose",
                     "album": "Jawan  (TELUGU)",
-                    "yt_id": "RfER9qajm6E"
+                    "yt_id": "RfER9qajm6E",
+                    "album_id": "48037305",
+                    "yt_album_id": "MPREb_ahKgAjIUA3z"
                 }
             }
         }

@@ -19,7 +19,9 @@
                     "duration_sec": 225,
                     "singers": "Chandan Shetty",
                     "album": "Jaguar (Kannada)",
-                    "yt_id": "UsDgnV5W4qY"
+                    "yt_id": "UsDgnV5W4qY",
+                    "album_id": "68911959",
+                    "yt_album_id": "MPREb_YRspUzPg8HP"
                 },
                 "telugu": {
                     "title": "Get Set Go Ready",
@@ -27,7 +29,9 @@
                     "duration_sec": 225,
                     "singers": "Ranjith",
                     "album": "Jaguar (Telugu)",
-                    "yt_id": "9J_QG1BQpd4"
+                    "yt_id": "9J_QG1BQpd4",
+                    "album_id": "69182481",
+                    "yt_album_id": "MPREb_x5QfWHlu96Y"
                 }
             }
         },
@@ -42,7 +46,8 @@
                     "duration_sec": 324,
                     "singers": "Rahul Nambiar",
                     "album": "Jaguar (Kannada)",
-                    "yt_id": "DAD0VDZX8-M"
+                    "yt_id": "DAD0VDZX8-M",
+                    "album_id": "68911959"
                 },
                 "telugu": {
                     "title": "Nammave Bujji Thalle",
@@ -50,7 +55,9 @@
                     "duration_sec": 324,
                     "singers": "Rahul Nambiar",
                     "album": "Jaguar (Telugu)",
-                    "yt_id": "EwRfYHN5YAE"
+                    "yt_id": "EwRfYHN5YAE",
+                    "album_id": "69182481",
+                    "yt_album_id": "MPREb_x5QfWHlu96Y"
                 }
             }
         },
@@ -65,7 +72,8 @@
                     "duration_sec": 287,
                     "singers": "Mika Singh, Kanika Kapoor",
                     "album": "Jaguar (Kannada)",
-                    "yt_id": "kKalBRzLLsY"
+                    "yt_id": "kKalBRzLLsY",
+                    "album_id": "68911959"
                 },
                 "telugu": {
                     "title": "Andaniki Selfie Ve",
@@ -73,7 +81,9 @@
                     "duration_sec": 287,
                     "singers": "Mika Singh, Kanika Kapoor",
                     "album": "Jaguar (Telugu)",
-                    "yt_id": "1ch_X-CevR8"
+                    "yt_id": "1ch_X-CevR8",
+                    "album_id": "69182481",
+                    "yt_album_id": "MPREb_x5QfWHlu96Y"
                 }
             }
         },
@@ -88,7 +98,8 @@
                     "duration_sec": 278,
                     "singers": "Karthik, Megha",
                     "album": "Jaguar (Kannada)",
-                    "yt_id": "DYoQJzfGDZ8"
+                    "yt_id": "DYoQJzfGDZ8",
+                    "album_id": "68911959"
                 },
                 "telugu": {
                     "title": "Ma Ma Mama Seetha",
@@ -96,7 +107,8 @@
                     "duration_sec": 278,
                     "singers": "Karthik, Megha",
                     "album": "Jaguar (Telugu)",
-                    "yt_id": "AN1AxBIOfMU"
+                    "yt_id": "AN1AxBIOfMU",
+                    "album_id": "69182481"
                 }
             }
         },
@@ -111,7 +123,8 @@
                     "duration_sec": 280,
                     "singers": "Deepak, Sammera",
                     "album": "Jaguar (Kannada)",
-                    "yt_id": "vPucUzgSPS0"
+                    "yt_id": "vPucUzgSPS0",
+                    "album_id": "68911959"
                 },
                 "telugu": {
                     "title": "Mandara Thailam",
@@ -119,7 +132,8 @@
                     "duration_sec": 280,
                     "singers": "Deepak, Sanjana",
                     "album": "Jaguar (Telugu)",
-                    "yt_id": "NmE9VjA7BoQ"
+                    "yt_id": "NmE9VjA7BoQ",
+                    "album_id": "69182481"
                 }
             }
         }

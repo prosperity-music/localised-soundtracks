@@ -24,7 +24,8 @@
                     "duration_sec": 259,
                     "singers": "Vijay Antony, Kharesma Ravichandran",
                     "album": "Nana Buluku (From \"Pichaikkaran 2\")",
-                    "yt_id": "6vEAJjiiNVI"
+                    "yt_id": "6vEAJjiiNVI",
+                    "album_id": "45231570"
                 },
                 "telugu": {
                     "title": "Dumuki Chal",
@@ -32,7 +33,8 @@
                     "duration_sec": 256,
                     "singers": "Vijay Antony, Geetha Madhuri",
                     "album": "Bichagadu 2",
-                    "yt_id": "8WiiMYLN5OI"
+                    "yt_id": "8WiiMYLN5OI",
+                    "album_id": "53847447"
                 }
             }
         }

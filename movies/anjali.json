@@ -23,7 +23,8 @@
                     "yt_id": "5-hK6XbkxNM",
                     "alt_yt_ids": [
                         "j2qZwdzzJRo"
-                    ]
+                    ],
+                    "album_id": "32176599"
                 },
                 "telugu": {
                     "title": "Anjali Anjali",
@@ -34,7 +35,8 @@
                     "yt_id": "NoKUvf_cbUY",
                     "alt_yt_ids": [
                         "kEJP9ilaYqA"
-                    ]
+                    ],
+                    "album_id": "70575191"
                 },
                 "hindi": {
                     "title": "Anjali Anjali",
@@ -42,7 +44,9 @@
                     "duration_sec": 341,
                     "singers": "Ilaiyaraaja",
                     "album": "Anjali",
-                    "yt_id": "Mv7IJb35Tk8"
+                    "yt_id": "Mv7IJb35Tk8",
+                    "album_id": "2285564",
+                    "yt_album_id": "MPREb_8wewVzYxaLZ"
                 }
             }
         },
@@ -60,7 +64,9 @@
                     "yt_id": "0g9Hn9F51II",
                     "alt_yt_ids": [
                         "x5hovgQhUNk"
-                    ]
+                    ],
+                    "album_id": "32176599",
+                    "yt_album_id": "MPREb_erWmCUcN9Oq"
                 },
                 "telugu": {
                     "title": "Chanda Mama",
@@ -68,7 +74,9 @@
                     "duration_sec": 313,
                     "singers": "S.Janaki",
                     "album": "Anjali",
-                    "yt_id": "uXJ6rgZcrFc"
+                    "yt_id": "uXJ6rgZcrFc",
+                    "album_id": "70575191",
+                    "yt_album_id": "MPREb_HZL2qizNdc7"
                 }
             }
         },
@@ -86,7 +94,9 @@
                     "yt_id": "eTooMbjRCU8",
                     "alt_yt_ids": [
                         "ErgEZWhXVp0"
-                    ]
+                    ],
+                    "album_id": "32176599",
+                    "yt_album_id": "MPREb_erWmCUcN9Oq"
                 }
             }
         },
@@ -104,7 +114,8 @@
                     "yt_id": "zFxzdCA1nLI",
                     "alt_yt_ids": [
                         "JGI1-vpBkK4"
-                    ]
+                    ],
+                    "album_id": "32176599"
                 },
                 "telugu": {
                     "title": "Vegam Vegam",
@@ -112,7 +123,9 @@
                     "duration_sec": 330,
                     "singers": "Anitha Reddy",
                     "album": "Anjali",
-                    "yt_id": "T3Oy_2gGxE0"
+                    "yt_id": "T3Oy_2gGxE0",
+                    "album_id": "70575191",
+                    "yt_album_id": "MPREb_HZL2qizNdc7"
                 }
             }
         },
@@ -130,7 +143,8 @@
                     "yt_id": "RLjfiQveBFI",
                     "alt_yt_ids": [
                         "gsCN84hJ7Uo"
-                    ]
+                    ],
+                    "album_id": "32176599"
                 }
             }
         },
@@ -148,7 +162,9 @@
                     "yt_id": "sbN1QQO1UsU",
                     "alt_yt_ids": [
                         "bJK9E3DRpY8"
-                    ]
+                    ],
+                    "album_id": "32176599",
+                    "yt_album_id": "MPREb_erWmCUcN9Oq"
                 },
                 "hindi": {
                     "title": "I Want Something",
@@ -156,7 +172,9 @@
                     "duration_sec": 292,
                     "singers": "Ilaiyaraaja",
                     "album": "Anjali",
-                    "yt_id": "hvQj8VSLyBE"
+                    "yt_id": "hvQj8VSLyBE",
+                    "album_id": "2285564",
+                    "yt_album_id": "MPREb_8wewVzYxaLZ"
                 }
             }
         },
@@ -174,7 +192,9 @@
                     "yt_id": "qUqA991bud8",
                     "alt_yt_ids": [
                         "vZWZS7QBkzo"
-                    ]
+                    ],
+                    "album_id": "32176599",
+                    "yt_album_id": "MPREb_erWmCUcN9Oq"
                 },
                 "hindi": {
                     "title": "Amber Hamara Rasta",
@@ -182,7 +202,9 @@
                     "duration_sec": 286,
                     "singers": "Ilaiyaraaja",
                     "album": "Anjali",
-                    "yt_id": "x2VGBtgoY9U"
+                    "yt_id": "x2VGBtgoY9U",
+                    "album_id": "2285564",
+                    "yt_album_id": "MPREb_8wewVzYxaLZ"
                 }
             }
         },
@@ -197,7 +219,9 @@
                     "duration_sec": 323,
                     "singers": "Kousalya, Lalitha, Subhasri, R Prasanna, Sharmila, Jama, R Sulochana, B Padma, R Suchitra, R Mahalakshmi, S N Hemamalini, R Kalpana",
                     "album": "Anjali",
-                    "yt_id": "N1DCEKAWoTs"
+                    "yt_id": "N1DCEKAWoTs",
+                    "album_id": "70575191",
+                    "yt_album_id": "MPREb_HZL2qizNdc7"
                 }
             }
         },
@@ -212,7 +236,9 @@
                     "duration_sec": 292,
                     "singers": "Kousalya, Lalitha, Subhasri, R Prasanna, Sharmila, Jama, R Sulochana, B Padma, R Suchitra, R Mahalakshmi, S N Hemamalini, R Kalpana",
                     "album": "Anjali",
-                    "yt_id": "t6wYRRHrwkM"
+                    "yt_id": "t6wYRRHrwkM",
+                    "album_id": "70575191",
+                    "yt_album_id": "MPREb_HZL2qizNdc7"
                 }
             }
         },
@@ -227,7 +253,9 @@
                     "duration_sec": 336,
                     "singers": "S.P.Balasubrahmanyam",
                     "album": "Anjali",
-                    "yt_id": "PSJZ39S4-Es"
+                    "yt_id": "PSJZ39S4-Es",
+                    "album_id": "70575191",
+                    "yt_album_id": "MPREb_HZL2qizNdc7"
                 }
             }
         },
@@ -242,7 +270,9 @@
                     "duration_sec": 317,
                     "singers": "Kousalya, Lalitha, Subhasri, R Prasanna, Sharmila, Jama, R Sulochana, B Padma, R Suchitra, R Mahalakshmi, S N Hemamalini, R Kalpana",
                     "album": "Anjali",
-                    "yt_id": "igROre-5DZo"
+                    "yt_id": "igROre-5DZo",
+                    "album_id": "70575191",
+                    "yt_album_id": "MPREb_HZL2qizNdc7"
                 }
             }
         },
@@ -257,7 +287,9 @@
                     "duration_sec": 283,
                     "singers": "Kavita Krishnamurthy, Ilaiyaraaja",
                     "album": "Anjali",
-                    "yt_id": "qjFcphUCrn8"
+                    "yt_id": "qjFcphUCrn8",
+                    "album_id": "2285564",
+                    "yt_album_id": "MPREb_8wewVzYxaLZ"
                 }
             }
         },
@@ -272,7 +304,9 @@
                     "duration_sec": 267,
                     "singers": "Ilaiyaraaja",
                     "album": "Anjali",
-                    "yt_id": "3K50lhOHUAY"
+                    "yt_id": "3K50lhOHUAY",
+                    "album_id": "2285564",
+                    "yt_album_id": "MPREb_8wewVzYxaLZ"
                 }
             }
         },
@@ -287,7 +321,9 @@
                     "duration_sec": 293,
                     "singers": "Amit Kumar, Ilaiyaraaja",
                     "album": "Anjali",
-                    "yt_id": "D1M0koGobSU"
+                    "yt_id": "D1M0koGobSU",
+                    "album_id": "2285564",
+                    "yt_album_id": "MPREb_8wewVzYxaLZ"
                 }
             }
         },
@@ -302,7 +338,9 @@
                     "duration_sec": 297,
                     "singers": "Abhijeet, Ilaiyaraaja",
                     "album": "Anjali",
-                    "yt_id": "eAjblqdPh34"
+                    "yt_id": "eAjblqdPh34",
+                    "album_id": "2285564",
+                    "yt_album_id": "MPREb_8wewVzYxaLZ"
                 }
             }
         }

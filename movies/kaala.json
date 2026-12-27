@@ -20,7 +20,9 @@
                     "duration_sec": 298,
                     "singers": "Arunraja Kamaraj, Dopeadelicz, Logan, Harihara Sudhan, Santhosh Narayanan, Dope Daddy, Stony Psyko, MC Mawali",
                     "album": "Kaala  - Tamil",
-                    "yt_id": "TwfZf1P6cQA"
+                    "yt_id": "TwfZf1P6cQA",
+                    "album_id": "12342960",
+                    "yt_album_id": "MPREb_EFmymKCLAMY"
                 },
                 "telugu": {
                     "title": "Yama Greatu",
@@ -28,7 +30,9 @@
                     "duration_sec": 296,
                     "singers": "Pranav Chaganty, Harihara Sudhan, Santhosh Narayanan, Arunraja Kamaraj, Dope Daddy, Stony Psyko",
                     "album": "Kaala (Telugu) [Original Motion Picture Soundtrack]",
-                    "yt_id": "B-14URao6ps"
+                    "yt_id": "B-14URao6ps",
+                    "album_id": "12342961",
+                    "yt_album_id": "MPREb_VzZPDPHhB8O"
                 },
                 "hindi": {
                     "title": "Bahut Bhaari Hai",
@@ -36,7 +40,9 @@
                     "duration_sec": 296,
                     "singers": "Rohith Fernandes, Hariharasudhan, Santhosh Narayanan, Arunraja Kamaraj, Dope Daddy, Stony Psyko",
                     "album": "Kaala Karikaalan",
-                    "yt_id": "k3ibzEVM5aQ"
+                    "yt_id": "k3ibzEVM5aQ",
+                    "album_id": "12342959",
+                    "yt_album_id": "MPREb_fF7wfP4JRHI"
                 }
             }
         },
@@ -51,7 +57,8 @@
                     "duration_sec": 277,
                     "singers": "Arunraja Kamaraj, Shankar Mahadevan, Pradeep Kumar, Ananthu, Santhosh Narayanan",
                     "album": "Kaala  - Tamil",
-                    "yt_id": "B1axcZXBdW8"
+                    "yt_id": "B1axcZXBdW8",
+                    "album_id": "12342960"
                 },
                 "telugu": {
                     "title": "Raaye Naa Range Leela",
@@ -59,7 +66,8 @@
                     "duration_sec": 276,
                     "singers": "Vanamali, Shankar Mahadevan, Ananthu, Pradeep Kumar, Santhosh Narayanan",
                     "album": "Kaala (Telugu) [Original Motion Picture Soundtrack]",
-                    "yt_id": "TZQVaa1-uOQ"
+                    "yt_id": "TZQVaa1-uOQ",
+                    "album_id": "12342961"
                 },
                 "hindi": {
                     "title": "Sone Ki Tu Ek Murat",
@@ -67,7 +75,8 @@
                     "duration_sec": 276,
                     "singers": "Pradeep Kumar, Ananthu, Santhosh Narayanan, Varun Grover, Shankar Mahadevan",
                     "album": "Kaala Karikaalan",
-                    "yt_id": "fD2bxaLimmY"
+                    "yt_id": "fD2bxaLimmY",
+                    "album_id": "12342959"
                 }
             }
         },
@@ -82,7 +91,8 @@
                     "duration_sec": 225,
                     "singers": "Arunraja Kamaraj, Kabilan, Roshan Jamrock, Yogi B, Santhosh Narayanan",
                     "album": "Kaala  - Tamil",
-                    "yt_id": "2WG--2Z5uNo"
+                    "yt_id": "2WG--2Z5uNo",
+                    "album_id": "12342960"
                 },
                 "telugu": {
                     "title": "Onti Thala Raavana",
@@ -90,7 +100,9 @@
                     "duration_sec": 227,
                     "singers": "Sreeramakrishna, Vanamali, Roshan Jamrock, Santhosh Narayanan, Arunraja Kamaraj, Ganesh Ram PS",
                     "album": "Kaala (Telugu) [Original Motion Picture Soundtrack]",
-                    "yt_id": "Eqot53YopDs"
+                    "yt_id": "Eqot53YopDs",
+                    "album_id": "12342961",
+                    "yt_album_id": "MPREb_VzZPDPHhB8O"
                 },
                 "hindi": {
                     "title": "Ik Sar Waale Raavana",
@@ -98,7 +110,9 @@
                     "duration_sec": 227,
                     "singers": "Varun Grover, Roshan Jamrock, Arunraja Kamaraj, Santhosh Narayanan",
                     "album": "Kaala Karikaalan",
-                    "yt_id": "IILMyo-Sdd8"
+                    "yt_id": "IILMyo-Sdd8",
+                    "album_id": "12342959",
+                    "yt_album_id": "MPREb_fF7wfP4JRHI"
                 }
             }
         },
@@ -113,7 +127,8 @@
                     "duration_sec": 289,
                     "singers": "Pradeep Kumar, Ananthu, Dhee, Santhosh Narayanan, Uma Devi",
                     "album": "Kaala  - Tamil",
-                    "yt_id": "4BD0jvKhFPk"
+                    "yt_id": "4BD0jvKhFPk",
+                    "album_id": "12342960"
                 },
                 "telugu": {
                     "title": "Chittamma",
@@ -121,7 +136,8 @@
                     "duration_sec": 292,
                     "singers": "Vanamali, Ananthu, Shweta Mohan, Santhosh Narayanan",
                     "album": "Kaala (Telugu) [Original Motion Picture Soundtrack]",
-                    "yt_id": "sekfZhBag8U"
+                    "yt_id": "sekfZhBag8U",
+                    "album_id": "12342961"
                 },
                 "hindi": {
                     "title": "Sajna",
@@ -129,7 +145,8 @@
                     "duration_sec": 292,
                     "singers": "Santhosh Narayanan, Ananthu, Shweta Mohan",
                     "album": "Kaala Karikaalan",
-                    "yt_id": "WU1PQoGdkkE"
+                    "yt_id": "WU1PQoGdkkE",
+                    "album_id": "12342959"
                 }
             }
         },
@@ -144,7 +161,8 @@
                     "duration_sec": 174,
                     "singers": "Uma Devi, Ananthu, Santhosh Narayanan",
                     "album": "Kaala  - Tamil",
-                    "yt_id": "ufh_w1AbXaQ"
+                    "yt_id": "ufh_w1AbXaQ",
+                    "album_id": "12342960"
                 }
             }
         },
@@ -159,7 +177,8 @@
                     "duration_sec": 403,
                     "singers": "Arivu, Vijay Prakash, Ananthu, Santhosh Narayanan",
                     "album": "Kaala  - Tamil",
-                    "yt_id": "dqrsJPddv_Q"
+                    "yt_id": "dqrsJPddv_Q",
+                    "album_id": "12342960"
                 },
                 "telugu": {
                     "title": "Nele Maa Hakku",
@@ -167,7 +186,8 @@
                     "duration_sec": 403,
                     "singers": "Chandra Bose, Santhosh Narayanan, Vijay Prakash, Ananthu",
                     "album": "Kaala (Telugu) [Original Motion Picture Soundtrack]",
-                    "yt_id": "Dp05NdsLyiY"
+                    "yt_id": "Dp05NdsLyiY",
+                    "album_id": "12342961"
                 },
                 "hindi": {
                     "title": "Dharthi Pae Haq Hai",
@@ -175,7 +195,8 @@
                     "duration_sec": 401,
                     "singers": "Rakesh, Santhosh Narayanan, Vijay Prakash, Ananthu",
                     "album": "Kaala Karikaalan",
-                    "yt_id": "_p1gpvQlfyo"
+                    "yt_id": "_p1gpvQlfyo",
+                    "album_id": "12342959"
                 }
             }
         },
@@ -190,7 +211,9 @@
                     "duration_sec": 209,
                     "singers": "Dopeadelicz, Logan, Santhosh Narayanan",
                     "album": "Kaala  - Tamil",
-                    "yt_id": "GQvFxXLEVfE"
+                    "yt_id": "GQvFxXLEVfE",
+                    "album_id": "12342960",
+                    "yt_album_id": "MPREb_EFmymKCLAMY"
                 },
                 "telugu": {
                     "title": "Poradathaam",
@@ -198,7 +221,9 @@
                     "duration_sec": 208,
                     "singers": "Pranav Chaganty, Dopeadelicz, Santhosh Narayanan",
                     "album": "Kaala (Telugu) [Original Motion Picture Soundtrack]",
-                    "yt_id": "MpoWWO6AXIw"
+                    "yt_id": "MpoWWO6AXIw",
+                    "album_id": "12342961",
+                    "yt_album_id": "MPREb_VzZPDPHhB8O"
                 },
                 "hindi": {
                     "title": "Inqulab Ke Liye",
@@ -206,7 +231,8 @@
                     "duration_sec": 208,
                     "singers": "Dopeadelicz, Santhosh Narayanan",
                     "album": "Kaala Karikaalan",
-                    "yt_id": "zGMI3UIPJQU"
+                    "yt_id": "zGMI3UIPJQU",
+                    "album_id": "12342959"
                 }
             }
         },
@@ -221,7 +247,8 @@
                     "duration_sec": 155,
                     "singers": "Logan, Dopeadelicz, Muthamil, Santhosh Narayanan",
                     "album": "Kaala  - Tamil",
-                    "yt_id": "P-_wNnb1TPo"
+                    "yt_id": "P-_wNnb1TPo",
+                    "album_id": "12342960"
                 },
                 "telugu": {
                     "title": "Maa Veedhula",
@@ -229,7 +256,8 @@
                     "duration_sec": 158,
                     "singers": "Pranav Chaganty, Dopeadelicz, Santhosh Narayanan, Vijay Narain",
                     "album": "Kaala (Telugu) [Original Motion Picture Soundtrack]",
-                    "yt_id": "vfCqqlz3NvI"
+                    "yt_id": "vfCqqlz3NvI",
+                    "album_id": "12342961"
                 },
                 "hindi": {
                     "title": "Sadkon Ke Deepak",
@@ -237,7 +265,8 @@
                     "duration_sec": 158,
                     "singers": "Dopeadelicz, Santhosh Narayanan, Vijay Narain",
                     "album": "Kaala Karikaalan",
-                    "yt_id": "qHy8oKbMQ80"
+                    "yt_id": "qHy8oKbMQ80",
+                    "album_id": "12342959"
                 }
             }
         },
@@ -252,7 +281,8 @@
                     "duration_sec": 163,
                     "singers": "Dopeadelicz, Logan, Vivek, Arunraja Kamaraj, Santhosh Narayanan",
                     "album": "Kaala  - Tamil",
-                    "yt_id": "fvWhBnYbG0Q"
+                    "yt_id": "fvWhBnYbG0Q",
+                    "album_id": "12342960"
                 },
                 "telugu": {
                     "title": "Nikkal Nikkal",
@@ -260,7 +290,9 @@
                     "duration_sec": 165,
                     "singers": "Pranav Chaganty, Dopeadelicz, Arunraja Kamaraj, Santhosh Narayanan",
                     "album": "Kaala (Telugu) [Original Motion Picture Soundtrack]",
-                    "yt_id": "IPYiOJ4qdQY"
+                    "yt_id": "IPYiOJ4qdQY",
+                    "album_id": "12342961",
+                    "yt_album_id": "MPREb_VzZPDPHhB8O"
                 },
                 "hindi": {
                     "title": "Nikkal Nikkal",
@@ -268,7 +300,9 @@
                     "duration_sec": 165,
                     "singers": "Dopeadelicz, Arunraja Kamaraj, Santhosh Narayanan",
                     "album": "Kaala Karikaalan",
-                    "yt_id": "rnqsWcLWiPI"
+                    "yt_id": "rnqsWcLWiPI",
+                    "album_id": "12342959",
+                    "yt_album_id": "MPREb_fF7wfP4JRHI"
                 }
             }
         },
@@ -283,7 +317,9 @@
                     "duration_sec": 70,
                     "singers": "Kabilan, Yogi B, Santhosh Narayanan",
                     "album": "Kaala  - Tamil",
-                    "yt_id": "ADkV3mRCptc"
+                    "yt_id": "ADkV3mRCptc",
+                    "album_id": "12342960",
+                    "yt_album_id": "MPREb_EFmymKCLAMY"
                 },
                 "telugu": {
                     "title": "Kaala (Telugu) Teaser Theme",
@@ -291,7 +327,9 @@
                     "duration_sec": 68,
                     "singers": "Sreeramakrishna, Santhosh Narayanan, Ganesh Ram PS",
                     "album": "Kaala (Telugu) [Original Motion Picture Soundtrack]",
-                    "yt_id": "JNfjNLR2YRE"
+                    "yt_id": "JNfjNLR2YRE",
+                    "album_id": "12342961",
+                    "yt_album_id": "MPREb_VzZPDPHhB8O"
                 },
                 "hindi": {
                     "title": "Kaala (Hindi) Teaser Theme",
@@ -299,7 +337,9 @@
                     "duration_sec": 68,
                     "singers": "Swadesi, Dope Daddy, MC Mawali, Santhosh Narayanan",
                     "album": "Kaala Karikaalan",
-                    "yt_id": "1Pfzdr-zrnM"
+                    "yt_id": "1Pfzdr-zrnM",
+                    "album_id": "12342959",
+                    "yt_album_id": "MPREb_fF7wfP4JRHI"
                 }
             }
         }

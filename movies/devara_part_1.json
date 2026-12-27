@@ -22,7 +22,8 @@
                     "duration_sec": 195,
                     "singers": "Anirudh Ravichander, Ramajogayya Sastry",
                     "album": "Devara Part 1 - Telugu",
-                    "yt_id": "CKpbdCciELk"
+                    "yt_id": "CKpbdCciELk",
+                    "album_id": "58371014"
                 },
                 "hindi": {
                     "title": "Fear Song - Hindi",
@@ -30,7 +31,9 @@
                     "duration_sec": 195,
                     "singers": "Anirudh Ravichander, Manoj Muntashir",
                     "album": "Devara Part 1 - Hindi",
-                    "yt_id": "e-CZ5j-1AN8"
+                    "yt_id": "e-CZ5j-1AN8",
+                    "album_id": "58371019",
+                    "yt_album_id": "MPREb_J5KMFHHa94U"
                 },
                 "tamil": {
                     "title": "Fear Song - Tamil",
@@ -38,7 +41,8 @@
                     "duration_sec": 195,
                     "singers": "Anirudh Ravichander, Vishnu Edavan",
                     "album": "Devara Part 1 - Tamil",
-                    "yt_id": "WAM3E91iKWM"
+                    "yt_id": "WAM3E91iKWM",
+                    "album_id": "58371017"
                 },
                 "kannada": {
                     "title": "Fear Song - Kannada",
@@ -46,7 +50,8 @@
                     "duration_sec": 195,
                     "singers": "Anirudh Ravichander, Santhosh, Varadaraj Chikkaballapura",
                     "album": "Devara Part 1 - Kannada",
-                    "yt_id": "XUO4fCXG7tE"
+                    "yt_id": "XUO4fCXG7tE",
+                    "album_id": "58370450"
                 },
                 "malayalam": {
                     "title": "Fear Song  - Malayalam",
@@ -54,7 +59,8 @@
                     "duration_sec": 195,
                     "singers": "Anirudh Ravichander, Santhosh, Mankombu Gopalakrishnan",
                     "album": "Devara Part 1 - Malayalam",
-                    "yt_id": "hB9pvZC1KHk"
+                    "yt_id": "hB9pvZC1KHk",
+                    "album_id": "58370451"
                 }
             }
         },
@@ -69,7 +75,8 @@
                     "duration_sec": 222,
                     "singers": "Anirudh Ravichander, Shilpa Rao, Ramajogayya Sastry",
                     "album": "Devara Part 1 - Telugu",
-                    "yt_id": "5vsOv_bcnhs"
+                    "yt_id": "5vsOv_bcnhs",
+                    "album_id": "58371014"
                 },
                 "hindi": {
                     "title": "Dheere Dheere",
@@ -77,7 +84,9 @@
                     "duration_sec": 222,
                     "singers": "Anirudh Ravichander, Shilpa Rao, Kausar Munir",
                     "album": "Devara Part 1 - Hindi",
-                    "yt_id": "GwE0ILPMpug"
+                    "yt_id": "GwE0ILPMpug",
+                    "album_id": "58371019",
+                    "yt_album_id": "MPREb_J5KMFHHa94U"
                 },
                 "tamil": {
                     "title": "Paththavaikkum",
@@ -85,7 +94,9 @@
                     "duration_sec": 222,
                     "singers": "Anirudh Ravichander, Deepthi Suresh, Vignesh Shivan",
                     "album": "Devara Part 1 - Tamil",
-                    "yt_id": "okCsCQPJPuc"
+                    "yt_id": "okCsCQPJPuc",
+                    "album_id": "58371017",
+                    "yt_album_id": "MPREb_Va3xI4WOLGV"
                 },
                 "kannada": {
                     "title": "Swaathimutthe Sikkangaithe",
@@ -93,7 +104,9 @@
                     "duration_sec": 222,
                     "singers": "Anirudh Ravichander, Shilpa Rao, Varadaraj Chikkaballapura",
                     "album": "Devara Part 1 - Kannada",
-                    "yt_id": "Oz1KTYmUxdQ"
+                    "yt_id": "Oz1KTYmUxdQ",
+                    "album_id": "58370450",
+                    "yt_album_id": "MPREb_EaCpDESf6YP"
                 },
                 "malayalam": {
                     "title": "Kanninathan Kamanottam",
@@ -101,7 +114,8 @@
                     "duration_sec": 222,
                     "singers": "Anirudh Ravichander, Shilpa Rao, Mankombu Gopalakrishnan",
                     "album": "Devara Part 1 - Malayalam",
-                    "yt_id": "Do1c7Eyrr38"
+                    "yt_id": "Do1c7Eyrr38",
+                    "album_id": "58370451"
                 }
             },
             "tv_wide_url": "https://image.tmdb.org/t/p/original/iKYxQeGlRY23oN01pxwhrrS5aXH.jpg",
@@ -118,7 +132,8 @@
                     "duration_sec": 229,
                     "singers": "Anirudh Ravichander, Nakash Aziz, AKASA, Ramajogayya Sastry",
                     "album": "Devara Part 1 - Telugu",
-                    "yt_id": "22IEnKGVuUY"
+                    "yt_id": "22IEnKGVuUY",
+                    "album_id": "58371014"
                 },
                 "hindi": {
                     "title": "Daavudi - Hindi",
@@ -126,7 +141,8 @@
                     "duration_sec": 229,
                     "singers": "Anirudh Ravichander, Nakash Aziz, AKASA, Kausar Munir",
                     "album": "Devara Part 1 - Hindi",
-                    "yt_id": "TV8OOVDnq8w"
+                    "yt_id": "TV8OOVDnq8w",
+                    "album_id": "58371019"
                 },
                 "tamil": {
                     "title": "Daavudi - Tamil",
@@ -134,7 +150,8 @@
                     "duration_sec": 229,
                     "singers": "Anirudh Ravichander, Nakash Aziz, Ramya Behara, Vignesh Shivan",
                     "album": "Devara Part 1 - Tamil",
-                    "yt_id": "RLc8BsHourA"
+                    "yt_id": "RLc8BsHourA",
+                    "album_id": "58371017"
                 },
                 "kannada": {
                     "title": "Daavudi - Kannada",
@@ -142,7 +159,9 @@
                     "duration_sec": 229,
                     "singers": "Anirudh Ravichander, Nakash Aziz, AKASA, Varadaraj Chikkaballapura",
                     "album": "Devara Part 1 - Kannada",
-                    "yt_id": "z7Wuy63SdjM"
+                    "yt_id": "z7Wuy63SdjM",
+                    "album_id": "58370450",
+                    "yt_album_id": "MPREb_EaCpDESf6YP"
                 },
                 "malayalam": {
                     "title": "Daavudi  - Malayalam",
@@ -150,7 +169,8 @@
                     "duration_sec": 229,
                     "singers": "Anirudh Ravichander, Nakash Aziz, Ramya Behara, Mankombu Gopalakrishnan",
                     "album": "Devara Part 1 - Malayalam",
-                    "yt_id": "Ow_x-QNSg2U"
+                    "yt_id": "Ow_x-QNSg2U",
+                    "album_id": "58370451"
                 }
             }
         },
@@ -165,7 +185,8 @@
                     "duration_sec": 174,
                     "singers": "Anirudh Ravichander, Kaala Bhairava, Ramajogayya Sastry",
                     "album": "Devara Part 1 - Telugu",
-                    "yt_id": "HZ_Q20ir-gg"
+                    "yt_id": "HZ_Q20ir-gg",
+                    "album_id": "58371014"
                 },
                 "hindi": {
                     "title": "Ayudha Pooja - Hindi",
@@ -173,7 +194,9 @@
                     "duration_sec": 174,
                     "singers": "Anirudh Ravichander, Kaala Bhairava, Manoj Muntashir",
                     "album": "Devara Part 1 - Hindi",
-                    "yt_id": "mR26WYoCwPA"
+                    "yt_id": "mR26WYoCwPA",
+                    "album_id": "58371019",
+                    "yt_album_id": "MPREb_J5KMFHHa94U"
                 },
                 "tamil": {
                     "title": "Ayudha Pooja - Tamil",
@@ -181,7 +204,8 @@
                     "duration_sec": 174,
                     "singers": "Anirudh Ravichander, Kaala Bhairava, Pa Vijay",
                     "album": "Devara Part 1 - Tamil",
-                    "yt_id": "gonlVB32e1A"
+                    "yt_id": "gonlVB32e1A",
+                    "album_id": "58371017"
                 },
                 "kannada": {
                     "title": "Ayudha Pooja - Kannada",
@@ -189,7 +213,8 @@
                     "duration_sec": 174,
                     "singers": "Anirudh Ravichander, Kaala Bhairava, Varadaraj Chikkaballapura",
                     "album": "Devara Part 1 - Kannada",
-                    "yt_id": "obdqBko9-mU"
+                    "yt_id": "obdqBko9-mU",
+                    "album_id": "58370450"
                 },
                 "malayalam": {
                     "title": "Ayudha Pooja - Malayalam",
@@ -197,7 +222,8 @@
                     "duration_sec": 174,
                     "singers": "Anirudh Ravichander, Kaala Bhairava, Mankombu Gopalakrishnan",
                     "album": "Devara Part 1 - Malayalam",
-                    "yt_id": "495NJG9Q5go"
+                    "yt_id": "495NJG9Q5go",
+                    "album_id": "58370451"
                 }
             }
         }

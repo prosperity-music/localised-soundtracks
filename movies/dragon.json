@@ -26,7 +26,8 @@
                     "duration_sec": 258,
                     "singers": "Silambarasan TR, Leon James, Ko Sesha",
                     "album": "Dragon (Original Motion Picture Soundtrack)",
-                    "yt_id": "V8Yv8F6KiG0"
+                    "yt_id": "V8Yv8F6KiG0",
+                    "album_id": "60900973"
                 },
                 "telugu": {
                     "title": "Yendhukae Nannodhilaavu",
@@ -34,7 +35,8 @@
                     "duration_sec": 258,
                     "singers": "Deepak Blue",
                     "album": "Return of The Dragon (Original Motion Picture Soundtrack)",
-                    "yt_id": "zExfWZ10bzY"
+                    "yt_id": "zExfWZ10bzY",
+                    "album_id": "60904488"
                 }
             }
         },
@@ -49,7 +51,8 @@
                     "duration_sec": 210,
                     "singers": "Anirudh Ravichander, Leon James, El Fé Choir, Nadisha Thomas, Vignesh Shivan",
                     "album": "Dragon (Original Motion Picture Soundtrack)",
-                    "yt_id": "BAOdoV7jQVo"
+                    "yt_id": "BAOdoV7jQVo",
+                    "album_id": "60900973"
                 },
                 "telugu": {
                     "title": "Rise Of Dragon",
@@ -57,7 +60,9 @@
                     "duration_sec": 210,
                     "singers": "Leon James, Nadisha Thomas, El Fé Choir",
                     "album": "Return of The Dragon (Original Motion Picture Soundtrack)",
-                    "yt_id": "WoVPz5QGQtU"
+                    "yt_id": "WoVPz5QGQtU",
+                    "album_id": "60904488",
+                    "yt_album_id": "MPREb_2esj79x3v0P"
                 },
                 "hindi": {
                     "title": "Dragon - The Devil Was Born",
@@ -65,7 +70,9 @@
                     "duration_sec": 202,
                     "singers": "Ravi Basrur",
                     "album": "Dragon - The Devil Was Born (Hindi)",
-                    "yt_id": "B1G8xZ38-p0"
+                    "yt_id": "B1G8xZ38-p0",
+                    "album_id": "76108041",
+                    "yt_album_id": "MPREb_AFGmAR14Pen"
                 },
                 "kannada": {
                     "title": "Dragon - The Devil Was Born",
@@ -73,7 +80,9 @@
                     "duration_sec": 202,
                     "singers": "Ravi Basrur",
                     "album": "Dragon - The Devil Was Born (Kannada)",
-                    "yt_id": "B1G8xZ38-p0"
+                    "yt_id": "B1G8xZ38-p0",
+                    "album_id": "76108047",
+                    "yt_album_id": "MPREb_AFGmAR14Pen"
                 }
             }
         },
@@ -88,7 +97,8 @@
                     "duration_sec": 218,
                     "singers": "Sid Sriram, Leon James, Sanjana Kalmanje, Vignesh Shivan",
                     "album": "Dragon (Original Motion Picture Soundtrack)",
-                    "yt_id": "U1JLtpJTe84"
+                    "yt_id": "U1JLtpJTe84",
+                    "album_id": "60900973"
                 },
                 "telugu": {
                     "title": "Madhuvaramae",
@@ -96,7 +106,9 @@
                     "duration_sec": 218,
                     "singers": "Sarath Santhosh, Srinisha Jayaseelan",
                     "album": "Return of The Dragon (Original Motion Picture Soundtrack)",
-                    "yt_id": "-NkhGU1RG4A"
+                    "yt_id": "-NkhGU1RG4A",
+                    "album_id": "60904488",
+                    "yt_album_id": "MPREb_ZzRqHcgDBaU"
                 }
             }
         },
@@ -111,7 +123,8 @@
                     "duration_sec": 200,
                     "singers": "Gana Apellow, Leon James",
                     "album": "Dragon (Original Motion Picture Soundtrack)",
-                    "yt_id": "hWiaPGhKjUE"
+                    "yt_id": "hWiaPGhKjUE",
+                    "album_id": "60900973"
                 },
                 "telugu": {
                     "title": "Mantetthipoyae Weather'u",
@@ -119,7 +132,9 @@
                     "duration_sec": 200,
                     "singers": "Santhosh Hariharan",
                     "album": "Return of The Dragon (Original Motion Picture Soundtrack)",
-                    "yt_id": "WzYXmyOQSEA"
+                    "yt_id": "WzYXmyOQSEA",
+                    "album_id": "60904488",
+                    "yt_album_id": "MPREb_H6sX2mezg7U"
                 }
             }
         },
@@ -134,7 +149,8 @@
                     "duration_sec": 250,
                     "singers": "Leon James, Pradeep Kumar, Ko Sesha",
                     "album": "Dragon (Original Motion Picture Soundtrack)",
-                    "yt_id": "XZQccwC0k4o"
+                    "yt_id": "XZQccwC0k4o",
+                    "album_id": "60900973"
                 },
                 "telugu": {
                     "title": "Manasa Manasa",
@@ -142,7 +158,9 @@
                     "duration_sec": 251,
                     "singers": "PVNS Rohit",
                     "album": "Return of The Dragon (Original Motion Picture Soundtrack)",
-                    "yt_id": "APaD5YUspfU"
+                    "yt_id": "APaD5YUspfU",
+                    "album_id": "60904488",
+                    "yt_album_id": "MPREb_H6sX2mezg7U"
                 }
             }
         },
@@ -157,7 +175,8 @@
                     "duration_sec": 199,
                     "singers": "Yuvan Shankar Raja, Leon James, Ko Sesha",
                     "album": "Dragon (Original Motion Picture Soundtrack)",
-                    "yt_id": "CEhVifRTPr0"
+                    "yt_id": "CEhVifRTPr0",
+                    "album_id": "60900973"
                 },
                 "telugu": {
                     "title": "Gathama Gathama",
@@ -165,7 +184,9 @@
                     "duration_sec": 200,
                     "singers": "Ravi G",
                     "album": "Return of The Dragon (Original Motion Picture Soundtrack)",
-                    "yt_id": "3f1SmUCW2So"
+                    "yt_id": "3f1SmUCW2So",
+                    "album_id": "60904488",
+                    "yt_album_id": "MPREb_KpTjEzAuHQH"
                 }
             }
         }
