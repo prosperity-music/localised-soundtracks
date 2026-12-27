@@ -218,9 +218,11 @@ private val TMDB_LANG_MAP = mapOf(
 )
 
 private fun findExistingMovieMatch(tm: TmdbMovieItem, existingMovies: List<MovieEntry>): MovieEntry? {
+    existingMovies.firstOrNull { it.tmdbId != null && it.tmdbId == tm.tmdbId }?.let { return it }
     val tmSlug = tm.title.trim().lowercase().replace(Regex("[^a-z0-9]+"), "_").trim('_')
     val mappedLang = TMDB_LANG_MAP[tm.lang.lowercase()]
     return existingMovies.firstOrNull { ex ->
+        if (ex.tmdbId != null) return@firstOrNull false
         val nameOk = ex.movieSlug == tmSlug || ex.movie.equals(tm.title.trim(), ignoreCase = true)
         val yearOk = tm.year == null || ex.year == 0 || ex.year == tm.year
         val langOk = mappedLang == null || ex.languages.isEmpty() || mappedLang in ex.languages
@@ -436,6 +438,24 @@ fun AddStep1SearchView(
                                         )
                                     } else {
                                         Icon(Icons.Rounded.Movie, null, tint = AppColors.Muted, modifier = Modifier.size(36.dp))
+                                    }
+                                    if (matchedDb != null) {
+                                        Box(
+                                            modifier = Modifier
+                                                .align(Alignment.TopStart)
+                                                .padding(top = 8.dp, start = 8.dp)
+                                                .clip(RoundedCornerShape(999.dp))
+                                                .background(Color(0xDD10B981))
+                                                .border(1.dp, Color(0x66FFFFFF), RoundedCornerShape(999.dp))
+                                                .padding(horizontal = 8.dp, vertical = 3.dp),
+                                        ) {
+                                            Text(
+                                                "Already Added",
+                                                color = Color.White,
+                                                fontSize = 10.sp,
+                                                fontWeight = FontWeight.Bold,
+                                            )
+                                        }
                                     }
                                 }
                                 Text(
@@ -972,6 +992,58 @@ private fun extractCleanMovieTitle(raw: String): String {
         .replace(Regex("""\s*\((?:Original\s+(?:Motion\s+Picture\s+)?Soundtrack|Soundtrack|Hindi|Tamil|Telugu|Kannada|Malayalam|Marathi|Bengali|Punjabi|Motion\s+Picture)[^)]*\)""", RegexOption.IGNORE_CASE), "")
         .replace(Regex("""\s*-\s*(?:Hindi|Tamil|Telugu|Kannada|Malayalam|Single)$""", RegexOption.IGNORE_CASE), "")
         .trim()
+}
+
+fun prefillSelectedAlbumsFromMovie(m: MovieEntry): List<SelectedAlbumEntry> {
+    val out = mutableListOf<SelectedAlbumEntry>()
+    val seen = mutableSetOf<String>()
+    val fallbackPoster = m.artwork?.phoneCoverUrl?.takeIf { it.isNotBlank() }
+    m.songs.forEach { s ->
+        s.versions.forEach { (lang, v) ->
+            val l = lang.lowercase()
+            val albTitle = v.album.ifBlank { m.movie }
+            val cover = v.coverUrl.ifBlank { m.artwork?.phoneCoversByLang?.get(l) ?: fallbackPoster ?: "" }
+            if (v.id.isNotBlank() || v.albumId.isNotBlank()) {
+                val sid = v.albumId.ifBlank { "db-saavn-$l-${albTitle.lowercase()}" }
+                if (seen.add("saavn:$l:$sid")) {
+                    out += SelectedAlbumEntry(
+                        id = sid,
+                        source = "saavn",
+                        title = albTitle,
+                        language = l,
+                        year = m.year.takeIf { it > 0 },
+                        imageUrl = cover,
+                        album = FetchedAlbum(
+                            title = albTitle,
+                            language = l,
+                            year = m.year.takeIf { it > 0 },
+                            imageUrl = cover,
+                        ),
+                    )
+                }
+            }
+            if (v.ytId.isNotBlank() || v.ytAlbumId.isNotBlank()) {
+                val yid = v.ytAlbumId.ifBlank { "db-ytm-$l-${albTitle.lowercase()}" }
+                if (seen.add("ytm:$l:$yid")) {
+                    out += SelectedAlbumEntry(
+                        id = yid,
+                        source = "ytm",
+                        title = albTitle,
+                        language = l,
+                        year = m.year.takeIf { it > 0 },
+                        imageUrl = cover,
+                        album = FetchedAlbum(
+                            title = albTitle,
+                            language = l,
+                            year = m.year.takeIf { it > 0 },
+                            imageUrl = cover,
+                        ),
+                    )
+                }
+            }
+        }
+    }
+    return out
 }
 
 fun movieEntryToDraft(m: MovieEntry): ReapplyDraft {
@@ -1568,37 +1640,50 @@ fun AddMovieWizardOverlay(
                         val slug = movieName.trim().lowercase().replace(Regex("[^a-z0-9]+"), "_").trim('_').ifBlank { "movie" }
                         val yr = yearStr.trim().toIntOrNull()
                         val langs = remember(songGroups) { songGroups.flatMap { g -> g.versions.keys.map { it.substringBefore("#") } }.distinct() }
-                        val draftMovie = remember(songGroups) {
+                        val draftMovie = remember(songGroups, prefillDbMovie?.movieSlug) {
+                            val existingBySlug = prefillDbMovie?.songs?.associateBy { it.slug }.orEmpty()
                             MovieEntry(
                                 movie = movieName.ifBlank { "New Movie" },
                                 year = yr ?: 0,
                                 musicDirector = musicDir,
                                 movieSlug = slug,
                                 languages = langs,
+                                tmdbId = confirmedTmdbDetail?.tmdbId ?: prefillDbMovie?.tmdbId,
                                 artwork = Artwork(
                                     phoneCoverUrl = phoneUrl,
                                     tvWideUrl = wideUrl,
                                     tvPosition = tvPosition,
+                                    phoneCoversByLang = prefillDbMovie?.artwork?.phoneCoversByLang ?: emptyMap(),
+                                    tvWideByLang = prefillDbMovie?.artwork?.tvWideByLang ?: emptyMap(),
                                 ),
                                 songs = songGroups.map { g ->
                                     val sSlug = g.canonicalTitle.lowercase().replace(Regex("[^a-z0-9]+"), "_").trim('_')
+                                    val origSong = existingBySlug[sSlug]
                                     val verMap = LinkedHashMap<String, SongVersion>()
                                     g.versions.forEach { (k, slot) ->
                                         val l = k.substringBefore("#")
                                         val v = slot.toFetchedSong() ?: return@forEach
+                                        val origVer = origSong?.versions?.get(l)
                                         verMap[l] = SongVersion(
                                             title = v.title,
                                             id = v.jioSaavnId,
                                             ytId = v.ytId,
                                             durationSec = v.durationSec,
                                             singers = v.singers,
-                                            coverUrl = v.coverUrl,
+                                            album = origVer?.album ?: "",
+                                            albumId = origVer?.albumId ?: "",
+                                            ytAlbumId = origVer?.ytAlbumId ?: "",
+                                            coverUrl = v.coverUrl.ifBlank { origVer?.coverUrl ?: "" },
+                                            tvWideUrl = origVer?.tvWideUrl ?: "",
+                                            tvPosition = origVer?.tvPosition ?: "",
                                         )
                                     }
                                     SongEntry(
                                         canonicalTitle = g.canonicalTitle,
                                         approxDurationSec = g.approxDurationSec,
                                         slug = sSlug,
+                                        tvWideUrl = origSong?.tvWideUrl ?: "",
+                                        tvPosition = origSong?.tvPosition?.ifBlank { "center" } ?: "center",
                                         versions = verMap,
                                     )
                                 },
@@ -1807,6 +1892,8 @@ fun AddMovieWizardOverlay(
                                             put("integrity", sig)
                                             put("movie", movieName.trim())
                                             put("movie_slug", slug)
+                                            val tid = confirmedTmdbDetail?.tmdbId ?: prefillDbMovie?.tmdbId
+                                            if (tid != null) put("tmdb_id", tid)
                                             if (yr != null) put("year", yr)
                                             put("music_director", musicDir.trim())
                                             putJsonArray("languages") { langs.forEach { add(it) } }

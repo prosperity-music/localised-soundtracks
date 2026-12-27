@@ -441,6 +441,7 @@ fun LocalisedSoundtrackApp(
                         confirmedTmdbItem = null
                         confirmedTmdbDetail = null
                         prefillDbMovie = m
+                        addSelectedAlbums = prefillSelectedAlbumsFromMovie(m)
                         addWizardStep = AddWizardStep.ARRANGE
                     },
                     onQueryChange = { addSearchQuery = it },

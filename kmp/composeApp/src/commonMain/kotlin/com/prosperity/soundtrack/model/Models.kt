@@ -20,6 +20,7 @@ data class MovieEntry(
     val languages: List<String> = emptyList(),
     val artwork: Artwork? = null,
     val songs: List<SongEntry> = emptyList(),
+    @SerialName("tmdb_id") val tmdbId: Int? = null,
     @SerialName("added_at") val addedAt: Long? = null,
     @SerialName("contributed_by") val contributedBy: String = "",
 )
@@ -59,6 +60,8 @@ data class SongVersion(
     @SerialName("duration_sec") val durationSec: Int = 0,
     val singers: String = "",
     val album: String = "",
+    @SerialName("album_id") val albumId: String = "",
+    @SerialName("yt_album_id") val ytAlbumId: String = "",
     @SerialName("cover_url") val coverUrl: String = "",
     @SerialName("tv_wide_url") val tvWideUrl: String = "",
     @SerialName("tv_position") val tvPosition: String = "",
