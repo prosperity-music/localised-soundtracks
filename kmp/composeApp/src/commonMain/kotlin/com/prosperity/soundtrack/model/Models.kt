@@ -55,6 +55,7 @@ data class SongVersion(
     val id: String = "",
     @SerialName("yt_id") val ytId: String = "",
     @SerialName("alt_ids") val altIds: List<String> = emptyList(),
+    @SerialName("alt_yt_ids") val altYtIds: List<String> = emptyList(),
     @SerialName("duration_sec") val durationSec: Int = 0,
     val singers: String = "",
     val album: String = "",

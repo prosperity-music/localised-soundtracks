@@ -61,6 +61,9 @@
               "properties": {
                 "title": { "type": "string" },
                 "id": { "type": "string", "description": "JioSaavn song ID" },
+                "yt_id": { "type": "string", "description": "YouTube Music video ID" },
+                "alt_ids": { "type": "array", "items": { "type": "string" }, "description": "Alternate JioSaavn IDs (e.g. pre-release single)" },
+                "alt_yt_ids": { "type": "array", "items": { "type": "string" }, "description": "Alternate YouTube Music IDs (e.g. pre-release single)" },
                 "duration_sec": { "type": "integer" },
                 "singers": { "type": "string" },
                 "album": { "type": "string" },

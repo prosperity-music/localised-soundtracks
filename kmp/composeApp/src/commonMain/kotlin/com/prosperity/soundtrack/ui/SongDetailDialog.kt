@@ -192,6 +192,8 @@ fun SongDetailDialog(
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         if (v.id.isNotBlank()) InfoTag("JioSaavn: ${v.id}")
                         if (v.ytId.isNotBlank()) InfoTag("YT: ${v.ytId}")
+                        val altCount = v.altIds.size + v.altYtIds.size
+                        if (altCount > 0) InfoTag("Alt: $altCount")
                     }
 
                     Row(

@@ -334,12 +334,43 @@ def main() -> None:
         "songs": payload.get("songs", []),
     }
     out_path = MOVIES_DIR / f"{slug}.json"
+    existing_doc = None
     existing_contrib = ""
     if out_path.exists():
         try:
-            existing_contrib = str(json.loads(out_path.read_text(encoding="utf-8-sig")).get("contributed_by") or "")
+            existing_doc = json.loads(out_path.read_text(encoding="utf-8-sig"))
+            existing_contrib = str(existing_doc.get("contributed_by") or "")
         except Exception:
             pass
+    if existing_doc:
+        if existing_doc.get("added_at"):
+            movie_doc["added_at"] = existing_doc["added_at"]
+        old_songs_by_slug = {str(s.get("slug") or "").strip(): s for s in (existing_doc.get("songs") or [])}
+        old_songs_by_title = {str(s.get("canonical_title") or "").strip().lower(): s for s in (existing_doc.get("songs") or [])}
+        for s in movie_doc.get("songs") or []:
+            old_s = old_songs_by_slug.get(str(s.get("slug") or "").strip()) or old_songs_by_title.get(str(s.get("canonical_title") or "").strip().lower())
+            if not old_s:
+                continue
+            for lang, ver in (s.get("versions") or {}).items():
+                old_ver = (old_s.get("versions") or {}).get(lang)
+                if not old_ver:
+                    continue
+                new_id = str(ver.get("id") or "").strip()
+                old_id = str(old_ver.get("id") or "").strip()
+                alt_ids = list(dict.fromkeys(
+                    x for x in ([*(ver.get("alt_ids") or []), *(old_ver.get("alt_ids") or []), old_id])
+                    if x and x != new_id
+                ))
+                if alt_ids:
+                    ver["alt_ids"] = alt_ids
+                new_yt = str(ver.get("yt_id") or "").strip()
+                old_yt = str(old_ver.get("yt_id") or "").strip()
+                alt_yts = list(dict.fromkeys(
+                    x for x in ([*(ver.get("alt_yt_ids") or []), *(old_ver.get("alt_yt_ids") or []), old_yt])
+                    if x and x != new_yt
+                ))
+                if alt_yts:
+                    ver["alt_yt_ids"] = alt_yts
     raw_contrib = [existing_contrib, str(payload.get("contributed_by") or ""), os.environ.get("ISSUE_AUTHOR", "")]
     merged_contrib = list(dict.fromkeys(
         u.strip().lstrip("@")
