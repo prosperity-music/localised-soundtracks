@@ -46,7 +46,7 @@ object SoundtrackApi {
             try { return@withContext json.decodeFromString<DbBundle>(text).movies } catch (_: Exception) {}
         }
         val ts = currentTimeMillis()
-        val urls = if (isWebPlatform) listOf("db.min.json?v=$ts", "$RAW_DB?v=$ts", CDN_DB) else listOf("$RAW_DB?v=$ts", CDN_DB)
+        val urls = if (isWebPlatform) listOf("$RAW_DB?v=$ts", CDN_DB, "db.min.json?v=$ts") else listOf("$RAW_DB?v=$ts", CDN_DB)
         for (url in urls) {
             try {
                 val res = client.get(url) { if (!isWebPlatform) header("User-Agent", UA) }

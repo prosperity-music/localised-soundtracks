@@ -3,6 +3,9 @@ name: Deploy KMP Web to GitHub Pages
 on:
   push:
     branches: [main]
+    paths:
+      - "kmp/**"
+      - ".github/workflows/deploy-web.yml"
   workflow_dispatch:
 
 permissions:
