@@ -3,10 +3,13 @@
 
 import json
 import os
+import time
 import urllib.parse
 import urllib.request
+from collections import defaultdict, deque
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from threading import Lock
 
 ENV_FILE = Path("/opt/soundtrack/.env")
 if ENV_FILE.exists():
@@ -21,6 +24,52 @@ GH_CLIENT_ID = os.environ.get("GITHUB_CLIENT_ID", "").strip()
 GH_CLIENT_SECRET = os.environ.get("GITHUB_CLIENT_SECRET", "").strip()
 ALLOWED_PROXY_HOSTS = {"www.jiosaavn.com", "music.youtube.com"}
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+
+RATE_LIMIT_MAX = 25
+RATE_LIMIT_WINDOW_SEC = 60.0
+CACHE_TTL_SEC = 900.0
+MAX_CACHE_ENTRIES = 500
+_rate_lock = Lock()
+_ip_hits: dict[str, deque[float]] = defaultdict(deque)
+_cache_lock = Lock()
+_cache: dict[str, tuple[float, object]] = {}
+
+
+def check_rate_limit(ip: str) -> bool:
+    now = time.monotonic()
+    with _rate_lock:
+        dq = _ip_hits[ip]
+        while dq and (now - dq[0]) > RATE_LIMIT_WINDOW_SEC:
+            dq.popleft()
+        if len(dq) >= RATE_LIMIT_MAX:
+            return False
+        dq.append(now)
+        return True
+
+
+def cache_get(key: str):
+    now = time.monotonic()
+    with _cache_lock:
+        entry = _cache.get(key)
+        if entry and (now - entry[0]) < CACHE_TTL_SEC:
+            return entry[1]
+        if entry:
+            _cache.pop(key, None)
+        return None
+
+
+def cache_set(key: str, val: object) -> None:
+    now = time.monotonic()
+    with _cache_lock:
+        if len(_cache) >= MAX_CACHE_ENTRIES:
+            oldest = min(_cache.items(), key=lambda kv: kv[1][0])[0]
+            _cache.pop(oldest, None)
+        _cache[key] = (now, val)
+
+
+def safe_err(err: Exception) -> str:
+    msg = str(err)
+    return msg.replace(TMDB_KEY, "***") if TMDB_KEY else msg
 
 
 def tmdb_get(path: str) -> dict:
@@ -53,6 +102,10 @@ class Handler(BaseHTTPRequestHandler):
         self._cors_headers()
         self.end_headers()
 
+    def _client_ip(self) -> str:
+        xff = self.headers.get("X-Forwarded-For", "").split(",")[0].strip()
+        return xff or self.client_address[0]
+
     def do_GET(self) -> None:
         parsed = urllib.parse.urlparse(self.path)
         qs = urllib.parse.parse_qs(parsed.query)
@@ -61,10 +114,19 @@ class Handler(BaseHTTPRequestHandler):
             self._send_json(200, {"ok": True, "tmdb": bool(TMDB_KEY)})
             return
 
+        if not check_rate_limit(self._client_ip()):
+            self._send_json(429, {"error": "Rate limit exceeded. Please wait a minute."})
+            return
+
         if parsed.path == "/tmdb/search":
             q = (qs.get("q") or [""])[0].strip()
-            if len(q) < 2:
+            if len(q) < 2 or len(q) > 100:
                 self._send_json(200, {"results": []})
+                return
+            ck = f"search:{q.lower()}"
+            cached = cache_get(ck)
+            if cached is not None:
+                self._send_json(200, cached)
                 return
             try:
                 data = tmdb_get(f"/search/movie?query={urllib.parse.quote(q)}&include_adult=false")
@@ -82,15 +144,22 @@ class Handler(BaseHTTPRequestHandler):
                         "poster_url": f"https://image.tmdb.org/t/p/w500{pp}" if pp else "",
                         "backdrop_url": f"https://image.tmdb.org/t/p/w780{bp}" if bp else "",
                     })
-                self._send_json(200, {"results": out})
+                payload = {"results": out}
+                cache_set(ck, payload)
+                self._send_json(200, payload)
             except Exception as e:
-                self._send_json(500, {"error": str(e)})
+                self._send_json(500, {"error": safe_err(e)})
             return
 
         if parsed.path.startswith("/tmdb/movie/"):
             mid = parsed.path.removeprefix("/tmdb/movie/").strip("/")
             if not mid.isdigit():
                 self._send_json(400, {"error": "Invalid TMDB id"})
+                return
+            ck = f"movie:{mid}"
+            cached = cache_get(ck)
+            if cached is not None:
+                self._send_json(200, cached)
                 return
             try:
                 m = tmdb_get(f"/movie/{mid}?append_to_response=credits,images")
@@ -100,16 +169,18 @@ class Handler(BaseHTTPRequestHandler):
                 composers = [c.get("name") for c in crew if c.get("job") in ("Original Music Composer", "Music") and c.get("name")]
                 posters = [f"https://image.tmdb.org/t/p/original{p['file_path']}" for p in ((m.get("images") or {}).get("posters") or [])[:12] if p.get("file_path")]
                 backdrops = [f"https://image.tmdb.org/t/p/original{b['file_path']}" for b in ((m.get("images") or {}).get("backdrops") or [])[:12] if b.get("file_path")]
-                self._send_json(200, {
+                payload = {
                     "tmdb_id": m.get("id"),
                     "title": m.get("title") or m.get("original_title") or "",
                     "year": yr,
                     "music_director": ", ".join(dict.fromkeys(composers)),
                     "posters": posters,
                     "backdrops": backdrops,
-                })
+                }
+                cache_set(ck, payload)
+                self._send_json(200, payload)
             except Exception as e:
-                self._send_json(500, {"error": str(e)})
+                self._send_json(500, {"error": safe_err(e)})
             return
 
         if parsed.path == "/proxy":
@@ -119,10 +190,16 @@ class Handler(BaseHTTPRequestHandler):
         self._send_json(404, {"error": "Not found"})
 
     def do_POST(self) -> None:
+        if not check_rate_limit(self._client_ip()):
+            self._send_json(429, {"error": "Rate limit exceeded. Please wait a minute."})
+            return
         parsed = urllib.parse.urlparse(self.path)
         qs = urllib.parse.parse_qs(parsed.query)
         if parsed.path == "/proxy":
             ln = int(self.headers.get("Content-Length") or "0")
+            if ln > 65536:
+                self._send_json(413, {"error": "Payload too large"})
+                return
             body = self.rfile.read(ln) if ln > 0 else b""
             self._handle_proxy((qs.get("url") or [""])[0], body)
             return
