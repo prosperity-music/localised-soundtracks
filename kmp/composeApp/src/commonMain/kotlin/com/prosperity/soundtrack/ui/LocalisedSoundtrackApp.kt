@@ -438,11 +438,26 @@ fun LocalisedSoundtrackApp(
                         }
                     },
                     onSelectExistingDbMovie = { m ->
-                        confirmedTmdbItem = null
-                        confirmedTmdbDetail = null
+                        val poster = m.artwork?.phoneCoverUrl?.takeIf { it.isNotBlank() }
+                            ?: m.artwork?.phoneCoversByLang?.values?.firstOrNull().orEmpty()
                         prefillDbMovie = m
+                        confirmedTmdbItem = TmdbMovieItem(
+                            tmdbId = m.tmdbId ?: 0,
+                            title = m.movie,
+                            year = m.year.takeIf { it > 0 },
+                            posterUrl = poster,
+                        )
+                        confirmedTmdbDetail = m.tmdbId?.let { tid ->
+                            TmdbMovieDetail(
+                                tmdbId = tid,
+                                title = m.movie,
+                                year = m.year.takeIf { it > 0 },
+                                musicDirector = m.musicDirector,
+                            )
+                        }
+                        addSearchQuery = m.movie
                         addSelectedAlbums = prefillSelectedAlbumsFromMovie(m)
-                        addWizardStep = AddWizardStep.ARRANGE
+                        addWizardStep = AddWizardStep.SEARCH
                     },
                     onQueryChange = { addSearchQuery = it },
                     onToggleAlbum = { item ->
