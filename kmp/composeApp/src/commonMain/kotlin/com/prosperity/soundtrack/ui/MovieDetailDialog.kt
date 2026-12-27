@@ -353,7 +353,8 @@ fun MovieDetailDialog(
                                             blendMode = BlendMode.DstIn,
                                         )
                                     }
-                                    .horizontalScroll(songRowScroll),
+                                    .horizontalScroll(songRowScroll)
+                                    .padding(vertical = 10.dp, horizontal = 4.dp),
                                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                             ) {
                                 movie.songs.forEachIndexed { idx, s ->
