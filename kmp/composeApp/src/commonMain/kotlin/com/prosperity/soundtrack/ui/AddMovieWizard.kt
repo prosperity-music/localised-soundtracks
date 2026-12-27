@@ -288,7 +288,7 @@ fun AddStep1SearchView(
             tmdbLoading = false
             return@LaunchedEffect
         }
-        kotlinx.coroutines.delay(220)
+        kotlinx.coroutines.delay(80)
         tmdbLoading = true
         tmdbErr = null
         try {
@@ -313,7 +313,7 @@ fun AddStep1SearchView(
             return@LaunchedEffect
         }
         val saavnQ = if (selectedLangFilter == "all" || q.contains(selectedLangFilter, ignoreCase = true)) q else "$q $selectedLangFilter"
-        kotlinx.coroutines.delay(250)
+        kotlinx.coroutines.delay(80)
         loading = true
         errMsg = null
         saavnTotal = 0
@@ -322,16 +322,27 @@ fun AddStep1SearchView(
         try {
             val (jioRes, ytmRes) = coroutineScope {
                 val jioD = async { runCatching { SoundtrackApi.searchJioSaavnAlbumsPaged(saavnQ, 1) } }
-                val ytmD = async { runCatching { SoundtrackApi.searchYtmAlbumsPaged(q, null) } }
+                val ytmD = async {
+                    runCatching {
+                        val p1 = SoundtrackApi.searchYtmAlbumsPaged(q, null)
+                        if (p1.items.size < 50 && p1.nextToken != null) {
+                            val p2 = runCatching { SoundtrackApi.searchYtmAlbumsPaged(q, p1.nextToken) }.getOrNull()
+                            val combined = (p1.items + (p2?.items ?: emptyList())).distinctBy { it.id }.take(50)
+                            PagedAlbumResult(combined, combined.size, null)
+                        } else {
+                            p1.copy(items = p1.items.take(50), nextToken = null)
+                        }
+                    }
+                }
                 jioD.await() to ytmD.await()
             }
             val jPage = jioRes.getOrNull()
             val yPage = ytmRes.getOrNull()
-            saavnResults = jPage?.items ?: emptyList()
-            saavnTotal = jPage?.total ?: 0
-            saavnNextToken = jPage?.nextToken
-            ytmResults = yPage?.items ?: emptyList()
-            ytmNextToken = yPage?.nextToken
+            saavnResults = jPage?.items?.take(50) ?: emptyList()
+            saavnTotal = saavnResults.size
+            saavnNextToken = null
+            ytmResults = yPage?.items?.take(50) ?: emptyList()
+            ytmNextToken = null
             val errs = listOfNotNull(
                 jioRes.exceptionOrNull()?.let { "JioSaavn: ${it.message ?: "error"}" },
                 ytmRes.exceptionOrNull()?.let { "YT Music: ${it.message ?: "error"}" },
@@ -675,21 +686,6 @@ fun AddStep1SearchView(
         } else {
             val albumGridState = rememberLazyGridState()
             val selectedIds = remember(selectedAlbums) { selectedAlbums.map { it.id }.toSet() }
-            LaunchedEffect(albumGridState, combinedResults.size, saavnNextToken, ytmNextToken, loading, loadingMore, yrInt, selectedLangFilter) {
-                if (!loading && !loadingMore && (saavnNextToken != null || ytmNextToken != null)) {
-                    val fetchedPages = (saavnResults.size / 40)
-                    if ((yrInt != null || selectedLangFilter != "all") && combinedResults.size < 21 && fetchedPages < 8) {
-                        loadMoreAlbums()
-                        return@LaunchedEffect
-                    }
-                }
-                snapshotFlow { albumGridState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: -1 }
-                    .collect { lastIdx ->
-                        if (combinedResults.isNotEmpty() && lastIdx >= combinedResults.size - 14) {
-                            loadMoreAlbums()
-                        }
-                    }
-            }
             Column(
                 modifier = Modifier
                     .fillMaxSize()

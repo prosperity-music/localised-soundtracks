@@ -77,7 +77,7 @@ object SoundtrackApi {
 
     suspend fun searchJioSaavnAlbumsPaged(query: String, page: Int = 1): PagedAlbumResult = withContext(ioDispatcher) {
         val q = urlEncode(query)
-        val perPage = 40
+        val perPage = 50
         val url = proxied("$SAAVN_API?__call=search.getAlbumResults&_format=json&_marker=0&api_version=4&ctx=web6dot0&q=$q&n=$perPage&p=$page")
         val res = client.get(url) { if (!isWebPlatform) header("User-Agent", UA) }
         if (!res.status.isSuccess()) error("JioSaavn HTTP ${res.status.value}")
@@ -243,7 +243,7 @@ object SoundtrackApi {
                 out.add(SearchAlbumResult(source = "ytm", id = browseId, title = title, year = yr, subtitle = yr?.toString() ?: "", image = img))
             }
         }
-        PagedAlbumResult(items = out, total = out.size, nextToken = nextCont)
+        PagedAlbumResult(items = out.take(50), total = out.size, nextToken = nextCont)
     }
 
     suspend fun getYtmAlbum(browseId: String): FetchedAlbum = withContext(ioDispatcher) {
