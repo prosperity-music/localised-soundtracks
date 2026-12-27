@@ -1247,6 +1247,8 @@ fun AddMovieWizardOverlay(
                                         verticalArrangement = Arrangement.spacedBy(8.dp),
                                     ) {
                                         Text("MOVIE (EDIT OR PICK EXISTING)", color = AppColors.Muted, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                                        var tmdbHits by remember { mutableStateOf<List<TmdbMovieItem>>(emptyList()) }
+                                        var tmdbSearching by remember { mutableStateOf(false) }
                                         OutlinedTextField(
                                             value = movieName,
                                             onValueChange = { movieName = it },
@@ -1260,6 +1262,60 @@ fun AddMovieWizardOverlay(
                                             ),
                                             modifier = Modifier.fillMaxWidth(),
                                         )
+                                        Row(
+                                            modifier = Modifier.fillMaxWidth(),
+                                            horizontalArrangement = Arrangement.SpaceBetween,
+                                            verticalAlignment = Alignment.CenterVertically,
+                                        ) {
+                                            GlassButton(
+                                                text = if (tmdbSearching) "Searching..." else "Search TMDB",
+                                                onClick = {
+                                                    if (!tmdbSearching && movieName.trim().length >= 2) {
+                                                        tmdbSearching = true
+                                                        scope.launch {
+                                                            tmdbHits = runCatching { SoundtrackApi.searchTmdbMovies(movieName) }.getOrDefault(emptyList())
+                                                            tmdbSearching = false
+                                                        }
+                                                    }
+                                                },
+                                            )
+                                        }
+                                        if (tmdbHits.isNotEmpty()) {
+                                            tmdbHits.take(4).forEach { tm ->
+                                                Row(
+                                                    modifier = Modifier
+                                                        .fillMaxWidth()
+                                                        .clip(RoundedCornerShape(8.dp))
+                                                        .background(Color(0x28F59E0B))
+                                                        .border(1.dp, Color(0x55F59E0B), RoundedCornerShape(8.dp))
+                                                        .clickable {
+                                                            movieName = tm.title
+                                                            tm.year?.let { yearStr = it.toString() }
+                                                            tmdbHits = emptyList()
+                                                            scope.launch {
+                                                                val det = runCatching { SoundtrackApi.getTmdbMovieDetail(tm.tmdbId) }.getOrNull()
+                                                                if (det != null) {
+                                                                    if (det.title.isNotBlank()) movieName = det.title
+                                                                    det.year?.let { yearStr = it.toString() }
+                                                                    if (det.musicDirector.isNotBlank()) musicDir = det.musicDirector
+                                                                    det.posters.firstOrNull()?.let { if (phoneUrl.isBlank()) phoneUrl = it }
+                                                                    det.backdrops.firstOrNull()?.let { if (wideUrl.isBlank()) wideUrl = it }
+                                                                }
+                                                            }
+                                                        }
+                                                        .padding(horizontal = 10.dp, vertical = 6.dp),
+                                                ) {
+                                                    Text(
+                                                        "TMDB: ${tm.title}${if (tm.year != null) " (${tm.year})" else ""}",
+                                                        color = Color(0xFFFDE68A),
+                                                        fontSize = 11.5.sp,
+                                                        fontWeight = FontWeight.SemiBold,
+                                                        maxLines = 1,
+                                                        overflow = TextOverflow.Ellipsis,
+                                                    )
+                                                }
+                                            }
+                                        }
                                         val matchingExisting = remember(movieName, existingMovies) {
                                             val q = movieName.trim().lowercase()
                                             if (q.length < 2) emptyList()

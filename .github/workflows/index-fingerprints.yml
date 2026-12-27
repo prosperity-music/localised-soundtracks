@@ -53,6 +53,7 @@ jobs:
           git add fingerprints.json
           if ! git diff --cached --quiet; then
             git commit -m "chore: update song beat fingerprints"
+            git pull --rebase origin main
             git push
           fi
           if [ -f .more_fp_batches ]; then

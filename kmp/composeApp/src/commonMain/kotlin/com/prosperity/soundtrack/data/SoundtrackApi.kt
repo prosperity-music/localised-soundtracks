@@ -14,6 +14,7 @@ object SoundtrackApi {
     const val REPO_API = "https://api.github.com/repos/prosperity-music/localised-soundtracks"
     const val REPO_ISSUE_NEW = "https://github.com/prosperity-music/localised-soundtracks/issues/new"
     private const val OAUTH_WORKER = "https://localised-soundtrack-oauth.black-firefly-294e.workers.dev"
+    private const val ORACLE_API = "https://137.23.47.121.sslip.io"
     private const val RAW_DB = "https://raw.githubusercontent.com/prosperity-music/localised-soundtracks/main/db.min.json"
     private const val CDN_DB = "https://cdn.jsdelivr.net/gh/prosperity-music/localised-soundtracks@main/db.min.json"
     private const val RAW_INFO = "https://raw.githubusercontent.com/prosperity-music/localised-soundtracks/main/I.md"
@@ -619,6 +620,40 @@ object SoundtrackApi {
             setBody(payload.toString())
         }
         res.status.isSuccess()
+    }
+
+    suspend fun searchTmdbMovies(query: String): List<TmdbMovieItem> = withContext(ioDispatcher) {
+        val q = query.trim()
+        if (q.length < 2) return@withContext emptyList()
+        val res = client.get("$ORACLE_API/tmdb/search?q=${urlEncode(q)}")
+        if (!res.status.isSuccess()) return@withContext emptyList()
+        val arr = json.parseToJsonElement(res.bodyAsText()).jsonObject["results"]?.jsonArray ?: return@withContext emptyList()
+        arr.mapNotNull { el ->
+            val obj = el.jsonObject
+            val id = obj["tmdb_id"]?.jsonPrimitive?.intOrNull ?: return@mapNotNull null
+            val title = obj["title"]?.jsonPrimitive?.contentOrNull ?: return@mapNotNull null
+            TmdbMovieItem(
+                tmdbId = id,
+                title = title,
+                year = obj["year"]?.jsonPrimitive?.intOrNull,
+                posterUrl = obj["poster_url"]?.jsonPrimitive?.contentOrNull ?: "",
+                backdropUrl = obj["backdrop_url"]?.jsonPrimitive?.contentOrNull ?: "",
+            )
+        }
+    }
+
+    suspend fun getTmdbMovieDetail(tmdbId: Int): TmdbMovieDetail? = withContext(ioDispatcher) {
+        val res = client.get("$ORACLE_API/tmdb/movie/$tmdbId")
+        if (!res.status.isSuccess()) return@withContext null
+        val obj = json.parseToJsonElement(res.bodyAsText()).jsonObject
+        TmdbMovieDetail(
+            tmdbId = tmdbId,
+            title = obj["title"]?.jsonPrimitive?.contentOrNull ?: "",
+            year = obj["year"]?.jsonPrimitive?.intOrNull,
+            musicDirector = obj["music_director"]?.jsonPrimitive?.contentOrNull ?: "",
+            posters = obj["posters"]?.jsonArray?.mapNotNull { it.jsonPrimitive.contentOrNull } ?: emptyList(),
+            backdrops = obj["backdrops"]?.jsonArray?.mapNotNull { it.jsonPrimitive.contentOrNull } ?: emptyList(),
+        )
     }
 
     suspend fun loadUserContributions(token: String, username: String): List<UserContribution> = withContext(ioDispatcher) {

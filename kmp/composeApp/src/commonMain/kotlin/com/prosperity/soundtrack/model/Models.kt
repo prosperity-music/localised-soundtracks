@@ -246,3 +246,20 @@ data class UserContribution(
     val body: String = "",
     val failReason: String = "",
 )
+
+data class TmdbMovieItem(
+    val tmdbId: Int,
+    val title: String,
+    val year: Int? = null,
+    val posterUrl: String = "",
+    val backdropUrl: String = "",
+)
+
+data class TmdbMovieDetail(
+    val tmdbId: Int,
+    val title: String,
+    val year: Int? = null,
+    val musicDirector: String = "",
+    val posters: List<String> = emptyList(),
+    val backdrops: List<String> = emptyList(),
+)

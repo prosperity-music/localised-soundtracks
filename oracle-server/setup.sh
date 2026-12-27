@@ -44,11 +44,15 @@ $DOMAIN {
 }
 EOF
 
-# Open Ubuntu firewall & iptables for HTTP/HTTPS
+# Open Ubuntu firewall, firewalld & iptables for HTTP/HTTPS
 iptables -I INPUT -p tcp --dport 80 -j ACCEPT || true
 iptables -I INPUT -p tcp --dport 443 -j ACCEPT || true
 ufw allow 80/tcp || true
 ufw allow 443/tcp || true
+if command -v firewall-cmd >/dev/null 2>&1; then
+  firewall-cmd --permanent --add-service=http --add-service=https || true
+  firewall-cmd --reload || true
+fi
 
 systemctl daemon-reload
 systemctl enable --now soundtrack-api
