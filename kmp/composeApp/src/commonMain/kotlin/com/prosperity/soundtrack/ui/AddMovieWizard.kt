@@ -207,6 +207,23 @@ fun buildAutoSongGroups(selectedAlbums: List<SelectedAlbumEntry>): List<WizardSo
     }
 }
 
+private val TMDB_LANG_MAP = mapOf(
+    "ta" to "tamil", "te" to "telugu", "hi" to "hindi",
+    "kn" to "kannada", "ml" to "malayalam", "mr" to "marathi",
+    "bn" to "bengali", "pa" to "punjabi", "en" to "english",
+)
+
+private fun findExistingMovieMatch(tm: TmdbMovieItem, existingMovies: List<MovieEntry>): MovieEntry? {
+    val tmSlug = tm.title.trim().lowercase().replace(Regex("[^a-z0-9]+"), "_").trim('_')
+    val mappedLang = TMDB_LANG_MAP[tm.lang.lowercase()]
+    return existingMovies.firstOrNull { ex ->
+        val nameOk = ex.movieSlug == tmSlug || ex.movie.equals(tm.title.trim(), ignoreCase = true)
+        val yearOk = tm.year == null || ex.year == 0 || ex.year == tm.year
+        val langOk = mappedLang == null || ex.languages.isEmpty() || mappedLang in ex.languages
+        nameOk && yearOk && langOk
+    }
+}
+
 @Composable
 fun AddStep1SearchView(
     query: String,
@@ -215,6 +232,7 @@ fun AddStep1SearchView(
     existingMovies: List<MovieEntry> = emptyList(),
     confirmedTmdb: TmdbMovieItem? = null,
     onConfirmTmdb: (TmdbMovieItem?) -> Unit = {},
+    onSelectExistingDbMovie: (MovieEntry) -> Unit = {},
     onQueryChange: (String) -> Unit = {},
     onToggleAlbum: (SearchAlbumResult) -> Unit,
     onRemoveSelected: (String) -> Unit,
@@ -227,6 +245,7 @@ fun AddStep1SearchView(
     var tmdbLoading by remember { mutableStateOf(false) }
     var tmdbErr by remember { mutableStateOf<String?>(null) }
     var pendingConfirm by remember { mutableStateOf<TmdbMovieItem?>(null) }
+    var pendingDbMovie by remember { mutableStateOf<MovieEntry?>(null) }
 
     var saavnResults by remember { mutableStateOf<List<SearchAlbumResult>>(emptyList()) }
     var ytmResults by remember { mutableStateOf<List<SearchAlbumResult>>(emptyList()) }
@@ -312,6 +331,91 @@ fun AddStep1SearchView(
                     Text("TMDB Error: $tmdbErr", color = AppColors.DangerText, fontSize = 13.sp)
                 } else if (tmdbQuery.trim().length >= 2 && tmdbResults.isEmpty()) {
                     Text("No TMDB movies found for \"${tmdbQuery.trim()}\"", color = AppColors.Muted, fontSize = 13.5.sp)
+                } else if (tmdbQuery.trim().length < 2 && existingMovies.isNotEmpty()) {
+                    // Show all DB movies on empty search so user can pick one to edit/update
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        GlassIconButton(Icons.Rounded.ChevronLeft, "Scroll Left") {
+                            scope.launch {
+                                val target = (rowState.firstVisibleItemIndex - 2).coerceAtLeast(0)
+                                rowState.animateScrollToItem(target)
+                            }
+                        }
+                        LazyRow(
+                            state = rowState,
+                            modifier = Modifier.weight(1f),
+                            horizontalArrangement = Arrangement.spacedBy(16.dp),
+                            contentPadding = PaddingValues(horizontal = 6.dp, vertical = 12.dp),
+                        ) {
+                            items(existingMovies, key = { it.movieSlug }) { m ->
+                                val interaction = remember { MutableInteractionSource() }
+                                val hovered by interaction.collectIsHoveredAsState()
+                                val scale by animateFloatAsState(
+                                    targetValue = if (hovered) 1.04f else 1f,
+                                    animationSpec = tween(160, easing = FastOutSlowInEasing),
+                                )
+                                val poster = tmdb(m.artwork?.phoneCoverUrl ?: m.artwork?.phoneCoversByLang?.values?.firstOrNull(), "w500")
+                                Column(
+                                    modifier = Modifier
+                                        .width(185.dp)
+                                        .graphicsLayer { scaleX = scale; scaleY = scale }
+                                        .hoverable(interaction)
+                                        .pointerHoverIcon(PointerIcon.Hand)
+                                        .clickable {
+                                            pendingConfirm = null
+                                            pendingDbMovie = m
+                                        },
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                                ) {
+                                    Box(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .aspectRatio(2f / 3f)
+                                            .clip(RoundedCornerShape(14.dp))
+                                            .background(AppColors.Card)
+                                            .border(
+                                                1.5.dp,
+                                                if (hovered) Color(0xAAFFFFFF) else AppColors.BorderSoft,
+                                                RoundedCornerShape(14.dp),
+                                            ),
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        if (poster.isNotBlank()) {
+                                            AsyncImage(
+                                                model = poster,
+                                                contentDescription = m.movie,
+                                                contentScale = ContentScale.Crop,
+                                                modifier = Modifier.fillMaxSize(),
+                                            )
+                                        } else {
+                                            Icon(Icons.Rounded.Movie, null, tint = AppColors.Muted, modifier = Modifier.size(36.dp))
+                                        }
+                                    }
+                                    Text(
+                                        text = m.movie,
+                                        color = Color.White,
+                                        fontSize = 13.sp,
+                                        fontWeight = FontWeight.SemiBold,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
+                                    if (m.year > 0) {
+                                        Text("${m.year}", color = AppColors.Muted, fontSize = 11.5.sp)
+                                    }
+                                }
+                            }
+                        }
+                        GlassIconButton(Icons.Rounded.ChevronRight, "Scroll Right") {
+                            scope.launch {
+                                val target = (rowState.firstVisibleItemIndex + 2).coerceAtMost((existingMovies.size - 1).coerceAtLeast(0))
+                                rowState.animateScrollToItem(target)
+                            }
+                        }
+                    }
                 } else if (tmdbResults.isNotEmpty()) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -337,22 +441,27 @@ fun AddStep1SearchView(
                                     targetValue = if (hovered) 1.04f else 1f,
                                     animationSpec = tween(160, easing = FastOutSlowInEasing),
                                 )
+                                val matchedDb = remember(tm.tmdbId, existingMovies) {
+                                    findExistingMovieMatch(tm, existingMovies)
+                                }
                                 Column(
                                     modifier = Modifier
                                         .width(185.dp)
                                         .graphicsLayer { scaleX = scale; scaleY = scale }
                                         .hoverable(interaction)
                                         .pointerHoverIcon(PointerIcon.Hand)
-                                        .clickable { pendingConfirm = tm },
+                                        .clickable {
+                                            if (matchedDb != null) {
+                                                pendingConfirm = null
+                                                pendingDbMovie = matchedDb
+                                            } else {
+                                                pendingDbMovie = null
+                                                pendingConfirm = tm
+                                            }
+                                        },
                                     horizontalAlignment = Alignment.CenterHorizontally,
                                     verticalArrangement = Arrangement.spacedBy(8.dp),
                                 ) {
-                                    val tmSlug = tm.title.trim().lowercase().replace(Regex("[^a-z0-9]+"), "_").trim('_')
-                                    val inDb = remember(tm.tmdbId, existingMovies) {
-                                        existingMovies.any {
-                                            it.movieSlug == tmSlug || it.movie.equals(tm.title.trim(), ignoreCase = true)
-                                        }
-                                    }
                                     Box(
                                         modifier = Modifier
                                             .fillMaxWidth()
@@ -376,7 +485,7 @@ fun AddStep1SearchView(
                                         } else {
                                             Icon(Icons.Rounded.Movie, null, tint = AppColors.Muted, modifier = Modifier.size(36.dp))
                                         }
-                                        if (inDb) {
+                                        if (matchedDb != null) {
                                             Box(
                                                 modifier = Modifier
                                                     .align(Alignment.TopStart)
@@ -462,13 +571,17 @@ fun AddStep1SearchView(
                 }
             }
 
-            // Top-Right 6s Confirmation Popup
-            pendingConfirm?.let { tm ->
-                val timerProgress = remember(tm.tmdbId) { androidx.compose.animation.core.Animatable(1f) }
-                LaunchedEffect(tm.tmdbId) {
+            // Top-Right 6s Confirmation Popup (for DB Edit or New TMDB Add)
+            val confirmKey: String? = pendingDbMovie?.movieSlug ?: pendingConfirm?.tmdbId?.toString()
+            if (confirmKey != null) {
+                val dbM = pendingDbMovie
+                val tm = pendingConfirm
+                val timerProgress = remember(confirmKey) { androidx.compose.animation.core.Animatable(1f) }
+                LaunchedEffect(confirmKey) {
                     timerProgress.snapTo(1f)
                     timerProgress.animateTo(0f, tween(durationMillis = 6000, easing = LinearEasing))
                     pendingConfirm = null
+                    pendingDbMovie = null
                 }
                 Box(
                     modifier = Modifier
@@ -483,8 +596,13 @@ fun AddStep1SearchView(
                         modifier = Modifier.fillMaxWidth().padding(16.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
+                        val msg = if (dbM != null) {
+                            "Edit / update \"${dbM.movie}${if (dbM.year > 0) " (${dbM.year})" else ""}\" from DB?"
+                        } else {
+                            "Are you sure you want to add \"${tm!!.title}${if (tm.year != null) " (${tm.year})" else ""}\" in DB?"
+                        }
                         Text(
-                            "Are you sure you want to add \"${tm.title}${if (tm.year != null) " (${tm.year})" else ""}\" in DB?",
+                            msg,
                             color = Color.White,
                             fontSize = 13.5.sp,
                             fontWeight = FontWeight.SemiBold,
@@ -494,18 +612,23 @@ fun AddStep1SearchView(
                             horizontalArrangement = Arrangement.End,
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            GlassButton(text = "Cancel", onClick = { pendingConfirm = null })
+                            GlassButton(text = "Cancel", onClick = { pendingConfirm = null; pendingDbMovie = null })
                             Spacer(Modifier.width(8.dp))
                             Button(
                                 onClick = {
                                     pendingConfirm = null
-                                    onQueryChange(tm.title)
-                                    onConfirmTmdb(tm)
+                                    pendingDbMovie = null
+                                    if (dbM != null) {
+                                        onSelectExistingDbMovie(dbM)
+                                    } else if (tm != null) {
+                                        onQueryChange(tm.title)
+                                        onConfirmTmdb(tm)
+                                    }
                                 },
                                 shape = RoundedCornerShape(999.dp),
                                 colors = ButtonDefaults.buttonColors(containerColor = AppColors.Accent2),
                             ) {
-                                Text("Yes, Add", color = Color.White, fontSize = 12.5.sp, fontWeight = FontWeight.Bold)
+                                Text(if (dbM != null) "Yes, Edit" else "Yes, Add", color = Color.White, fontSize = 12.5.sp, fontWeight = FontWeight.Bold)
                             }
                         }
                     }
@@ -910,6 +1033,41 @@ private fun extractCleanMovieTitle(raw: String): String {
         .trim()
 }
 
+fun movieEntryToDraft(m: MovieEntry): ReapplyDraft {
+    val groups = m.songs.mapIndexed { idx, s ->
+        val versMap = LinkedHashMap<String, WizardSongSlot>()
+        s.versions.forEach { (lang, v) ->
+            val fs = FetchedSong(
+                title = v.title.ifBlank { s.canonicalTitle },
+                singers = v.singers,
+                durationSec = if (v.durationSec > 0) v.durationSec else s.approxDurationSec,
+                jioSaavnId = v.id,
+                ytId = v.ytId,
+                coverUrl = v.coverUrl,
+            )
+            versMap[lang] = WizardSongSlot(
+                jio = if (v.id.isNotBlank() || v.ytId.isBlank()) fs else null,
+                ytm = if (v.ytId.isNotBlank()) fs else null,
+            )
+        }
+        WizardSongGroup(
+            id = (idx + 1).toLong(),
+            canonicalTitle = s.canonicalTitle,
+            approxDurationSec = s.approxDurationSec,
+            versions = versMap,
+        )
+    }
+    return ReapplyDraft(
+        movieName = m.movie,
+        yearStr = if (m.year > 0) m.year.toString() else "",
+        musicDir = m.musicDirector,
+        phoneUrl = m.artwork?.phoneCoverUrl ?: "",
+        wideUrl = m.artwork?.tvWideUrl ?: "",
+        tvPosition = m.artwork?.tvPosition?.ifBlank { "center" } ?: "center",
+        songGroups = groups,
+    )
+}
+
 @Composable
 fun AddMovieWizardOverlay(
     step: AddWizardStep,
@@ -917,14 +1075,17 @@ fun AddMovieWizardOverlay(
     reapplyIssue: UserContribution? = null,
     existingMovies: List<MovieEntry> = emptyList(),
     confirmedTmdbDetail: TmdbMovieDetail? = null,
+    prefillDbMovie: MovieEntry? = null,
     onUpdateAlbums: (List<SelectedAlbumEntry>) -> Unit,
     onStepChange: (AddWizardStep) -> Unit,
     onClose: () -> Unit,
     onSubmitIssue: (title: String, body: String) -> Unit,
 ) {
     val scope = rememberCoroutineScope()
-    val reapplyDraft = remember(reapplyIssue?.number) { reapplyIssue?.let { parseReapplyIssue(it.body) } }
-    var songGroups by remember(selectedAlbums.size, reapplyIssue?.number) {
+    val reapplyDraft = remember(reapplyIssue?.number, prefillDbMovie?.movieSlug) {
+        reapplyIssue?.let { parseReapplyIssue(it.body) } ?: prefillDbMovie?.let { movieEntryToDraft(it) }
+    }
+    var songGroups by remember(selectedAlbums.size, reapplyIssue?.number, prefillDbMovie?.movieSlug) {
         mutableStateOf(reapplyDraft?.songGroups ?: buildAutoSongGroups(selectedAlbums))
     }
     var beatResults by remember { mutableStateOf<Map<String, BeatMatchResult>>(emptyMap()) }
@@ -935,14 +1096,14 @@ fun AddMovieWizardOverlay(
         onDispose { BeatMatcher.stopPlayback() }
     }
 
-    var movieName by remember(selectedAlbums, reapplyIssue?.number, confirmedTmdbDetail?.tmdbId) {
+    var movieName by remember(selectedAlbums, reapplyIssue?.number, confirmedTmdbDetail?.tmdbId, prefillDbMovie?.movieSlug) {
         mutableStateOf(
             reapplyDraft?.movieName
                 ?: confirmedTmdbDetail?.title?.takeIf { it.isNotBlank() }
                 ?: extractCleanMovieTitle(selectedAlbums.firstOrNull()?.title ?: "")
         )
     }
-    var yearStr by remember(selectedAlbums, reapplyIssue?.number, confirmedTmdbDetail?.tmdbId) {
+    var yearStr by remember(selectedAlbums, reapplyIssue?.number, confirmedTmdbDetail?.tmdbId, prefillDbMovie?.movieSlug) {
         mutableStateOf(
             reapplyDraft?.yearStr
                 ?: confirmedTmdbDetail?.year?.toString()
@@ -950,7 +1111,7 @@ fun AddMovieWizardOverlay(
                 ?: ""
         )
     }
-    var musicDir by remember(selectedAlbums, reapplyIssue?.number, confirmedTmdbDetail?.tmdbId) {
+    var musicDir by remember(selectedAlbums, reapplyIssue?.number, confirmedTmdbDetail?.tmdbId, prefillDbMovie?.movieSlug) {
         mutableStateOf(
             reapplyDraft?.musicDir
                 ?: confirmedTmdbDetail?.musicDirector?.takeIf { it.isNotBlank() }
@@ -958,13 +1119,13 @@ fun AddMovieWizardOverlay(
                 ?: ""
         )
     }
-    var phoneUrl by remember(reapplyIssue?.number, confirmedTmdbDetail?.tmdbId) {
+    var phoneUrl by remember(reapplyIssue?.number, confirmedTmdbDetail?.tmdbId, prefillDbMovie?.movieSlug) {
         mutableStateOf(reapplyDraft?.phoneUrl ?: confirmedTmdbDetail?.posters?.firstOrNull() ?: "")
     }
-    var wideUrl by remember(reapplyIssue?.number, confirmedTmdbDetail?.tmdbId) {
+    var wideUrl by remember(reapplyIssue?.number, confirmedTmdbDetail?.tmdbId, prefillDbMovie?.movieSlug) {
         mutableStateOf(reapplyDraft?.wideUrl ?: confirmedTmdbDetail?.backdrops?.firstOrNull() ?: "")
     }
-    var tvPosition by remember(reapplyIssue?.number) { mutableStateOf(reapplyDraft?.tvPosition ?: "center") }
+    var tvPosition by remember(reapplyIssue?.number, prefillDbMovie?.movieSlug) { mutableStateOf(reapplyDraft?.tvPosition ?: "center") }
     var alignStatusMsg by remember { mutableStateOf<String?>(null) }
     var showTmdbWebView by remember { mutableStateOf(false) }
     var hasOpenedTmdb by remember { mutableStateOf(false) }

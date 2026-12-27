@@ -636,6 +636,7 @@ object SoundtrackApi {
                 tmdbId = id,
                 title = title,
                 year = obj["year"]?.jsonPrimitive?.intOrNull,
+                lang = obj["lang"]?.jsonPrimitive?.contentOrNull ?: "",
                 posterUrl = obj["poster_url"]?.jsonPrimitive?.contentOrNull ?: "",
                 backdropUrl = obj["backdrop_url"]?.jsonPrimitive?.contentOrNull ?: "",
             )

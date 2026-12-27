@@ -75,6 +75,7 @@ fun LocalisedSoundtrackApp(
     var addSelectedAlbums by remember { mutableStateOf<List<SelectedAlbumEntry>>(emptyList()) }
     var confirmedTmdbItem by remember { mutableStateOf<TmdbMovieItem?>(null) }
     var confirmedTmdbDetail by remember { mutableStateOf<TmdbMovieDetail?>(null) }
+    var prefillDbMovie by remember { mutableStateOf<MovieEntry?>(null) }
     var showInfoDialog by remember { mutableStateOf(false) }
     var infoMd by remember { mutableStateOf("") }
     var showContributionsDialog by remember { mutableStateOf(false) }
@@ -427,6 +428,7 @@ fun LocalisedSoundtrackApp(
                     existingMovies = movies,
                     confirmedTmdb = confirmedTmdbItem,
                     onConfirmTmdb = { tm ->
+                        prefillDbMovie = null
                         confirmedTmdbItem = tm
                         confirmedTmdbDetail = null
                         if (tm != null) {
@@ -434,6 +436,12 @@ fun LocalisedSoundtrackApp(
                                 confirmedTmdbDetail = runCatching { SoundtrackApi.getTmdbMovieDetail(tm.tmdbId) }.getOrNull()
                             }
                         }
+                    },
+                    onSelectExistingDbMovie = { m ->
+                        confirmedTmdbItem = null
+                        confirmedTmdbDetail = null
+                        prefillDbMovie = m
+                        addWizardStep = AddWizardStep.ARRANGE
                     },
                     onQueryChange = { addSearchQuery = it },
                     onToggleAlbum = { item ->
@@ -522,6 +530,7 @@ fun LocalisedSoundtrackApp(
             onToggleTv = { isAddMode = false; onlySongTv = !onlySongTv },
             onAddMovie = {
                 reapplyIssue = null
+                prefillDbMovie = null
                 confirmedTmdbItem = null
                 confirmedTmdbDetail = null
                 isAddMode = true
@@ -777,6 +786,7 @@ fun LocalisedSoundtrackApp(
                 reapplyIssue = reapplyIssue,
                 existingMovies = movies,
                 confirmedTmdbDetail = confirmedTmdbDetail,
+                prefillDbMovie = prefillDbMovie,
                 onUpdateAlbums = { addSelectedAlbums = it },
                 onStepChange = { addWizardStep = it },
                 onClose = {

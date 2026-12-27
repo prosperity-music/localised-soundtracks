@@ -251,6 +251,7 @@ data class TmdbMovieItem(
     val tmdbId: Int,
     val title: String,
     val year: Int? = null,
+    val lang: String = "",
     val posterUrl: String = "",
     val backdropUrl: String = "",
 )

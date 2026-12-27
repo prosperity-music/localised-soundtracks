@@ -778,26 +778,6 @@ fun MovieCard(
             }
         }
 
-        // Top-left 48h Recently Added tag
-        if (com.prosperity.soundtrack.model.isRecentlyAdded(movie)) {
-            Box(
-                modifier = Modifier
-                    .align(Alignment.TopStart)
-                    .padding(top = 8.dp, start = 8.dp)
-                    .clip(RoundedCornerShape(999.dp))
-                    .background(Color(0xCC10B981))
-                    .border(1.dp, Color(0x66FFFFFF), RoundedCornerShape(999.dp))
-                    .padding(horizontal = 8.dp, vertical = 3.dp),
-            ) {
-                Text(
-                    text = "Recently Added",
-                    color = Color.White,
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.Bold,
-                )
-            }
-        }
-
         // Bottom title gradient
         Box(
             modifier = Modifier
