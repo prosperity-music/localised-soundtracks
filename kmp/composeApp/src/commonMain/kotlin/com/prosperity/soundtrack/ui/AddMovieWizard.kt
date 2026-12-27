@@ -1668,17 +1668,37 @@ fun AddMovieWizardOverlay(
                                             .padding(14.dp),
                                         verticalArrangement = Arrangement.spacedBy(10.dp),
                                     ) {
+                                        val isSingleCard = entries.all { it.album.songs.size == 1 }
+                                        val baseLangLabel = lang.substringBefore(" #").uppercase()
+                                        val cardAlbumTitle = cleanSongTitle(jio?.title ?: ytm?.title ?: "").ifBlank { jio?.title ?: ytm?.title ?: "" }
                                         Row(
                                             modifier = Modifier.fillMaxWidth(),
                                             horizontalArrangement = Arrangement.SpaceBetween,
                                             verticalAlignment = Alignment.CenterVertically,
                                         ) {
-                                            Text(lang.uppercase(), color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                                                Text(
+                                                    text = if (isSingleCard) "$baseLangLabel · SINGLE" else lang.uppercase(),
+                                                    color = Color.White,
+                                                    fontSize = 13.sp,
+                                                    fontWeight = FontWeight.Bold,
+                                                )
+                                            }
                                             Text(
                                                 text = if (isComplete) "✓ Paired (JioSaavn + YTM)" else if (jio == null) "⚠ JioSaavn Missing" else "⚠ YT Music Missing",
                                                 color = if (isComplete) Color(0xFF4ADE80) else Color(0xFFFBBF24),
                                                 fontSize = 11.sp,
                                                 fontWeight = FontWeight.Bold,
+                                            )
+                                        }
+                                        if (cardAlbumTitle.isNotBlank()) {
+                                            Text(
+                                                text = cardAlbumTitle,
+                                                color = Color(0xFFD6E0FF),
+                                                fontSize = 11.5.sp,
+                                                fontWeight = FontWeight.Medium,
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis,
                                             )
                                         }
 
@@ -1785,7 +1805,10 @@ fun AddMovieWizardOverlay(
                                 }
                             }
                             val orderedLangs = remember(langPairs, songGroups) {
-                                (langPairs.keys + songGroups.flatMap { g -> g.versions.keys.map { it.substringBefore("#") } }).distinct()
+                                val nonSinglePairs = langPairs.entries
+                                    .filterNot { (_, entries) -> entries.all { it.album.songs.size == 1 } }
+                                    .map { it.key }
+                                (nonSinglePairs + songGroups.flatMap { g -> g.versions.keys.map { it.substringBefore("#") } }).distinct()
                             }
                             songGroups.forEachIndexed { gIdx, g ->
                                 val activeLangCount = g.versions.values.count { it.jio != null || it.ytm != null }
