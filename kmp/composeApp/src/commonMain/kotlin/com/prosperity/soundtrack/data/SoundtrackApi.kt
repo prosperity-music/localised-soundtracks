@@ -72,14 +72,21 @@ object SoundtrackApi {
     }
 
     // --- JioSaavn ---
-    suspend fun searchJioSaavnAlbums(query: String): List<SearchAlbumResult> = withContext(ioDispatcher) {
+    suspend fun searchJioSaavnAlbums(query: String): List<SearchAlbumResult> =
+        searchJioSaavnAlbumsPaged(query, 1).items
+
+    suspend fun searchJioSaavnAlbumsPaged(query: String, page: Int = 1): PagedAlbumResult = withContext(ioDispatcher) {
         val q = urlEncode(query)
-        val url = proxied("$SAAVN_API?__call=search.getAlbumResults&_format=json&_marker=0&api_version=4&ctx=web6dot0&q=$q&n=28&p=1")
+        val perPage = 40
+        val url = proxied("$SAAVN_API?__call=search.getAlbumResults&_format=json&_marker=0&api_version=4&ctx=web6dot0&q=$q&n=$perPage&p=$page")
         val res = client.get(url) { if (!isWebPlatform) header("User-Agent", UA) }
         if (!res.status.isSuccess()) error("JioSaavn HTTP ${res.status.value}")
         val root = json.parseToJsonElement(res.bodyAsText()).jsonObject
-        val results = root["results"]?.jsonArray ?: return@withContext emptyList()
-        results.mapNotNull { el ->
+        val total = root["total"]?.jsonPrimitive?.intOrNull
+            ?: root["total"]?.jsonPrimitive?.contentOrNull?.toIntOrNull()
+            ?: 0
+        val results = root["results"]?.jsonArray ?: return@withContext PagedAlbumResult(emptyList(), total, null)
+        val items = results.mapNotNull { el ->
             val o = el.jsonObject
             val id = o["id"]?.jsonPrimitive?.contentOrNull ?: return@mapNotNull null
             val more = o["more_info"]?.jsonObject
@@ -104,6 +111,10 @@ object SoundtrackApi {
                 songCount = songCount,
             )
         }
+        val next = if (items.isNotEmpty() && ((total > 0 && page * perPage < total) || (total == 0 && items.size >= perPage))) {
+            (page + 1).toString()
+        } else null
+        PagedAlbumResult(items = items, total = total, nextToken = next)
     }
 
     suspend fun getJioSaavnAlbum(albumId: String): FetchedAlbum = withContext(ioDispatcher) {
@@ -158,11 +169,18 @@ object SoundtrackApi {
         }
     }
 
-    suspend fun searchYtmAlbums(query: String): List<SearchAlbumResult> = withContext(ioDispatcher) {
+    suspend fun searchYtmAlbums(query: String): List<SearchAlbumResult> =
+        searchYtmAlbumsPaged(query, null).items
+
+    suspend fun searchYtmAlbumsPaged(query: String, continuation: String? = null): PagedAlbumResult = withContext(ioDispatcher) {
         val body = buildJsonObject {
             put("context", ytmContext)
-            put("query", query)
-            put("params", "Eg-KAQwIABAAGAEgACgAMABqChAEEAMQCRAFEAo%3D")
+            if (continuation.isNullOrBlank()) {
+                put("query", query)
+                put("params", "Eg-KAQwIABAAGAEgACgAMABqChAEEAMQCRAFEAo%3D")
+            } else {
+                put("continuation", continuation)
+            }
         }
         val res = client.post(proxied("$YTM_API/search?prettyPrint=false")) {
             if (!isWebPlatform) header("User-Agent", UA)
@@ -171,17 +189,34 @@ object SoundtrackApi {
         }
         if (!res.status.isSuccess()) error("YT Music HTTP ${res.status.value}")
         val data = json.parseToJsonElement(res.bodyAsText()).jsonObject
-        val sections = data["contents"]?.jsonObject
-            ?.get("tabbedSearchResultsRenderer")?.jsonObject
-            ?.get("tabs")?.jsonArray?.firstOrNull()?.jsonObject
-            ?.get("tabRenderer")?.jsonObject
-            ?.get("content")?.jsonObject
-            ?.get("sectionListRenderer")?.jsonObject
-            ?.get("contents")?.jsonArray ?: return@withContext emptyList()
+
+        val shelves = mutableListOf<JsonObject>()
+        if (continuation.isNullOrBlank()) {
+            val sections = data["contents"]?.jsonObject
+                ?.get("tabbedSearchResultsRenderer")?.jsonObject
+                ?.get("tabs")?.jsonArray?.firstOrNull()?.jsonObject
+                ?.get("tabRenderer")?.jsonObject
+                ?.get("content")?.jsonObject
+                ?.get("sectionListRenderer")?.jsonObject
+                ?.get("contents")?.jsonArray ?: JsonArray(emptyList())
+            sections.forEach { sec ->
+                sec.jsonObject["musicShelfRenderer"]?.jsonObject?.let { shelves.add(it) }
+            }
+        } else {
+            data["continuationContents"]?.jsonObject
+                ?.get("musicShelfContinuation")?.jsonObject
+                ?.let { shelves.add(it) }
+        }
 
         val out = mutableListOf<SearchAlbumResult>()
-        for (sec in sections) {
-            val items = sec.jsonObject["musicShelfRenderer"]?.jsonObject?.get("contents")?.jsonArray ?: continue
+        var nextCont: String? = null
+        for (shelf in shelves) {
+            if (nextCont == null) {
+                nextCont = shelf["continuations"]?.jsonArray?.firstOrNull()?.jsonObject
+                    ?.get("nextContinuationData")?.jsonObject
+                    ?.get("continuation")?.jsonPrimitive?.contentOrNull
+            }
+            val items = shelf["contents"]?.jsonArray ?: continue
             for (it in items) {
                 val r = it.jsonObject["musicResponsiveListItemRenderer"]?.jsonObject ?: continue
                 val browseId = r["navigationEndpoint"]?.jsonObject
@@ -208,7 +243,7 @@ object SoundtrackApi {
                 out.add(SearchAlbumResult(source = "ytm", id = browseId, title = title, year = yr, subtitle = yr?.toString() ?: "", image = img))
             }
         }
-        out.take(28)
+        PagedAlbumResult(items = out, total = out.size, nextToken = nextCont)
     }
 
     suspend fun getYtmAlbum(browseId: String): FetchedAlbum = withContext(ioDispatcher) {

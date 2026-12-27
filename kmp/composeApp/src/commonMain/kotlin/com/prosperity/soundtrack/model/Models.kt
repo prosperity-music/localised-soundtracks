@@ -112,6 +112,12 @@ data class SearchAlbumResult(
     val songCount: Int = 0,
 )
 
+data class PagedAlbumResult(
+    val items: List<SearchAlbumResult>,
+    val total: Int = 0,
+    val nextToken: String? = null,
+)
+
 data class FetchedSong(
     val title: String,
     val singers: String,

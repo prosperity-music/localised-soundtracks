@@ -267,8 +267,18 @@ fun AddStep1SearchView(
 
     var saavnResults by remember { mutableStateOf<List<SearchAlbumResult>>(emptyList()) }
     var ytmResults by remember { mutableStateOf<List<SearchAlbumResult>>(emptyList()) }
+    var saavnTotal by remember { mutableStateOf(0) }
+    var saavnNextToken by remember { mutableStateOf<String?>(null) }
+    var ytmNextToken by remember { mutableStateOf<String?>(null) }
     var loading by remember { mutableStateOf(false) }
+    var loadingMore by remember { mutableStateOf(false) }
     var errMsg by remember { mutableStateOf<String?>(null) }
+    var localYearFilter by remember(yearFilter) { mutableStateOf(yearFilter) }
+    var selectedLangFilter by remember { mutableStateOf("all") }
+    var langMenuOpen by remember { mutableStateOf(false) }
+    val indianLangs = remember {
+        listOf("all", "hindi", "tamil", "telugu", "kannada", "malayalam", "marathi", "bengali", "punjabi", "gujarati", "bhojpuri")
+    }
 
     LaunchedEffect(tmdbQuery) {
         val q = tmdbQuery.trim()
@@ -297,19 +307,30 @@ fun AddStep1SearchView(
         if (q.length < 2) {
             saavnResults = emptyList()
             ytmResults = emptyList()
+            saavnTotal = 0
+            saavnNextToken = null
+            ytmNextToken = null
             return@LaunchedEffect
         }
         kotlinx.coroutines.delay(250)
         loading = true
         errMsg = null
+        saavnTotal = 0
+        saavnNextToken = null
+        ytmNextToken = null
         try {
             val (jioRes, ytmRes) = coroutineScope {
-                val jioD = async { runCatching { SoundtrackApi.searchJioSaavnAlbums(q) } }
-                val ytmD = async { runCatching { SoundtrackApi.searchYtmAlbums(q) } }
+                val jioD = async { runCatching { SoundtrackApi.searchJioSaavnAlbumsPaged(q, 1) } }
+                val ytmD = async { runCatching { SoundtrackApi.searchYtmAlbumsPaged(q, null) } }
                 jioD.await() to ytmD.await()
             }
-            saavnResults = jioRes.getOrDefault(emptyList())
-            ytmResults = ytmRes.getOrDefault(emptyList())
+            val jPage = jioRes.getOrNull()
+            val yPage = ytmRes.getOrNull()
+            saavnResults = jPage?.items ?: emptyList()
+            saavnTotal = jPage?.total ?: 0
+            saavnNextToken = jPage?.nextToken
+            ytmResults = yPage?.items ?: emptyList()
+            ytmNextToken = yPage?.nextToken
             val errs = listOfNotNull(
                 jioRes.exceptionOrNull()?.let { "JioSaavn: ${it.message ?: "error"}" },
                 ytmRes.exceptionOrNull()?.let { "YT Music: ${it.message ?: "error"}" },
@@ -322,12 +343,63 @@ fun AddStep1SearchView(
         }
     }
 
-    val yrInt = yearFilter.trim().takeIf { it.length == 4 }?.toIntOrNull()
-    val filteredSaavn = remember(saavnResults, yrInt) {
-        if (yrInt == null) saavnResults else saavnResults.filter { it.year == yrInt }
+    fun loadMoreAlbums() {
+        val q = query.trim()
+        if (q.length < 2 || loading || loadingMore) return
+        val sNext = saavnNextToken?.toIntOrNull()
+        val yNext = ytmNextToken
+        if (sNext == null && yNext == null) return
+        scope.launch {
+            loadingMore = true
+            try {
+                val (jioRes, ytmRes) = coroutineScope {
+                    val jioD = if (sNext != null) async { runCatching { SoundtrackApi.searchJioSaavnAlbumsPaged(q, sNext) } } else null
+                    val ytmD = if (yNext != null) async { runCatching { SoundtrackApi.searchYtmAlbumsPaged(q, yNext) } } else null
+                    jioD?.await() to ytmD?.await()
+                }
+                jioRes?.getOrNull()?.let { jp ->
+                    val existing = saavnResults.mapTo(HashSet()) { it.id }
+                    saavnResults = saavnResults + jp.items.filter { it.id !in existing }
+                    if (jp.total > 0) saavnTotal = jp.total
+                    saavnNextToken = jp.nextToken
+                } ?: run { if (jioRes?.isFailure == true) saavnNextToken = null }
+                ytmRes?.getOrNull()?.let { yp ->
+                    val existing = ytmResults.mapTo(HashSet()) { it.id }
+                    ytmResults = ytmResults + yp.items.filter { it.id !in existing }
+                    ytmNextToken = yp.nextToken
+                } ?: run { if (ytmRes?.isFailure == true) ytmNextToken = null }
+            } finally {
+                loadingMore = false
+            }
+        }
     }
-    val filteredYtm = remember(ytmResults, yrInt) {
-        if (yrInt == null) ytmResults else ytmResults.filter { it.year == yrInt }
+
+    val yrInt = localYearFilter.trim().takeIf { it.length == 4 }?.toIntOrNull()
+    val combinedResults = remember(saavnResults, ytmResults, yrInt, selectedLangFilter) {
+        val merged = (saavnResults + ytmResults).distinctBy { "${it.source}:${it.id}" }
+        if (yrInt == null && selectedLangFilter == "all") {
+            merged
+        } else {
+            merged.sortedWith(
+                compareBy<SearchAlbumResult>(
+                    {
+                        if (selectedLangFilter == "all") 0
+                        else {
+                            val langHit = it.language.equals(selectedLangFilter, ignoreCase = true) ||
+                                it.title.contains(selectedLangFilter, ignoreCase = true)
+                            if (langHit) 0 else 1
+                        }
+                    },
+                    {
+                        if (yrInt == null) 0
+                        else if (it.year == yrInt) 0 else if (it.year != null) 1 else 2
+                    },
+                    {
+                        if (yrInt != null && it.year != null) abs(it.year - yrInt) else 0
+                    },
+                )
+            )
+        }
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
@@ -614,12 +686,21 @@ fun AddStep1SearchView(
                 }
             }
         } else {
+            val albumGridState = rememberLazyGridState()
+            val selectedIds = remember(selectedAlbums) { selectedAlbums.map { it.id }.toSet() }
+            LaunchedEffect(albumGridState, combinedResults.size, saavnNextToken, ytmNextToken) {
+                snapshotFlow { albumGridState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: -1 }
+                    .collect { lastIdx ->
+                        if (combinedResults.isNotEmpty() && lastIdx >= combinedResults.size - 14) {
+                            loadMoreAlbums()
+                        }
+                    }
+            }
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .verticalScroll(rememberScrollState())
-                    .padding(start = 96.dp, end = 96.dp, top = 6.dp, bottom = 100.dp),
-                verticalArrangement = Arrangement.spacedBy(18.dp),
+                    .padding(start = 96.dp, end = 96.dp, top = 6.dp, bottom = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -634,45 +715,156 @@ fun AddStep1SearchView(
                             fontSize = 14.sp,
                             fontWeight = FontWeight.SemiBold,
                         )
+                        if (!loading && combinedResults.isNotEmpty()) {
+                            val totalLabel = if (saavnTotal > saavnResults.size) "${combinedResults.size} / $saavnTotal+" else "${combinedResults.size}"
+                            Text(
+                                text = totalLabel,
+                                color = AppColors.Muted,
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Medium,
+                            )
+                        }
                     }
                     Row(
-                        modifier = Modifier
-                            .width(280.dp)
-                            .height(38.dp)
-                            .clip(RoundedCornerShape(999.dp))
-                            .background(AppColors.Card)
-                            .border(1.dp, AppColors.Border, RoundedCornerShape(999.dp))
-                            .padding(horizontal = 14.dp),
-                        verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Icon(Icons.Rounded.Search, null, tint = AppColors.Muted, modifier = Modifier.size(16.dp))
-                        Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-                            if (query.isEmpty()) Text("Refine JioSaavn / YTM query...", color = AppColors.Muted, fontSize = 12.5.sp)
-                            androidx.compose.foundation.text.BasicTextField(
-                                value = query,
-                                onValueChange = onQueryChange,
-                                singleLine = true,
-                                textStyle = androidx.compose.ui.text.TextStyle(color = Color.White, fontSize = 12.5.sp),
-                                cursorBrush = androidx.compose.ui.graphics.SolidColor(AppColors.Accent2),
-                                modifier = Modifier.fillMaxWidth(),
-                            )
+                        Row(
+                            modifier = Modifier
+                                .width(260.dp)
+                                .height(38.dp)
+                                .clip(RoundedCornerShape(999.dp))
+                                .background(AppColors.Card)
+                                .border(1.dp, AppColors.Border, RoundedCornerShape(999.dp))
+                                .padding(horizontal = 14.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Icon(Icons.Rounded.Search, null, tint = AppColors.Muted, modifier = Modifier.size(16.dp))
+                            Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
+                                if (query.isEmpty()) Text("Refine JioSaavn / YTM query...", color = AppColors.Muted, fontSize = 12.5.sp)
+                                androidx.compose.foundation.text.BasicTextField(
+                                    value = query,
+                                    onValueChange = onQueryChange,
+                                    singleLine = true,
+                                    textStyle = androidx.compose.ui.text.TextStyle(color = Color.White, fontSize = 12.5.sp),
+                                    cursorBrush = androidx.compose.ui.graphics.SolidColor(AppColors.Accent2),
+                                    modifier = Modifier.fillMaxWidth(),
+                                )
+                            }
+                            if (query.isNotEmpty()) {
+                                Icon(
+                                    Icons.Rounded.Close,
+                                    contentDescription = "Clear",
+                                    tint = AppColors.Muted,
+                                    modifier = Modifier.size(15.dp).pointerHoverIcon(PointerIcon.Hand).clickable { onQueryChange("") },
+                                )
+                            }
+                        }
+
+                        Row(
+                            modifier = Modifier
+                                .width(92.dp)
+                                .height(38.dp)
+                                .clip(RoundedCornerShape(999.dp))
+                                .background(AppColors.Card)
+                                .border(1.dp, if (yrInt != null) AppColors.Accent2 else AppColors.Border, RoundedCornerShape(999.dp))
+                                .padding(horizontal = 12.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
+                                if (localYearFilter.isEmpty()) Text("Year", color = AppColors.Muted, fontSize = 12.5.sp)
+                                androidx.compose.foundation.text.BasicTextField(
+                                    value = localYearFilter,
+                                    onValueChange = { if (it.length <= 4 && it.all(Char::isDigit)) localYearFilter = it },
+                                    singleLine = true,
+                                    textStyle = androidx.compose.ui.text.TextStyle(color = Color.White, fontSize = 12.5.sp),
+                                    cursorBrush = androidx.compose.ui.graphics.SolidColor(AppColors.Accent2),
+                                    modifier = Modifier.fillMaxWidth(),
+                                )
+                            }
+                        }
+
+                        Box {
+                            Row(
+                                modifier = Modifier
+                                    .height(38.dp)
+                                    .clip(RoundedCornerShape(999.dp))
+                                    .background(AppColors.Card)
+                                    .border(1.dp, if (selectedLangFilter != "all") AppColors.Accent2 else AppColors.Border, RoundedCornerShape(999.dp))
+                                    .pointerHoverIcon(PointerIcon.Hand)
+                                    .clickable { langMenuOpen = true }
+                                    .padding(horizontal = 14.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                            ) {
+                                Text(
+                                    text = if (selectedLangFilter == "all") "All Langs" else selectedLangFilter.replaceFirstChar { it.uppercase() },
+                                    color = Color.White,
+                                    fontSize = 12.5.sp,
+                                    fontWeight = FontWeight.Medium,
+                                )
+                                Icon(Icons.Rounded.ArrowDropDown, null, tint = AppColors.Muted, modifier = Modifier.size(18.dp))
+                            }
+                            DropdownMenu(
+                                expanded = langMenuOpen,
+                                onDismissRequest = { langMenuOpen = false },
+                                containerColor = AppColors.SurfaceDark,
+                            ) {
+                                indianLangs.forEach { lang ->
+                                    DropdownMenuItem(
+                                        text = {
+                                            Text(
+                                                text = if (lang == "all") "All Languages" else lang.replaceFirstChar { it.uppercase() },
+                                                color = if (selectedLangFilter == lang) AppColors.Accent2 else Color.White,
+                                                fontSize = 13.sp,
+                                                fontWeight = if (selectedLangFilter == lang) FontWeight.Bold else FontWeight.Normal,
+                                            )
+                                        },
+                                        onClick = {
+                                            selectedLangFilter = lang
+                                            langMenuOpen = false
+                                        },
+                                    )
+                                }
+                            }
                         }
                     }
                 }
                 if (loading) {
-                    ShimmerAlbumGrid(modifier = Modifier.fillMaxWidth().heightIn(min = 620.dp))
-                }
-                if (errMsg != null) {
-                    Text(errMsg!!, color = AppColors.DangerText, fontSize = 12.5.sp)
-                }
-                val combinedResults = remember(filteredSaavn, filteredYtm) { filteredSaavn + filteredYtm }
-                if (!loading && combinedResults.isNotEmpty()) {
-                    AlbumSquareGrid(
-                        items = combinedResults,
-                        selectedIds = selectedAlbums.map { it.id }.toSet(),
-                        onClick = onToggleAlbum,
-                    )
+                    ShimmerAlbumGrid(modifier = Modifier.fillMaxWidth().weight(1f))
+                } else {
+                    if (errMsg != null) {
+                        Text(errMsg!!, color = AppColors.DangerText, fontSize = 12.5.sp)
+                    }
+                    if (combinedResults.isNotEmpty()) {
+                        LazyVerticalGrid(
+                            state = albumGridState,
+                            columns = GridCells.Fixed(7),
+                            horizontalArrangement = Arrangement.spacedBy(14.dp),
+                            verticalArrangement = Arrangement.spacedBy(14.dp),
+                            contentPadding = PaddingValues(bottom = 100.dp),
+                            modifier = Modifier.fillMaxWidth().weight(1f),
+                        ) {
+                            gridItems(combinedResults, key = { "${it.source}:${it.id}" }) { item ->
+                                AlbumSquareCard(
+                                    item = item,
+                                    selected = item.id in selectedIds,
+                                    onClick = { onToggleAlbum(item) },
+                                )
+                            }
+                            if (loadingMore) {
+                                item(span = { androidx.compose.foundation.lazy.grid.GridItemSpan(7) }) {
+                                    Box(
+                                        modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp),
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        CircularProgressIndicator(color = AppColors.Accent2, modifier = Modifier.size(26.dp))
+                                    }
+                                }
+                            }
+                        }
+                    }
                 }
             }
 
@@ -774,101 +966,83 @@ private fun ShimmerAlbumGrid(modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun AlbumSquareGrid(
-    items: List<SearchAlbumResult>,
-    selectedIds: Set<String>,
-    onClick: (SearchAlbumResult) -> Unit,
+private fun AlbumSquareCard(
+    item: SearchAlbumResult,
+    selected: Boolean,
+    onClick: () -> Unit,
 ) {
+    val interaction = remember { MutableInteractionSource() }
+    val hovered by interaction.collectIsHoveredAsState()
+    val scale by animateFloatAsState(
+        targetValue = if (hovered) 1.04f else 1f,
+        animationSpec = tween(160, easing = FastOutSlowInEasing),
+    )
     Column(
-        modifier = Modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .graphicsLayer { scaleX = scale; scaleY = scale }
+            .clip(RoundedCornerShape(14.dp))
+            .background(
+                if (selected) Color(0x446C8CFF)
+                else if (hovered) Color(0xCC18182A)
+                else Color(0x88141524)
+            )
+            .border(
+                width = if (selected || hovered) 1.5.dp else 1.dp,
+                color = if (selected) AppColors.Accent2 else if (hovered) Color(0x77FFFFFF) else AppColors.BorderSoft,
+                shape = RoundedCornerShape(14.dp),
+            )
+            .hoverable(interaction)
+            .pointerHoverIcon(PointerIcon.Hand)
+            .clickable(onClick = onClick)
+            .padding(8.dp),
+        verticalArrangement = Arrangement.spacedBy(7.dp),
     ) {
-        items.chunked(7).forEach { rowItems ->
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(14.dp),
-            ) {
-                rowItems.forEach { item ->
-                    val selected = item.id in selectedIds
-                    val interaction = remember { MutableInteractionSource() }
-                    val hovered by interaction.collectIsHoveredAsState()
-                    val scale by animateFloatAsState(
-                        targetValue = if (hovered) 1.04f else 1f,
-                        animationSpec = tween(160, easing = FastOutSlowInEasing),
-                    )
-                    Column(
-                        modifier = Modifier
-                            .weight(1f)
-                            .graphicsLayer { scaleX = scale; scaleY = scale }
-                            .clip(RoundedCornerShape(14.dp))
-                            .background(
-                                if (selected) Color(0x446C8CFF)
-                                else if (hovered) Color(0xCC18182A)
-                                else Color(0x88141524)
-                            )
-                            .border(
-                                width = if (selected || hovered) 1.5.dp else 1.dp,
-                                color = if (selected) AppColors.Accent2 else if (hovered) Color(0x77FFFFFF) else AppColors.BorderSoft,
-                                shape = RoundedCornerShape(14.dp),
-                            )
-                            .hoverable(interaction)
-                            .pointerHoverIcon(PointerIcon.Hand)
-                            .clickable { onClick(item) }
-                            .padding(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(7.dp),
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .aspectRatio(1f)
-                                .clip(RoundedCornerShape(10.dp))
-                                .background(AppColors.SurfaceDark),
-                        ) {
-                            if (item.image.isNotBlank()) {
-                                AsyncImage(
-                                    model = item.image,
-                                    contentDescription = item.title,
-                                    contentScale = ContentScale.Crop,
-                                    modifier = Modifier.fillMaxSize(),
-                                )
-                            }
-                            if (isBgmSoundtrackTitle(item.title, item.source)) {
-                                Box(
-                                    modifier = Modifier
-                                        .align(Alignment.TopStart)
-                                        .padding(6.dp)
-                                        .clip(RoundedCornerShape(6.dp))
-                                        .background(Color(0xDDF59E0B))
-                                        .padding(horizontal = 6.dp, vertical = 2.dp),
-                                ) {
-                                    Text("BGM / OST", color = Color.Black, fontSize = 9.sp, fontWeight = FontWeight.Bold)
-                                }
-                            }
-                            if (selected) {
-                                Box(
-                                    modifier = Modifier
-                                        .align(Alignment.TopEnd)
-                                        .padding(6.dp)
-                                        .size(24.dp)
-                                        .clip(CircleShape)
-                                        .background(AppColors.Accent2)
-                                        .border(1.5.dp, Color.White, CircleShape),
-                                    contentAlignment = Alignment.Center,
-                                ) {
-                                    Icon(Icons.Rounded.Check, null, tint = Color.White, modifier = Modifier.size(14.dp))
-                                }
-                            }
-                        }
-                        Text(item.title, color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        if (item.subtitle.isNotBlank()) {
-                            Text(item.subtitle, color = AppColors.Muted, fontSize = 10.5.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        }
-                    }
-                }
-                repeat(7 - rowItems.size) {
-                    Spacer(Modifier.weight(1f))
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .aspectRatio(1f)
+                .clip(RoundedCornerShape(10.dp))
+                .background(AppColors.SurfaceDark),
+        ) {
+            if (item.image.isNotBlank()) {
+                AsyncImage(
+                    model = item.image,
+                    contentDescription = item.title,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize(),
+                )
+            }
+            if (isBgmSoundtrackTitle(item.title, item.source)) {
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.TopStart)
+                        .padding(6.dp)
+                        .clip(RoundedCornerShape(6.dp))
+                        .background(Color(0xDDF59E0B))
+                        .padding(horizontal = 6.dp, vertical = 2.dp),
+                ) {
+                    Text("BGM / OST", color = Color.Black, fontSize = 9.sp, fontWeight = FontWeight.Bold)
                 }
             }
+            if (selected) {
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(6.dp)
+                        .size(24.dp)
+                        .clip(CircleShape)
+                        .background(AppColors.Accent2)
+                        .border(1.5.dp, Color.White, CircleShape),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(Icons.Rounded.Check, null, tint = Color.White, modifier = Modifier.size(14.dp))
+                }
+            }
+        }
+        Text(item.title, color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        if (item.subtitle.isNotBlank()) {
+            Text(item.subtitle, color = AppColors.Muted, fontSize = 10.5.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
