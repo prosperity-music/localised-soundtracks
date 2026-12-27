@@ -458,13 +458,15 @@ fun TopHeader(
                 }
                 }
 
-                // Window Controls Pill (- O X)
-                WindowControlsPill(
-                    isMaximized = isMaximized,
-                    onMinimize = onMinimize,
-                    onToggleMaximize = onToggleMaximize,
-                    onCloseApp = onCloseApp,
-                )
+                // Window Controls Pill (- O X) — Desktop only
+                if (!com.prosperity.soundtrack.isWebPlatform) {
+                    WindowControlsPill(
+                        isMaximized = isMaximized,
+                        onMinimize = onMinimize,
+                        onToggleMaximize = onToggleMaximize,
+                        onCloseApp = onCloseApp,
+                    )
+                }
             }
         }
         }
