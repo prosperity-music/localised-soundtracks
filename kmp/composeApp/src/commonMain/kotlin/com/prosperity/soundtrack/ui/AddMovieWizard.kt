@@ -179,6 +179,76 @@ private fun songCleanMatchScore(aTitle: String, aDur: Int, aSingers: String, bTi
     return score
 }
 
+private fun mergeSingleAlbumsIntoGroups(
+    baseGroups: List<WizardSongGroup>,
+    singleAlbums: List<SelectedAlbumEntry>,
+): List<WizardSongGroup> {
+    if (singleAlbums.isEmpty()) return baseGroups
+    val groups = baseGroups.toMutableList()
+    var gid = (groups.maxOfOrNull { it.id } ?: 0L) + 1L
+    for (single in singleAlbums) {
+        val rawSong = single.album.songs.firstOrNull() ?: continue
+        val lang = single.language.lowercase().ifBlank { "hindi" }
+        val cleaned = cleanSongTitle(rawSong.title).ifBlank { rawSong.title }
+        val fs = rawSong.copy(
+            title = cleaned,
+            album = rawSong.album.ifBlank { single.title },
+            albumId = if (single.source == "saavn") single.id else rawSong.albumId,
+            ytAlbumId = if (single.source == "ytm") single.id else rawSong.ytAlbumId,
+        )
+        val bestIdx = groups.indices.maxByOrNull { gi ->
+            val g = groups[gi]
+            val ref = g.versions[lang]?.toFetchedSong() ?: g.versions.values.firstOrNull()?.toFetchedSong()
+            songCleanMatchScore(
+                cleaned, fs.durationSec, fs.singers,
+                ref?.title ?: g.canonicalTitle, ref?.durationSec ?: g.approxDurationSec, ref?.singers ?: "",
+            )
+        }
+        val bestScore = bestIdx?.let { gi ->
+            val g = groups[gi]
+            val ref = g.versions[lang]?.toFetchedSong() ?: g.versions.values.firstOrNull()?.toFetchedSong()
+            songCleanMatchScore(
+                cleaned, fs.durationSec, fs.singers,
+                ref?.title ?: g.canonicalTitle, ref?.durationSec ?: g.approxDurationSec, ref?.singers ?: "",
+            )
+        } ?: -100
+
+        if (bestIdx != null && bestScore >= 40) {
+            val g = groups[bestIdx]
+            val curSlot = g.versions[lang] ?: WizardSongSlot()
+            val updatedSlot = if (single.source == "saavn") {
+                when {
+                    curSlot.jio == null -> curSlot.copy(jio = fs)
+                    curSlot.jio.jioSaavnId != fs.jioSaavnId && curSlot.altJio.none { it.jioSaavnId == fs.jioSaavnId } ->
+                        curSlot.copy(altJio = curSlot.altJio + fs)
+                    else -> curSlot
+                }
+            } else {
+                when {
+                    curSlot.ytm == null -> curSlot.copy(ytm = fs)
+                    curSlot.ytm.ytId != fs.ytId && curSlot.altYtm.none { it.ytId == fs.ytId } ->
+                        curSlot.copy(altYtm = curSlot.altYtm + fs)
+                    else -> curSlot
+                }
+            }
+            val newVers = LinkedHashMap(g.versions)
+            newVers[lang] = updatedSlot
+            groups[bestIdx] = g.copy(versions = newVers)
+        } else {
+            val slot = if (single.source == "saavn") WizardSongSlot(jio = fs) else WizardSongSlot(ytm = fs)
+            groups.add(
+                WizardSongGroup(
+                    id = gid++,
+                    canonicalTitle = cleaned,
+                    approxDurationSec = fs.durationSec,
+                    versions = linkedMapOf(lang to slot),
+                )
+            )
+        }
+    }
+    return groups
+}
+
 fun buildAutoSongGroups(selectedAlbums: List<SelectedAlbumEntry>): List<WizardSongGroup> {
     if (selectedAlbums.isEmpty()) return emptyList()
     val pairKeys = computeAlbumPairKeys(selectedAlbums)
@@ -254,69 +324,11 @@ fun buildAutoSongGroups(selectedAlbums: List<SelectedAlbumEntry>): List<WizardSo
     }
 
     // Merge 1-song single albums cleanly into matching existing groups (or create a clean-titled group)
-    if (multiAlbums.isNotEmpty() && singleAlbums.isNotEmpty()) {
-        for (single in singleAlbums) {
-            val rawSong = single.album.songs.firstOrNull() ?: continue
-            val lang = single.language.lowercase().ifBlank { "hindi" }
-            val cleaned = cleanSongTitle(rawSong.title).ifBlank { rawSong.title }
-            val fs = rawSong.copy(
-                title = cleaned,
-                album = rawSong.album.ifBlank { single.title },
-                albumId = if (single.source == "saavn") single.id else rawSong.albumId,
-                ytAlbumId = if (single.source == "ytm") single.id else rawSong.ytAlbumId,
-            )
-            val bestIdx = groups.indices.maxByOrNull { gi ->
-                val g = groups[gi]
-                val ref = g.versions[lang]?.toFetchedSong() ?: g.versions.values.firstOrNull()?.toFetchedSong()
-                songCleanMatchScore(
-                    cleaned, fs.durationSec, fs.singers,
-                    ref?.title ?: g.canonicalTitle, ref?.durationSec ?: g.approxDurationSec, ref?.singers ?: "",
-                )
-            }
-            val bestScore = bestIdx?.let { gi ->
-                val g = groups[gi]
-                val ref = g.versions[lang]?.toFetchedSong() ?: g.versions.values.firstOrNull()?.toFetchedSong()
-                songCleanMatchScore(
-                    cleaned, fs.durationSec, fs.singers,
-                    ref?.title ?: g.canonicalTitle, ref?.durationSec ?: g.approxDurationSec, ref?.singers ?: "",
-                )
-            } ?: -100
-
-            if (bestIdx != null && bestScore >= 40) {
-                val g = groups[bestIdx]
-                val curSlot = g.versions[lang] ?: WizardSongSlot()
-                val updatedSlot = if (single.source == "saavn") {
-                    when {
-                        curSlot.jio == null -> curSlot.copy(jio = fs)
-                        curSlot.jio.jioSaavnId != fs.jioSaavnId && curSlot.altJio.none { it.jioSaavnId == fs.jioSaavnId } ->
-                            curSlot.copy(altJio = curSlot.altJio + fs)
-                        else -> curSlot
-                    }
-                } else {
-                    when {
-                        curSlot.ytm == null -> curSlot.copy(ytm = fs)
-                        curSlot.ytm.ytId != fs.ytId && curSlot.altYtm.none { it.ytId == fs.ytId } ->
-                            curSlot.copy(altYtm = curSlot.altYtm + fs)
-                        else -> curSlot
-                    }
-                }
-                val newVers = LinkedHashMap(g.versions)
-                newVers[lang] = updatedSlot
-                groups[bestIdx] = g.copy(versions = newVers)
-            } else {
-                val slot = if (single.source == "saavn") WizardSongSlot(jio = fs) else WizardSongSlot(ytm = fs)
-                groups.add(
-                    WizardSongGroup(
-                        id = gid++,
-                        canonicalTitle = cleaned,
-                        approxDurationSec = fs.durationSec,
-                        versions = linkedMapOf(lang to slot),
-                    )
-                )
-            }
-        }
+    return if (multiAlbums.isNotEmpty() && singleAlbums.isNotEmpty()) {
+        mergeSingleAlbumsIntoGroups(groups, singleAlbums)
+    } else {
+        groups
     }
-    return groups
 }
 
 private val TMDB_LANG_MAP = mapOf(
@@ -1398,7 +1410,14 @@ fun AddMovieWizardOverlay(
         reapplyIssue?.let { parseReapplyIssue(it.body) } ?: prefillDbMovie?.let { movieEntryToDraft(it) }
     }
     var songGroups by remember(selectedAlbums.size, reapplyIssue?.number, prefillDbMovie?.movieSlug) {
-        mutableStateOf(reapplyDraft?.songGroups ?: buildAutoSongGroups(selectedAlbums))
+        val base = reapplyDraft?.songGroups
+        val initial = if (base != null) {
+            val extraSingles = selectedAlbums.filter { it.album.songs.size == 1 }
+            mergeSingleAlbumsIntoGroups(base, extraSingles)
+        } else {
+            buildAutoSongGroups(selectedAlbums)
+        }
+        mutableStateOf(initial)
     }
     var beatResults by remember { mutableStateOf<Map<String, BeatMatchResult>>(emptyMap()) }
     var playingKey by remember { mutableStateOf<String?>(null) }
