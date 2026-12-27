@@ -163,8 +163,20 @@ fun buildAutoSongGroups(selectedAlbums: List<SelectedAlbumEntry>): List<WizardSo
     val byLang = selectedAlbums.groupBy { pairKeys[it.id] ?: it.language.lowercase().ifBlank { "hindi" } }
     val slotsPerLang = LinkedHashMap<String, List<WizardSongSlot>>()
     for ((lang, entries) in byLang) {
-        val jio = entries.firstOrNull { it.source == "saavn" }?.album?.songs.orEmpty()
-        val ytm = entries.firstOrNull { it.source == "ytm" }?.album?.songs.orEmpty()
+        val jioEntry = entries.firstOrNull { it.source == "saavn" }
+        val ytmEntry = entries.firstOrNull { it.source == "ytm" }
+        val jio = jioEntry?.album?.songs.orEmpty().map {
+            it.copy(
+                album = it.album.ifBlank { jioEntry?.title ?: "" },
+                albumId = it.albumId.ifBlank { jioEntry?.id ?: "" },
+            )
+        }
+        val ytm = ytmEntry?.album?.songs.orEmpty().map {
+            it.copy(
+                album = it.album.ifBlank { ytmEntry?.title ?: "" },
+                ytAlbumId = it.ytAlbumId.ifBlank { ytmEntry?.id ?: "" },
+            )
+        }
         if (jio.isNotEmpty() && ytm.isNotEmpty()) {
             val usedYtm = HashSet<Int>()
             val combined = jio.mapIndexed { idx, js ->
@@ -995,55 +1007,78 @@ private fun extractCleanMovieTitle(raw: String): String {
 }
 
 fun prefillSelectedAlbumsFromMovie(m: MovieEntry): List<SelectedAlbumEntry> {
-    val out = mutableListOf<SelectedAlbumEntry>()
-    val seen = mutableSetOf<String>()
     val fallbackPoster = m.artwork?.phoneCoverUrl?.takeIf { it.isNotBlank() }
+    val realSaavnByLang = mutableMapOf<String, String>()
+    val realYtmByLang = mutableMapOf<String, String>()
+    m.songs.forEach { s ->
+        s.versions.forEach { (lang, v) ->
+            val l = lang.lowercase()
+            if (v.albumId.isNotBlank() && l !in realSaavnByLang) realSaavnByLang[l] = v.albumId
+            if (v.ytAlbumId.isNotBlank() && l !in realYtmByLang) realYtmByLang[l] = v.ytAlbumId
+        }
+    }
+
+    data class AlbumAcc(
+        val id: String,
+        val source: String,
+        val title: String,
+        val language: String,
+        val imageUrl: String,
+        val songs: MutableList<FetchedSong> = mutableListOf(),
+    )
+    val accMap = linkedMapOf<String, AlbumAcc>()
+
     m.songs.forEach { s ->
         s.versions.forEach { (lang, v) ->
             val l = lang.lowercase()
             val albTitle = v.album.ifBlank { m.movie }
             val cover = v.coverUrl.ifBlank { m.artwork?.phoneCoversByLang?.get(l) ?: fallbackPoster ?: "" }
+            val fs = FetchedSong(
+                title = v.title.ifBlank { s.canonicalTitle },
+                singers = v.singers,
+                durationSec = if (v.durationSec > 0) v.durationSec else s.approxDurationSec,
+                language = l,
+                jioSaavnId = v.id,
+                ytId = v.ytId,
+                coverUrl = cover,
+                album = albTitle,
+                albumId = v.albumId,
+                ytAlbumId = v.ytAlbumId,
+            )
             if (v.id.isNotBlank() || v.albumId.isNotBlank()) {
-                val sid = v.albumId.ifBlank { "db-saavn-$l-${albTitle.lowercase()}" }
-                if (seen.add("saavn:$l:$sid")) {
-                    out += SelectedAlbumEntry(
-                        id = sid,
-                        source = "saavn",
-                        title = albTitle,
-                        language = l,
-                        year = m.year.takeIf { it > 0 },
-                        imageUrl = cover,
-                        album = FetchedAlbum(
-                            title = albTitle,
-                            language = l,
-                            year = m.year.takeIf { it > 0 },
-                            imageUrl = cover,
-                        ),
-                    )
+                val sid = v.albumId.ifBlank { realSaavnByLang[l] ?: "db-saavn-$l-${albTitle.lowercase()}" }
+                val acc = accMap.getOrPut("saavn:$l:$sid") {
+                    AlbumAcc(sid, "saavn", albTitle, l, cover)
                 }
+                acc.songs += fs
             }
             if (v.ytId.isNotBlank() || v.ytAlbumId.isNotBlank()) {
-                val yid = v.ytAlbumId.ifBlank { "db-ytm-$l-${albTitle.lowercase()}" }
-                if (seen.add("ytm:$l:$yid")) {
-                    out += SelectedAlbumEntry(
-                        id = yid,
-                        source = "ytm",
-                        title = albTitle,
-                        language = l,
-                        year = m.year.takeIf { it > 0 },
-                        imageUrl = cover,
-                        album = FetchedAlbum(
-                            title = albTitle,
-                            language = l,
-                            year = m.year.takeIf { it > 0 },
-                            imageUrl = cover,
-                        ),
-                    )
+                val yid = v.ytAlbumId.ifBlank { realYtmByLang[l] ?: "db-ytm-$l-${albTitle.lowercase()}" }
+                val acc = accMap.getOrPut("ytm:$l:$yid") {
+                    AlbumAcc(yid, "ytm", albTitle, l, cover)
                 }
+                acc.songs += fs
             }
         }
     }
-    return out
+
+    return accMap.values.map { acc ->
+        SelectedAlbumEntry(
+            id = acc.id,
+            source = acc.source,
+            title = acc.title,
+            language = acc.language,
+            year = m.year.takeIf { it > 0 },
+            imageUrl = acc.imageUrl,
+            album = FetchedAlbum(
+                title = acc.title,
+                language = acc.language,
+                year = m.year.takeIf { it > 0 },
+                imageUrl = acc.imageUrl,
+                songs = acc.songs,
+            ),
+        )
+    }
 }
 
 fun movieEntryToDraft(m: MovieEntry): ReapplyDraft {
@@ -1057,6 +1092,9 @@ fun movieEntryToDraft(m: MovieEntry): ReapplyDraft {
                 jioSaavnId = v.id,
                 ytId = v.ytId,
                 coverUrl = v.coverUrl,
+                album = v.album,
+                albumId = v.albumId,
+                ytAlbumId = v.ytAlbumId,
             )
             versMap[lang] = WizardSongSlot(
                 jio = if (v.id.isNotBlank() || v.ytId.isBlank()) fs else null,
@@ -1670,9 +1708,9 @@ fun AddMovieWizardOverlay(
                                             ytId = v.ytId,
                                             durationSec = v.durationSec,
                                             singers = v.singers,
-                                            album = origVer?.album ?: "",
-                                            albumId = origVer?.albumId ?: "",
-                                            ytAlbumId = origVer?.ytAlbumId ?: "",
+                                            album = v.album.ifBlank { origVer?.album ?: "" },
+                                            albumId = v.albumId.ifBlank { origVer?.albumId ?: "" },
+                                            ytAlbumId = v.ytAlbumId.ifBlank { origVer?.ytAlbumId ?: "" },
                                             coverUrl = v.coverUrl.ifBlank { origVer?.coverUrl ?: "" },
                                             tvWideUrl = origVer?.tvWideUrl ?: "",
                                             tvPosition = origVer?.tvPosition ?: "",
@@ -1936,6 +1974,9 @@ fun AddMovieWizardOverlay(
                                                                     if (v.ytId.isNotBlank()) put("yt_id", v.ytId)
                                                                     if (v.durationSec > 0) put("duration_sec", v.durationSec)
                                                                     if (v.singers.isNotBlank()) put("singers", v.singers)
+                                                                    if (v.album.isNotBlank()) put("album", v.album)
+                                                                    if (v.albumId.isNotBlank()) put("album_id", v.albumId)
+                                                                    if (v.ytAlbumId.isNotBlank()) put("yt_album_id", v.ytAlbumId)
                                                                     if (v.coverUrl.isNotBlank()) put("cover_url", v.coverUrl)
                                                                     if (v.tvWideUrl.isNotBlank()) put("tv_wide_url", v.tvWideUrl)
                                                                     if (v.tvPosition.isNotBlank()) put("tv_position", v.tvPosition)

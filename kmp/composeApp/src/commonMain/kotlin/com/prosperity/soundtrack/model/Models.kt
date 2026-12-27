@@ -121,6 +121,9 @@ data class FetchedSong(
     val ytId: String = "",
     val coverUrl: String = "",
     val previewUrl: String = "",
+    val album: String = "",
+    val albumId: String = "",
+    val ytAlbumId: String = "",
 )
 
 data class FetchedAlbum(
@@ -153,6 +156,9 @@ data class WizardSongSlot(
         return base.copy(
             ytId = ytm?.ytId?.ifBlank { null } ?: base.ytId,
             durationSec = if (base.durationSec > 0) base.durationSec else (ytm?.durationSec ?: 0),
+            album = base.album.ifBlank { ytm?.album ?: "" },
+            albumId = jio?.albumId?.ifBlank { null } ?: base.albumId,
+            ytAlbumId = ytm?.ytAlbumId?.ifBlank { null } ?: base.ytAlbumId,
         )
     }
 }
