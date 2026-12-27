@@ -376,30 +376,15 @@ fun AddStep1SearchView(
 
     val yrInt = localYearFilter.trim().takeIf { it.length == 4 }?.toIntOrNull()
     val combinedResults = remember(saavnResults, ytmResults, yrInt, selectedLangFilter) {
-        val merged = (saavnResults + ytmResults).distinctBy { "${it.source}:${it.id}" }
-        if (yrInt == null && selectedLangFilter == "all") {
-            merged
-        } else {
-            merged.sortedWith(
-                compareBy<SearchAlbumResult>(
-                    {
-                        if (selectedLangFilter == "all") 0
-                        else {
-                            val langHit = it.language.equals(selectedLangFilter, ignoreCase = true) ||
-                                it.title.contains(selectedLangFilter, ignoreCase = true)
-                            if (langHit) 0 else 1
-                        }
-                    },
-                    {
-                        if (yrInt == null) 0
-                        else if (it.year == yrInt) 0 else if (it.year != null) 1 else 2
-                    },
-                    {
-                        if (yrInt != null && it.year != null) abs(it.year - yrInt) else 0
-                    },
-                )
-            )
-        }
+        (saavnResults + ytmResults)
+            .distinctBy { "${it.source}:${it.id}" }
+            .filter { item ->
+                val yearOk = yrInt == null || (item.year != null && item.year == yrInt)
+                val langOk = selectedLangFilter == "all" ||
+                    item.source != "saavn" ||
+                    item.language.equals(selectedLangFilter, ignoreCase = true)
+                yearOk && langOk
+            }
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
@@ -688,7 +673,14 @@ fun AddStep1SearchView(
         } else {
             val albumGridState = rememberLazyGridState()
             val selectedIds = remember(selectedAlbums) { selectedAlbums.map { it.id }.toSet() }
-            LaunchedEffect(albumGridState, combinedResults.size, saavnNextToken, ytmNextToken) {
+            LaunchedEffect(albumGridState, combinedResults.size, saavnNextToken, ytmNextToken, loading, loadingMore, yrInt, selectedLangFilter) {
+                if (!loading && !loadingMore && (saavnNextToken != null || ytmNextToken != null)) {
+                    val fetchedPages = (saavnResults.size / 40)
+                    if ((yrInt != null || selectedLangFilter != "all") && combinedResults.size < 21 && fetchedPages < 8) {
+                        loadMoreAlbums()
+                        return@LaunchedEffect
+                    }
+                }
                 snapshotFlow { albumGridState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: -1 }
                     .collect { lastIdx ->
                         if (combinedResults.isNotEmpty() && lastIdx >= combinedResults.size - 14) {
