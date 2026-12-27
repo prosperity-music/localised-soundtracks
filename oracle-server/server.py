@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""Lightweight zero-dependency API server for Localised Soundtrack on Oracle VM."""
+
+import json
+import os
+import urllib.parse
+import urllib.request
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+ENV_FILE = Path("/opt/soundtrack/.env")
+if ENV_FILE.exists():
+    for line in ENV_FILE.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line and not line.startswith("#") and "=" in line:
+            k, v = line.split("=", 1)
+            os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+TMDB_KEY = os.environ.get("TMDB_API_KEY", "").strip()
+GH_CLIENT_ID = os.environ.get("GITHUB_CLIENT_ID", "").strip()
+GH_CLIENT_SECRET = os.environ.get("GITHUB_CLIENT_SECRET", "").strip()
+ALLOWED_PROXY_HOSTS = {"www.jiosaavn.com", "music.youtube.com"}
+UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+
+
+def tmdb_get(path: str) -> dict:
+    if not TMDB_KEY:
+        raise RuntimeError("TMDB_API_KEY not configured on server")
+    sep = "&" if "?" in path else "?"
+    url = f"https://api.themoviedb.org/3{path}{sep}api_key={urllib.parse.quote(TMDB_KEY)}"
+    req = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=12) as res:
+        return json.loads(res.read().decode("utf-8"))
+
+
+class Handler(BaseHTTPRequestHandler):
+    def _cors_headers(self) -> None:
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "*")
+
+    def _send_json(self, code: int, payload: object) -> None:
+        body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        self.send_response(code)
+        self._cors_headers()
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_OPTIONS(self) -> None:
+        self.send_response(204)
+        self._cors_headers()
+        self.end_headers()
+
+    def do_GET(self) -> None:
+        parsed = urllib.parse.urlparse(self.path)
+        qs = urllib.parse.parse_qs(parsed.query)
+
+        if parsed.path in ("/", "/health"):
+            self._send_json(200, {"ok": True, "tmdb": bool(TMDB_KEY)})
+            return
+
+        if parsed.path == "/tmdb/search":
+            q = (qs.get("q") or [""])[0].strip()
+            if len(q) < 2:
+                self._send_json(200, {"results": []})
+                return
+            try:
+                data = tmdb_get(f"/search/movie?query={urllib.parse.quote(q)}&include_adult=false")
+                out = []
+                for m in (data.get("results") or [])[:15]:
+                    rel = str(m.get("release_date") or "")
+                    yr = int(rel[:4]) if len(rel) >= 4 and rel[:4].isdigit() else None
+                    pp = m.get("poster_path")
+                    bp = m.get("backdrop_path")
+                    out.append({
+                        "tmdb_id": m.get("id"),
+                        "title": m.get("title") or m.get("original_title") or "",
+                        "year": yr,
+                        "lang": m.get("original_language") or "",
+                        "poster_url": f"https://image.tmdb.org/t/p/w500{pp}" if pp else "",
+                        "backdrop_url": f"https://image.tmdb.org/t/p/w780{bp}" if bp else "",
+                    })
+                self._send_json(200, {"results": out})
+            except Exception as e:
+                self._send_json(500, {"error": str(e)})
+            return
+
+        if parsed.path.startswith("/tmdb/movie/"):
+            mid = parsed.path.removeprefix("/tmdb/movie/").strip("/")
+            if not mid.isdigit():
+                self._send_json(400, {"error": "Invalid TMDB id"})
+                return
+            try:
+                m = tmdb_get(f"/movie/{mid}?append_to_response=credits,images")
+                rel = str(m.get("release_date") or "")
+                yr = int(rel[:4]) if len(rel) >= 4 and rel[:4].isdigit() else None
+                crew = (m.get("credits") or {}).get("crew") or []
+                composers = [c.get("name") for c in crew if c.get("job") in ("Original Music Composer", "Music") and c.get("name")]
+                posters = [f"https://image.tmdb.org/t/p/original{p['file_path']}" for p in ((m.get("images") or {}).get("posters") or [])[:12] if p.get("file_path")]
+                backdrops = [f"https://image.tmdb.org/t/p/original{b['file_path']}" for b in ((m.get("images") or {}).get("backdrops") or [])[:12] if b.get("file_path")]
+                self._send_json(200, {
+                    "tmdb_id": m.get("id"),
+                    "title": m.get("title") or m.get("original_title") or "",
+                    "year": yr,
+                    "music_director": ", ".join(dict.fromkeys(composers)),
+                    "posters": posters,
+                    "backdrops": backdrops,
+                })
+            except Exception as e:
+                self._send_json(500, {"error": str(e)})
+            return
+
+        if parsed.path == "/proxy":
+            self._handle_proxy((qs.get("url") or [""])[0], b"")
+            return
+
+        self._send_json(404, {"error": "Not found"})
+
+    def do_POST(self) -> None:
+        parsed = urllib.parse.urlparse(self.path)
+        qs = urllib.parse.parse_qs(parsed.query)
+        if parsed.path == "/proxy":
+            ln = int(self.headers.get("Content-Length") or "0")
+            body = self.rfile.read(ln) if ln > 0 else b""
+            self._handle_proxy((qs.get("url") or [""])[0], body)
+            return
+        self._send_json(404, {"error": "Not found"})
+
+    def _handle_proxy(self, target: str, body: bytes) -> None:
+        u = urllib.parse.urlparse(target)
+        if u.hostname not in ALLOWED_PROXY_HOSTS:
+            self._send_json(403, {"error": "Host not allowed"})
+            return
+        headers = {
+            "User-Agent": UA,
+            "Content-Type": self.headers.get("Content-Type") or "application/json",
+        }
+        if u.hostname == "music.youtube.com":
+            headers["Origin"] = "https://music.youtube.com"
+            headers["Referer"] = "https://music.youtube.com/"
+            headers["X-YouTube-Client-Name"] = "67"
+            headers["X-YouTube-Client-Version"] = "1.20260707.12.00"
+        req = urllib.request.Request(target, data=(body if body else None), headers=headers, method=self.command)
+        try:
+            with urllib.request.urlopen(req, timeout=20) as res:
+                raw = res.read()
+                self.send_response(res.status)
+                self._cors_headers()
+                self.send_header("Content-Type", res.headers.get("Content-Type") or "application/json")
+                self.send_header("Content-Length", str(len(raw)))
+                self.end_headers()
+                self.wfile.write(raw)
+        except urllib.error.HTTPError as e:
+            raw = e.read()
+            self.send_response(e.code)
+            self._cors_headers()
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(raw)))
+            self.end_headers()
+            self.wfile.write(raw)
+        except Exception as e:
+            self._send_json(502, {"error": str(e)})
+
+
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", "8080"))
+    print(f"Soundtrack Oracle API listening on 0.0.0.0:{port}")
+    ThreadingHTTPServer(("0.0.0.0", port), Handler).serve_forever()
