@@ -561,44 +561,44 @@ private fun SlotEditorCard(
             }
         }
 
+        val clipboard = LocalClipboardManager.current
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            if (slot.url.isNotBlank()) {
-                AsyncImage(
-                    model = tmdb(slot.url, if (isWide) "w500" else "w185"),
-                    contentDescription = null,
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier
-                        .size(width = if (isWide) 128.dp else 52.dp, height = if (isWide) 72.dp else 78.dp)
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(AppColors.Card),
-                )
-            }
             Box(
                 modifier = Modifier
-                    .weight(1f)
-                    .height(38.dp)
-                    .clip(RoundedCornerShape(8.dp))
+                    .size(width = if (isWide) 144.dp else 64.dp, height = if (isWide) 81.dp else 96.dp)
+                    .clip(RoundedCornerShape(10.dp))
                     .background(Color(0x660D0E1A))
-                    .border(1.dp, AppColors.Border, RoundedCornerShape(8.dp))
-                    .padding(horizontal = 10.dp),
-                contentAlignment = Alignment.CenterStart,
+                    .border(
+                        1.dp,
+                        if (slot.url.isNotBlank()) AppColors.Border else AppColors.BorderSoft,
+                        RoundedCornerShape(10.dp),
+                    )
+                    .pointerHoverIcon(PointerIcon.Hand)
+                    .clickable {
+                        val pasted = clipboard.getText()?.text?.trim().orEmpty()
+                        if (pasted.isNotBlank()) onUpdate(slot.copy(url = pasted))
+                    },
+                contentAlignment = Alignment.Center,
             ) {
-                if (slot.url.isEmpty()) {
-                    Text("https://image.tmdb.org/t/p/original/...", color = AppColors.Muted, fontSize = 12.5.sp)
+                if (slot.url.isNotBlank()) {
+                    AsyncImage(
+                        model = tmdb(slot.url, if (isWide) "w500" else "w185"),
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                } else {
+                    Text(
+                        text = if (isWide) "16:9" else "2:3",
+                        color = AppColors.Muted,
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Medium,
+                    )
                 }
-                BasicTextField(
-                    value = slot.url,
-                    onValueChange = { onUpdate(slot.copy(url = it)) },
-                    singleLine = true,
-                    textStyle = TextStyle(color = AppColors.Text, fontSize = 12.5.sp),
-                    cursorBrush = SolidColor(AppColors.Accent2),
-                    modifier = Modifier.fillMaxWidth(),
-                )
             }
-            val clipboard = LocalClipboardManager.current
             Row(
                 modifier = Modifier
                     .height(38.dp)
@@ -610,9 +610,9 @@ private fun SlotEditorCard(
                         val pasted = clipboard.getText()?.text?.trim().orEmpty()
                         if (pasted.isNotBlank()) onUpdate(slot.copy(url = pasted))
                     }
-                    .padding(horizontal = 12.dp),
+                    .padding(horizontal = 14.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(5.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 Icon(Icons.Rounded.ContentPaste, contentDescription = "Paste", tint = Color(0xFFD6E0FF), modifier = Modifier.size(15.dp))
                 Text("Paste", color = Color(0xFFD6E0FF), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
