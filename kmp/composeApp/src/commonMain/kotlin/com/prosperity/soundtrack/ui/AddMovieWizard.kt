@@ -562,14 +562,38 @@ fun AddStep1SearchView(
     }
 
     val yrInt = localYearFilter.trim().takeIf { it.length == 4 }?.toIntOrNull()
-    val combinedResults = remember(saavnResults, ytmResults, yrInt, selectedLangFilter, searchModeSongs) {
+    val selectedTrackIds = remember(selectedAlbums) {
+        buildSet {
+            selectedAlbums.filter { it.album.songs.size > 1 }.forEach { sel ->
+                sel.album.songs.forEach { s ->
+                    if (s.jioSaavnId.isNotBlank()) add("saavn:${s.jioSaavnId}")
+                    if (s.ytId.isNotBlank()) add("ytm:${s.ytId}")
+                }
+            }
+        }
+    }
+    val selectedMultiAlbumIds = remember(selectedAlbums) {
+        selectedAlbums.filter { it.album.songs.size > 1 }.mapTo(HashSet()) { "${it.source}:${it.id}" }
+    }
+    val combinedResults = remember(saavnResults, ytmResults, yrInt, selectedLangFilter, searchModeSongs, selectedTrackIds, selectedMultiAlbumIds) {
         val jFiltered = saavnResults.filter { item ->
             val yearOk = searchModeSongs || yrInt == null || (item.year != null && item.year == yrInt)
             val langOk = selectedLangFilter == "all" || item.language.equals(selectedLangFilter, ignoreCase = true)
-            yearOk && langOk
+            val notInAlbum = if (!searchModeSongs) true else {
+                val fs = songHitsMap[item.id]
+                val rawId = item.id.removePrefix("song:saavn:")
+                "saavn:$rawId" !in selectedTrackIds && (fs == null || fs.albumId.isBlank() || "saavn:${fs.albumId}" !in selectedMultiAlbumIds)
+            }
+            yearOk && langOk && notInAlbum
         }
         val yFiltered = ytmResults.filter { item ->
-            searchModeSongs || yrInt == null || (item.year != null && item.year == yrInt)
+            val yearOk = searchModeSongs || yrInt == null || (item.year != null && item.year == yrInt)
+            val notInAlbum = if (!searchModeSongs) true else {
+                val fs = songHitsMap[item.id]
+                val rawId = item.id.removePrefix("song:ytm:")
+                "ytm:$rawId" !in selectedTrackIds && (fs == null || fs.ytAlbumId.isBlank() || "ytm:${fs.ytAlbumId}" !in selectedMultiAlbumIds)
+            }
+            yearOk && notInAlbum
         }
         val interleaved = mutableListOf<SearchAlbumResult>()
         val maxLen = maxOf(jFiltered.size, yFiltered.size)

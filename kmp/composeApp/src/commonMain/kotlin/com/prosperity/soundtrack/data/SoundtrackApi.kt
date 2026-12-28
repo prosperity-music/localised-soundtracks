@@ -328,6 +328,10 @@ object SoundtrackApi {
                     ?.get("text")?.jsonObject
                     ?.get("runs")?.jsonArray ?: JsonArray(emptyList())
                 val subtitleText = runs.joinToString("") { it.jsonObject["text"]?.jsonPrimitive?.contentOrNull ?: "" }
+                val firstRun = runs.firstOrNull()?.jsonObject?.get("text")?.jsonPrimitive?.contentOrNull?.trim() ?: ""
+                if (firstRun.equals("Video", ignoreCase = true) || firstRun.equals("Podcast", ignoreCase = true) || firstRun.equals("Episode", ignoreCase = true)) {
+                    continue
+                }
                 val durMatch = Regex("""(\d+):(\d{2})""").find(subtitleText)
                 val dur = durMatch?.let { m ->
                     (m.groupValues[1].toIntOrNull() ?: 0) * 60 + (m.groupValues[2].toIntOrNull() ?: 0)
