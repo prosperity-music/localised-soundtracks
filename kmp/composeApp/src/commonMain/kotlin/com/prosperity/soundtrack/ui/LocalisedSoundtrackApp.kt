@@ -4,13 +4,19 @@ import androidx.compose.animation.*
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.SearchOff
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -21,8 +27,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.key.*
+import androidx.compose.ui.input.pointer.PointerIcon
+import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -91,7 +100,8 @@ fun LocalisedSoundtrackApp(
     var logoutPrompt by remember { mutableStateOf(false) }
 
     // FLIP launch / delaunch animation state
-    val cardBoundsMap = remember { mutableStateMapOf<String, Rect>() }
+    // Non-state map: only read on movie close animation, avoids recomposition/state writes during grid scroll
+    val cardBoundsMap = remember { HashMap<String, Rect>() }
     var movieHeroRect by remember { mutableStateOf<Rect?>(null) }
     var songHeroRect by remember { mutableStateOf<Rect?>(null) }
     var songSourceRect by remember { mutableStateOf<Rect?>(null) }
@@ -286,18 +296,22 @@ fun LocalisedSoundtrackApp(
 
     LaunchedEffect(Unit) {
         if (!com.prosperity.soundtrack.isWebPlatform) {
-            val (savedTok, _) = SoundtrackApi.loadSavedAuth()
+            val (savedTok, savedUser) = SoundtrackApi.loadSavedAuth()
             if (savedTok.isNotBlank()) {
-                val verifiedUser = SoundtrackApi.fetchGhUser(savedTok) ?: ""
-                if (verifiedUser.isBlank()) {
+                val (verifiedUser, status) = SoundtrackApi.checkGhUser(savedTok)
+                if (status == 401) {
                     ghToken = ""
                     ghUser = ""
                     SoundtrackApi.clearAuth()
                     showToast("GitHub session expired — please sign in again.")
-                } else {
+                } else if (!verifiedUser.isNullOrBlank()) {
                     ghToken = savedTok
                     ghUser = verifiedUser
-                    SoundtrackApi.saveAuth(ghToken, ghUser)
+                    if (verifiedUser != savedUser) SoundtrackApi.saveAuth(ghToken, ghUser)
+                } else {
+                    // Keep saved login on temporary network/server errors instead of deleting auth.json
+                    ghToken = savedTok
+                    ghUser = savedUser
                 }
             }
         }
@@ -395,6 +409,14 @@ fun LocalisedSoundtrackApp(
             } else false
         }
     ) {
+        BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+        val isCompact = maxWidth < 680.dp
+        val gridCols = when {
+            maxWidth < 460.dp -> 2
+            maxWidth < 760.dp -> 3
+            maxWidth < 1080.dp -> 4
+            else -> 6
+        }
         Column(modifier = Modifier.fillMaxSize()) {
             TopHeader(
                 statsText = statsText,
@@ -414,6 +436,7 @@ fun LocalisedSoundtrackApp(
                 yearFilter = addYearFilter,
                 onYearFilterChange = { addYearFilter = it },
                 isMaximized = isMaximized,
+                isCompact = isCompact,
                 onMinimize = onMinimize,
                 onToggleMaximize = onToggleMaximize,
                 onCloseApp = onCloseApp,
@@ -502,21 +525,88 @@ fun LocalisedSoundtrackApp(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(start = 96.dp, end = 96.dp, bottom = 16.dp),
+                    .padding(
+                        start = if (isCompact) 16.dp else 96.dp,
+                        end = if (isCompact) 16.dp else 96.dp,
+                        bottom = if (isCompact) 0.dp else 16.dp,
+                    ),
             ) {
                 if (loadingDb) {
                     ShimmerMovieGrid(modifier = Modifier.fillMaxSize())
                 } else if (filteredMovies.isEmpty()) {
                     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        Text("No matching movies or songs found.", color = AppColors.Muted, fontSize = 15.sp)
+                        Column(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(24.dp))
+                                .background(AppColors.Card)
+                                .border(1.dp, AppColors.BorderSoft, RoundedCornerShape(24.dp))
+                                .padding(horizontal = 28.dp, vertical = 24.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(10.dp),
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(48.dp)
+                                    .clip(CircleShape)
+                                    .background(AppColors.Accent.copy(alpha = 0.16f)),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.SearchOff,
+                                    contentDescription = null,
+                                    tint = AppColors.Accent,
+                                    modifier = Modifier.size(24.dp),
+                                )
+                            }
+                            Text(
+                                text = if (movies.isEmpty()) "Couldn't load soundtracks" else "No matching soundtracks",
+                                color = AppColors.Text,
+                                fontSize = 16.sp,
+                                fontWeight = FontWeight.SemiBold,
+                            )
+                            Text(
+                                text = if (movies.isEmpty()) "Check your connection and retry loading the database."
+                                else "Try clearing your search query or switching back to All languages.",
+                                color = AppColors.Muted,
+                                fontSize = 13.sp,
+                            )
+                            Spacer(Modifier.height(4.dp))
+                            Box(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(999.dp))
+                                    .background(AppColors.Accent)
+                                    .pointerHoverIcon(PointerIcon.Hand)
+                                    .clickable {
+                                        if (movies.isEmpty()) {
+                                            loadingDb = true
+                                            scope.launch {
+                                                movies = SoundtrackApi.loadDb()
+                                                loadingDb = false
+                                            }
+                                        } else {
+                                            searchQuery = ""
+                                            activeLang = "all"
+                                            onlySongTv = false
+                                        }
+                                    }
+                                    .padding(horizontal = 18.dp, vertical = 9.dp),
+                            ) {
+                                Text(
+                                    text = if (movies.isEmpty()) "Retry" else "Reset filters",
+                                    color = Color.White,
+                                    fontSize = 13.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                )
+                            }
+                        }
                     }
                 } else {
                     LazyVerticalGrid(
                         state = gridState,
-                        columns = GridCells.Fixed(6),
-                        horizontalArrangement = Arrangement.spacedBy(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(18.dp),
-                        contentPadding = PaddingValues(top = 8.dp, bottom = 36.dp),
+                        columns = GridCells.Fixed(gridCols),
+                        horizontalArrangement = Arrangement.spacedBy(if (isCompact) 12.dp else 16.dp),
+                        verticalArrangement = Arrangement.spacedBy(if (isCompact) 14.dp else 18.dp),
+                        contentPadding = PaddingValues(top = 8.dp, bottom = if (isCompact) 92.dp else 36.dp),
                         modifier = Modifier.fillMaxSize(),
                     ) {
                         items(filteredMovies, key = { it.movieSlug }) { m ->
@@ -524,6 +614,7 @@ fun LocalisedSoundtrackApp(
                                 movie = m,
                                 activeLang = activeLang,
                                 hidePoster = hideGridSlug == m.movieSlug,
+                                modifier = Modifier.animateItem(),
                                 onBoundsChanged = { cardBoundsMap[m.movieSlug] = it },
                                 onClick = { rect, coverUrl, coverLang ->
                                     launchMovieWithFlip(m, rect, coverUrl, coverLang)
@@ -536,10 +627,11 @@ fun LocalisedSoundtrackApp(
             }
         }
 
-        // Left Floating Sidebar Pill
+        // Floating Sidebar Pill (Left on Desktop, Bottom on Phone)
         SidebarPill(
             isTvFilter = onlySongTv,
             isAddMode = isAddMode,
+            isBottomBar = isCompact,
             ghToken = ghToken,
             ghUser = ghUser,
             pendingCount = pendingIssues.size,
@@ -590,10 +682,17 @@ fun LocalisedSoundtrackApp(
                     scope.launch { infoMd = SoundtrackApi.loadInfoMd() }
                 }
             },
-            modifier = Modifier
-                .align(Alignment.CenterStart)
-                .padding(start = 14.dp),
+            modifier = if (isCompact) {
+                Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(bottom = 14.dp)
+            } else {
+                Modifier
+                    .align(Alignment.CenterStart)
+                    .padding(start = 14.dp)
+            },
         )
+        } // end BoxWithConstraints
 
         // Movie Detail Modal (pure fade so FLIP heroRect is never distorted by parent scale)
         AnimatedVisibility(
@@ -734,7 +833,11 @@ fun LocalisedSoundtrackApp(
         }
 
         // Community Polls Dialog
-        if (showPendingDialog) {
+        AnimatedVisibility(
+            visible = showPendingDialog,
+            enter = fadeIn(tween(220)) + scaleIn(initialScale = 0.96f, animationSpec = tween(220)),
+            exit = fadeOut(tween(150)) + scaleOut(targetScale = 0.97f, animationSpec = tween(150)),
+        ) {
             PendingPollsDialog(
                 issues = pendingIssues,
                 movies = movies,
@@ -759,9 +862,14 @@ fun LocalisedSoundtrackApp(
         }
 
         // Edit Artwork Dialog
-        if (showEditDialog && curMovie != null) {
+        AnimatedVisibility(
+            visible = showEditDialog && curMovie != null,
+            enter = fadeIn(tween(220)) + scaleIn(initialScale = 0.96f, animationSpec = tween(220)),
+            exit = fadeOut(tween(150)) + scaleOut(targetScale = 0.97f, animationSpec = tween(150)),
+        ) {
+            val editMovie = curMovie ?: return@AnimatedVisibility
             EditArtworkDialog(
-                movie = curMovie,
+                movie = editMovie,
                 initialLang = modalLang,
                 onClose = { showEditDialog = false },
                 onPreviewLocal = { updated ->
@@ -854,7 +962,11 @@ fun LocalisedSoundtrackApp(
         }
 
         // About & Info Dialog
-        if (showInfoDialog) {
+        AnimatedVisibility(
+            visible = showInfoDialog,
+            enter = fadeIn(tween(220)) + scaleIn(initialScale = 0.96f, animationSpec = tween(220)),
+            exit = fadeOut(tween(150)) + scaleOut(targetScale = 0.97f, animationSpec = tween(150)),
+        ) {
             InfoDialog(
                 markdown = infoMd,
                 onClose = { showInfoDialog = false },
@@ -862,7 +974,11 @@ fun LocalisedSoundtrackApp(
         }
 
         // My Contributions & Live Status Dialog
-        if (showContributionsDialog) {
+        AnimatedVisibility(
+            visible = showContributionsDialog,
+            enter = fadeIn(tween(220)) + scaleIn(initialScale = 0.96f, animationSpec = tween(220)),
+            exit = fadeOut(tween(150)) + scaleOut(targetScale = 0.97f, animationSpec = tween(150)),
+        ) {
             UserContributionsDialog(
                 ghUser = ghUser,
                 items = userContributions,

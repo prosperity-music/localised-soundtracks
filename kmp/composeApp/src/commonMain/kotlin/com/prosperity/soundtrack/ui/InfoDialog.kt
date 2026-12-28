@@ -40,16 +40,16 @@ fun InfoDialog(
             modifier = Modifier
                 .width(740.dp)
                 .heightIn(max = 680.dp)
-                .clip(RoundedCornerShape(18.dp))
+                .clip(RoundedCornerShape(24.dp))
                 .background(AppColors.SurfaceDark)
-                .border(1.dp, AppColors.Border, RoundedCornerShape(18.dp))
+                .border(1.dp, AppColors.Border, RoundedCornerShape(24.dp))
                 .clickable(enabled = false) {},
         ) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(Color(0x0AFFFFFF))
-                    .padding(horizontal = 24.dp, vertical = 14.dp),
+                    .padding(horizontal = 24.dp, vertical = 16.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -62,28 +62,27 @@ fun InfoDialog(
                     .fillMaxWidth()
                     .verticalScroll(rememberScrollState())
                     .padding(24.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(bottom = 8.dp)
-                        .clip(RoundedCornerShape(10.dp))
-                        .background(Color(0x286C8CFF))
-                        .border(1.dp, Color(0x556C8CFF), RoundedCornerShape(10.dp))
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(AppColors.Accent.copy(alpha = 0.14f))
                         .clickable { SoundtrackApi.openUrl("https://github.com/prosperity-music/localised-soundtracks/releases") }
-                        .padding(horizontal = 14.dp, vertical = 10.dp),
+                        .padding(horizontal = 16.dp, vertical = 12.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
                         "To contribute, install the Windows (.exe) or Android (.apk) app.",
-                        color = Color(0xFFD6E0FF),
+                        color = AppColors.Text,
                         fontSize = 13.5.sp,
                         fontWeight = FontWeight.SemiBold,
                     )
                 }
                 if (markdown.isBlank()) {
-                    Text("Loading info...", color = AppColors.Muted, fontSize = 13.5.sp)
+                    Text("Loading info...", color = AppColors.Muted, fontSize = 14.sp)
                 } else {
                     markdown.lines().forEach { line ->
                         val t = line.trim()
@@ -91,7 +90,7 @@ fun InfoDialog(
                             t.isEmpty() -> Spacer(Modifier.height(4.dp))
                             t == "---" -> HorizontalDivider(color = AppColors.BorderSoft, modifier = Modifier.padding(vertical = 8.dp))
                             t.startsWith("# ") -> Text(t.drop(2), color = AppColors.Text, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-                            t.startsWith("## ") -> Text(t.drop(3), color = Color(0xFFDDD6FE), fontSize = 15.5.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 8.dp))
+                            t.startsWith("## ") -> Text(t.drop(3), color = AppColors.Text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 8.dp))
                             else -> {
                                 val display = if (t.startsWith("- ")) "• ${t.drop(2)}" else t
                                 val urlMatch = Regex("\\[([^\\]]+)\\]\\((https?://[^)]+)\\)").find(display)
@@ -119,8 +118,8 @@ fun InfoDialog(
                                 Text(
                                     text = annotated,
                                     color = AppColors.Muted,
-                                    fontSize = 13.5.sp,
-                                    lineHeight = 20.sp,
+                                    fontSize = 14.sp,
+                                    lineHeight = 22.sp,
                                     modifier = Modifier
                                         .padding(start = if (t.startsWith("- ") || Regex("^\\d+\\.\\s").containsMatchIn(t)) 12.dp else 0.dp)
                                         .let { mod ->

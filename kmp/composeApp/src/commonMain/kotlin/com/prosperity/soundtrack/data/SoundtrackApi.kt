@@ -6,6 +6,9 @@ import io.ktor.client.*
 import io.ktor.client.request.*
 import io.ktor.client.statement.*
 import io.ktor.http.*
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.*
@@ -501,63 +504,81 @@ object SoundtrackApi {
     // --- GitHub OAuth ---
     fun startOAuthLogin(onToken: (String) -> Unit) = startOAuthLoginPlatform(OAUTH_WORKER, onToken)
 
-    suspend fun fetchGhUser(token: String): String? = withContext(ioDispatcher) {
-        val res = client.get("https://api.github.com/user") {
-            header("Authorization", "Bearer $token")
+    private suspend fun getWithOptionalAuth(url: String, token: String, acceptJson: Boolean = false): HttpResponse? = try {
+        val res = client.get(url) {
+            if (token.isNotBlank()) header("Authorization", "Bearer $token")
+            if (acceptJson) header("Accept", "application/vnd.github+json")
             if (!isWebPlatform) header("User-Agent", UA)
         }
-        if (!res.status.isSuccess()) return@withContext null
-        json.parseToJsonElement(res.bodyAsText()).jsonObject["login"]?.jsonPrimitive?.contentOrNull
+        if (res.status.isSuccess() || token.isBlank()) res
+        else client.get(url) {
+            if (acceptJson) header("Accept", "application/vnd.github+json")
+            if (!isWebPlatform) header("User-Agent", UA)
+        }
+    } catch (_: Exception) { null }
+
+    suspend fun checkGhUser(token: String): Pair<String?, Int> = withContext(ioDispatcher) {
+        try {
+            val res = client.get("https://api.github.com/user") {
+                header("Authorization", "Bearer $token")
+                if (!isWebPlatform) header("User-Agent", UA)
+            }
+            if (!res.status.isSuccess()) return@withContext null to res.status.value
+            val login = json.parseToJsonElement(res.bodyAsText()).jsonObject["login"]?.jsonPrimitive?.contentOrNull
+            login to res.status.value
+        } catch (_: Exception) {
+            null to 0
+        }
     }
 
+    suspend fun fetchGhUser(token: String): String? = checkGhUser(token).first
+
     suspend fun loadPendingIssues(token: String, me: String): List<PendingIssue> = withContext(ioDispatcher) {
-        val res = client.get("$REPO_API/issues?state=all&per_page=100") {
-            if (token.isNotBlank()) header("Authorization", "Bearer $token")
-            if (!isWebPlatform) header("User-Agent", UA)
-        }
+        val res = getWithOptionalAuth("$REPO_API/issues?state=all&per_page=100", token) ?: return@withContext emptyList()
         if (!res.status.isSuccess()) return@withContext emptyList()
         val list = json.parseToJsonElement(res.bodyAsText()).jsonArray
         val regex = Regex("```json\\s*(\\{[\\s\\S]*?\\})\\s*```")
         val meLow = me.lowercase()
-        list.mapNotNull { el ->
-            val it = el.jsonObject
-            val body = it["body"]?.jsonPrimitive?.contentOrNull ?: ""
-            val m = regex.find(body) ?: return@mapNotNull null
-            val patch = try { json.decodeFromString<ArtworkPatch>(m.groupValues[1]) } catch (_: Exception) { return@mapNotNull null }
-            val num = it["number"]?.jsonPrimitive?.intOrNull ?: return@mapNotNull null
-            val title = it["title"]?.jsonPrimitive?.contentOrNull ?: ""
-            val login = it["user"]?.jsonObject?.get("login")?.jsonPrimitive?.contentOrNull ?: "user"
-            val labels = it["labels"]?.jsonArray?.mapNotNull { l -> l.jsonObject["name"]?.jsonPrimitive?.contentOrNull } ?: emptyList()
+        coroutineScope {
+            list.map { el ->
+                async {
+                    val it = el.jsonObject
+                    val body = it["body"]?.jsonPrimitive?.contentOrNull ?: ""
+                    val m = regex.find(body) ?: return@async null
+                    val patch = try { json.decodeFromString<ArtworkPatch>(m.groupValues[1]) } catch (_: Exception) { return@async null }
+                    val num = it["number"]?.jsonPrimitive?.intOrNull ?: return@async null
+                    val title = it["title"]?.jsonPrimitive?.contentOrNull ?: ""
+                    val login = it["user"]?.jsonObject?.get("login")?.jsonPrimitive?.contentOrNull ?: "user"
+                    val labels = it["labels"]?.jsonArray?.mapNotNull { l -> l.jsonObject["name"]?.jsonPrimitive?.contentOrNull } ?: emptyList()
 
-            var up = it["reactions"]?.jsonObject?.get("+1")?.jsonPrimitive?.intOrNull ?: 0
-            var down = it["reactions"]?.jsonObject?.get("-1")?.jsonPrimitive?.intOrNull ?: 0
-            var myVote: String? = null
-            val myIds = mutableListOf<Long>()
-            try {
-                val rr = client.get("$REPO_API/issues/$num/reactions?per_page=100") {
-                    if (token.isNotBlank()) header("Authorization", "Bearer $token")
-                    if (!isWebPlatform) header("User-Agent", UA)
-                }
-                if (rr.status.isSuccess()) {
-                    val rlist = json.parseToJsonElement(rr.bodyAsText()).jsonArray
-                    val plus = LinkedHashSet<String>()
-                    val minus = LinkedHashSet<String>()
-                    for (rel in rlist) {
-                        val r = rel.jsonObject
-                        val u = r["user"]?.jsonObject?.get("login")?.jsonPrimitive?.contentOrNull?.lowercase() ?: continue
-                        val content = r["content"]?.jsonPrimitive?.contentOrNull ?: continue
-                        if (content == "+1") plus.add(u) else if (content == "-1") minus.add(u)
-                        if (meLow.isNotBlank() && u == meLow && (content == "+1" || content == "-1")) {
-                            myVote = content
-                            r["id"]?.jsonPrimitive?.longOrNull?.let { id -> myIds.add(id) }
+                    var up = it["reactions"]?.jsonObject?.get("+1")?.jsonPrimitive?.intOrNull ?: 0
+                    var down = it["reactions"]?.jsonObject?.get("-1")?.jsonPrimitive?.intOrNull ?: 0
+                    var myVote: String? = null
+                    val myIds = mutableListOf<Long>()
+                    try {
+                        val rr = getWithOptionalAuth("$REPO_API/issues/$num/reactions?per_page=100", token)
+                        if (rr != null && rr.status.isSuccess()) {
+                            val rlist = json.parseToJsonElement(rr.bodyAsText()).jsonArray
+                            val plus = LinkedHashSet<String>()
+                            val minus = LinkedHashSet<String>()
+                            for (rel in rlist) {
+                                val r = rel.jsonObject
+                                val u = r["user"]?.jsonObject?.get("login")?.jsonPrimitive?.contentOrNull?.lowercase() ?: continue
+                                val content = r["content"]?.jsonPrimitive?.contentOrNull ?: continue
+                                if (content == "+1") plus.add(u) else if (content == "-1") minus.add(u)
+                                if (meLow.isNotBlank() && u == meLow && (content == "+1" || content == "-1")) {
+                                    myVote = content
+                                    r["id"]?.jsonPrimitive?.longOrNull?.let { id -> myIds.add(id) }
+                                }
+                            }
+                            up = plus.count { it !in minus }
+                            down = minus.count { it !in plus }
+                            if (myIds.size != 1) myVote = null
                         }
-                    }
-                    up = plus.count { it !in minus }
-                    down = minus.count { it !in plus }
-                    if (myIds.size != 1) myVote = null
+                    } catch (_: Exception) {}
+                    PendingIssue(num, title, login, labels, patch, up, down, myVote, myIds)
                 }
-            } catch (_: Exception) {}
-            PendingIssue(num, title, login, labels, patch, up, down, myVote, myIds)
+            }.awaitAll().filterNotNull()
         }
     }
 
@@ -821,11 +842,8 @@ object SoundtrackApi {
     suspend fun loadUserContributions(token: String, username: String): List<UserContribution> = withContext(ioDispatcher) {
         if (username.isBlank()) return@withContext emptyList()
         val u = urlEncode(username)
-        val res = client.get("$REPO_API/issues?creator=$u&state=all&per_page=50") {
-            if (token.isNotBlank()) header("Authorization", "Bearer $token")
-            header("Accept", "application/vnd.github+json")
-            if (!isWebPlatform) header("User-Agent", UA)
-        }
+        val res = getWithOptionalAuth("$REPO_API/issues?creator=$u&state=all&per_page=50", token, acceptJson = true)
+            ?: return@withContext emptyList()
         if (!res.status.isSuccess()) return@withContext emptyList()
         val arr = json.parseToJsonElement(res.bodyAsText()).jsonArray
         arr.mapNotNull { el ->

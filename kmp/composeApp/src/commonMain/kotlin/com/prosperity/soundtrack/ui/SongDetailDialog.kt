@@ -1,8 +1,17 @@
 package com.prosperity.soundtrack.ui
 
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.hoverable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -25,6 +34,7 @@ import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -81,38 +91,47 @@ fun SongDetailDialog(
             .fillMaxSize()
             .background(AppColors.ModalBg),
     ) {
+        Crossfade(
+            targetState = wideUrl,
+            animationSpec = tween(320),
+            modifier = Modifier.fillMaxSize(),
+        ) { targetWide ->
+            if (targetWide.isNotBlank()) {
+                AsyncImage(
+                    model = targetWide,
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    alignment = wideAlign,
+                    modifier = Modifier.fillMaxSize(),
+                )
+            }
+        }
         if (wideUrl.isNotBlank()) {
-            AsyncImage(
-                model = wideUrl,
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                alignment = wideAlign,
-                modifier = Modifier.fillMaxSize(),
-            )
             Box(
                 modifier = Modifier
                     .fillMaxSize()
                     .background(
                         Brush.verticalGradient(
-                            colors = listOf(Color(0x2210141E), Color(0x6610141E), Color(0xEA10141E)),
+                            colors = listOf(Color(0x330B0C14), Color(0x7A0B0C14), Color(0xF00B0C14)),
                         )
                     )
                     .background(
                         if (isLeftFocus) {
-                            Brush.horizontalGradient(listOf(Color(0x2E0E131E), Color(0x880E131E), Color(0xDC0E131E)))
+                            Brush.horizontalGradient(listOf(Color(0x2E0B0C14), Color(0x880B0C14), Color(0xE00B0C14)))
                         } else {
-                            Brush.horizontalGradient(listOf(Color(0xDC0E131E), Color(0x880E131E), Color(0x2E0E131E)))
+                            Brush.horizontalGradient(listOf(Color(0xE00B0C14), Color(0x880B0C14), Color(0x2E0B0C14)))
                         }
                     ),
             )
         }
 
         BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-            val heroMinHeight = (maxHeight - 110.dp).coerceAtLeast(480.dp)
+            val isCompact = maxWidth < 680.dp
+            val heroMinHeight = (maxHeight - 110.dp).coerceAtLeast(if (isCompact) 420.dp else 480.dp)
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(horizontal = 40.dp, vertical = 22.dp),
+                    .padding(horizontal = if (isCompact) 18.dp else 40.dp, vertical = if (isCompact) 16.dp else 22.dp),
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -121,37 +140,61 @@ fun SongDetailDialog(
                 ) {
                     GlassButton(text = "Back", icon = Icons.Rounded.ChevronLeft, onClick = onClose)
                 }
+                if (isCompact) Spacer(Modifier.height(14.dp))
 
             @Composable
             fun SongPosterColumn() {
+                val pInt = remember { MutableInteractionSource() }
+                val pHov by pInt.collectIsHoveredAsState()
+                val pScale by animateFloatAsState(
+                    targetValue = if (pHov) 1.02f else 1f,
+                    animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+                )
+                val pBorder by animateColorAsState(
+                    targetValue = if (pHov) AppColors.Accent.copy(alpha = 0.72f) else AppColors.Border,
+                    animationSpec = tween(180),
+                )
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     Box(
                         modifier = Modifier
-                            .width(330.dp)
+                            .width(if (isCompact) 210.dp else 330.dp)
                             .aspectRatio(2f / 3f)
                             .onGloballyPositioned { onHeroPosterBounds(it.boundsInRoot()) }
-                            .graphicsLayer { alpha = if (hideHeroPoster) 0f else 1f }
-                            .clip(RoundedCornerShape(14.dp))
+                            .graphicsLayer {
+                                scaleX = pScale
+                                scaleY = pScale
+                                alpha = if (hideHeroPoster) 0f else 1f
+                            }
+                            .clip(RoundedCornerShape(18.dp))
                             .background(AppColors.Card2)
-                            .border(1.dp, AppColors.Border, RoundedCornerShape(14.dp))
+                            .border(1.dp, pBorder, RoundedCornerShape(18.dp))
+                            .hoverable(pInt)
                             .pointerHoverIcon(PointerIcon.Hand)
                             .clickable(enabled = coverUrl.isNotBlank()) {
                                 onOpenLightbox(rawCover, rawCover, "${song.canonicalTitle} — $coverTag")
                             },
                         contentAlignment = Alignment.Center,
                     ) {
-                        if (coverUrl.isNotBlank()) {
-                            AsyncImage(
-                                model = coverUrl,
-                                contentDescription = v.title.ifBlank { song.canonicalTitle },
-                                contentScale = ContentScale.Crop,
-                                modifier = Modifier.fillMaxSize(),
-                            )
-                        } else {
-                            Icon(Icons.Rounded.MusicNote, null, tint = AppColors.Muted, modifier = Modifier.size(44.dp))
+                        Crossfade(
+                            targetState = coverUrl,
+                            animationSpec = tween(260),
+                            modifier = Modifier.fillMaxSize(),
+                        ) { targetCover ->
+                            if (targetCover.isNotBlank()) {
+                                AsyncImage(
+                                    model = targetCover,
+                                    contentDescription = v.title.ifBlank { song.canonicalTitle },
+                                    contentScale = ContentScale.Crop,
+                                    modifier = Modifier.fillMaxSize(),
+                                )
+                            } else {
+                                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                                    Icon(Icons.Rounded.MusicNote, null, tint = AppColors.Muted, modifier = Modifier.size(44.dp))
+                                }
+                            }
                         }
                     }
 
@@ -168,13 +211,19 @@ fun SongDetailDialog(
             }
 
             @Composable
-            fun RowScope.SongInfoColumn() {
+            fun SongInfoColumn(infoMod: Modifier = Modifier) {
                 Column(
-                    modifier = Modifier.weight(1f),
-                    horizontalAlignment = if (isLeftFocus) Alignment.End else Alignment.Start,
+                    modifier = infoMod,
+                    horizontalAlignment = if (isLeftFocus && !isCompact) Alignment.End else Alignment.Start,
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    Text(v.title.ifBlank { song.canonicalTitle }, color = AppColors.Text, fontSize = 28.sp, fontWeight = FontWeight.Bold)
+                    Text(
+                        text = v.title.ifBlank { song.canonicalTitle },
+                        color = AppColors.Text,
+                        fontSize = 32.sp,
+                        lineHeight = 38.sp,
+                        fontWeight = FontWeight.Bold,
+                    )
                     val dur = fmtDur(v.durationSec.takeIf { it > 0 } ?: song.approxDurationSec)
                     Text(
                         text = listOfNotNull(
@@ -184,16 +233,30 @@ fun SongDetailDialog(
                         ).joinToString(" · "),
                         color = AppColors.Muted,
                         fontSize = 14.5.sp,
+                        style = TextStyle(fontFeatureSettings = "tnum"),
                     )
                     if (v.album.isNotBlank()) {
                         Text("Album: ${v.album}", color = AppColors.Muted, fontSize = 13.sp)
                     }
 
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        if (v.id.isNotBlank()) InfoTag("JioSaavn: ${v.id}")
-                        if (v.ytId.isNotBlank()) InfoTag("YT: ${v.ytId}")
+                    Row(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(999.dp))
+                            .background(AppColors.Card)
+                            .padding(horizontal = 12.dp, vertical = 6.dp),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        if (v.id.isNotBlank()) {
+                            Text("JioSaavn · ${v.id}", color = AppColors.Muted, fontSize = 12.sp, style = TextStyle(fontFeatureSettings = "tnum"))
+                        }
+                        if (v.ytId.isNotBlank()) {
+                            Text("YT · ${v.ytId}", color = AppColors.Muted, fontSize = 12.sp, style = TextStyle(fontFeatureSettings = "tnum"))
+                        }
                         val altCount = v.altIds.size + v.altYtIds.size
-                        if (altCount > 0) InfoTag("Alt: $altCount")
+                        if (altCount > 0) {
+                            Text("+$altCount alt", color = AppColors.Accent, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, style = TextStyle(fontFeatureSettings = "tnum"))
+                        }
                     }
 
                     Row(
@@ -203,14 +266,31 @@ fun SongDetailDialog(
                         if (!com.prosperity.soundtrack.isWebPlatform) {
                             val liked = pollIssue?.myVote == "+1"
                             val upCount = pollIssue?.uniqueUp ?: 0
+                            val likeInt = remember { MutableInteractionSource() }
+                            val likeHov by likeInt.collectIsHoveredAsState()
+                            val likeScale by animateFloatAsState(
+                                targetValue = if (likeHov) 1.05f else 1f,
+                                animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy),
+                            )
+                            val likeBg by animateColorAsState(
+                                targetValue = if (liked) AppColors.Accent.copy(alpha = 0.22f) else AppColors.Card2,
+                                animationSpec = tween(180),
+                            )
+                            val likeBorder by animateColorAsState(
+                                targetValue = if (liked) AppColors.Accent else AppColors.Border,
+                                animationSpec = tween(180),
+                            )
                             Row(
                                 modifier = Modifier
+                                    .height(36.dp)
+                                    .graphicsLayer { scaleX = likeScale; scaleY = likeScale }
                                     .clip(RoundedCornerShape(999.dp))
-                                    .background(if (liked) Color(0x38FF4D6D) else AppColors.Card2)
-                                    .border(1.dp, if (liked) AppColors.Accent else AppColors.Border, RoundedCornerShape(999.dp))
+                                    .background(likeBg)
+                                    .border(1.dp, likeBorder, RoundedCornerShape(999.dp))
+                                    .hoverable(likeInt)
                                     .pointerHoverIcon(PointerIcon.Hand)
                                     .clickable { onVotePoll("+1") }
-                                    .padding(horizontal = 12.dp, vertical = 7.dp),
+                                    .padding(horizontal = 14.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                             ) {
@@ -220,7 +300,13 @@ fun SongDetailDialog(
                                     tint = if (liked) AppColors.Accent else AppColors.Muted,
                                     modifier = Modifier.size(15.dp),
                                 )
-                                Text(upCount.toString(), color = AppColors.Text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                                Text(
+                                    text = upCount.toString(),
+                                    color = AppColors.Text,
+                                    fontSize = 13.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    style = TextStyle(fontFeatureSettings = "tnum"),
+                                )
                             }
                         }
                         GlassButton(text = "Share", icon = Icons.Outlined.Share, onClick = onShare)
@@ -228,19 +314,30 @@ fun SongDetailDialog(
                 }
             }
 
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = heroMinHeight),
-                horizontalArrangement = Arrangement.spacedBy(38.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                if (isLeftFocus) {
-                    SongInfoColumn()
+            if (isCompact) {
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(20.dp),
+                ) {
                     SongPosterColumn()
-                } else {
-                    SongPosterColumn()
-                    SongInfoColumn()
+                    SongInfoColumn(Modifier.fillMaxWidth())
+                }
+            } else {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = heroMinHeight),
+                    horizontalArrangement = Arrangement.spacedBy(38.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    if (isLeftFocus) {
+                        SongInfoColumn(Modifier.weight(1f))
+                        SongPosterColumn()
+                    } else {
+                        SongPosterColumn()
+                        SongInfoColumn(Modifier.weight(1f))
+                    }
                 }
             }
             }

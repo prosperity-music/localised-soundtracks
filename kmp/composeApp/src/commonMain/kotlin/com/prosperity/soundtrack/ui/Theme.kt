@@ -1,5 +1,7 @@
 package com.prosperity.soundtrack.ui
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.withInfiniteAnimationFrameMillis
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -22,21 +24,23 @@ import org.jetbrains.compose.resources.Font
 import kotlin.math.pow
 
 object AppColors {
-    val BgBase = Color(0xFF9B97BC)
-    val Card = Color(0x6B18182A)
-    val Card2 = Color(0x9E18182A)
-    val SidebarBg = Color(0x7A1C1B30)
-    val ModalBg = Color(0xF5141524)
-    val SurfaceDark = Color(0xFF1A1B2E)
-    val Border = Color(0x38FFFFFF)
-    val BorderSoft = Color(0x22FFFFFF)
-    val Text = Color(0xFFFFFFFF)
-    val Muted = Color(0xC7F5F4FF)
+    var isDarkTheme by mutableStateOf(true)
+
+    val BgBase: Color get() = if (isDarkTheme) Color(0xFF0C0E17) else Color(0xFFF4F5F9)
+    val Card: Color get() = if (isDarkTheme) Color(0xCC161826) else Color(0xEBFDFDFE)
+    val Card2: Color get() = if (isDarkTheme) Color(0xEB1D2033) else Color(0xFFFFFFFF)
+    val SidebarBg: Color get() = if (isDarkTheme) Color(0xE6141624) else Color(0xF0FFFFFF)
+    val ModalBg: Color get() = if (isDarkTheme) Color(0xF5121420) else Color(0xF8F8F9FC)
+    val SurfaceDark: Color get() = if (isDarkTheme) Color(0xFF161826) else Color(0xFFFFFFFF)
+    val Border: Color get() = if (isDarkTheme) Color(0x1FFFFFFF) else Color(0x1F0F172A)
+    val BorderSoft: Color get() = if (isDarkTheme) Color(0x14FFFFFF) else Color(0x140F172A)
+    val Text: Color get() = if (isDarkTheme) Color(0xFFF8F9FC) else Color(0xFF0F172A)
+    val Muted: Color get() = if (isDarkTheme) Color(0xFFA2A7C0) else Color(0xFF475569)
     val Accent = Color(0xFFFF4D6D)
-    val Accent2 = Color(0xFF6C8CFF)
-    val DangerBg = Color(0x2EEF4444)
-    val DangerText = Color(0xFFFCA5A5)
-    val Success = Color(0xFF4ADE80)
+    val Accent2 = Color(0xFFFF4D6D)
+    val DangerBg: Color get() = if (isDarkTheme) Color(0x2EEF4444) else Color(0x1AEF4444)
+    val DangerText: Color get() = if (isDarkTheme) Color(0xFFFCA5A5) else Color(0xFFDC2626)
+    val Success: Color get() = if (isDarkTheme) Color(0xFF4ADE80) else Color(0xFF16A34A)
 }
 
 @Composable
@@ -49,42 +53,38 @@ fun MeshBackground(
     modifier: Modifier = Modifier,
     content: @Composable BoxScope.() -> Unit,
 ) {
+    val dark = AppColors.isDarkTheme
+    val bg1 by animateColorAsState(if (dark) Color(0xFF0B0C14) else Color(0xFFF2F4F8), tween(280))
+    val bg2 by animateColorAsState(if (dark) Color(0xFF111320) else Color(0xFFEAEEF6), tween(280))
+    val bg3 by animateColorAsState(if (dark) Color(0xFF0E101A) else Color(0xFFF6F7FB), tween(280))
+    val glowTop = if (dark) Color(0x1EFF4D6D) else Color(0x14FF4D6D)
+    val glowBottom = if (dark) Color(0x262B3254) else Color(0x1A94A3B8)
+
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(
-                Brush.linearGradient(
-                    colors = listOf(Color(0xFFA7A3C7), Color(0xFF8E8AB0), Color(0xFFBCB7D4)),
-                )
-            )
+            .background(Brush.linearGradient(colors = listOf(bg1, bg2, bg3)))
     ) {
         Canvas(Modifier.fillMaxSize()) {
+            // Subtle warm cinema-crimson ambient glow at top-left
             drawCircle(
                 brush = Brush.radialGradient(
-                    colors = listOf(Color(0xAAC5C2DA), Color.Transparent),
-                    center = Offset(size.width * 0.15f, size.height * 0.15f),
-                    radius = size.maxDimension * 0.5f,
+                    colors = listOf(glowTop, Color.Transparent),
+                    center = Offset(size.width * 0.14f, size.height * 0.12f),
+                    radius = size.maxDimension * 0.55f,
                 ),
-                center = Offset(size.width * 0.15f, size.height * 0.15f),
-                radius = size.maxDimension * 0.5f,
+                center = Offset(size.width * 0.14f, size.height * 0.12f),
+                radius = size.maxDimension * 0.55f,
             )
+            // Cool slate depth wash at bottom-right
             drawCircle(
                 brush = Brush.radialGradient(
-                    colors = listOf(Color(0xAA8783AB), Color.Transparent),
-                    center = Offset(size.width * 0.85f, size.height * 0.20f),
-                    radius = size.maxDimension * 0.5f,
+                    colors = listOf(glowBottom, Color.Transparent),
+                    center = Offset(size.width * 0.86f, size.height * 0.86f),
+                    radius = size.maxDimension * 0.55f,
                 ),
-                center = Offset(size.width * 0.85f, size.height * 0.20f),
-                radius = size.maxDimension * 0.5f,
-            )
-            drawCircle(
-                brush = Brush.radialGradient(
-                    colors = listOf(Color(0xAACAC2DC), Color.Transparent),
-                    center = Offset(size.width * 0.85f, size.height * 0.85f),
-                    radius = size.maxDimension * 0.5f,
-                ),
-                center = Offset(size.width * 0.85f, size.height * 0.85f),
-                radius = size.maxDimension * 0.5f,
+                center = Offset(size.width * 0.86f, size.height * 0.86f),
+                radius = size.maxDimension * 0.55f,
             )
         }
         content()

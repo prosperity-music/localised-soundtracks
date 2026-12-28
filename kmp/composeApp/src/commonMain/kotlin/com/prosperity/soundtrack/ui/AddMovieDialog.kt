@@ -110,9 +110,9 @@ fun AddMovieDialog(
             modifier = Modifier
                 .width(780.dp)
                 .heightIn(max = 740.dp)
-                .clip(RoundedCornerShape(18.dp))
+                .clip(RoundedCornerShape(24.dp))
                 .background(AppColors.SurfaceDark)
-                .border(1.dp, AppColors.Border, RoundedCornerShape(18.dp))
+                .border(1.dp, AppColors.Border, RoundedCornerShape(24.dp))
                 .clickable(enabled = false) {},
         ) {
             // Header
@@ -120,13 +120,13 @@ fun AddMovieDialog(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(Color(0x0AFFFFFF))
-                    .padding(horizontal = 24.dp, vertical = 14.dp),
+                    .padding(horizontal = 24.dp, vertical = 16.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Column {
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text("Add New Movie", color = AppColors.Text, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-                    Text("Direct JioSaavn, YT Music (Albums) & iTunes auto-fill", color = AppColors.Muted, fontSize = 12.sp)
+                    Text("Direct JioSaavn, YT Music (Albums) & iTunes auto-fill", color = AppColors.Muted, fontSize = 12.5.sp)
                 }
                 GlassButton(text = "Close", onClick = onClose)
             }
@@ -135,18 +135,17 @@ fun AddMovieDialog(
                 modifier = Modifier
                     .weight(1f, fill = false)
                     .verticalScroll(rememberScrollState())
-                    .padding(20.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+                    .padding(24.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
-                // Auto-Fill Search Box
+                // Auto-Fill Search Box (borderless concentric panel)
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(Color(0x4D0D0E1A))
-                        .border(1.dp, AppColors.BorderSoft, RoundedCornerShape(12.dp))
-                        .padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(Color(0x550B0C14))
+                        .padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -267,19 +266,25 @@ fun AddMovieDialog(
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(10.dp))
-                            .background(Color(0x3D0D0E1A))
-                            .border(1.dp, AppColors.BorderSoft, RoundedCornerShape(10.dp))
-                            .padding(12.dp),
-                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                            .clip(RoundedCornerShape(16.dp))
+                            .background(Color(0x4D0B0C14))
+                            .padding(14.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
-                        Text("Auto-Filled Songs (${fetchedSongs.size})", color = AppColors.Text, fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
+                        Text(
+                            "Auto-Filled Songs (${fetchedSongs.size})",
+                            color = AppColors.Text,
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            style = TextStyle(fontFeatureSettings = "tnum"),
+                        )
                         fetchedSongs.forEachIndexed { idx, s ->
                             val idTag = listOfNotNull(s.jioSaavnId.ifBlank { null }, s.ytId.ifBlank { null }).joinToString(" · ")
                             Text(
                                 "${idx + 1}. ${s.title} — ${s.singers}${if (idTag.isNotBlank()) " [$idTag]" else ""}",
                                 color = AppColors.Muted,
-                                fontSize = 11.5.sp,
+                                fontSize = 12.sp,
+                                style = TextStyle(fontFeatureSettings = "tnum"),
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                             )
@@ -293,8 +298,7 @@ fun AddMovieDialog(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(Color(0x0AFFFFFF))
-                    .border(1.dp, AppColors.BorderSoft)
-                    .padding(horizontal = 24.dp, vertical = 14.dp),
+                    .padding(horizontal = 24.dp, vertical = 16.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {

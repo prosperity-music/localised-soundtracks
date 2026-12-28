@@ -1,10 +1,13 @@
 package com.prosperity.soundtrack.ui
 
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -107,42 +110,51 @@ fun MovieDetailDialog(
             .fillMaxSize()
             .background(AppColors.ModalBg),
     ) {
-        // Fixed Full-Bleed TV Wide Backdrop
+        // Fixed Full-Bleed TV Wide Backdrop with smooth Crossfade on language switch
+        Crossfade(
+            targetState = wideUrl,
+            animationSpec = tween(320),
+            modifier = Modifier.fillMaxSize(),
+        ) { targetWide ->
+            if (targetWide.isNotBlank()) {
+                AsyncImage(
+                    model = targetWide,
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    alignment = wideAlign,
+                    modifier = Modifier.fillMaxSize(),
+                )
+            }
+        }
         if (wideUrl.isNotBlank()) {
-            AsyncImage(
-                model = wideUrl,
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                alignment = wideAlign,
-                modifier = Modifier.fillMaxSize(),
-            )
             Box(
                 modifier = Modifier
                     .fillMaxSize()
                     .background(
                         Brush.verticalGradient(
-                            colors = listOf(Color(0x2210141E), Color(0x6610141E), Color(0xEA10141E)),
+                            colors = listOf(Color(0x330B0C14), Color(0x7A0B0C14), Color(0xF00B0C14)),
                         )
                     )
                     .background(
                         if (widePos == "left") {
-                            Brush.horizontalGradient(listOf(Color(0x2E0E131E), Color(0x880E131E), Color(0xDC0E131E)))
+                            Brush.horizontalGradient(listOf(Color(0x2E0B0C14), Color(0x880B0C14), Color(0xE00B0C14)))
                         } else {
-                            Brush.horizontalGradient(listOf(Color(0xDC0E131E), Color(0x880E131E), Color(0x2E0E131E)))
+                            Brush.horizontalGradient(listOf(Color(0xE00B0C14), Color(0x880B0C14), Color(0x2E0B0C14)))
                         }
                     ),
             )
         }
 
         BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-            val heroMinHeight = (maxHeight - 86.dp).coerceAtLeast(560.dp)
+            val isCompact = maxWidth < 680.dp
+            val heroMinHeight = (maxHeight - 86.dp).coerceAtLeast(if (isCompact) 420.dp else 560.dp)
             Column(
                 modifier = Modifier
                     .fillMaxSize()
                     .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 40.dp, vertical = 22.dp),
+                    .padding(horizontal = if (isCompact) 18.dp else 40.dp, vertical = if (isCompact) 16.dp else 22.dp),
             ) {
-                // Top Back Button (no TV Wide pill)
+                // Top Back Button
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.Start,
@@ -150,48 +162,63 @@ fun MovieDetailDialog(
                 ) {
                     GlassButton(text = "Back", icon = Icons.Rounded.ChevronLeft, onClick = onClose)
                 }
+                if (isCompact) Spacer(Modifier.height(14.dp))
 
-                // Hero Row fills full viewport height so Comments sit on next screen on scroll
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = heroMinHeight)
-                        .zIndex(50f),
-                    horizontalArrangement = Arrangement.spacedBy(38.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-            val isLeftFocus = widePos == "left"
+            val isLeftFocus = widePos == "left" && !isCompact
 
             @Composable
             fun PosterColumn() {
+                val pInteraction = remember { MutableInteractionSource() }
+                val pHovered by pInteraction.collectIsHoveredAsState()
+                val pScale by animateFloatAsState(
+                    targetValue = if (pHovered) 1.02f else 1f,
+                    animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+                )
+                val pBorder by animateColorAsState(
+                    targetValue = if (pHovered) AppColors.Accent.copy(alpha = 0.72f) else AppColors.Border,
+                    animationSpec = tween(180),
+                )
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     Box(
                         modifier = Modifier
-                            .width(330.dp)
+                            .width(if (isCompact) 210.dp else 330.dp)
                             .aspectRatio(2f / 3f)
                             .onGloballyPositioned { onHeroPosterBounds(it.boundsInRoot()) }
-                            .graphicsLayer { alpha = if (hideHeroPoster) 0f else 1f }
-                            .clip(RoundedCornerShape(14.dp))
+                            .graphicsLayer {
+                                scaleX = pScale
+                                scaleY = pScale
+                                alpha = if (hideHeroPoster) 0f else 1f
+                            }
+                            .clip(RoundedCornerShape(18.dp))
                             .background(AppColors.Card)
-                            .border(1.dp, AppColors.Border, RoundedCornerShape(14.dp))
+                            .border(1.dp, pBorder, RoundedCornerShape(18.dp))
+                            .hoverable(pInteraction)
                             .pointerHoverIcon(PointerIcon.Hand)
                             .clickable(enabled = posterUrl.isNotBlank()) {
                                 onOpenLightbox(rawPoster, rawPoster, "${movie.movie} — $posterLabel")
                             },
                         contentAlignment = Alignment.Center,
                     ) {
-                        if (posterUrl.isNotBlank()) {
-                            AsyncImage(
-                                model = posterUrl,
-                                contentDescription = movie.movie,
-                                contentScale = ContentScale.Crop,
-                                modifier = Modifier.fillMaxSize(),
-                            )
-                        } else {
-                            Text(movie.movie, color = AppColors.Muted, fontSize = 14.sp)
+                        Crossfade(
+                            targetState = posterUrl,
+                            animationSpec = tween(260),
+                            modifier = Modifier.fillMaxSize(),
+                        ) { targetPoster ->
+                            if (targetPoster.isNotBlank()) {
+                                AsyncImage(
+                                    model = targetPoster,
+                                    contentDescription = movie.movie,
+                                    contentScale = ContentScale.Crop,
+                                    modifier = Modifier.fillMaxSize(),
+                                )
+                            } else {
+                                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                                    Text(movie.movie, color = AppColors.Muted, fontSize = 14.sp)
+                                }
+                            }
                         }
                     }
 
@@ -208,47 +235,104 @@ fun MovieDetailDialog(
             }
 
             @Composable
-            fun RowScope.InfoColumn() {
+            fun InfoColumn(infoMod: Modifier = Modifier) {
                 Column(
-                    modifier = Modifier
-                        .weight(1f)
-                        .padding(top = 128.dp),
+                    modifier = infoMod,
                     horizontalAlignment = if (isLeftFocus) Alignment.End else Alignment.Start,
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                        Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            Text(movie.movie, color = AppColors.Text, fontSize = 28.sp, fontWeight = FontWeight.Bold)
-                            if (movie.year > 0) {
-                                Text("(${movie.year})", color = AppColors.Muted, fontSize = 19.sp)
-                            }
-                        }
+                        Text(
+                            text = movie.movie,
+                            color = AppColors.Text,
+                            fontSize = 34.sp,
+                            lineHeight = 40.sp,
+                            fontWeight = FontWeight.Bold,
+                        )
 
-                        if (movie.musicDirector.isNotBlank()) {
+                        // Structured Metadata Strip (Year · Songs · Languages · Music Director)
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            if (movie.year > 0) {
+                                Text(
+                                    text = "${movie.year}",
+                                    color = AppColors.Text,
+                                    fontSize = 12.5.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    style = TextStyle(fontFeatureSettings = "tnum"),
+                                    modifier = Modifier
+                                        .clip(RoundedCornerShape(999.dp))
+                                        .background(AppColors.Card2)
+                                        .padding(horizontal = 10.dp, vertical = 4.dp),
+                                )
+                            }
                             Text(
-                                text = movie.musicDirector,
+                                text = "${movie.songs.size} songs · ${movie.languages.size} langs",
                                 color = AppColors.Muted,
-                                fontSize = 15.sp,
-                                textDecoration = TextDecoration.Underline,
-                                modifier = Modifier.clickable { onFilterDirector(movie.musicDirector) },
+                                fontSize = 12.5.sp,
+                                style = TextStyle(fontFeatureSettings = "tnum"),
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(999.dp))
+                                    .background(AppColors.Card)
+                                    .padding(horizontal = 10.dp, vertical = 4.dp),
                             )
+                            if (movie.musicDirector.isNotBlank()) {
+                                Row(
+                                    modifier = Modifier
+                                        .clip(RoundedCornerShape(999.dp))
+                                        .background(AppColors.Card)
+                                        .pointerHoverIcon(PointerIcon.Hand)
+                                        .clickable { onFilterDirector(movie.musicDirector) }
+                                        .padding(horizontal = 10.dp, vertical = 4.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(5.dp),
+                                ) {
+                                    Icon(Icons.Rounded.Album, contentDescription = null, tint = AppColors.Accent, modifier = Modifier.size(13.dp))
+                                    Text(
+                                        text = movie.musicDirector,
+                                        color = AppColors.Text,
+                                        fontSize = 12.5.sp,
+                                        fontWeight = FontWeight.Medium,
+                                    )
+                                }
+                            }
                         }
 
                         // Poll Like + Edit + Share Row
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(10.dp),
-                            modifier = Modifier.padding(top = 4.dp),
+                            modifier = Modifier.padding(top = 6.dp),
                         ) {
                             if (!com.prosperity.soundtrack.isWebPlatform) {
                                 val liked = pollIssue?.myVote == "+1"
                                 val upCount = pollIssue?.uniqueUp ?: 0
+                                val likeInt = remember { MutableInteractionSource() }
+                                val likeHov by likeInt.collectIsHoveredAsState()
+                                val likeScale by animateFloatAsState(
+                                    targetValue = if (likeHov) 1.05f else 1f,
+                                    animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy),
+                                )
+                                val likeBg by animateColorAsState(
+                                    targetValue = if (liked) AppColors.Accent.copy(alpha = 0.22f) else AppColors.Card2,
+                                    animationSpec = tween(180),
+                                )
+                                val likeBorder by animateColorAsState(
+                                    targetValue = if (liked) AppColors.Accent else AppColors.Border,
+                                    animationSpec = tween(180),
+                                )
                                 Row(
                                     modifier = Modifier
+                                        .height(36.dp)
+                                        .graphicsLayer { scaleX = likeScale; scaleY = likeScale }
                                         .clip(RoundedCornerShape(999.dp))
-                                        .background(if (liked) Color(0x38FF4D6D) else AppColors.Card2)
-                                        .border(1.dp, if (liked) AppColors.Accent else AppColors.Border, RoundedCornerShape(999.dp))
+                                        .background(likeBg)
+                                        .border(1.dp, likeBorder, RoundedCornerShape(999.dp))
+                                        .hoverable(likeInt)
+                                        .pointerHoverIcon(PointerIcon.Hand)
                                         .clickable { onVotePoll("+1") }
-                                        .padding(horizontal = 12.dp, vertical = 7.dp),
+                                        .padding(horizontal = 14.dp),
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                                 ) {
@@ -258,19 +342,34 @@ fun MovieDetailDialog(
                                         tint = if (liked) AppColors.Accent else AppColors.Muted,
                                         modifier = Modifier.size(15.dp),
                                     )
-                                    Text(upCount.toString(), color = AppColors.Text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                                    Text(
+                                        text = upCount.toString(),
+                                        color = AppColors.Text,
+                                        fontSize = 13.sp,
+                                        fontWeight = FontWeight.SemiBold,
+                                        style = TextStyle(fontFeatureSettings = "tnum"),
+                                    )
                                 }
 
                                 if (pollIssue?.labels?.contains("needs-reupdate") == true) {
-                                    Text(
-                                        "Needs Re-update",
-                                        color = Color(0xFFFDE047),
-                                        fontSize = 11.5.sp,
+                                    Row(
                                         modifier = Modifier
+                                            .height(36.dp)
                                             .clip(RoundedCornerShape(999.dp))
-                                            .background(Color(0x33EAB308))
-                                            .padding(horizontal = 10.dp, vertical = 5.dp),
-                                    )
+                                            .background(Color(0x2EEAB308))
+                                            .border(1.dp, Color(0x66EAB308), RoundedCornerShape(999.dp))
+                                            .padding(horizontal = 12.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                    ) {
+                                        Box(Modifier.size(6.dp).clip(CircleShape).background(Color(0xFFFACC15)))
+                                        Text(
+                                            "Needs Re-update",
+                                            color = AppColors.Text,
+                                            fontSize = 12.sp,
+                                            fontWeight = FontWeight.SemiBold,
+                                        )
+                                    }
                                 }
 
                                 GlassButton(
@@ -289,12 +388,13 @@ fun MovieDetailDialog(
                             if (contributors.isNotEmpty()) {
                                 Row(
                                     modifier = Modifier
+                                        .height(36.dp)
                                         .clip(RoundedCornerShape(999.dp))
-                                        .background(Color(0x286C8CFF))
-                                        .border(1.dp, Color(0x556C8CFF), RoundedCornerShape(999.dp))
-                                        .padding(horizontal = 10.dp, vertical = 6.dp),
+                                        .background(AppColors.Card2)
+                                        .border(1.dp, AppColors.BorderSoft, RoundedCornerShape(999.dp))
+                                        .padding(horizontal = 12.dp),
                                     verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                    horizontalArrangement = Arrangement.spacedBy(7.dp),
                                 ) {
                                     Row(horizontalArrangement = Arrangement.spacedBy((-5).dp)) {
                                         contributors.take(3).forEach { uname ->
@@ -302,13 +402,13 @@ fun MovieDetailDialog(
                                                 model = "https://github.com/$uname.png?size=48",
                                                 contentDescription = null,
                                                 contentScale = ContentScale.Crop,
-                                                modifier = Modifier.size(16.dp).clip(CircleShape).border(1.dp, AppColors.SurfaceDark, CircleShape),
+                                                modifier = Modifier.size(18.dp).clip(CircleShape).border(1.dp, AppColors.SurfaceDark, CircleShape),
                                             )
                                         }
                                     }
                                     Text(
-                                        "Contributed by ${contributors.joinToString(", ") { "@$it" }}",
-                                        color = Color(0xFFD6E0FF),
+                                        "By ${contributors.joinToString(", ") { "@$it" }}",
+                                        color = AppColors.Muted,
                                         fontSize = 12.sp,
                                         fontWeight = FontWeight.Medium,
                                     )
@@ -376,17 +476,29 @@ fun MovieDetailDialog(
                                         val sHovered by sInteraction.collectIsHoveredAsState()
                                         val sScale by animateFloatAsState(
                                             targetValue = if (sHovered) 1.035f else 1f,
-                                            animationSpec = tween(160, easing = FastOutSlowInEasing),
+                                            animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+                                        )
+                                        val sLift by animateFloatAsState(
+                                            targetValue = if (sHovered) -5f else 0f,
+                                            animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+                                        )
+                                        val sBorder by animateColorAsState(
+                                            targetValue = if (sHovered) AppColors.Accent.copy(alpha = 0.72f) else AppColors.BorderSoft,
+                                            animationSpec = tween(160),
                                         )
                                         var sRect by remember { mutableStateOf<Rect?>(null) }
                                         Column(
                                             modifier = Modifier
                                                 .width(152.dp)
-                                                .graphicsLayer { scaleX = sScale; scaleY = sScale }
+                                                .graphicsLayer {
+                                                    scaleX = sScale
+                                                    scaleY = sScale
+                                                    translationY = sLift
+                                                }
                                                 .hoverable(sInteraction)
                                                 .pointerHoverIcon(PointerIcon.Hand)
                                                 .clickable { onOpenSong(idx, sRect, cover) },
-                                            horizontalAlignment = Alignment.CenterHorizontally,
+                                            horizontalAlignment = Alignment.Start,
                                             verticalArrangement = Arrangement.spacedBy(8.dp),
                                         ) {
                                             Box(
@@ -394,9 +506,9 @@ fun MovieDetailDialog(
                                                     .fillMaxWidth()
                                                     .aspectRatio(2f / 3f)
                                                     .onGloballyPositioned { sRect = it.boundsInRoot() }
-                                                    .clip(RoundedCornerShape(12.dp))
+                                                    .clip(RoundedCornerShape(14.dp))
                                                     .background(AppColors.Card2)
-                                                    .border(1.dp, if (sHovered) Color(0x88FFFFFF) else AppColors.BorderSoft, RoundedCornerShape(12.dp)),
+                                                    .border(1.dp, sBorder, RoundedCornerShape(14.dp)),
                                                 contentAlignment = Alignment.Center,
                                             ) {
                                                 if (cover.isNotBlank()) {
@@ -413,7 +525,8 @@ fun MovieDetailDialog(
                                             Text(
                                                 text = title,
                                                 color = AppColors.Text,
-                                                fontSize = 12.sp,
+                                                fontSize = 12.5.sp,
+                                                fontWeight = FontWeight.Medium,
                                                 maxLines = 1,
                                                 overflow = TextOverflow.Ellipsis,
                                             )
@@ -425,29 +538,53 @@ fun MovieDetailDialog(
                     }
                 }
 
-            if (isLeftFocus) {
-                InfoColumn()
-                PosterColumn()
+            if (isCompact) {
+                Column(
+                    modifier = Modifier.fillMaxWidth().zIndex(50f),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(20.dp),
+                ) {
+                    PosterColumn()
+                    InfoColumn(Modifier.fillMaxWidth())
+                }
             } else {
-                PosterColumn()
-                InfoColumn()
-            }
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = heroMinHeight)
+                        .zIndex(50f),
+                    horizontalArrangement = Arrangement.spacedBy(38.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    if (isLeftFocus) {
+                        InfoColumn(Modifier.weight(1f))
+                        PosterColumn()
+                    } else {
+                        PosterColumn()
+                        InfoColumn(Modifier.weight(1f))
+                    }
+                }
             }
 
                 if (!com.prosperity.soundtrack.isWebPlatform) {
                     Spacer(Modifier.height(36.dp))
 
-                    // Comments Section (on next screen when scrolling down)
+                    // Comments Section (on next screen when scrolling down) — single card level, concentric inner panels
+                    var commentFocused by remember { mutableStateOf(false) }
+                    val commentBorder by animateColorAsState(
+                        targetValue = if (commentFocused) AppColors.Accent.copy(alpha = 0.7f) else AppColors.BorderSoft,
+                        animationSpec = tween(180),
+                    )
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(16.dp))
+                            .clip(RoundedCornerShape(24.dp))
                             .background(AppColors.Card)
-                            .border(1.dp, AppColors.BorderSoft, RoundedCornerShape(16.dp))
-                            .padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                            .border(1.dp, AppColors.BorderSoft, RoundedCornerShape(24.dp))
+                            .padding(24.dp),
+                        verticalArrangement = Arrangement.spacedBy(16.dp),
                     ) {
-                        Text("Feedback & Comments", color = AppColors.Text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                        Text("Feedback & Comments", color = AppColors.Text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
 
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -457,11 +594,11 @@ fun MovieDetailDialog(
                         Box(
                             modifier = Modifier
                                 .weight(1f)
-                                .height(40.dp)
-                                .clip(RoundedCornerShape(10.dp))
-                                .background(Color(0x660D0E1A))
-                                .border(1.dp, AppColors.Border, RoundedCornerShape(10.dp))
-                                .padding(horizontal = 12.dp),
+                                .height(42.dp)
+                                .clip(RoundedCornerShape(14.dp))
+                                .background(Color(0x660B0C14))
+                                .border(1.dp, commentBorder, RoundedCornerShape(14.dp))
+                                .padding(horizontal = 14.dp),
                             contentAlignment = Alignment.CenterStart,
                         ) {
                             if (commentText.isEmpty()) {
@@ -476,8 +613,10 @@ fun MovieDetailDialog(
                                 onValueChange = { if (it.length <= 500) commentText = it },
                                 singleLine = true,
                                 textStyle = TextStyle(color = AppColors.Text, fontSize = 13.sp),
-                                cursorBrush = SolidColor(AppColors.Accent2),
-                                modifier = Modifier.fillMaxWidth(),
+                                cursorBrush = SolidColor(AppColors.Accent),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .onFocusChanged { commentFocused = it.isFocused },
                             )
                         }
                         GlassButton(
@@ -493,25 +632,53 @@ fun MovieDetailDialog(
                     }
 
                     if (commentsLoading) {
-                        Text("Loading comments...", color = AppColors.Muted, fontSize = 12.5.sp)
+                        Text("Loading comments...", color = AppColors.Muted, fontSize = 13.sp)
                     } else if (comments.isEmpty()) {
-                        Text("No comments yet for this language.", color = AppColors.Muted, fontSize = 12.5.sp)
-                    } else {
-                        comments.forEach { c ->
-                            Column(
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(16.dp))
+                                .background(Color(0x3D0B0C14))
+                                .padding(16.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        ) {
+                            Box(
                                 modifier = Modifier
-                                    .fillMaxWidth()
-                                    .clip(RoundedCornerShape(10.dp))
-                                    .background(Color(0x4D0D0E1A))
-                                    .border(1.dp, AppColors.BorderSoft, RoundedCornerShape(10.dp))
-                                    .padding(12.dp),
-                                verticalArrangement = Arrangement.spacedBy(6.dp),
+                                    .size(36.dp)
+                                    .clip(CircleShape)
+                                    .background(AppColors.Accent.copy(alpha = 0.14f)),
+                                contentAlignment = Alignment.Center,
                             ) {
-                                Text("@${c.userLogin} · ${c.createdAt}", color = AppColors.Muted, fontSize = 11.5.sp)
-                                Text(c.body, color = AppColors.Text, fontSize = 13.sp)
-                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    ReactionBadge("👍 ${c.up}", c.myVote == "+1") { onReactComment(c, "+1") }
-                                    ReactionBadge("👎 ${c.down}", c.myVote == "-1") { onReactComment(c, "-1") }
+                                Icon(Icons.Rounded.ChatBubbleOutline, contentDescription = null, tint = AppColors.Accent, modifier = Modifier.size(18.dp))
+                            }
+                            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                Text("No comments yet", color = AppColors.Text, fontSize = 13.5.sp, fontWeight = FontWeight.Medium)
+                                Text("Be the first to share feedback for this language.", color = AppColors.Muted, fontSize = 12.sp)
+                            }
+                        }
+                    } else {
+                        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                            comments.forEach { c ->
+                                Column(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .clip(RoundedCornerShape(16.dp))
+                                        .background(Color(0x4D0B0C14))
+                                        .padding(16.dp),
+                                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                                ) {
+                                    Text(
+                                        "@${c.userLogin} · ${c.createdAt}",
+                                        color = AppColors.Muted,
+                                        fontSize = 12.sp,
+                                        style = TextStyle(fontFeatureSettings = "tnum"),
+                                    )
+                                    Text(c.body, color = AppColors.Text, fontSize = 13.5.sp, lineHeight = 20.sp)
+                                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        ReactionBadge("👍 ${c.up}", c.myVote == "+1") { onReactComment(c, "+1") }
+                                        ReactionBadge("👎 ${c.down}", c.myVote == "-1") { onReactComment(c, "-1") }
+                                    }
                                 }
                             }
                         }

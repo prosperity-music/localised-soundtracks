@@ -300,16 +300,16 @@ fun EditArtworkDialog(
             modifier = if (embedded) {
                 modifier
                     .fillMaxSize()
-                    .clip(RoundedCornerShape(20.dp))
+                    .clip(RoundedCornerShape(24.dp))
                     .background(AppColors.SurfaceDark)
-                    .border(1.dp, AppColors.BorderSoft, RoundedCornerShape(20.dp))
+                    .border(1.dp, AppColors.BorderSoft, RoundedCornerShape(24.dp))
             } else {
                 Modifier
                     .width(780.dp)
                     .heightIn(max = 740.dp)
-                    .clip(RoundedCornerShape(18.dp))
+                    .clip(RoundedCornerShape(24.dp))
                     .background(AppColors.SurfaceDark)
-                    .border(1.dp, AppColors.Border, RoundedCornerShape(18.dp))
+                    .border(1.dp, AppColors.Border, RoundedCornerShape(24.dp))
                     .clickable(enabled = false) {}
             },
         ) {
@@ -318,16 +318,16 @@ fun EditArtworkDialog(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(Color(0x0AFFFFFF))
-                    .padding(horizontal = 24.dp, vertical = 14.dp),
+                    .padding(horizontal = 24.dp, vertical = 16.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Column {
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text("Edit ${movie.movie}", color = AppColors.Text, fontSize = 18.sp, fontWeight = FontWeight.Bold)
                     Text(
                         listOfNotNull(movie.musicDirector.ifBlank { null }, fallbackLang.ifBlank { null }).joinToString(" · "),
                         color = AppColors.Muted,
-                        fontSize = 12.sp,
+                        fontSize = 12.5.sp,
                     )
                 }
                 if (!embedded) {
@@ -339,8 +339,7 @@ fun EditArtworkDialog(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .border(1.dp, AppColors.BorderSoft)
-                    .padding(horizontal = 24.dp, vertical = 8.dp),
+                    .padding(horizontal = 24.dp, vertical = 10.dp),
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 TabChip("Phone Cover (2:3) · ${phoneSlots.size}", activeTab == "phone") { activeTab = "phone" }
@@ -352,8 +351,8 @@ fun EditArtworkDialog(
                 modifier = Modifier
                     .weight(1f, fill = false)
                     .verticalScroll(rememberScrollState())
-                    .padding(20.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+                    .padding(horizontal = 24.dp, vertical = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
                 val slots = if (activeTab == "phone") phoneSlots else wideSlots
 
@@ -391,9 +390,9 @@ fun EditArtworkDialog(
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(10.dp))
-                        .background(if (addHovered) Color(0x336C8CFF) else AppColors.Card)
-                        .border(1.dp, if (addHovered) AppColors.Accent2 else AppColors.Border, RoundedCornerShape(10.dp))
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(if (addHovered) AppColors.Accent.copy(alpha = 0.16f) else Color(0x4D0B0C14))
+                        .border(1.dp, if (addHovered) AppColors.Accent else AppColors.BorderSoft, RoundedCornerShape(14.dp))
                         .hoverable(addInteraction)
                         .pointerHoverIcon(PointerIcon.Hand)
                         .clickable {
@@ -406,12 +405,12 @@ fun EditArtworkDialog(
                                 )
                             )
                         }
-                        .padding(vertical = 10.dp),
+                        .padding(vertical = 12.dp),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
                         if (activeTab == "phone") "+ Add Cover URL" else "+ Add Wide URL",
-                        color = AppColors.Accent2,
+                        color = if (addHovered) AppColors.Text else AppColors.Accent,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.SemiBold,
                     )
@@ -423,8 +422,7 @@ fun EditArtworkDialog(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(Color(0x0AFFFFFF))
-                    .border(1.dp, AppColors.BorderSoft)
-                    .padding(horizontal = 24.dp, vertical = 14.dp),
+                    .padding(horizontal = 24.dp, vertical = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 Text(statusMsg, color = AppColors.Muted, fontSize = 12.sp)
@@ -436,7 +434,7 @@ fun EditArtworkDialog(
                             val title = "Artwork: ${updated.movie} (${fallbackLang.ifBlank { "default" }})"
                             onSubmitGithub(title, buildPatchBody(), updated)
                         },
-                        colors = ButtonDefaults.buttonColors(containerColor = AppColors.Accent2),
+                        colors = ButtonDefaults.buttonColors(containerColor = AppColors.Accent),
                     ) {
                         Text(submitLabel, color = Color.White, fontSize = 13.sp)
                     }
@@ -525,11 +523,10 @@ private fun SlotEditorCard(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .background(Color(0x4D0D0E1A))
-            .border(1.dp, AppColors.BorderSoft, RoundedCornerShape(12.dp))
-            .padding(14.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+            .clip(RoundedCornerShape(16.dp))
+            .background(Color(0x550B0C14))
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -540,22 +537,22 @@ private fun SlotEditorCard(
                 Text(
                     text = if (isWide) "Wide #${index + 1}" else "Cover #${index + 1}",
                     color = AppColors.Text,
-                    fontSize = 13.sp,
+                    fontSize = 13.5.sp,
                     fontWeight = FontWeight.Bold,
                 )
                 Text(
                     text = badgeText,
-                    color = AppColors.Accent2,
+                    color = AppColors.Text,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.SemiBold,
                     modifier = Modifier
                         .clip(RoundedCornerShape(999.dp))
-                        .background(Color(0x286C8CFF))
-                        .padding(horizontal = 8.dp, vertical = 2.dp),
+                        .background(AppColors.Accent.copy(alpha = 0.22f))
+                        .padding(horizontal = 9.dp, vertical = 3.dp),
                 )
             }
             if (canDelete) {
-                IconButton(onClick = onDelete, modifier = Modifier.size(28.dp).pointerHoverIcon(PointerIcon.Hand)) {
+                IconButton(onClick = onDelete, modifier = Modifier.size(36.dp).pointerHoverIcon(PointerIcon.Hand)) {
                     Icon(Icons.Rounded.DeleteOutline, contentDescription = "Delete slot", tint = AppColors.DangerText)
                 }
             }

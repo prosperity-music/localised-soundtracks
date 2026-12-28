@@ -1,13 +1,19 @@
 package com.prosperity.soundtrack.ui
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.*
 import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -35,6 +41,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -73,10 +80,12 @@ import com.prosperity.soundtrack.model.getMovieCoverEntries
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun SidebarPill(
     isTvFilter: Boolean,
     isAddMode: Boolean = false,
+    isBottomBar: Boolean = false,
     ghToken: String,
     ghUser: String,
     pendingCount: Int,
@@ -90,28 +99,38 @@ fun SidebarPill(
     onInfoClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Column(
-        modifier = modifier
-            .width(50.dp)
-            .clip(RoundedCornerShape(999.dp))
-            .background(AppColors.SidebarBg)
-            .border(1.dp, AppColors.Border, RoundedCornerShape(999.dp))
-            .padding(vertical = 10.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
+    val isLoggedIn = ghToken.isNotBlank() && ghUser.isNotBlank()
+    var profileBtnHover by remember { mutableStateOf(false) }
+    var profileMenuHover by remember { mutableStateOf(false) }
+    var profileMenuOpen by remember { mutableStateOf(false) }
+    LaunchedEffect(profileBtnHover, profileMenuHover) {
+        if (profileBtnHover || profileMenuHover) {
+            profileMenuOpen = true
+        } else {
+            delay(180)
+            profileMenuOpen = false
+        }
+    }
+    val menuOffsetX = with(LocalDensity.current) { 52.dp.roundToPx() }
+    val menuOffsetUpY = with(LocalDensity.current) { (-52).dp.roundToPx() }
+
+    @Composable
+    fun NavItems() {
+        // 1. Movies
         SidebarIconButton(
             icon = Icons.Rounded.Movie,
             tooltip = "Movies",
             active = !isTvFilter && !isAddMode,
             onClick = onHome,
         )
+        // 2. Singles
         SidebarIconButton(
             icon = Icons.Rounded.MusicNote,
-            tooltip = "Singles / Song TV Filter",
+            tooltip = "Singles",
             active = isTvFilter && !isAddMode,
             onClick = onToggleTv,
         )
+        // 3. Add
         if (!com.prosperity.soundtrack.isWebPlatform) {
             SidebarIconButton(
                 icon = Icons.Rounded.Add,
@@ -119,19 +138,34 @@ fun SidebarPill(
                 active = isAddMode,
                 onClick = onAddMovie,
             )
-            SidebarIconButton(
-                icon = Icons.Outlined.HowToVote,
-                tooltip = if (pendingCount > 0) "Polls ($pendingCount)" else "Polls",
-                active = false,
-                onClick = onOpenPending,
-            )
-            if (ghToken.isNotBlank() && ghUser.isNotBlank()) {
+        }
+
+        // Light / Dark Mode Toggle
+        SidebarIconButton(
+            icon = if (AppColors.isDarkTheme) Icons.Rounded.LightMode else Icons.Rounded.DarkMode,
+            tooltip = if (AppColors.isDarkTheme) "Switch to Light Mode" else "Switch to Dark Mode",
+            active = false,
+            onClick = { AppColors.isDarkTheme = !AppColors.isDarkTheme },
+        )
+
+        // 4. Profile (hover/tap reveals Community Artwork, Contributions, About, Logout)
+        Box(
+            modifier = Modifier
+                .onPointerEvent(PointerEventType.Enter) { profileBtnHover = true }
+                .onPointerEvent(PointerEventType.Exit) { profileBtnHover = false },
+        ) {
+            if (isLoggedIn) {
                 Box(
                     modifier = Modifier
-                        .size(34.dp)
+                        .size(36.dp)
                         .clip(CircleShape)
-                        .border(1.dp, Color(0x44FFFFFF), CircleShape)
-                        .clickable(onClick = onAuthClick),
+                        .border(
+                            1.5.dp,
+                            if (profileMenuOpen) AppColors.Accent else AppColors.Border,
+                            CircleShape,
+                        )
+                        .pointerHoverIcon(PointerIcon.Hand)
+                        .clickable { profileMenuOpen = !profileMenuOpen },
                     contentAlignment = Alignment.Center,
                 ) {
                     AsyncImage(
@@ -141,42 +175,215 @@ fun SidebarPill(
                         modifier = Modifier.fillMaxSize(),
                     )
                 }
-                SidebarIconButton(
-                    icon = Icons.Rounded.History,
-                    tooltip = "My Contributions & Live Status",
-                    active = false,
-                    onClick = onOpenContributions,
-                )
-                Box(
-                    modifier = Modifier
-                        .size(34.dp)
-                        .clip(CircleShape)
-                        .background(AppColors.DangerBg)
-                        .clickable(onClick = onLogoutClick),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Rounded.Logout,
-                        contentDescription = "Logout",
-                        tint = AppColors.DangerText,
-                        modifier = Modifier.size(16.dp),
-                    )
-                }
             } else {
                 SidebarIconButton(
                     icon = Icons.Outlined.Person,
-                    tooltip = "Login with GitHub",
-                    active = ghToken.isNotBlank(),
-                    onClick = onAuthClick,
+                    tooltip = "Profile",
+                    active = profileMenuOpen,
+                    onClick = {
+                        if (com.prosperity.soundtrack.isWebPlatform) profileMenuOpen = !profileMenuOpen
+                        else onAuthClick()
+                    },
                 )
             }
+
+            if (profileMenuOpen) {
+                Popup(
+                    alignment = if (isBottomBar) Alignment.TopEnd else Alignment.BottomStart,
+                    offset = if (isBottomBar) IntOffset(0, menuOffsetUpY) else IntOffset(menuOffsetX, 0),
+                    onDismissRequest = {
+                        profileBtnHover = false
+                        profileMenuHover = false
+                        profileMenuOpen = false
+                    },
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .width(226.dp)
+                            .clip(RoundedCornerShape(16.dp))
+                            .background(AppColors.ModalBg)
+                            .border(1.dp, AppColors.Border, RoundedCornerShape(16.dp))
+                            .onPointerEvent(PointerEventType.Enter) { profileMenuHover = true }
+                            .onPointerEvent(PointerEventType.Exit) { profileMenuHover = false }
+                            .padding(vertical = 8.dp),
+                        verticalArrangement = Arrangement.spacedBy(2.dp),
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 14.dp, vertical = 6.dp),
+                            verticalArrangement = Arrangement.spacedBy(2.dp),
+                        ) {
+                            Text(
+                                text = if (isLoggedIn) "@$ghUser" else "Guest",
+                                color = AppColors.Text,
+                                fontSize = 13.5.sp,
+                                fontWeight = FontWeight.Bold,
+                            )
+                            Text(
+                                text = if (isLoggedIn) "Signed in with GitHub" else "Sign in to contribute",
+                                color = AppColors.Muted,
+                                fontSize = 11.5.sp,
+                            )
+                        }
+                        HorizontalDivider(color = AppColors.BorderSoft, modifier = Modifier.padding(vertical = 4.dp))
+
+                        if (!com.prosperity.soundtrack.isWebPlatform) {
+                            ProfileMenuItem(
+                                icon = Icons.Outlined.HowToVote,
+                                label = "Community Artwork",
+                                badge = if (pendingCount > 0) pendingCount.toString() else null,
+                                onClick = {
+                                    profileMenuOpen = false
+                                    profileBtnHover = false
+                                    profileMenuHover = false
+                                    onOpenPending()
+                                },
+                            )
+                            ProfileMenuItem(
+                                icon = Icons.Rounded.History,
+                                label = "Contributions",
+                                onClick = {
+                                    profileMenuOpen = false
+                                    profileBtnHover = false
+                                    profileMenuHover = false
+                                    if (isLoggedIn) onOpenContributions() else onAuthClick()
+                                },
+                            )
+                        }
+                        ProfileMenuItem(
+                            icon = Icons.Outlined.Info,
+                            label = "About",
+                            onClick = {
+                                profileMenuOpen = false
+                                profileBtnHover = false
+                                profileMenuHover = false
+                                onInfoClick()
+                            },
+                        )
+                        if (!com.prosperity.soundtrack.isWebPlatform) {
+                            HorizontalDivider(color = AppColors.BorderSoft, modifier = Modifier.padding(vertical = 4.dp))
+                            if (isLoggedIn) {
+                                ProfileMenuItem(
+                                    icon = Icons.AutoMirrored.Rounded.Logout,
+                                    label = "Logout",
+                                    isDanger = true,
+                                    onClick = {
+                                        profileMenuOpen = false
+                                        profileBtnHover = false
+                                        profileMenuHover = false
+                                        onLogoutClick()
+                                    },
+                                )
+                            } else {
+                                ProfileMenuItem(
+                                    icon = Icons.Outlined.Person,
+                                    label = "Login with GitHub",
+                                    onClick = {
+                                        profileMenuOpen = false
+                                        profileBtnHover = false
+                                        profileMenuHover = false
+                                        onAuthClick()
+                                    },
+                                )
+                            }
+                        }
+                    }
+                }
+            }
         }
-        SidebarIconButton(
-            icon = Icons.Outlined.Info,
-            tooltip = "About & Info",
-            active = false,
-            onClick = onInfoClick,
-        )
+    }
+
+    if (isBottomBar) {
+        Row(
+            modifier = modifier
+                .height(54.dp)
+                .clip(RoundedCornerShape(999.dp))
+                .background(AppColors.SidebarBg)
+                .border(1.dp, AppColors.Border, RoundedCornerShape(999.dp))
+                .padding(horizontal = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            NavItems()
+        }
+    } else {
+        Column(
+            modifier = modifier
+                .width(50.dp)
+                .clip(RoundedCornerShape(999.dp))
+                .background(AppColors.SidebarBg)
+                .border(1.dp, AppColors.Border, RoundedCornerShape(999.dp))
+                .padding(vertical = 10.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            NavItems()
+        }
+    }
+}
+
+@Composable
+private fun ProfileMenuItem(
+    icon: ImageVector,
+    label: String,
+    badge: String? = null,
+    isDanger: Boolean = false,
+    onClick: () -> Unit,
+) {
+    val interaction = remember { MutableInteractionSource() }
+    val hovered by interaction.collectIsHoveredAsState()
+    val bg by animateColorAsState(
+        targetValue = when {
+            hovered && isDanger -> AppColors.DangerBg
+            hovered -> Color(0x1FFFFFFF)
+            else -> Color.Transparent
+        },
+        animationSpec = tween(140),
+    )
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 6.dp)
+            .clip(RoundedCornerShape(10.dp))
+            .background(bg)
+            .hoverable(interaction)
+            .pointerHoverIcon(PointerIcon.Hand)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 10.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = if (isDanger) AppColors.DangerText else AppColors.Muted,
+                modifier = Modifier.size(16.dp),
+            )
+            Text(
+                text = label,
+                color = if (isDanger) AppColors.DangerText else AppColors.Text,
+                fontSize = 13.sp,
+                fontWeight = FontWeight.Medium,
+            )
+        }
+        if (!badge.isNullOrBlank()) {
+            Text(
+                text = badge,
+                color = Color.White,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.SemiBold,
+                style = TextStyle(fontFeatureSettings = "tnum"),
+                modifier = Modifier
+                    .clip(RoundedCornerShape(999.dp))
+                    .background(AppColors.Accent)
+                    .padding(horizontal = 7.dp, vertical = 1.dp),
+            )
+        }
     }
 }
 
@@ -198,17 +405,37 @@ private fun SidebarIconButton(
         },
         animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
     )
+    val bg by animateColorAsState(
+        targetValue = when {
+            active -> AppColors.Accent.copy(alpha = 0.20f)
+            hovered -> Color(0x26FFFFFF)
+            else -> Color.Transparent
+        },
+        animationSpec = tween(160),
+    )
+    val border by animateColorAsState(
+        targetValue = when {
+            active -> AppColors.Accent.copy(alpha = 0.55f)
+            hovered -> Color(0x33FFFFFF)
+            else -> Color.Transparent
+        },
+        animationSpec = tween(160),
+    )
+    val tint by animateColorAsState(
+        targetValue = when {
+            active -> AppColors.Text
+            hovered -> AppColors.Text
+            else -> AppColors.Muted
+        },
+        animationSpec = tween(160),
+    )
     Box(
         modifier = Modifier
-            .size(34.dp)
+            .size(36.dp)
             .graphicsLayer { scaleX = scale; scaleY = scale }
             .clip(CircleShape)
-            .background(if (active || hovered) Color(0x38FFFFFF) else Color.Transparent)
-            .border(
-                width = 1.dp,
-                color = if (active || hovered) Color(0x44FFFFFF) else Color.Transparent,
-                shape = CircleShape,
-            )
+            .background(bg)
+            .border(width = 1.dp, color = border, shape = CircleShape)
             .hoverable(interaction)
             .pointerHoverIcon(PointerIcon.Hand)
             .clickable(interactionSource = interaction, indication = ripple(color = Color.White), onClick = onClick),
@@ -217,7 +444,7 @@ private fun SidebarIconButton(
         Icon(
             imageVector = icon,
             contentDescription = tooltip,
-            tint = if (active || hovered) AppColors.Text else AppColors.Muted,
+            tint = tint,
             modifier = Modifier.size(18.dp),
         )
     }
@@ -240,6 +467,7 @@ fun TopHeader(
     yearFilter: String = "",
     onYearFilterChange: (String) -> Unit = {},
     isMaximized: Boolean = false,
+    isCompact: Boolean = false,
     onMinimize: () -> Unit = {},
     onToggleMaximize: () -> Unit = {},
     onCloseApp: () -> Unit = {},
@@ -260,8 +488,13 @@ fun TopHeader(
         modifier = Modifier
             .fillMaxWidth()
             .zIndex(50f)
-            .padding(start = 96.dp, end = 32.dp, top = 16.dp, bottom = 14.dp),
-        verticalArrangement = Arrangement.spacedBy(24.dp),
+            .padding(
+                start = if (isCompact) 16.dp else 96.dp,
+                end = if (isCompact) 16.dp else 32.dp,
+                top = if (isCompact) 12.dp else 16.dp,
+                bottom = if (isCompact) 10.dp else 14.dp,
+            ),
+        verticalArrangement = Arrangement.spacedBy(if (isCompact) 12.dp else 20.dp),
     ) {
         dragWrapper {
             Row(
@@ -274,40 +507,49 @@ fun TopHeader(
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 ProsperityGlassLogo(Modifier.size(width = 40.dp, height = 32.dp))
-                Column {
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(
                         text = buildAnnotatedString {
-                            withStyle(SpanStyle(fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Color.White)) {
+                            withStyle(SpanStyle(fontSize = 20.sp, fontWeight = FontWeight.Bold, color = AppColors.Text)) {
                                 append("Localised Soundtrack ")
                             }
                             withStyle(SpanStyle(fontSize = 12.5.sp, color = AppColors.Muted)) {
                                 append("by ")
                             }
-                            withStyle(SpanStyle(fontSize = 14.5.sp, fontWeight = FontWeight.Bold, color = Color.White)) {
+                            withStyle(SpanStyle(fontSize = 14.5.sp, fontWeight = FontWeight.Bold, color = AppColors.Text)) {
                                 append("Prosperity")
                             }
                             withStyle(SpanStyle(fontSize = 14.5.sp, fontWeight = FontWeight.Bold, color = AppColors.Accent)) {
                                 append(".")
                             }
-                            withStyle(SpanStyle(fontFamily = cintarini, fontSize = 27.sp, color = Color.White)) {
+                            withStyle(SpanStyle(fontFamily = cintarini, fontSize = 27.sp, color = AppColors.Text)) {
                                 append("Music")
                             }
                         },
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
+                    if (!isAddMode && statsText.isNotBlank()) {
+                        Text(
+                            text = statsText,
+                            color = AppColors.Muted,
+                            fontSize = 12.sp,
+                            style = TextStyle(fontFeatureSettings = "tnum"),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
                 }
                 if (com.prosperity.soundtrack.isWebPlatform) {
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(999.dp))
-                            .background(Color(0x286C8CFF))
-                            .border(1.dp, Color(0x666C8CFF), RoundedCornerShape(999.dp))
+                            .background(AppColors.Accent.copy(alpha = 0.16f))
                             .padding(horizontal = 10.dp, vertical = 3.dp),
                     ) {
                         Text(
                             text = "Web",
-                            color = Color(0xFFD6E0FF),
+                            color = AppColors.Text,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.SemiBold,
                         )
@@ -315,6 +557,7 @@ fun TopHeader(
                 }
             }
 
+            if (!isCompact) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -327,18 +570,41 @@ fun TopHeader(
                     activeLang == "all" -> "Search in All..."
                     else -> "Search in ${activeLang.replaceFirstChar { it.uppercase() }}..."
                 }
+                var searchFocused by remember { mutableStateOf(false) }
+                val searchExpanded = searchFocused || searchQuery.isNotEmpty()
+                val searchWidth by animateDpAsState(
+                    targetValue = if (searchExpanded) 324.dp else 236.dp,
+                    animationSpec = spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = Spring.StiffnessMediumLow),
+                )
+                val searchBorder by animateColorAsState(
+                    targetValue = when {
+                        searchFocused -> AppColors.Accent.copy(alpha = 0.8f)
+                        searchQuery.isNotEmpty() -> Color(0x44FFFFFF)
+                        else -> AppColors.BorderSoft
+                    },
+                    animationSpec = tween(180),
+                )
+                val searchBg by animateColorAsState(
+                    targetValue = if (searchFocused) AppColors.Card2 else AppColors.Card,
+                    animationSpec = tween(180),
+                )
                 Row(
                     modifier = Modifier
-                        .width(260.dp)
+                        .width(searchWidth)
                         .height(38.dp)
                         .clip(RoundedCornerShape(999.dp))
-                        .background(AppColors.Card)
-                        .border(1.dp, AppColors.Border, RoundedCornerShape(999.dp))
+                        .background(searchBg)
+                        .border(1.dp, searchBorder, RoundedCornerShape(999.dp))
                         .padding(horizontal = 14.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    Icon(Icons.Rounded.Search, contentDescription = null, tint = AppColors.Muted, modifier = Modifier.size(16.dp))
+                    Icon(
+                        Icons.Rounded.Search,
+                        contentDescription = null,
+                        tint = if (searchFocused) AppColors.Accent else AppColors.Muted,
+                        modifier = Modifier.size(16.dp),
+                    )
                     Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                         if (searchQuery.isEmpty()) {
                             Text(placeholder, color = AppColors.Muted, fontSize = 13.sp, maxLines = 1)
@@ -348,16 +614,23 @@ fun TopHeader(
                             onValueChange = onSearchChange,
                             singleLine = true,
                             textStyle = TextStyle(color = AppColors.Text, fontSize = 13.sp),
-                            cursorBrush = SolidColor(AppColors.Accent2),
-                            modifier = Modifier.fillMaxWidth().focusRequester(searchFocusRequester),
+                            cursorBrush = SolidColor(AppColors.Accent),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .focusRequester(searchFocusRequester)
+                                .onFocusChanged { searchFocused = it.isFocused },
                         )
                     }
-                    if (searchQuery.isNotEmpty()) {
+                    AnimatedVisibility(
+                        visible = searchQuery.isNotEmpty(),
+                        enter = fadeIn(tween(150)) + scaleIn(tween(150)),
+                        exit = fadeOut(tween(120)) + scaleOut(tween(120)),
+                    ) {
                         Icon(
                             Icons.Rounded.Close,
                             contentDescription = "Clear search",
                             tint = AppColors.Muted,
-                            modifier = Modifier.size(15.dp).clickable { onSearchChange("") },
+                            modifier = Modifier.size(15.dp).pointerHoverIcon(PointerIcon.Hand).clickable { onSearchChange("") },
                         )
                     }
                 }
@@ -493,21 +766,121 @@ fun TopHeader(
                     )
                 }
             }
+            } // end if (!isCompact)
         }
         }
 
-        // Centered Language Chips (hidden in Add Movie Search mode)
+        // Compact phone Row 2: full-width Search + Sort
+        if (isCompact && !isAddMode) {
+            val placeholder = when (activeLang) {
+                "__new__" -> "Search in New..."
+                "all" -> "Search movies, songs..."
+                else -> "Search in ${activeLang.replaceFirstChar { it.uppercase() }}..."
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Row(
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(38.dp)
+                        .clip(RoundedCornerShape(999.dp))
+                        .background(AppColors.Card)
+                        .border(1.dp, AppColors.BorderSoft, RoundedCornerShape(999.dp))
+                        .padding(horizontal = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Icon(Icons.Rounded.Search, contentDescription = null, tint = AppColors.Muted, modifier = Modifier.size(16.dp))
+                    Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
+                        if (searchQuery.isEmpty()) {
+                            Text(placeholder, color = AppColors.Muted, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        }
+                        BasicTextField(
+                            value = searchQuery,
+                            onValueChange = onSearchChange,
+                            singleLine = true,
+                            textStyle = TextStyle(color = AppColors.Text, fontSize = 13.sp),
+                            cursorBrush = SolidColor(AppColors.Accent),
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    }
+                    if (searchQuery.isNotEmpty()) {
+                        Icon(
+                            Icons.Rounded.Close,
+                            contentDescription = "Clear search",
+                            tint = AppColors.Muted,
+                            modifier = Modifier.size(15.dp).clickable { onSearchChange("") },
+                        )
+                    }
+                }
+                Row(
+                    modifier = Modifier
+                        .height(38.dp)
+                        .clip(RoundedCornerShape(999.dp))
+                        .background(AppColors.Card)
+                        .border(1.dp, AppColors.BorderSoft, RoundedCornerShape(999.dp))
+                        .clickable {
+                            val opts = SortOption.entries
+                            onSortChange(opts[(opts.indexOf(sortBy) + 1) % opts.size])
+                        }
+                        .padding(horizontal = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    Text(sortBy.label, color = AppColors.Text, fontSize = 12.5.sp)
+                    Icon(Icons.Rounded.SwapVert, contentDescription = null, tint = AppColors.Muted, modifier = Modifier.size(15.dp))
+                }
+            }
+        }
+
+        // Centered Frosted Filter Dock (single pill dock, no floating border clutter)
         if (!isAddMode) {
+        Box(
+            modifier = Modifier.fillMaxWidth(),
+            contentAlignment = Alignment.Center,
+        ) {
         Row(
             modifier = Modifier
-                .fillMaxWidth()
-                .horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                .clip(RoundedCornerShape(999.dp))
+                .background(AppColors.Card)
+                .border(1.dp, AppColors.BorderSoft, RoundedCornerShape(999.dp))
+                .horizontalScroll(rememberScrollState())
+                .padding(horizontal = 6.dp, vertical = 5.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             langChips.forEach { (langKey, count) ->
                 val isActive = langKey == activeLang
                 val interaction = remember { MutableInteractionSource() }
                 val hovered by interaction.collectIsHoveredAsState()
+                val pressed by interaction.collectIsPressedAsState()
+                val chipScale by animateFloatAsState(
+                    targetValue = when {
+                        pressed -> 0.94f
+                        hovered && !isActive -> 1.03f
+                        else -> 1f
+                    },
+                    animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+                )
+                val chipBg by animateColorAsState(
+                    targetValue = when {
+                        isActive -> AppColors.Text
+                        hovered -> Color(0x1FFFFFFF)
+                        else -> Color.Transparent
+                    },
+                    animationSpec = tween(180),
+                )
+                val labelColor by animateColorAsState(
+                    targetValue = when {
+                        isActive -> AppColors.BgBase
+                        hovered -> AppColors.Text
+                        else -> AppColors.Muted
+                    },
+                    animationSpec = tween(180),
+                )
                 val label = when (langKey) {
                     "__new__" -> "New"
                     "all" -> "All"
@@ -515,23 +888,9 @@ fun TopHeader(
                 }
                 Row(
                     modifier = Modifier
+                        .graphicsLayer { scaleX = chipScale; scaleY = chipScale }
                         .clip(RoundedCornerShape(999.dp))
-                        .background(
-                            when {
-                                isActive -> Color.White
-                                hovered -> Color(0x36FFFFFF)
-                                else -> AppColors.Card
-                            }
-                        )
-                        .border(
-                            1.dp,
-                            when {
-                                isActive -> Color.White
-                                hovered -> Color(0x66FFFFFF)
-                                else -> AppColors.Border
-                            },
-                            RoundedCornerShape(999.dp),
-                        )
+                        .background(chipBg)
                         .hoverable(interaction)
                         .pointerHoverIcon(PointerIcon.Hand)
                         .clickable { onLangChange(langKey) }
@@ -541,20 +900,26 @@ fun TopHeader(
                 ) {
                     Text(
                         text = label,
-                        color = if (isActive) Color(0xFF141524) else AppColors.Text,
+                        color = labelColor,
                         fontSize = 12.5.sp,
-                        fontWeight = if (isActive) FontWeight.Bold else FontWeight.Normal,
+                        fontWeight = if (isActive) FontWeight.Bold else FontWeight.Medium,
                     )
-                    if (isActive) {
+                    AnimatedVisibility(
+                        visible = isActive,
+                        enter = fadeIn(tween(180)) + expandHorizontally(tween(180)),
+                        exit = fadeOut(tween(120)) + shrinkHorizontally(tween(120)),
+                    ) {
                         Text(
                             text = count.toString(),
-                            color = Color(0xFF4B5563),
+                            color = AppColors.BgBase.copy(alpha = 0.72f),
                             fontSize = 11.5.sp,
                             fontWeight = FontWeight.SemiBold,
+                            style = TextStyle(fontFeatureSettings = "tnum"),
                         )
                     }
                 }
             }
+        }
         }
         }
     }
@@ -668,6 +1033,7 @@ fun MovieCard(
     movie: MovieEntry,
     activeLang: String,
     hidePoster: Boolean = false,
+    modifier: Modifier = Modifier,
     onBoundsChanged: (Rect) -> Unit = {},
     onClick: (Rect?, String, String?) -> Unit,
 ) {
@@ -676,34 +1042,47 @@ fun MovieCard(
     val pagerState = rememberPagerState(pageCount = { covers.size.coerceAtLeast(1) })
     val interaction = remember { MutableInteractionSource() }
     val hovered by interaction.collectIsHoveredAsState()
+    val pressed by interaction.collectIsPressedAsState()
     val hoverScale by animateFloatAsState(
-        targetValue = if (hovered) 1.035f else 1f,
-        animationSpec = tween(180, easing = FastOutSlowInEasing),
+        targetValue = when {
+            pressed -> 0.97f
+            hovered -> 1.03f
+            else -> 1f
+        },
+        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMediumLow),
+    )
+    val hoverLiftY by animateFloatAsState(
+        targetValue = if (hovered && !pressed) -6f else 0f,
+        animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+    )
+    val cardBorder by animateColorAsState(
+        targetValue = if (hovered) AppColors.Accent.copy(alpha = 0.78f) else Color.Transparent,
+        animationSpec = tween(180),
     )
     var cardRect by remember { mutableStateOf<Rect?>(null) }
 
-    LaunchedEffect(covers) {
-        if (covers.size > 1) {
-            val stagger = ((movie.movieSlug.hashCode().toLong() and 0x7FFFFFFFL) % 2400L)
-            delay(2200L + stagger)
+    LaunchedEffect(covers, hovered) {
+        if (hovered && covers.size > 1) {
+            delay(700L)
             while (true) {
                 val next = (pagerState.currentPage + 1) % covers.size
                 pagerState.animateScrollToPage(
                     page = next,
-                    animationSpec = tween(durationMillis = 650, easing = FastOutSlowInEasing),
+                    animationSpec = tween(durationMillis = 550, easing = FastOutSlowInEasing),
                 )
-                delay(3200L)
+                delay(2200L)
             }
         }
     }
 
     Box(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .aspectRatio(2f / 3f)
             .graphicsLayer {
                 scaleX = hoverScale
                 scaleY = hoverScale
+                translationY = hoverLiftY
                 alpha = if (hidePoster) 0f else 1f
             }
             .onGloballyPositioned { coords ->
@@ -711,9 +1090,9 @@ fun MovieCard(
                 cardRect = r
                 onBoundsChanged(r)
             }
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(16.dp))
             .background(AppColors.Card)
-            .border(1.dp, if (hovered) Color(0x88FFFFFF) else AppColors.BorderSoft, RoundedCornerShape(14.dp))
+            .border(1.dp, cardBorder, RoundedCornerShape(16.dp))
             .hoverable(interaction)
             .pointerHoverIcon(PointerIcon.Hand)
             .clickable {
@@ -754,76 +1133,110 @@ fun MovieCard(
                 )
             }
 
-            // Right-side dots without pill background
+            // Right-side animated dots
             val cur = pagerState.currentPage
             val total = covers.size
             Row(
                 modifier = Modifier
                     .align(Alignment.TopEnd)
-                    .padding(top = 8.dp, end = 8.dp),
+                    .padding(top = 10.dp, end = 10.dp)
+                    .clip(RoundedCornerShape(999.dp))
+                    .background(Color(0x880B0C14))
+                    .padding(horizontal = 6.dp, vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 val windowStart = (cur - 2).coerceIn(0, (total - 6).coerceAtLeast(0))
                 val windowEnd = (windowStart + 6).coerceAtMost(total)
                 for (i in windowStart until windowEnd) {
-                    val dist = kotlin.math.abs(i - cur)
-                    val dotSize = when {
-                        dist == 0 -> 6.dp
-                        dist <= 2 -> 5.dp
-                        dist == 3 -> 3.5.dp
-                        else -> 2.5.dp
-                    }
+                    val isCur = i == cur
+                    val dotW by animateDpAsState(
+                        targetValue = if (isCur) 12.dp else 4.dp,
+                        animationSpec = tween(220),
+                    )
                     Box(
                         modifier = Modifier
-                            .size(dotSize)
+                            .width(dotW)
+                            .height(4.dp)
                             .clip(CircleShape)
-                            .background(if (dist == 0) Color(0xFF5B6CFF) else Color(0xAA9CA3AF)),
+                            .background(if (isCur) AppColors.Accent else Color(0x99CBD5E1)),
                     )
                 }
             }
         }
 
-        // Top-left 48h Recently Added tag
+        // Top-left 48h Recently Added pill (dot + label)
         if (com.prosperity.soundtrack.model.isRecentlyAdded(movie)) {
-            Box(
+            Row(
                 modifier = Modifier
                     .align(Alignment.TopStart)
-                    .padding(top = 8.dp, start = 8.dp)
+                    .padding(top = 10.dp, start = 10.dp)
                     .clip(RoundedCornerShape(999.dp))
-                    .background(Color(0xCC10B981))
-                    .border(1.dp, Color(0x66FFFFFF), RoundedCornerShape(999.dp))
+                    .background(Color(0xD90B1A14))
+                    .border(1.dp, AppColors.Success.copy(alpha = 0.45f), RoundedCornerShape(999.dp))
                     .padding(horizontal = 8.dp, vertical = 3.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(5.dp),
             ) {
+                Box(modifier = Modifier.size(6.dp).clip(CircleShape).background(AppColors.Success))
                 Text(
-                    text = "Recently Added",
+                    text = "New",
                     color = Color.White,
                     fontSize = 10.sp,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.SemiBold,
                 )
             }
         }
 
-        // Bottom title gradient
-        Box(
+        // Bottom title + metadata scrim
+        Column(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()
                 .background(
                     Brush.verticalGradient(
-                        colors = listOf(Color.Transparent, Color(0xCC0D0E1A)),
+                        colors = listOf(Color.Transparent, Color(0x990B0C14), Color(0xEE0B0C14)),
                     )
                 )
-                .padding(horizontal = 10.dp, vertical = 10.dp),
+                .padding(start = 12.dp, end = 12.dp, top = 22.dp, bottom = 10.dp),
+            verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             Text(
                 text = movie.movie,
                 color = Color.White,
-                fontSize = 13.sp,
+                fontSize = 13.5.sp,
+                lineHeight = 18.sp,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = "${movie.year} · ${movie.songs.size} songs",
+                    color = AppColors.Muted,
+                    fontSize = 11.sp,
+                    style = TextStyle(fontFeatureSettings = "tnum"),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                AnimatedVisibility(
+                    visible = hovered && movie.languages.size > 1,
+                    enter = fadeIn(tween(160)),
+                    exit = fadeOut(tween(120)),
+                ) {
+                    Text(
+                        text = "${movie.languages.size} langs",
+                        color = AppColors.Accent,
+                        fontSize = 10.5.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        style = TextStyle(fontFeatureSettings = "tnum"),
+                    )
+                }
+            }
         }
     }
 }

@@ -3,10 +3,12 @@ package com.prosperity.soundtrack.ui
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.foundation.background
@@ -679,6 +681,7 @@ fun AddStep1SearchView(
                             MovieCard(
                                 movie = m,
                                 activeLang = "all",
+                                modifier = Modifier.animateItem(),
                                 onClick = { _, _, _ ->
                                     pendingConfirm = null
                                     pendingDbMovie = m
@@ -1275,28 +1278,37 @@ private fun ShimmerAlbumGrid(modifier: Modifier = Modifier) {
 private fun AlbumSquareCard(
     item: SearchAlbumResult,
     selected: Boolean,
+    modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
     val interaction = remember { MutableInteractionSource() }
     val hovered by interaction.collectIsHoveredAsState()
     val scale by animateFloatAsState(
-        targetValue = if (hovered) 1.04f else 1f,
-        animationSpec = tween(160, easing = FastOutSlowInEasing),
+        targetValue = if (hovered) 1.035f else 1f,
+        animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+    )
+    val liftY by animateFloatAsState(
+        targetValue = if (hovered) -4f else 0f,
+        animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
     )
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
-            .graphicsLayer { scaleX = scale; scaleY = scale }
-            .clip(RoundedCornerShape(14.dp))
+            .graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+                translationY = liftY
+            }
+            .clip(RoundedCornerShape(16.dp))
             .background(
-                if (selected) Color(0x446C8CFF)
-                else if (hovered) Color(0xCC18182A)
-                else Color(0x88141524)
+                if (selected) AppColors.Accent.copy(alpha = 0.22f)
+                else if (hovered) AppColors.Card2
+                else AppColors.Card
             )
             .border(
                 width = if (selected || hovered) 1.5.dp else 1.dp,
-                color = if (selected) AppColors.Accent2 else if (hovered) Color(0x77FFFFFF) else AppColors.BorderSoft,
-                shape = RoundedCornerShape(14.dp),
+                color = if (selected) AppColors.Accent else if (hovered) Color(0x55FFFFFF) else AppColors.BorderSoft,
+                shape = RoundedCornerShape(16.dp),
             )
             .hoverable(interaction)
             .pointerHoverIcon(PointerIcon.Hand)
@@ -1308,7 +1320,7 @@ private fun AlbumSquareCard(
             modifier = Modifier
                 .fillMaxWidth()
                 .aspectRatio(1f)
-                .clip(RoundedCornerShape(10.dp))
+                .clip(RoundedCornerShape(8.dp))
                 .background(AppColors.SurfaceDark),
         ) {
             if (item.image.isNotBlank()) {
