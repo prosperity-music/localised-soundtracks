@@ -484,6 +484,13 @@ fun LocalisedSoundtrackApp(
                             }
                         }
                     },
+                    onToggleDirectAlbum = { entry ->
+                        addSelectedAlbums = if (addSelectedAlbums.any { it.id == entry.id }) {
+                            addSelectedAlbums.filterNot { it.id == entry.id }
+                        } else {
+                            addSelectedAlbums + entry
+                        }
+                    },
                     onRemoveSelected = { id -> addSelectedAlbums = addSelectedAlbums.filterNot { it.id == id } },
                     onNext = {
                         addSelectedAlbums = smartAssignAlbumLanguages(addSelectedAlbums)

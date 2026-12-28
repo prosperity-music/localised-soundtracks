@@ -371,6 +371,7 @@ fun AddStep1SearchView(
     onSelectExistingDbMovie: (MovieEntry) -> Unit = {},
     onQueryChange: (String) -> Unit = {},
     onToggleAlbum: (SearchAlbumResult) -> Unit,
+    onToggleDirectAlbum: (SelectedAlbumEntry) -> Unit = {},
     onRemoveSelected: (String) -> Unit,
     onNext: () -> Unit,
     onCancel: () -> Unit,
@@ -394,6 +395,8 @@ fun AddStep1SearchView(
     var localYearFilter by remember(yearFilter) { mutableStateOf(yearFilter) }
     var selectedLangFilter by remember { mutableStateOf("all") }
     var langMenuOpen by remember { mutableStateOf(false) }
+    var searchModeSongs by remember { mutableStateOf(false) }
+    var songHitsMap by remember { mutableStateOf<Map<String, FetchedSong>>(emptyMap()) }
     val indianLangs = remember {
         listOf("all", "hindi", "tamil", "telugu", "kannada", "malayalam", "marathi", "bengali", "punjabi", "gujarati", "bhojpuri")
     }
@@ -419,12 +422,13 @@ fun AddStep1SearchView(
         }
     }
 
-    LaunchedEffect(query, confirmedTmdb?.tmdbId, selectedLangFilter) {
+    LaunchedEffect(query, confirmedTmdb?.tmdbId, selectedLangFilter, searchModeSongs) {
         if (confirmedTmdb == null) return@LaunchedEffect
         val q = query.trim()
         if (q.length < 2) {
             saavnResults = emptyList()
             ytmResults = emptyList()
+            songHitsMap = emptyMap()
             saavnTotal = 0
             saavnNextToken = null
             ytmNextToken = null
@@ -434,6 +438,7 @@ fun AddStep1SearchView(
         kotlinx.coroutines.delay(80)
         saavnResults = emptyList()
         ytmResults = emptyList()
+        songHitsMap = emptyMap()
         loading = true
         errMsg = null
         saavnTotal = 0
@@ -442,23 +447,79 @@ fun AddStep1SearchView(
         try {
             coroutineScope {
                 val errs = mutableListOf<String>()
-                val jioJob = launch {
-                    val r = runCatching { SoundtrackApi.searchJioSaavnAlbumsPaged(saavnQ, 1) }
-                    r.getOrNull()?.let { jp ->
-                        saavnResults = jp.items.take(50)
-                        saavnTotal = saavnResults.size
-                        loading = false
-                    } ?: r.exceptionOrNull()?.let { errs += "JioSaavn: ${it.message ?: "error"}" }
+                if (searchModeSongs) {
+                    val jioJob = launch {
+                        val r = runCatching { SoundtrackApi.searchJioSaavnSongs(saavnQ) }
+                        r.getOrNull()?.let { songs ->
+                            val newMap = songHitsMap.toMutableMap()
+                            saavnResults = songs.take(10).mapNotNull { fs ->
+                                val sid = fs.jioSaavnId.ifBlank { return@mapNotNull null }
+                                val key = "song:saavn:$sid"
+                                newMap[key] = fs
+                                SearchAlbumResult(
+                                    source = "saavn",
+                                    id = key,
+                                    title = fs.title,
+                                    language = fs.language,
+                                    subtitle = listOfNotNull(
+                                        fmtDur(fs.durationSec).takeIf { fs.durationSec > 0 },
+                                        fs.language.ifBlank { null },
+                                        fs.singers.ifBlank { null },
+                                    ).joinToString(" · "),
+                                    image = fs.coverUrl,
+                                    songCount = 1,
+                                )
+                            }
+                            songHitsMap = newMap
+                            loading = false
+                        } ?: r.exceptionOrNull()?.let { errs += "JioSaavn: ${it.message ?: "error"}" }
+                    }
+                    val ytmJob = launch {
+                        val r = runCatching { SoundtrackApi.searchYtmSongs(q) }
+                        r.getOrNull()?.let { songs ->
+                            val newMap = songHitsMap.toMutableMap()
+                            ytmResults = songs.take(10).mapNotNull { fs ->
+                                val yid = fs.ytId.ifBlank { return@mapNotNull null }
+                                val key = "song:ytm:$yid"
+                                newMap[key] = fs
+                                SearchAlbumResult(
+                                    source = "ytm",
+                                    id = key,
+                                    title = fs.title,
+                                    subtitle = listOfNotNull(
+                                        fmtDur(fs.durationSec).takeIf { fs.durationSec > 0 },
+                                        "YTM Song",
+                                        fs.singers.ifBlank { null },
+                                    ).joinToString(" · "),
+                                    image = fs.coverUrl,
+                                    songCount = 1,
+                                )
+                            }
+                            songHitsMap = newMap
+                            loading = false
+                        } ?: r.exceptionOrNull()?.let { errs += "YT Music: ${it.message ?: "error"}" }
+                    }
+                    jioJob.join()
+                    ytmJob.join()
+                } else {
+                    val jioJob = launch {
+                        val r = runCatching { SoundtrackApi.searchJioSaavnAlbumsPaged(saavnQ, 1) }
+                        r.getOrNull()?.let { jp ->
+                            saavnResults = jp.items.take(50)
+                            saavnTotal = saavnResults.size
+                            loading = false
+                        } ?: r.exceptionOrNull()?.let { errs += "JioSaavn: ${it.message ?: "error"}" }
+                    }
+                    val ytmJob = launch {
+                        val r = runCatching { SoundtrackApi.searchYtmAlbumsPaged(q, null) }
+                        r.getOrNull()?.let { yp ->
+                            ytmResults = yp.items.take(50)
+                            loading = false
+                        } ?: r.exceptionOrNull()?.let { errs += "YT Music: ${it.message ?: "error"}" }
+                    }
+                    jioJob.join()
+                    ytmJob.join()
                 }
-                val ytmJob = launch {
-                    val r = runCatching { SoundtrackApi.searchYtmAlbumsPaged(q, null) }
-                    r.getOrNull()?.let { yp ->
-                        ytmResults = yp.items.take(50)
-                        loading = false
-                    } ?: r.exceptionOrNull()?.let { errs += "YT Music: ${it.message ?: "error"}" }
-                }
-                jioJob.join()
-                ytmJob.join()
                 if (errs.isNotEmpty()) {
                     errMsg = errs.joinToString(" | ")
                 }
@@ -501,14 +562,14 @@ fun AddStep1SearchView(
     }
 
     val yrInt = localYearFilter.trim().takeIf { it.length == 4 }?.toIntOrNull()
-    val combinedResults = remember(saavnResults, ytmResults, yrInt, selectedLangFilter) {
+    val combinedResults = remember(saavnResults, ytmResults, yrInt, selectedLangFilter, searchModeSongs) {
         val jFiltered = saavnResults.filter { item ->
-            val yearOk = yrInt == null || (item.year != null && item.year == yrInt)
+            val yearOk = searchModeSongs || yrInt == null || (item.year != null && item.year == yrInt)
             val langOk = selectedLangFilter == "all" || item.language.equals(selectedLangFilter, ignoreCase = true)
             yearOk && langOk
         }
         val yFiltered = ytmResults.filter { item ->
-            yrInt == null || (item.year != null && item.year == yrInt)
+            searchModeSongs || yrInt == null || (item.year != null && item.year == yrInt)
         }
         val interleaved = mutableListOf<SearchAlbumResult>()
         val maxLen = maxOf(jFiltered.size, yFiltered.size)
@@ -840,7 +901,38 @@ fun AddStep1SearchView(
                     ) {
                         Row(
                             modifier = Modifier
-                                .width(260.dp)
+                                .height(38.dp)
+                                .clip(RoundedCornerShape(999.dp))
+                                .background(AppColors.Card)
+                                .border(1.dp, AppColors.Border, RoundedCornerShape(999.dp))
+                                .padding(3.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(2.dp),
+                        ) {
+                            listOf(false to "Albums", true to "Songs").forEach { (isSongMode, label) ->
+                                val active = searchModeSongs == isSongMode
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxHeight()
+                                        .clip(RoundedCornerShape(999.dp))
+                                        .background(if (active) AppColors.Accent2 else Color.Transparent)
+                                        .pointerHoverIcon(PointerIcon.Hand)
+                                        .clickable { searchModeSongs = isSongMode }
+                                        .padding(horizontal = 12.dp),
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    Text(
+                                        text = label,
+                                        color = if (active) Color.White else AppColors.Muted,
+                                        fontSize = 12.sp,
+                                        fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
+                                    )
+                                }
+                            }
+                        }
+                        Row(
+                            modifier = Modifier
+                                .width(240.dp)
                                 .height(38.dp)
                                 .clip(RoundedCornerShape(999.dp))
                                 .background(AppColors.Card)
@@ -959,7 +1051,34 @@ fun AddStep1SearchView(
                                 AlbumSquareCard(
                                     item = item,
                                     selected = item.id in selectedIds,
-                                    onClick = { onToggleAlbum(item) },
+                                    onClick = {
+                                        if (item.id.startsWith("song:")) {
+                                            val fs = songHitsMap[item.id]
+                                            if (fs != null) {
+                                                val fallbackLang = if (selectedLangFilter != "all") selectedLangFilter else fs.language
+                                                val lang = detectLanguageFromTitle(fs.title, fallbackLang)
+                                                onToggleDirectAlbum(
+                                                    SelectedAlbumEntry(
+                                                        id = item.id,
+                                                        source = item.source,
+                                                        title = fs.title,
+                                                        language = lang,
+                                                        year = confirmedTmdb.year,
+                                                        imageUrl = fs.coverUrl,
+                                                        album = FetchedAlbum(
+                                                            title = fs.album.ifBlank { fs.title },
+                                                            language = lang,
+                                                            year = confirmedTmdb.year,
+                                                            imageUrl = fs.coverUrl,
+                                                            songs = listOf(fs),
+                                                        ),
+                                                    )
+                                                )
+                                            }
+                                        } else {
+                                            onToggleAlbum(item)
+                                        }
+                                    },
                                 )
                             }
                             if (loadingMore) {
