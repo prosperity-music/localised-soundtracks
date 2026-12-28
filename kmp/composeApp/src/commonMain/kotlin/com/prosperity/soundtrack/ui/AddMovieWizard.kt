@@ -575,6 +575,7 @@ fun AddStep1SearchView(
     val selectedSingleAlbumKeys = remember(selectedAlbums) {
         buildSet {
             selectedAlbums.filter { it.album.songs.size == 1 }.forEach { sel ->
+                add("${sel.source}:${sel.id}")
                 sel.album.songs.forEach { s ->
                     if (s.albumId.isNotBlank()) add("saavn:${s.albumId}")
                     if (s.ytAlbumId.isNotBlank()) add("ytm:${s.ytAlbumId}")
@@ -1094,8 +1095,15 @@ fun AddStep1SearchView(
                             gridItems(combinedResults, key = { "${it.source}:${it.id}" }) { item ->
                                 val isSongItem = item.id.startsWith("song:")
                                 val songTrackKey = if (isSongItem) item.id.removePrefix("song:") else ""
+                                val fsSong = if (isSongItem) songHitsMap[item.id] else null
+                                val songAlbumKey = when {
+                                    fsSong == null -> ""
+                                    item.source == "saavn" && fsSong.albumId.isNotBlank() -> "saavn:${fsSong.albumId}"
+                                    item.source == "ytm" && fsSong.ytAlbumId.isNotBlank() -> "ytm:${fsSong.ytAlbumId}"
+                                    else -> ""
+                                }
                                 val isItemSelected = item.id in selectedIds ||
-                                    (isSongItem && songTrackKey in selectedSingleTrackKeys) ||
+                                    (isSongItem && (songTrackKey in selectedSingleTrackKeys || (songAlbumKey.isNotBlank() && songAlbumKey in selectedSingleAlbumKeys))) ||
                                     (!isSongItem && "${item.source}:${item.id}" in selectedSingleAlbumKeys)
                                 AlbumSquareCard(
                                     item = item,

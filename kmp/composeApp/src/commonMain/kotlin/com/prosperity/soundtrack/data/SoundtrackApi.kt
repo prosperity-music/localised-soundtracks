@@ -266,14 +266,16 @@ object SoundtrackApi {
             val dur = more?.get("duration")?.jsonPrimitive?.contentOrNull?.toIntOrNull()
                 ?: o["duration"]?.jsonPrimitive?.contentOrNull?.toIntOrNull() ?: 0
             val img = (o["image"]?.jsonPrimitive?.contentOrNull ?: "").replace("150x150", "500x500")
+            val rawTitle = o["title"]?.jsonPrimitive?.contentOrNull ?: ""
+            val cleanHtmlTitle = rawTitle.replace("&quot;", "\"").replace("&amp;", "&").replace("&#039;", "'")
             FetchedSong(
-                title = o["title"]?.jsonPrimitive?.contentOrNull ?: "",
+                title = cleanHtmlTitle,
                 singers = singers,
                 durationSec = dur,
                 language = o["language"]?.jsonPrimitive?.contentOrNull?.lowercase() ?: "",
                 jioSaavnId = id,
                 coverUrl = img,
-                album = more?.get("album")?.jsonPrimitive?.contentOrNull ?: "",
+                album = (more?.get("album")?.jsonPrimitive?.contentOrNull ?: "").replace("&quot;", "\"").replace("&amp;", "&"),
                 albumId = more?.get("album_id")?.jsonPrimitive?.contentOrNull ?: "",
             )
         }
