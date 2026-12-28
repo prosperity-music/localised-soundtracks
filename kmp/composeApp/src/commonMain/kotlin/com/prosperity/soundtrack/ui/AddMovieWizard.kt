@@ -1532,6 +1532,31 @@ fun AddMovieWizardOverlay(
                             val keys = computeAlbumPairKeys(selectedAlbums)
                             selectedAlbums.groupBy { keys[it.id] ?: it.language.lowercase().ifBlank { "hindi" } }
                         }
+                        LaunchedEffect(prefillDbMovie?.movieSlug) {
+                            val needCovers = selectedAlbums.filter {
+                                !it.id.startsWith("db-") && (it.imageUrl.isBlank() || it.imageUrl.contains("tmdb.org"))
+                            }
+                            if (needCovers.isEmpty()) return@LaunchedEffect
+                            val fetched = coroutineScope {
+                                needCovers.map { sel ->
+                                    async {
+                                        val alb = runCatching {
+                                            if (sel.source == "saavn") SoundtrackApi.getJioSaavnAlbum(sel.id)
+                                            else SoundtrackApi.getYtmAlbum(sel.id)
+                                        }.getOrNull()
+                                        sel.id to alb
+                                    }
+                                }.map { it.await() }.toMap()
+                            }
+                            val updated = selectedAlbums.map { sel ->
+                                val alb = fetched[sel.id]
+                                val img = alb?.imageUrl?.takeIf { it.isNotBlank() }
+                                if (img != null) sel.copy(imageUrl = img, title = alb.title.ifBlank { sel.title }) else sel
+                            }
+                            if (updated != selectedAlbums) {
+                                onUpdateAlbums(updated)
+                            }
+                        }
                         val hasMissingAlbumsOrTracks = remember(langPairs, songGroups) {
                             langPairs.values.any { entries ->
                                 entries.none { it.source == "saavn" } || entries.none { it.source == "ytm" }
