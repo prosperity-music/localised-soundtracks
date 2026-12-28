@@ -20,6 +20,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Rect
@@ -27,7 +28,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.key.*
+import androidx.compose.ui.input.pointer.PointerButton
+import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.PointerIcon
+import androidx.compose.ui.input.pointer.onPointerEvent
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
@@ -43,6 +47,7 @@ import com.prosperity.soundtrack.urlEncode
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun LocalisedSoundtrackApp(
     isMaximized: Boolean = false,
@@ -106,6 +111,8 @@ fun LocalisedSoundtrackApp(
     var songHeroRect by remember { mutableStateOf<Rect?>(null) }
     var songSourceRect by remember { mutableStateOf<Rect?>(null) }
     var songSourceUrl by remember { mutableStateOf("") }
+    var flipJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
+
     var flyUrl by remember { mutableStateOf<String?>(null) }
     var flyFromRect by remember { mutableStateOf<Rect?>(null) }
     var flyToRect by remember { mutableStateOf<Rect?>(null) }
@@ -113,6 +120,15 @@ fun LocalisedSoundtrackApp(
     var hideMovieHero by remember { mutableStateOf(false) }
     var hideSongHero by remember { mutableStateOf(false) }
     var hideGridSlug by remember { mutableStateOf<String?>(null) }
+
+    fun resetFlipState() {
+        hideMovieHero = false
+        hideSongHero = false
+        hideGridSlug = null
+        flyUrl = null
+        flyFromRect = null
+        flyToRect = null
+    }
 
     fun showToast(msg: String) {
         logoutPrompt = false
@@ -165,27 +181,31 @@ fun LocalisedSoundtrackApp(
         refreshComments(m.movieSlug, defaultLang)
 
         if (fromRect != null && coverUrl.isNotBlank()) {
-            scope.launch {
-                movieHeroRect = null
-                hideMovieHero = true
-                hideGridSlug = m.movieSlug
-                flyUrl = coverUrl
-                flyFromRect = fromRect
-                flyToRect = null
-                repeat(8) {
-                    withFrameNanos {}
-                    if (movieHeroRect != null) return@repeat
+            flipJob?.cancel()
+            resetFlipState()
+            flipJob = scope.launch {
+                try {
+                    movieHeroRect = null
+                    repeat(16) {
+                        withFrameNanos {}
+                        if (movieHeroRect != null) return@repeat
+                    }
+                    val target = movieHeroRect
+                    if (target != null && target.width > 0f && target.height > 0f) {
+                        hideMovieHero = true
+                        hideGridSlug = m.movieSlug
+                        flyUrl = coverUrl
+                        flyFromRect = fromRect
+                        flyToRect = target
+                        flyProgress.snapTo(0f)
+                        flyProgress.animateTo(1f, tween(340, easing = FastOutSlowInEasing))
+                    }
+                } finally {
+                    resetFlipState()
                 }
-                val target = movieHeroRect
-                if (target != null && target.width > 0f) {
-                    flyToRect = target
-                    flyProgress.snapTo(0f)
-                    flyProgress.animateTo(1f, tween(340, easing = FastOutSlowInEasing))
-                }
-                hideMovieHero = false
-                hideGridSlug = null
-                flyUrl = null
             }
+        } else {
+            resetFlipState()
         }
     }
 
@@ -197,21 +217,26 @@ fun LocalisedSoundtrackApp(
         val rawPoster = (curLang.takeIf { it.isNotBlank() }?.let { m.artwork?.phoneCoversByLang?.get(it) })
             ?: m.artwork?.phoneCoverUrl ?: ""
         val url = tmdb(rawPoster, "w500")
-        if (from != null && to != null && url.isNotBlank()) {
-            scope.launch {
-                hideMovieHero = true
-                hideGridSlug = m.movieSlug
-                flyUrl = url
-                flyFromRect = from
-                flyToRect = to
-                flyProgress.snapTo(0f)
-                activeModalMovie = null
-                flyProgress.animateTo(1f, tween(340, easing = FastOutSlowInEasing))
-                hideMovieHero = false
-                hideGridSlug = null
-                flyUrl = null
+        if (from != null && to != null && to.width > 0f && url.isNotBlank()) {
+            flipJob?.cancel()
+            resetFlipState()
+            flipJob = scope.launch {
+                try {
+                    hideMovieHero = true
+                    hideGridSlug = m.movieSlug
+                    flyUrl = url
+                    flyFromRect = from
+                    flyToRect = to
+                    flyProgress.snapTo(0f)
+                    activeModalMovie = null
+                    flyProgress.animateTo(1f, tween(340, easing = FastOutSlowInEasing))
+                } finally {
+                    resetFlipState()
+                }
             }
         } else {
+            flipJob?.cancel()
+            resetFlipState()
             activeModalMovie = null
         }
     }
@@ -223,25 +248,30 @@ fun LocalisedSoundtrackApp(
         songSourceRect = fromRect
         songSourceUrl = coverUrl
         if (fromRect != null && coverUrl.isNotBlank()) {
-            scope.launch {
-                songHeroRect = null
-                hideSongHero = true
-                flyUrl = coverUrl
-                flyFromRect = fromRect
-                flyToRect = null
-                repeat(8) {
-                    withFrameNanos {}
-                    if (songHeroRect != null) return@repeat
+            flipJob?.cancel()
+            resetFlipState()
+            flipJob = scope.launch {
+                try {
+                    songHeroRect = null
+                    repeat(16) {
+                        withFrameNanos {}
+                        if (songHeroRect != null) return@repeat
+                    }
+                    val target = songHeroRect
+                    if (target != null && target.width > 0f && target.height > 0f) {
+                        hideSongHero = true
+                        flyUrl = coverUrl
+                        flyFromRect = fromRect
+                        flyToRect = target
+                        flyProgress.snapTo(0f)
+                        flyProgress.animateTo(1f, tween(320, easing = FastOutSlowInEasing))
+                    }
+                } finally {
+                    resetFlipState()
                 }
-                val target = songHeroRect
-                if (target != null && target.width > 0f) {
-                    flyToRect = target
-                    flyProgress.snapTo(0f)
-                    flyProgress.animateTo(1f, tween(320, easing = FastOutSlowInEasing))
-                }
-                hideSongHero = false
-                flyUrl = null
             }
+        } else {
+            resetFlipState()
         }
     }
 
@@ -249,19 +279,25 @@ fun LocalisedSoundtrackApp(
         val from = songHeroRect
         val to = songSourceRect
         val url = songSourceUrl
-        if (from != null && to != null && url.isNotBlank()) {
-            scope.launch {
-                hideSongHero = true
-                flyUrl = url
-                flyFromRect = from
-                flyToRect = to
-                flyProgress.snapTo(0f)
-                activeSong = null
-                flyProgress.animateTo(1f, tween(300, easing = FastOutSlowInEasing))
-                hideSongHero = false
-                flyUrl = null
+        if (from != null && to != null && to.width > 0f && url.isNotBlank()) {
+            flipJob?.cancel()
+            resetFlipState()
+            flipJob = scope.launch {
+                try {
+                    hideSongHero = true
+                    flyUrl = url
+                    flyFromRect = from
+                    flyToRect = to
+                    flyProgress.snapTo(0f)
+                    activeSong = null
+                    flyProgress.animateTo(1f, tween(300, easing = FastOutSlowInEasing))
+                } finally {
+                    resetFlipState()
+                }
             }
         } else {
+            flipJob?.cancel()
+            resetFlipState()
             activeSong = null
         }
     }
@@ -393,25 +429,55 @@ fun LocalisedSoundtrackApp(
         }
     }
 
+    fun handleBackStep(): Boolean = when {
+        lightboxUrl != null -> { lightboxUrl = null; true }
+        showEditDialog -> { showEditDialog = false; true }
+        isAddMode && addWizardStep != AddWizardStep.SEARCH -> {
+            addWizardStep = AddWizardStep.SEARCH; true
+        }
+        isAddMode -> { isAddMode = false; true }
+        showContributionsDialog -> { showContributionsDialog = false; true }
+        showInfoDialog -> { showInfoDialog = false; true }
+        showPendingDialog -> { showPendingDialog = false; true }
+        activeSong != null -> { closeSongWithFlip(); true }
+        activeModalMovie != null -> { closeMovieWithFlip(); true }
+        else -> false
+    }
+
+    val overlayDepth = (if (activeModalMovie != null) 1 else 0) +
+        (if (activeSong != null) 1 else 0) +
+        (if (lightboxUrl != null) 1 else 0) +
+        (if (showInfoDialog) 1 else 0) +
+        (if (showPendingDialog) 1 else 0) +
+        (if (showContributionsDialog) 1 else 0) +
+        (if (showEditDialog) 1 else 0) +
+        (if (isAddMode) 1 else 0)
+
+    var prevOverlayDepth by remember { mutableStateOf(0) }
+    LaunchedEffect(overlayDepth) {
+        if (overlayDepth > prevOverlayDepth) {
+            com.prosperity.soundtrack.pushWebHistoryOverlay()
+        }
+        prevOverlayDepth = overlayDepth
+    }
+
+    DisposableEffect(Unit) {
+        val unregister = com.prosperity.soundtrack.registerWebBackHandler { handleBackStep() }
+        onDispose { unregister() }
+    }
+
     MeshBackground(
         modifier = Modifier
-            .onPreviewKeyEvent { ev ->
-            if (ev.key == Key.Escape && ev.type == KeyEventType.KeyUp) {
-                when {
-                    lightboxUrl != null -> { lightboxUrl = null; true }
-                    showEditDialog -> { showEditDialog = false; true }
-                    isAddMode && addWizardStep != AddWizardStep.SEARCH -> {
-                        addWizardStep = AddWizardStep.SEARCH; true
-                    }
-                    isAddMode -> { isAddMode = false; true }
-                    showInfoDialog -> { showInfoDialog = false; true }
-                    showPendingDialog -> { showPendingDialog = false; true }
-                    activeSong != null -> { closeSongWithFlip(); true }
-                    activeModalMovie != null -> { closeMovieWithFlip(); true }
-                    else -> false
+            .onPointerEvent(PointerEventType.Press) { ev ->
+                if (ev.button == PointerButton.Back) {
+                    handleBackStep()
                 }
-            } else false
-        }
+            }
+            .onPreviewKeyEvent { ev ->
+                if ((ev.key == Key.Escape || ev.key == Key.Back || ev.key == Key.NavigatePrevious) && ev.type == KeyEventType.KeyUp) {
+                    handleBackStep()
+                } else false
+            }
     ) {
         BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val isCompact = maxWidth < 680.dp
@@ -536,7 +602,11 @@ fun LocalisedSoundtrackApp(
                     ),
             ) {
                 if (loadingDb) {
-                    ShimmerMovieGrid(modifier = Modifier.fillMaxSize())
+                    ShimmerMovieGrid(
+                        columns = gridCols,
+                        isCompact = isCompact,
+                        modifier = Modifier.fillMaxSize(),
+                    )
                 } else if (filteredMovies.isEmpty()) {
                     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                         Column(

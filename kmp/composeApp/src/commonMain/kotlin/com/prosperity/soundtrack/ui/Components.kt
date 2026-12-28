@@ -978,7 +978,11 @@ private fun WindowCtrlBtn(
 }
 
 @Composable
-fun ShimmerMovieGrid(modifier: Modifier = Modifier) {
+fun ShimmerMovieGrid(
+    columns: Int = 6,
+    isCompact: Boolean = false,
+    modifier: Modifier = Modifier,
+) {
     val transition = rememberInfiniteTransition()
     val shift by transition.animateFloat(
         initialValue = -300f,
@@ -988,27 +992,29 @@ fun ShimmerMovieGrid(modifier: Modifier = Modifier) {
             repeatMode = RepeatMode.Restart,
         ),
     )
+    val baseCol = if (AppColors.isDarkTheme) Color(0xFF191B2C) else Color(0xFFE2E6F0)
+    val hiCol = if (AppColors.isDarkTheme) Color(0xFF282B44) else Color(0xFFF1F4FA)
     val brush = Brush.linearGradient(
-        colors = listOf(Color(0xFF191B2C), Color(0xFF282B44), Color(0xFF191B2C)),
+        colors = listOf(baseCol, hiCol, baseCol),
         start = androidx.compose.ui.geometry.Offset(shift, shift * 0.4f),
         end = androidx.compose.ui.geometry.Offset(shift + 320f, shift * 0.4f + 320f),
     )
     androidx.compose.foundation.lazy.grid.LazyVerticalGrid(
-        columns = androidx.compose.foundation.lazy.grid.GridCells.Fixed(6),
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
-        verticalArrangement = Arrangement.spacedBy(18.dp),
-        contentPadding = PaddingValues(top = 8.dp, bottom = 36.dp),
+        columns = androidx.compose.foundation.lazy.grid.GridCells.Fixed(columns),
+        horizontalArrangement = Arrangement.spacedBy(if (isCompact) 12.dp else 16.dp),
+        verticalArrangement = Arrangement.spacedBy(if (isCompact) 14.dp else 18.dp),
+        contentPadding = PaddingValues(top = 8.dp, bottom = if (isCompact) 92.dp else 36.dp),
         userScrollEnabled = false,
         modifier = modifier,
     ) {
-        items(18) {
+        items(if (isCompact) 8 else 18) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .aspectRatio(2f / 3f)
-                    .clip(RoundedCornerShape(14.dp))
+                    .clip(RoundedCornerShape(16.dp))
                     .background(brush)
-                    .border(1.dp, AppColors.BorderSoft, RoundedCornerShape(14.dp)),
+                    .border(1.dp, AppColors.BorderSoft, RoundedCornerShape(16.dp)),
             )
         }
     }

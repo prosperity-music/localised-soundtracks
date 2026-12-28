@@ -21,3 +21,5 @@ expect fun startOAuthLoginPlatform(oauthWorker: String, onToken: (String) -> Uni
 expect fun createKtorHttpClient(): HttpClient
 expect fun loadDisplayFontFamily(): FontFamily
 expect fun loadLocalTextFile(paths: List<String>): String?
+expect fun registerWebBackHandler(onBack: () -> Boolean): () -> Unit
+expect fun pushWebHistoryOverlay()

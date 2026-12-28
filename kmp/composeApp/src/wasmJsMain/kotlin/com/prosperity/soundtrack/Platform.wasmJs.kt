@@ -85,3 +85,17 @@ actual fun createKtorHttpClient(): HttpClient = HttpClient(Js)
 actual fun loadDisplayFontFamily(): FontFamily = FontFamily.Default
 
 actual fun loadLocalTextFile(paths: List<String>): String? = null
+
+@JsFun("(cb) => { const h = () => cb(); window.addEventListener('popstate', h); return () => window.removeEventListener('popstate', h); }")
+private external fun jsRegisterPopState(cb: () -> Unit): () -> Unit
+
+@JsFun("() => { try { window.history.pushState({ lsOverlay: true }, ''); } catch(e) {} }")
+private external fun jsPushOverlayState()
+
+actual fun registerWebBackHandler(onBack: () -> Boolean): () -> Unit {
+    return jsRegisterPopState { onBack() }
+}
+
+actual fun pushWebHistoryOverlay() {
+    jsPushOverlayState()
+}

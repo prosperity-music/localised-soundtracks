@@ -147,3 +147,6 @@ actual fun loadLocalTextFile(paths: List<String>): String? {
     }
     return null
 }
+
+actual fun registerWebBackHandler(onBack: () -> Boolean): () -> Unit = {}
+actual fun pushWebHistoryOverlay() {}
