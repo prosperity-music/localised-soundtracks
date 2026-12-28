@@ -1108,7 +1108,7 @@ fun MovieCard(
         } else {
             HorizontalPager(
                 state = pagerState,
-                userScrollEnabled = false,
+                userScrollEnabled = true,
                 modifier = Modifier.fillMaxSize(),
             ) { page ->
                 AsyncImage(
