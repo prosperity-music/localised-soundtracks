@@ -2521,9 +2521,9 @@ fun AddMovieWizardOverlay(
                                         val origVer = origSong?.versions?.get(l)
                                         verMap[l] = SongVersion(
                                             title = v.title,
-                                            id = v.jioSaavnId,
+                                            id = v.jioSaavnId.removePrefix("jio_"),
                                             ytId = v.ytId,
-                                            altIds = (slot.altJio.map { it.jioSaavnId }.filter { it.isNotBlank() } + (origVer?.altIds ?: emptyList())).distinct(),
+                                            altIds = (slot.altJio.map { it.jioSaavnId.removePrefix("jio_") }.filter { it.isNotBlank() } + (origVer?.altIds ?: emptyList())).distinct(),
                                             altYtIds = (slot.altYtm.map { it.ytId }.filter { it.isNotBlank() } + (origVer?.altYtIds ?: emptyList())).distinct(),
                                             durationSec = v.durationSec,
                                             singers = v.singers,
@@ -2789,9 +2789,9 @@ fun AddMovieWizardOverlay(
                                                             s.versions.forEach { (l, v) ->
                                                                 putJsonObject(l) {
                                                                     put("title", v.title)
-                                                                    if (v.id.isNotBlank()) put("id", v.id)
+                                                                    if (v.id.isNotBlank()) put("id", v.id.removePrefix("jio_"))
                                                                     if (v.ytId.isNotBlank()) put("yt_id", v.ytId)
-                                                                    if (v.altIds.isNotEmpty()) putJsonArray("alt_ids") { v.altIds.forEach { add(it) } }
+                                                                    if (v.altIds.isNotEmpty()) putJsonArray("alt_ids") { v.altIds.forEach { add(it.removePrefix("jio_")) } }
                                                                     if (v.altYtIds.isNotEmpty()) putJsonArray("alt_yt_ids") { v.altYtIds.forEach { add(it) } }
                                                                     if (v.durationSec > 0) put("duration_sec", v.durationSec)
                                                                     if (v.singers.isNotBlank()) put("singers", v.singers)
