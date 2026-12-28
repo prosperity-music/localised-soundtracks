@@ -3,11 +3,17 @@ package com.prosperity.soundtrack.ui
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -71,6 +77,7 @@ fun MovieDetailDialog(
     comments: List<IssueComment>,
     commentsLoading: Boolean,
     hideHeroPoster: Boolean = false,
+    showSkeleton: Boolean = false,
     onHeroPosterBounds: (Rect) -> Unit = {},
     onSelectLang: (String) -> Unit,
     onClose: () -> Unit,
@@ -239,8 +246,85 @@ fun MovieDetailDialog(
 
             @Composable
             fun InfoColumn(infoMod: Modifier = Modifier) {
-                Column(
+                Crossfade(
+                    targetState = showSkeleton,
+                    animationSpec = tween(220),
                     modifier = infoMod,
+                ) { loadingSkeleton ->
+                    if (loadingSkeleton) {
+                        val shTrans = rememberInfiniteTransition()
+                        val shShift by shTrans.animateFloat(
+                            initialValue = -260f,
+                            targetValue = 760f,
+                            animationSpec = infiniteRepeatable(
+                                animation = tween(durationMillis = 1100, easing = LinearEasing),
+                                repeatMode = RepeatMode.Restart,
+                            ),
+                        )
+                        val shBase = if (AppColors.isDarkTheme || hasDarkBackdrop) Color(0xFF1D2033) else Color(0xFFE2E6F0)
+                        val shHi = if (AppColors.isDarkTheme || hasDarkBackdrop) Color(0xFF2E324D) else Color(0xFFF1F4FA)
+                        val shBrush = Brush.linearGradient(
+                            colors = listOf(shBase, shHi, shBase),
+                            start = Offset(shShift, shShift * 0.3f),
+                            end = Offset(shShift + 260f, shShift * 0.3f + 260f),
+                        )
+                        Column(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalAlignment = if (isCompact) Alignment.CenterHorizontally else if (isLeftFocus) Alignment.End else Alignment.Start,
+                            verticalArrangement = Arrangement.spacedBy(14.dp),
+                        ) {
+                            // Title skeleton
+                            Box(
+                                modifier = Modifier
+                                    .width(if (isCompact) 200.dp else 280.dp)
+                                    .height(34.dp)
+                                    .clip(RoundedCornerShape(10.dp))
+                                    .background(shBrush),
+                            )
+                            // Metadata pills skeleton
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Box(Modifier.width(56.dp).height(28.dp).clip(RoundedCornerShape(999.dp)).background(shBrush))
+                                Box(Modifier.width(124.dp).height(28.dp).clip(RoundedCornerShape(999.dp)).background(shBrush))
+                                Box(Modifier.width(140.dp).height(28.dp).clip(RoundedCornerShape(999.dp)).background(shBrush))
+                            }
+                            // Action pills skeleton
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Box(Modifier.width(86.dp).height(36.dp).clip(RoundedCornerShape(999.dp)).background(shBrush))
+                                Box(Modifier.width(96.dp).height(36.dp).clip(RoundedCornerShape(999.dp)).background(shBrush))
+                            }
+                            Spacer(Modifier.height(if (isCompact) 14.dp else 36.dp))
+                            Box(Modifier.width(96.dp).height(18.dp).clip(RoundedCornerShape(6.dp)).background(shBrush))
+                            // Song cards skeleton
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(if (isCompact) 10.dp else 12.dp),
+                            ) {
+                                repeat(if (isCompact) 3 else 4) {
+                                    Column(
+                                        modifier = if (isCompact) Modifier.weight(1f) else Modifier.width(152.dp),
+                                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                                    ) {
+                                        Box(
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .aspectRatio(2f / 3f)
+                                                .clip(RoundedCornerShape(14.dp))
+                                                .background(shBrush),
+                                        )
+                                        Box(
+                                            modifier = Modifier
+                                                .fillMaxWidth(0.72f)
+                                                .height(12.dp)
+                                                .clip(RoundedCornerShape(6.dp))
+                                                .background(shBrush),
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    } else {
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
                     horizontalAlignment = if (isLeftFocus) Alignment.End else Alignment.Start,
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
@@ -576,7 +660,9 @@ fun MovieDetailDialog(
                             }
                         }
                     }
+                    }
                 }
+            }
 
             if (isCompact) {
                 Column(

@@ -118,11 +118,13 @@ fun LocalisedSoundtrackApp(
     var flyToRect by remember { mutableStateOf<Rect?>(null) }
     val flyProgress = remember { Animatable(0f) }
     var hideMovieHero by remember { mutableStateOf(false) }
+    var isMovieFlying by remember { mutableStateOf(false) }
     var hideSongHero by remember { mutableStateOf(false) }
     var hideGridSlug by remember { mutableStateOf<String?>(null) }
 
     fun resetFlipState() {
         hideMovieHero = false
+        isMovieFlying = false
         hideSongHero = false
         hideGridSlug = null
         flyUrl = null
@@ -187,6 +189,7 @@ fun LocalisedSoundtrackApp(
                 try {
                     movieHeroRect = null
                     hideMovieHero = true
+                    isMovieFlying = true
                     hideGridSlug = m.movieSlug
                     flyUrl = coverUrl
                     flyFromRect = fromRect
@@ -201,8 +204,9 @@ fun LocalisedSoundtrackApp(
                         flyToRect = target
                         flyProgress.animateTo(1f, tween(300, easing = FastOutSlowInEasing))
                     }
-                    // Reveal destination first, then drop fly overlay on the next frame to prevent 1-frame blink
+                    // Reveal poster & crossfade shimmer -> real content once poster lands
                     hideMovieHero = false
+                    isMovieFlying = false
                     hideGridSlug = null
                     withFrameNanos {}
                 } finally {
@@ -781,11 +785,11 @@ fun LocalisedSoundtrackApp(
         )
         } // end BoxWithConstraints
 
-        // Movie Detail Modal (pure fade so FLIP heroRect is never distorted by parent scale)
+        // Movie Detail Modal (fast scrim fade so FLIP poster flies first while shimmer holds layout)
         AnimatedVisibility(
             visible = activeModalMovie != null,
-            enter = fadeIn(tween(240)),
-            exit = fadeOut(tween(200)),
+            enter = fadeIn(tween(120)),
+            exit = fadeOut(tween(180)),
         ) {
             activeModalMovie?.let { m ->
                 val poll = findPollIssue(m.movieSlug, "", modalLang)
@@ -796,6 +800,7 @@ fun LocalisedSoundtrackApp(
                     comments = comments,
                     commentsLoading = commentsLoading,
                     hideHeroPoster = hideMovieHero,
+                    showSkeleton = isMovieFlying,
                     onHeroPosterBounds = { movieHeroRect = it },
                     onSelectLang = { l ->
                         modalLang = l
