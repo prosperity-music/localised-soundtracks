@@ -147,7 +147,7 @@ def pick_segment_starts(duration_sec: int, attempt: int = 0) -> list[int]:
     return list(dict.fromkeys(max(usable_start, min(usable_end, round(usable_start + span * f))) for f in fracs))
 
 
-def extract_envelope(audio_url: str, ua: str, start_sec: int) -> list[float] | None:
+def extract_envelope(audio_url: str, ua: str, start_sec: int, seg_sec: int = SEGMENT_SEC) -> list[float] | None:
     filters = [
         f"pan=mono|c0=c0-c1,highpass=f=60,lowpass=f=1800,aresample={SAMPLE_RATE}",
         f"pan=mono|c0=0.5*c0+0.5*c1,highpass=f=60,lowpass=f=1800,aresample={SAMPLE_RATE}",
@@ -159,7 +159,7 @@ def extract_envelope(audio_url: str, ua: str, start_sec: int) -> list[float] | N
                     "ffmpeg", "-hide_banner", "-loglevel", "error",
                     "-user_agent", ua,
                     "-reconnect", "1", "-reconnect_streamed", "1", "-reconnect_delay_max", "2",
-                    "-ss", str(start_sec), "-t", str(SEGMENT_SEC),
+                    "-ss", str(start_sec), "-t", str(seg_sec),
                     "-i", audio_url, "-vn", "-af", flt,
                     "-f", "s16le", "-acodec", "pcm_s16le", "pipe:1",
                 ],
@@ -178,12 +178,13 @@ def extract_envelope(audio_url: str, ua: str, start_sec: int) -> list[float] | N
     return None
 
 
-def sliding_corr(a: list[float], b: list[float], max_lag: int = 250) -> float:
+def sliding_corr_best(a: list[float], b: list[float], max_lag: int = 250, step: int = 2) -> tuple[float, int]:
     n = min(len(a), len(b))
     if n < 100:
-        return 0.0
+        return 0.0, 0
     best = 0.0
-    for lag in range(-max_lag, max_lag + 1, 2):
+    best_lag = 0
+    for lag in range(-max_lag, max_lag + 1, step):
         start = max(0, -lag)
         end = min(n, n - lag)
         if end - start < 100:
@@ -203,7 +204,12 @@ def sliding_corr(a: list[float], b: list[float], max_lag: int = 250) -> float:
             c = max(0.0, min(1.0, num / den))
             if c > best:
                 best = c
-    return best
+                best_lag = lag
+    return best, best_lag
+
+
+def sliding_corr(a: list[float], b: list[float], max_lag: int = 250) -> float:
+    return sliding_corr_best(a, b, max_lag=max_lag, step=2)[0]
 
 
 def verify_movie_beats(payload: dict) -> tuple[bool, list[str]]:
@@ -214,6 +220,21 @@ def verify_movie_beats(payload: dict) -> tuple[bool, list[str]]:
     report: list[str] = []
     all_ok = True
 
+    def resolve_ver_url(ver: dict) -> tuple[str, str] | None:
+        jio_id = str(ver.get("id") or "").strip()
+        yt_id = str(ver.get("yt_id") or "").strip()
+        key_id = jio_id or yt_id
+        if not key_id:
+            return None
+        if key_id not in url_cache:
+            resolved = resolve_jiosaavn_url(jio_id) if jio_id else None
+            if not resolved and yt_id:
+                resolved = resolve_audio_url(yt_id, vd)
+            if not resolved:
+                return None
+            url_cache[key_id] = resolved
+        return url_cache[key_id]
+
     def get_fp(ver: dict, starts: list[int]) -> list[list[float]] | None:
         jio_id = str(ver.get("id") or "").strip()
         yt_id = str(ver.get("yt_id") or "").strip()
@@ -223,14 +244,10 @@ def verify_movie_beats(payload: dict) -> tuple[bool, list[str]]:
         ck = f"{key_id}_{starts}"
         if ck in fp_cache:
             return fp_cache[ck]
-        if key_id not in url_cache:
-            resolved = resolve_jiosaavn_url(jio_id) if jio_id else None
-            if not resolved and yt_id:
-                resolved = resolve_audio_url(yt_id, vd)
-            if not resolved:
-                return None
-            url_cache[key_id] = resolved
-        u, ua = url_cache[key_id]
+        res_pair = resolve_ver_url(ver)
+        if not res_pair:
+            return None
+        u, ua = res_pair
         envs = [extract_envelope(u, ua, st) for st in starts]
         if any(e is None for e in envs) and yt_id:
             # Fallback via yt-dlp temp file
@@ -279,27 +296,49 @@ def verify_movie_beats(payload: dict) -> tuple[bool, list[str]]:
                 all_ok = False
                 report.append(f"FAIL {s.get('canonical_title')} [{lang}]: duration diff {dur_diff}s")
                 continue
-            cmp_starts = pick_segment_starts(min(dur, tgt_dur), 0) if dur_diff > 15 else starts
-            fp_ref = get_fp(ref_v, cmp_starts) if dur_diff > 15 else fp_a
-            fp_b = get_fp(tgt_v, cmp_starts)
-            if not fp_ref or not fp_b:
-                all_ok = False
-                report.append(f"FAIL {s.get('canonical_title')} [{lang}]: could not extract beat segments")
-                continue
-            scores = [sliding_corr(fp_ref[i], fp_b[i]) for i in range(min(len(fp_ref), len(fp_b)))]
-            raw = (sum(scores) / len(scores)) * 0.6 + max(scores) * 0.4
+            offset_sec = 0.0
+            if dur_diff > 10:
+                win_len = max(25, min(60, min(dur, tgt_dur) - 20))
+                start_a = max(10, dur // 2 - win_len // 2)
+                start_b = max(10, tgt_dur // 2 - win_len // 2)
+                url_a = resolve_ver_url(ref_v)
+                url_b = resolve_ver_url(tgt_v)
+                env_a = extract_envelope(url_a[0], url_a[1], start_a, win_len) if url_a else None
+                env_b = extract_envelope(url_b[0], url_b[1], start_b, win_len) if url_b else None
+                if not env_a or not env_b:
+                    all_ok = False
+                    report.append(f"FAIL {s.get('canonical_title')} [{lang}]: could not extract beat window")
+                    continue
+                max_l = min(4500, (dur_diff + 15) * SAMPLE_RATE)
+                raw, best_lag = sliding_corr_best(env_a, env_b, max_lag=max_l, step=10)
+                offset_sec = round((start_b - start_a) + (best_lag / SAMPLE_RATE), 1)
+            else:
+                fp_b = get_fp(tgt_v, starts)
+                if not fp_a or not fp_b:
+                    all_ok = False
+                    report.append(f"FAIL {s.get('canonical_title')} [{lang}]: could not extract beat segments")
+                    continue
+                pairs = [sliding_corr_best(fp_a[i], fp_b[i]) for i in range(min(len(fp_a), len(fp_b)))]
+                scores = [p[0] for p in pairs]
+                raw = (sum(scores) / len(scores)) * 0.6 + max(scores) * 0.4
+                best_idx = max(range(len(pairs)), key=lambda i: pairs[i][0])
+                offset_sec = round(pairs[best_idx][1] / SAMPLE_RATE, 1)
             movie_low = str(patch.get("movie") or "").strip().lower()
             same_movie_album = bool(movie_low) and (
                 movie_low in str(ref_v.get("album") or "").lower()
                 and movie_low in str(tgt_v.get("album") or "").lower()
             )
-            bonus = 12 if dur_diff <= 4 else (5 if dur_diff <= 8 else (0 if same_movie_album else -15))
+            bonus = 12 if dur_diff <= 4 else (5 if dur_diff <= 8 else (0 if same_movie_album or dur_diff <= 60 else -15))
             pct = max(5, min(99, round(raw * 165.0 + bonus)))
+            tgt_v["beat_score"] = pct
+            if abs(offset_sec) >= 1.0:
+                tgt_v["beat_offset_sec"] = offset_sec
+                ref_v.setdefault("beat_offset_sec", 0.0)
             if pct < APPROVE_THRESHOLD:
                 all_ok = False
-                report.append(f"FAIL {s.get('canonical_title')} [{lang}]: {pct}%")
+                report.append(f"FAIL {s.get('canonical_title')} [{lang}]: {pct}% (offset {offset_sec:+.1f}s)")
             else:
-                report.append(f"OK   {s.get('canonical_title')} [{lang}]: {pct}% (diff {dur_diff}s)")
+                report.append(f"OK   {s.get('canonical_title')} [{lang}]: {pct}% (offset {offset_sec:+.1f}s)")
     return all_ok, report
 
 
