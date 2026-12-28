@@ -2671,6 +2671,7 @@ private fun TmdbArtworkGalleryPane(
     modifier: Modifier = Modifier,
 ) {
     val clipboard = androidx.compose.ui.platform.LocalClipboardManager.current
+    val scope = rememberCoroutineScope()
     var activeTab by remember { mutableStateOf(0) } // 0 = Posters (2:3), 1 = Backdrops (16:9)
     var detail by remember(tmdbId, initialDetail) { mutableStateOf(initialDetail) }
     var loading by remember { mutableStateOf(false) }
@@ -2720,6 +2721,29 @@ private fun TmdbArtworkGalleryPane(
                 GlassButton(text = "← Back to Preview", onClick = onBack)
                 SelectableChip("Posters (2:3) · ${posters.size}", activeTab == 0) { activeTab = 0 }
                 SelectableChip("Backdrops (16:9) · ${backdrops.size}", activeTab == 1) { activeTab = 1 }
+                GlassButton(
+                    text = if (loading) "Refreshing..." else "↻ Refresh",
+                    onClick = {
+                        if (loading) return@GlassButton
+                        scope.launch {
+                            loading = true
+                            errMsg = null
+                            try {
+                                val resolvedId = detail?.tmdbId ?: tmdbId ?: run {
+                                    val hits = SoundtrackApi.searchTmdbMovies(movieTitle.trim())
+                                    hits.firstOrNull { movieYear == null || it.year == movieYear }?.tmdbId ?: hits.firstOrNull()?.tmdbId
+                                }
+                                if (resolvedId != null && resolvedId > 0) {
+                                    detail = SoundtrackApi.getTmdbMovieDetail(resolvedId, forceRefresh = true)
+                                }
+                            } catch (e: Exception) {
+                                errMsg = e.message ?: "Refresh failed"
+                            } finally {
+                                loading = false
+                            }
+                        }
+                    },
+                )
             }
             if (copiedUrl != null) {
                 Text("✓ Copied! Go back & click Paste", color = Color(0xFF4ADE80), fontSize = 12.5.sp, fontWeight = FontWeight.Bold)

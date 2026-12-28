@@ -173,7 +173,8 @@ class Handler(BaseHTTPRequestHandler):
                 self._send_json(400, {"error": "Invalid TMDB id"})
                 return
             ck = f"movie:{mid}"
-            cached = cache_get(ck)
+            nocache = (qs.get("nocache") or ["0"])[0] == "1"
+            cached = None if nocache else cache_get(ck)
             if cached is not None:
                 self._send_json(200, cached)
                 return
@@ -183,8 +184,8 @@ class Handler(BaseHTTPRequestHandler):
                 yr = int(rel[:4]) if len(rel) >= 4 and rel[:4].isdigit() else None
                 crew = (m.get("credits") or {}).get("crew") or []
                 composers = [c.get("name") for c in crew if c.get("job") in ("Original Music Composer", "Music") and c.get("name")]
-                posters = [f"https://image.tmdb.org/t/p/original{p['file_path']}" for p in ((m.get("images") or {}).get("posters") or [])[:40] if p.get("file_path")]
-                backdrops = [f"https://image.tmdb.org/t/p/original{b['file_path']}" for b in ((m.get("images") or {}).get("backdrops") or [])[:40] if b.get("file_path")]
+                posters = [f"https://image.tmdb.org/t/p/original{p['file_path']}" for p in ((m.get("images") or {}).get("posters") or []) if p.get("file_path")]
+                backdrops = [f"https://image.tmdb.org/t/p/original{b['file_path']}" for b in ((m.get("images") or {}).get("backdrops") or []) if b.get("file_path")]
                 payload = {
                     "tmdb_id": m.get("id"),
                     "title": m.get("title") or m.get("original_title") or "",

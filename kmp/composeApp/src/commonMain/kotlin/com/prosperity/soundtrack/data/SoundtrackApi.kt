@@ -788,8 +788,9 @@ object SoundtrackApi {
         }
     }
 
-    suspend fun getTmdbMovieDetail(tmdbId: Int): TmdbMovieDetail? = withContext(ioDispatcher) {
-        val res = client.get("$ORACLE_API/tmdb/movie/$tmdbId")
+    suspend fun getTmdbMovieDetail(tmdbId: Int, forceRefresh: Boolean = false): TmdbMovieDetail? = withContext(ioDispatcher) {
+        val url = if (forceRefresh) "$ORACLE_API/tmdb/movie/$tmdbId?nocache=1" else "$ORACLE_API/tmdb/movie/$tmdbId"
+        val res = client.get(url)
         if (!res.status.isSuccess()) return@withContext null
         val obj = json.parseToJsonElement(res.bodyAsText()).jsonObject
         TmdbMovieDetail(
