@@ -120,10 +120,10 @@ fun MovieDetailDialog(
             .fillMaxSize()
             .background(AppColors.ModalBg),
     ) {
-        // Fixed Full-Bleed TV Wide Backdrop with smooth Crossfade on language switch
+        // Fixed Full-Bleed TV Wide Backdrop with smooth Crossfade (deferred until poster lands so FLIP animation never stutters)
         Crossfade(
-            targetState = wideUrl,
-            animationSpec = tween(320),
+            targetState = if (showSkeleton) "" else wideUrl,
+            animationSpec = tween(280),
             modifier = Modifier.fillMaxSize(),
         ) { targetWide ->
             if (targetWide.isNotBlank()) {
@@ -273,10 +273,10 @@ fun MovieDetailDialog(
                             horizontalAlignment = if (isCompact) Alignment.CenterHorizontally else if (isLeftFocus) Alignment.End else Alignment.Start,
                             verticalArrangement = Arrangement.spacedBy(14.dp),
                         ) {
-                            // Title skeleton
+                            // Title + subtitle skeleton
                             Box(
                                 modifier = Modifier
-                                    .width(if (isCompact) 200.dp else 280.dp)
+                                    .width(if (isCompact) 210.dp else 300.dp)
                                     .height(34.dp)
                                     .clip(RoundedCornerShape(10.dp))
                                     .background(shBrush),
@@ -289,35 +289,67 @@ fun MovieDetailDialog(
                             }
                             // Action pills skeleton
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Box(Modifier.width(86.dp).height(36.dp).clip(RoundedCornerShape(999.dp)).background(shBrush))
-                                Box(Modifier.width(96.dp).height(36.dp).clip(RoundedCornerShape(999.dp)).background(shBrush))
+                                Box(Modifier.width(78.dp).height(36.dp).clip(RoundedCornerShape(999.dp)).background(shBrush))
+                                Box(Modifier.width(88.dp).height(36.dp).clip(RoundedCornerShape(999.dp)).background(shBrush))
+                                Box(Modifier.width(136.dp).height(36.dp).clip(RoundedCornerShape(999.dp)).background(shBrush))
                             }
                             Spacer(Modifier.height(if (isCompact) 14.dp else 36.dp))
-                            Box(Modifier.width(96.dp).height(18.dp).clip(RoundedCornerShape(6.dp)).background(shBrush))
-                            // Song cards skeleton
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(if (isCompact) 10.dp else 12.dp),
-                            ) {
-                                repeat(if (isCompact) 3 else 4) {
-                                    Column(
-                                        modifier = if (isCompact) Modifier.weight(1f) else Modifier.width(152.dp),
-                                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                            Box(Modifier.width(110.dp).height(18.dp).clip(RoundedCornerShape(6.dp)).background(shBrush))
+                            // Song cards skeleton (2 rows of 3 on phone, 5 cards on desktop)
+                            if (isCompact) {
+                                repeat(2) {
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.spacedBy(10.dp),
                                     ) {
-                                        Box(
-                                            modifier = Modifier
-                                                .fillMaxWidth()
-                                                .aspectRatio(2f / 3f)
-                                                .clip(RoundedCornerShape(14.dp))
-                                                .background(shBrush),
-                                        )
-                                        Box(
-                                            modifier = Modifier
-                                                .fillMaxWidth(0.72f)
-                                                .height(12.dp)
-                                                .clip(RoundedCornerShape(6.dp))
-                                                .background(shBrush),
-                                        )
+                                        repeat(3) {
+                                            Column(
+                                                modifier = Modifier.weight(1f),
+                                                verticalArrangement = Arrangement.spacedBy(6.dp),
+                                            ) {
+                                                Box(
+                                                    modifier = Modifier
+                                                        .fillMaxWidth()
+                                                        .aspectRatio(2f / 3f)
+                                                        .clip(RoundedCornerShape(12.dp))
+                                                        .background(shBrush),
+                                                )
+                                                Box(
+                                                    modifier = Modifier
+                                                        .fillMaxWidth(0.72f)
+                                                        .height(12.dp)
+                                                        .clip(RoundedCornerShape(6.dp))
+                                                        .background(shBrush),
+                                                )
+                                            }
+                                        }
+                                    }
+                                }
+                            } else {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                ) {
+                                    repeat(5) {
+                                        Column(
+                                            modifier = Modifier.width(152.dp),
+                                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                                        ) {
+                                            Box(
+                                                modifier = Modifier
+                                                    .fillMaxWidth()
+                                                    .aspectRatio(2f / 3f)
+                                                    .clip(RoundedCornerShape(14.dp))
+                                                    .background(shBrush),
+                                            )
+                                            Box(
+                                                modifier = Modifier
+                                                    .fillMaxWidth(0.72f)
+                                                    .height(12.dp)
+                                                    .clip(RoundedCornerShape(6.dp))
+                                                    .background(shBrush),
+                                            )
+                                        }
                                     }
                                 }
                             }

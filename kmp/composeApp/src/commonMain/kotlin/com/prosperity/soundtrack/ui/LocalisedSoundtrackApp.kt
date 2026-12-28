@@ -2,6 +2,7 @@ package com.prosperity.soundtrack.ui
 
 import androidx.compose.animation.*
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -202,7 +203,7 @@ fun LocalisedSoundtrackApp(
                     val target = movieHeroRect
                     if (target != null && target.width > 0f && target.height > 0f) {
                         flyToRect = target
-                        flyProgress.animateTo(1f, tween(300, easing = FastOutSlowInEasing))
+                        flyProgress.animateTo(1f, tween(340, easing = CubicBezierEasing(0.18f, 1f, 0.32f, 1f)))
                     }
                     // Reveal poster & crossfade shimmer -> real content once poster lands
                     hideMovieHero = false
@@ -785,10 +786,10 @@ fun LocalisedSoundtrackApp(
         )
         } // end BoxWithConstraints
 
-        // Movie Detail Modal (fast scrim fade so FLIP poster flies first while shimmer holds layout)
+        // Movie Detail Modal (instant entry so FLIP poster launches on frame 1 without pause)
         AnimatedVisibility(
             visible = activeModalMovie != null,
-            enter = fadeIn(tween(120)),
+            enter = EnterTransition.None,
             exit = fadeOut(tween(180)),
         ) {
             activeModalMovie?.let { m ->
