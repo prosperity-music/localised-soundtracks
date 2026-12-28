@@ -81,6 +81,9 @@ private fun albumMatchScore(jio: SelectedAlbumEntry, ytm: SelectedAlbumEntry): I
     val jioSongs = jio.album.songs
     val ytmSongs = ytm.album.songs
     var score = if (jioSongs.size == ytmSongs.size) 120 else -abs(jioSongs.size - ytmSongs.size) * 18
+    if ((jioSongs.size == 1) != (ytmSongs.size == 1)) {
+        score -= 500
+    }
     if (isBgmSoundtrackTitle(jio.title, jio.source) != isBgmSoundtrackTitle(ytm.title, ytm.source)) {
         score -= 150
     }
@@ -104,10 +107,16 @@ private fun computeAlbumPairKeys(selectedAlbums: List<SelectedAlbumEntry>): Map<
     for (entry in selectedAlbums) {
         val baseLang = entry.language.lowercase().ifBlank { "hindi" }
         val isOst = isBgmSoundtrackTitle(entry.title, entry.source)
-        var key = if (isOst) "$baseLang (OST)" else baseLang
+        val isSingle = entry.album.songs.size == 1
+        val baseKey = when {
+            isSingle -> "$baseLang (single)"
+            isOst -> "$baseLang (OST)"
+            else -> baseLang
+        }
+        var key = baseKey
         var idx = 2
         while (entry.source in (usedBuckets[key] ?: emptySet())) {
-            key = if (isOst) "$baseLang (OST #$idx)" else "$baseLang #$idx"
+            key = if (isSingle) "$baseLang (single #$idx)" else if (isOst) "$baseLang (OST #$idx)" else "$baseLang #$idx"
             idx++
         }
         usedBuckets.getOrPut(key) { HashSet() }.add(entry.source)
@@ -127,7 +136,8 @@ fun smartAssignAlbumLanguages(selectedAlbums: List<SelectedAlbumEntry>): List<Se
     explicitYtms.forEach { ytm ->
         val lang = KNOWN_LANGS.first { ytm.title.lowercase().contains(it) }
         assignedLang[ytm.id] = lang
-        jioAlbums.filter { it.language.lowercase() == lang && it.id !in usedJioIds }
+        val ySingle = ytm.album.songs.size == 1
+        jioAlbums.filter { it.language.lowercase() == lang && it.id !in usedJioIds && (it.album.songs.size == 1) == ySingle }
             .maxByOrNull { albumMatchScore(it, ytm) }
             ?.let { usedJioIds.add(it.id) }
     }
@@ -1557,10 +1567,19 @@ fun AddMovieWizardOverlay(
                                 onUpdateAlbums(updated)
                             }
                         }
-                        val hasMissingAlbumsOrTracks = remember(langPairs, songGroups) {
+                        val orderedLangs = remember(langPairs, songGroups) {
+                            val nonSinglePairs = langPairs.entries
+                                .filterNot { (_, entries) -> entries.all { it.album.songs.size == 1 } }
+                                .map { it.key }
+                            (nonSinglePairs + songGroups.flatMap { g -> g.versions.keys.map { it.substringBefore("#") } }).distinct()
+                        }
+                        val hasMissingAlbumsOrTracks = remember(langPairs, songGroups, orderedLangs) {
                             langPairs.values.any { entries ->
                                 entries.none { it.source == "saavn" } || entries.none { it.source == "ytm" }
-                            } || songGroups.any { g -> g.versions.values.any { it.jio == null || it.ytm == null } }
+                            } || songGroups.any { g ->
+                                orderedLangs.any { l -> g.versions.keys.none { it.substringBefore("#") == l } } ||
+                                    g.versions.values.any { it.jio == null || it.ytm == null }
+                            }
                         }
                         val singleLangGroupCount = remember(songGroups) {
                             songGroups.count { g ->
@@ -1647,20 +1666,43 @@ fun AddMovieWizardOverlay(
                                                         val updatedGroups = songGroups.map { g ->
                                                             var changed = false
                                                             val newVers = LinkedHashMap(g.versions)
-                                                            for ((vKey, slot) in g.versions) {
-                                                                val l = vKey.substringBefore("#")
-                                                                val ref = slot.jio ?: slot.ytm ?: continue
-                                                                val cleanTitle = cleanSongTitle(ref.title).ifBlank { g.canonicalTitle }
-                                                                val dur = if (ref.durationSec > 0) ref.durationSec else g.approxDurationSec
-                                                                if (slot.jio != null && slot.ytm == null) {
+                                                            for (l in orderedLangs) {
+                                                                val existingKey = newVers.keys.firstOrNull { it.substringBefore("#") == l }
+                                                                val slot = existingKey?.let { newVers[it] }
+                                                                val ref = slot?.jio ?: slot?.ytm ?: g.versions.values.firstOrNull()?.toFetchedSong()
+                                                                val cleanTitle = cleanSongTitle(ref?.title ?: g.canonicalTitle).ifBlank { g.canonicalTitle }
+                                                                val dur = (ref?.durationSec ?: 0).takeIf { it > 0 } ?: g.approxDurationSec
+                                                                val singersRef = ref?.singers ?: ""
+
+                                                                if (slot == null) {
+                                                                    val q = "$cleanTitle $movieHint $l".trim()
+                                                                    val (jioCands, ytmCands) = coroutineScope {
+                                                                        val jD = async { runCatching { SoundtrackApi.searchJioSaavnSongs(q) }.getOrDefault(emptyList()) }
+                                                                        val yD = async { runCatching { SoundtrackApi.searchYtmSongs(q) }.getOrDefault(emptyList()) }
+                                                                        jD.await() to yD.await()
+                                                                    }
+                                                                    val bestJ = jioCands
+                                                                        .map { it to songCleanMatchScore(cleanTitle, dur, singersRef, it.title, it.durationSec, it.singers) }
+                                                                        .filter { (cand, sc) -> sc >= 55 && (cand.language.isBlank() || cand.language.equals(l, true)) && (dur <= 0 || cand.durationSec <= 0 || abs(cand.durationSec - dur) <= 4) }
+                                                                        .maxByOrNull { it.second }?.first
+                                                                    val bestY = ytmCands
+                                                                        .map { it to songCleanMatchScore(cleanTitle, dur, singersRef, it.title, it.durationSec, it.singers) }
+                                                                        .filter { (cand, sc) -> sc >= 55 && (dur <= 0 || cand.durationSec <= 0 || abs(cand.durationSec - dur) <= 4) }
+                                                                        .maxByOrNull { it.second }?.first
+                                                                    if (bestJ != null || bestY != null) {
+                                                                        newVers[l] = WizardSongSlot(jio = bestJ, ytm = bestY)
+                                                                        filledTracksCount++
+                                                                        changed = true
+                                                                    }
+                                                                } else if (slot.jio != null && slot.ytm == null) {
                                                                     val q = "$cleanTitle $movieHint $l".trim()
                                                                     val cands = runCatching { SoundtrackApi.searchYtmSongs(q) }.getOrDefault(emptyList())
                                                                     val best = cands
-                                                                        .map { it to songCleanMatchScore(cleanTitle, dur, ref.singers, it.title, it.durationSec, it.singers) }
+                                                                        .map { it to songCleanMatchScore(cleanTitle, dur, singersRef, it.title, it.durationSec, it.singers) }
                                                                         .filter { (cand, sc) -> sc >= 55 && (dur <= 0 || cand.durationSec <= 0 || abs(cand.durationSec - dur) <= 4) }
                                                                         .maxByOrNull { it.second }?.first
                                                                     if (best != null) {
-                                                                        newVers[vKey] = slot.copy(ytm = best)
+                                                                        newVers[existingKey] = slot.copy(ytm = best)
                                                                         filledTracksCount++
                                                                         changed = true
                                                                     }
@@ -1668,11 +1710,11 @@ fun AddMovieWizardOverlay(
                                                                     val q = "$cleanTitle $movieHint $l".trim()
                                                                     val cands = runCatching { SoundtrackApi.searchJioSaavnSongs(q) }.getOrDefault(emptyList())
                                                                     val best = cands
-                                                                        .map { it to songCleanMatchScore(cleanTitle, dur, ref.singers, it.title, it.durationSec, it.singers) }
+                                                                        .map { it to songCleanMatchScore(cleanTitle, dur, singersRef, it.title, it.durationSec, it.singers) }
                                                                         .filter { (cand, sc) -> sc >= 55 && (cand.language.isBlank() || cand.language.equals(l, true)) && (dur <= 0 || cand.durationSec <= 0 || abs(cand.durationSec - dur) <= 4) }
                                                                         .maxByOrNull { it.second }?.first
                                                                     if (best != null) {
-                                                                        newVers[vKey] = slot.copy(jio = best)
+                                                                        newVers[existingKey] = slot.copy(jio = best)
                                                                         filledTracksCount++
                                                                         changed = true
                                                                     }
@@ -1726,7 +1768,7 @@ fun AddMovieWizardOverlay(
                                         verticalArrangement = Arrangement.spacedBy(10.dp),
                                     ) {
                                         val isSingleCard = entries.all { it.album.songs.size == 1 }
-                                        val baseLangLabel = lang.substringBefore(" #").uppercase()
+                                        val baseLangLabel = lang.substringBefore(" (").substringBefore(" #").uppercase()
                                         val cardAlbumTitle = cleanSongTitle(jio?.title ?: ytm?.title ?: "").ifBlank { jio?.title ?: ytm?.title ?: "" }
                                         Row(
                                             modifier = Modifier.fillMaxWidth(),
@@ -1861,12 +1903,6 @@ fun AddMovieWizardOverlay(
                                     )
                                 }
                             }
-                            val orderedLangs = remember(langPairs, songGroups) {
-                                val nonSinglePairs = langPairs.entries
-                                    .filterNot { (_, entries) -> entries.all { it.album.songs.size == 1 } }
-                                    .map { it.key }
-                                (nonSinglePairs + songGroups.flatMap { g -> g.versions.keys.map { it.substringBefore("#") } }).distinct()
-                            }
                             songGroups.forEachIndexed { gIdx, g ->
                                 val activeLangCount = g.versions.values.count { it.jio != null || it.ytm != null }
                                 val hideMissingForSingle = activeLangCount == 1 && g.id in singleLangHiddenIds
@@ -1931,6 +1967,9 @@ fun AddMovieWizardOverlay(
                                             if (matchingEntries.isEmpty() || matchingEntries.all { it.value.jio == null && it.value.ytm == null }) {
                                                 if (hideMissingForSingle) return@forEach
                                                 var addMenuOpen by remember(g.id, lang) { mutableStateOf(false) }
+                                                var searchingMissing by remember(g.id, lang) { mutableStateOf(false) }
+                                                var manualJioHits by remember(g.id, lang) { mutableStateOf<List<FetchedSong>>(emptyList()) }
+                                                var manualYtmHits by remember(g.id, lang) { mutableStateOf<List<FetchedSong>>(emptyList()) }
                                                 Box(
                                                     modifier = Modifier
                                                         .width(235.dp)
@@ -1947,7 +1986,12 @@ fun AddMovieWizardOverlay(
                                                     ) {
                                                         Column {
                                                             Text(lang.uppercase(), color = Color(0xFFFBBF24), fontSize = 10.5.sp, fontWeight = FontWeight.Bold)
-                                                            Text("Missing track", color = Color(0xFFFBBF24), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                                                            Text(
+                                                                if (searchingMissing) "Searching..." else "Missing track",
+                                                                color = Color(0xFFFBBF24),
+                                                                fontSize = 12.sp,
+                                                                fontWeight = FontWeight.SemiBold,
+                                                            )
                                                         }
                                                         Box(
                                                             modifier = Modifier
@@ -1956,10 +2000,52 @@ fun AddMovieWizardOverlay(
                                                                 .background(Color(0x33F59E0B))
                                                                 .border(1.dp, Color(0x99F59E0B), CircleShape)
                                                                 .pointerHoverIcon(PointerIcon.Hand)
-                                                                .clickable { addMenuOpen = true },
+                                                                .clickable {
+                                                                    if (searchingMissing) return@clickable
+                                                                    scope.launch {
+                                                                        searchingMissing = true
+                                                                        try {
+                                                                            val movieHint = movieName.ifBlank { confirmedTmdbDetail?.title ?: "" }
+                                                                            val ref = g.versions.values.firstOrNull()?.toFetchedSong()
+                                                                            val cleanTitle = cleanSongTitle(ref?.title ?: g.canonicalTitle).ifBlank { g.canonicalTitle }
+                                                                            val dur = (ref?.durationSec ?: 0).takeIf { it > 0 } ?: g.approxDurationSec
+                                                                            val q = "$cleanTitle $movieHint $lang".trim()
+                                                                            val (jRes, yRes) = coroutineScope {
+                                                                                val jD = async { runCatching { SoundtrackApi.searchJioSaavnSongs(q) }.getOrDefault(emptyList()) }
+                                                                                val yD = async { runCatching { SoundtrackApi.searchYtmSongs(q) }.getOrDefault(emptyList()) }
+                                                                                jD.await() to yD.await()
+                                                                            }
+                                                                            manualJioHits = jRes
+                                                                            manualYtmHits = yRes
+                                                                            val bestJ = jRes
+                                                                                .map { it to songCleanMatchScore(cleanTitle, dur, ref?.singers ?: "", it.title, it.durationSec, it.singers) }
+                                                                                .filter { (cand, sc) -> sc >= 55 && (cand.language.isBlank() || cand.language.equals(lang, true)) && (dur <= 0 || cand.durationSec <= 0 || abs(cand.durationSec - dur) <= 4) }
+                                                                                .maxByOrNull { it.second }?.first
+                                                                            val bestY = yRes
+                                                                                .map { it to songCleanMatchScore(cleanTitle, dur, ref?.singers ?: "", it.title, it.durationSec, it.singers) }
+                                                                                .filter { (cand, sc) -> sc >= 55 && (dur <= 0 || cand.durationSec <= 0 || abs(cand.durationSec - dur) <= 4) }
+                                                                                .maxByOrNull { it.second }?.first
+                                                                            if (bestJ != null || bestY != null) {
+                                                                                val mut = songGroups.toMutableList()
+                                                                                val newVers = LinkedHashMap(g.versions)
+                                                                                newVers[lang] = WizardSongSlot(jio = bestJ, ytm = bestY)
+                                                                                mut[gIdx] = g.copy(versions = newVers)
+                                                                                songGroups = mut
+                                                                            } else {
+                                                                                addMenuOpen = true
+                                                                            }
+                                                                        } finally {
+                                                                            searchingMissing = false
+                                                                        }
+                                                                    }
+                                                                },
                                                             contentAlignment = Alignment.Center,
                                                         ) {
-                                                            Text("+", color = Color(0xFFFBBF24), fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                                                            if (searchingMissing) {
+                                                                CircularProgressIndicator(modifier = Modifier.size(14.dp), strokeWidth = 2.dp, color = Color(0xFFFBBF24))
+                                                            } else {
+                                                                Text("+", color = Color(0xFFFBBF24), fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                                                            }
                                                         }
                                                     }
                                                     DropdownMenu(
@@ -1967,6 +2053,36 @@ fun AddMovieWizardOverlay(
                                                         onDismissRequest = { addMenuOpen = false },
                                                         modifier = Modifier.background(Color(0xFF141524)),
                                                     ) {
+                                                        if (manualJioHits.isNotEmpty() || manualYtmHits.isNotEmpty()) {
+                                                            manualJioHits.take(4).forEach { hit ->
+                                                                DropdownMenuItem(
+                                                                    text = { Text("JIO: ${hit.title} (${fmtDur(hit.durationSec)})", color = Color(0xFF34D399), fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                                                                    onClick = {
+                                                                        addMenuOpen = false
+                                                                        val mut = songGroups.toMutableList()
+                                                                        val newVers = LinkedHashMap(g.versions)
+                                                                        val cur = newVers[lang] ?: WizardSongSlot()
+                                                                        newVers[lang] = cur.copy(jio = hit)
+                                                                        mut[gIdx] = g.copy(versions = newVers)
+                                                                        songGroups = mut
+                                                                    },
+                                                                )
+                                                            }
+                                                            manualYtmHits.take(4).forEach { hit ->
+                                                                DropdownMenuItem(
+                                                                    text = { Text("YTM: ${hit.title} (${fmtDur(hit.durationSec)})", color = Color(0xFFF87171), fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                                                                    onClick = {
+                                                                        addMenuOpen = false
+                                                                        val mut = songGroups.toMutableList()
+                                                                        val newVers = LinkedHashMap(g.versions)
+                                                                        val cur = newVers[lang] ?: WizardSongSlot()
+                                                                        newVers[lang] = cur.copy(ytm = hit)
+                                                                        mut[gIdx] = g.copy(versions = newVers)
+                                                                        songGroups = mut
+                                                                    },
+                                                                )
+                                                            }
+                                                        }
                                                         val candidates = songGroups.withIndex().flatMap { (srcIdx, srcGroup) ->
                                                             if (srcIdx == gIdx) emptyList()
                                                             else srcGroup.versions.entries
