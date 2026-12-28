@@ -2679,17 +2679,15 @@ private fun TmdbArtworkGalleryPane(
     var copiedUrl by remember { mutableStateOf<String?>(null) }
 
     LaunchedEffect(tmdbId, movieTitle) {
-        val cur = detail
-        if (cur != null && (cur.posters.isNotEmpty() || cur.backdrops.isNotEmpty())) return@LaunchedEffect
         loading = true
         errMsg = null
         try {
-            val resolvedId = tmdbId ?: run {
+            val resolvedId = tmdbId ?: detail?.tmdbId ?: run {
                 val hits = SoundtrackApi.searchTmdbMovies(movieTitle.trim())
                 hits.firstOrNull { movieYear == null || it.year == movieYear }?.tmdbId ?: hits.firstOrNull()?.tmdbId
             }
             if (resolvedId != null && resolvedId > 0) {
-                detail = SoundtrackApi.getTmdbMovieDetail(resolvedId)
+                detail = SoundtrackApi.getTmdbMovieDetail(resolvedId, forceRefresh = true)
             } else {
                 errMsg = "No TMDB movie found for \"$movieTitle\""
             }

@@ -179,13 +179,14 @@ class Handler(BaseHTTPRequestHandler):
                 self._send_json(200, cached)
                 return
             try:
-                m = tmdb_get(f"/movie/{mid}?append_to_response=credits,images")
+                m = tmdb_get(f"/movie/{mid}?append_to_response=credits")
+                imgs = tmdb_get(f"/movie/{mid}/images")
                 rel = str(m.get("release_date") or "")
                 yr = int(rel[:4]) if len(rel) >= 4 and rel[:4].isdigit() else None
                 crew = (m.get("credits") or {}).get("crew") or []
                 composers = [c.get("name") for c in crew if c.get("job") in ("Original Music Composer", "Music") and c.get("name")]
-                posters = [f"https://image.tmdb.org/t/p/original{p['file_path']}" for p in ((m.get("images") or {}).get("posters") or []) if p.get("file_path")]
-                backdrops = [f"https://image.tmdb.org/t/p/original{b['file_path']}" for b in ((m.get("images") or {}).get("backdrops") or []) if b.get("file_path")]
+                posters = [f"https://image.tmdb.org/t/p/original{p['file_path']}" for p in (imgs.get("posters") or []) if p.get("file_path")]
+                backdrops = [f"https://image.tmdb.org/t/p/original{b['file_path']}" for b in (imgs.get("backdrops") or []) if b.get("file_path")]
                 payload = {
                     "tmdb_id": m.get("id"),
                     "title": m.get("title") or m.get("original_title") or "",
