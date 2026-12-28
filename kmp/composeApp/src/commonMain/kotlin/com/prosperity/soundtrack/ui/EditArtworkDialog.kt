@@ -13,6 +13,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.ContentPaste
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -25,6 +26,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -595,6 +597,25 @@ private fun SlotEditorCard(
                     cursorBrush = SolidColor(AppColors.Accent2),
                     modifier = Modifier.fillMaxWidth(),
                 )
+            }
+            val clipboard = LocalClipboardManager.current
+            Row(
+                modifier = Modifier
+                    .height(38.dp)
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(Color(0x336C8CFF))
+                    .border(1.dp, Color(0x666C8CFF), RoundedCornerShape(8.dp))
+                    .pointerHoverIcon(PointerIcon.Hand)
+                    .clickable {
+                        val pasted = clipboard.getText()?.text?.trim().orEmpty()
+                        if (pasted.isNotBlank()) onUpdate(slot.copy(url = pasted))
+                    }
+                    .padding(horizontal = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(5.dp),
+            ) {
+                Icon(Icons.Rounded.ContentPaste, contentDescription = "Paste", tint = Color(0xFFD6E0FF), modifier = Modifier.size(15.dp))
+                Text("Paste", color = Color(0xFFD6E0FF), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
             }
         }
 

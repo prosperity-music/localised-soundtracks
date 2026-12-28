@@ -2505,12 +2505,14 @@ fun AddMovieWizardOverlay(
                                 )
                             }
 
-                            if (hasOpenedTmdb) {
-                                TmdbWebViewPane(
-                                    initialQuery = movieName,
-                                    visible = showTmdbWebView,
-                                    onBackToLocalised = { showTmdbWebView = false },
-                                    modifier = if (showTmdbWebView) Modifier.fillMaxSize() else Modifier.size(0.dp),
+                            if (showTmdbWebView) {
+                                TmdbArtworkGalleryPane(
+                                    tmdbId = confirmedTmdbDetail?.tmdbId ?: prefillDbMovie?.tmdbId,
+                                    movieTitle = movieName,
+                                    movieYear = yr,
+                                    initialDetail = confirmedTmdbDetail,
+                                    onBack = { showTmdbWebView = false },
+                                    modifier = Modifier.fillMaxSize(),
                                 )
                             }
                         }
@@ -2656,5 +2658,147 @@ private fun StepPill(label: String, active: Boolean, done: Boolean) {
             fontSize = 12.sp,
             fontWeight = if (active || done) FontWeight.Bold else FontWeight.Normal,
         )
+    }
+}
+
+@Composable
+private fun TmdbArtworkGalleryPane(
+    tmdbId: Int?,
+    movieTitle: String,
+    movieYear: Int?,
+    initialDetail: TmdbMovieDetail?,
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val clipboard = androidx.compose.ui.platform.LocalClipboardManager.current
+    var activeTab by remember { mutableStateOf(0) } // 0 = Posters (2:3), 1 = Backdrops (16:9)
+    var detail by remember(tmdbId, initialDetail) { mutableStateOf(initialDetail) }
+    var loading by remember { mutableStateOf(false) }
+    var errMsg by remember { mutableStateOf<String?>(null) }
+    var copiedUrl by remember { mutableStateOf<String?>(null) }
+
+    LaunchedEffect(tmdbId, movieTitle) {
+        val cur = detail
+        if (cur != null && (cur.posters.isNotEmpty() || cur.backdrops.isNotEmpty())) return@LaunchedEffect
+        loading = true
+        errMsg = null
+        try {
+            val resolvedId = tmdbId ?: run {
+                val hits = SoundtrackApi.searchTmdbMovies(movieTitle.trim())
+                hits.firstOrNull { movieYear == null || it.year == movieYear }?.tmdbId ?: hits.firstOrNull()?.tmdbId
+            }
+            if (resolvedId != null && resolvedId > 0) {
+                detail = SoundtrackApi.getTmdbMovieDetail(resolvedId)
+            } else {
+                errMsg = "No TMDB movie found for \"$movieTitle\""
+            }
+        } catch (e: Exception) {
+            errMsg = e.message ?: "Failed to load TMDB images"
+        } finally {
+            loading = false
+        }
+    }
+
+    val posters = detail?.posters.orEmpty()
+    val backdrops = detail?.backdrops.orEmpty()
+    val currentImages = if (activeTab == 0) posters else backdrops
+
+    Column(
+        modifier = modifier
+            .clip(RoundedCornerShape(20.dp))
+            .background(Color(0xF5141524))
+            .border(1.dp, AppColors.Border, RoundedCornerShape(20.dp))
+            .padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                GlassButton(text = "← Back to Preview", onClick = onBack)
+                SelectableChip("Posters (2:3) · ${posters.size}", activeTab == 0) { activeTab = 0 }
+                SelectableChip("Backdrops (16:9) · ${backdrops.size}", activeTab == 1) { activeTab = 1 }
+            }
+            if (copiedUrl != null) {
+                Text("✓ Copied! Go back & click Paste", color = Color(0xFF4ADE80), fontSize = 12.5.sp, fontWeight = FontWeight.Bold)
+            }
+        }
+
+        if (loading) {
+            Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    CircularProgressIndicator(color = AppColors.Accent2, modifier = Modifier.size(34.dp))
+                    Text("Loading TMDB posters & backdrops...", color = AppColors.Muted, fontSize = 13.sp)
+                }
+            }
+        } else if (errMsg != null) {
+            Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+                Text("⚠ $errMsg", color = AppColors.DangerText, fontSize = 13.5.sp)
+            }
+        } else if (currentImages.isEmpty()) {
+            Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+                Text("No ${if (activeTab == 0) "posters" else "backdrops"} found on TMDB.", color = AppColors.Muted, fontSize = 14.sp)
+            }
+        } else {
+            LazyVerticalGrid(
+                columns = GridCells.Fixed(if (activeTab == 0) 5 else 3),
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+                modifier = Modifier.weight(1f).fillMaxWidth(),
+            ) {
+                gridItems(currentImages, key = { it }) { imgUrl ->
+                    val isCopied = copiedUrl == imgUrl
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(Color(0x991C1E33))
+                            .border(
+                                1.5.dp,
+                                if (isCopied) Color(0xFF4ADE80) else AppColors.BorderSoft,
+                                RoundedCornerShape(14.dp),
+                            )
+                            .padding(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .aspectRatio(if (activeTab == 0) 2f / 3f else 16f / 9f)
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(AppColors.Card),
+                        ) {
+                            AsyncImage(
+                                model = tmdb(imgUrl, if (activeTab == 0) "w500" else "w780"),
+                                contentDescription = null,
+                                contentScale = ContentScale.Crop,
+                                modifier = Modifier.fillMaxSize(),
+                            )
+                        }
+                        Button(
+                            onClick = {
+                                clipboard.setText(androidx.compose.ui.text.AnnotatedString(imgUrl))
+                                copiedUrl = imgUrl
+                            },
+                            shape = RoundedCornerShape(999.dp),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = if (isCopied) Color(0xFF22C55E) else AppColors.Accent2,
+                            ),
+                            contentPadding = PaddingValues(vertical = 6.dp),
+                            modifier = Modifier.fillMaxWidth().height(34.dp),
+                        ) {
+                            Text(
+                                text = if (isCopied) "✓ Copied" else "Copy",
+                                color = Color.White,
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Bold,
+                            )
+                        }
+                    }
+                }
+            }
+        }
     }
 }
