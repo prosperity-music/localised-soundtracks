@@ -1117,19 +1117,19 @@ fun LocalisedSoundtrackApp(
             onCancelLogout = { logoutPrompt = false },
         )
 
-        // FLIP Fly Poster Overlay (GPU graphicsLayer for 60fps smooth scaling without re-layout)
+        // FLIP Fly Poster Overlay (fixed source size = instant Coil cache hit, GPU graphicsLayer scales to target with 0 re-layout)
         val curFlyUrl = flyUrl
         val fFrom = flyFromRect
         val fTo = flyToRect
-        if (curFlyUrl != null && fFrom != null && fTo != null && fTo.width > 0f && fTo.height > 0f) {
+        if (curFlyUrl != null && fFrom != null && fTo != null && fFrom.width > 0f && fFrom.height > 0f && fTo.width > 0f && fTo.height > 0f) {
             val t = flyProgress.value
             val density = LocalDensity.current
             val curLeft = fFrom.left + (fTo.left - fFrom.left) * t
             val curTop = fFrom.top + (fTo.top - fFrom.top) * t
             val curW = fFrom.width + (fTo.width - fFrom.width) * t
             val curH = fFrom.height + (fTo.height - fFrom.height) * t
-            val baseW = fTo.width
-            val baseH = fTo.height
+            val baseW = fFrom.width
+            val baseH = fFrom.height
             AsyncImage(
                 model = curFlyUrl,
                 contentDescription = null,
@@ -1146,7 +1146,7 @@ fun LocalisedSoundtrackApp(
                         scaleX = curW / baseW
                         scaleY = curH / baseH
                     }
-                    .clip(RoundedCornerShape(14.dp)),
+                    .clip(RoundedCornerShape(16.dp)),
             )
         }
     }
