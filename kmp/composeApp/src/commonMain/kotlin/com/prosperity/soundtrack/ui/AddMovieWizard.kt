@@ -562,6 +562,26 @@ fun AddStep1SearchView(
     }
 
     val yrInt = localYearFilter.trim().takeIf { it.length == 4 }?.toIntOrNull()
+    val selectedSingleTrackKeys = remember(selectedAlbums) {
+        buildSet {
+            selectedAlbums.filter { it.album.songs.size == 1 }.forEach { sel ->
+                sel.album.songs.forEach { s ->
+                    if (s.jioSaavnId.isNotBlank()) add("saavn:${s.jioSaavnId}")
+                    if (s.ytId.isNotBlank()) add("ytm:${s.ytId}")
+                }
+            }
+        }
+    }
+    val selectedSingleAlbumKeys = remember(selectedAlbums) {
+        buildSet {
+            selectedAlbums.filter { it.album.songs.size == 1 }.forEach { sel ->
+                sel.album.songs.forEach { s ->
+                    if (s.albumId.isNotBlank()) add("saavn:${s.albumId}")
+                    if (s.ytAlbumId.isNotBlank()) add("ytm:${s.ytAlbumId}")
+                }
+            }
+        }
+    }
     val selectedTrackIds = remember(selectedAlbums) {
         buildSet {
             selectedAlbums.filter { it.album.songs.size > 1 }.forEach { sel ->
@@ -1072,35 +1092,61 @@ fun AddStep1SearchView(
                             modifier = Modifier.fillMaxWidth().weight(1f),
                         ) {
                             gridItems(combinedResults, key = { "${it.source}:${it.id}" }) { item ->
+                                val isSongItem = item.id.startsWith("song:")
+                                val songTrackKey = if (isSongItem) item.id.removePrefix("song:") else ""
+                                val isItemSelected = item.id in selectedIds ||
+                                    (isSongItem && songTrackKey in selectedSingleTrackKeys) ||
+                                    (!isSongItem && "${item.source}:${item.id}" in selectedSingleAlbumKeys)
                                 AlbumSquareCard(
                                     item = item,
-                                    selected = item.id in selectedIds,
+                                    selected = isItemSelected,
                                     onClick = {
-                                        if (item.id.startsWith("song:")) {
+                                        if (isSongItem) {
                                             val fs = songHitsMap[item.id]
                                             if (fs != null) {
-                                                val fallbackLang = if (selectedLangFilter != "all") selectedLangFilter else fs.language
-                                                val lang = detectLanguageFromTitle(fs.title, fallbackLang)
-                                                onToggleDirectAlbum(
-                                                    SelectedAlbumEntry(
-                                                        id = item.id,
-                                                        source = item.source,
-                                                        title = fs.title,
-                                                        language = lang,
-                                                        year = confirmedTmdb.year,
-                                                        imageUrl = fs.coverUrl,
-                                                        album = FetchedAlbum(
-                                                            title = fs.album.ifBlank { fs.title },
+                                                val matchingExisting = selectedAlbums.firstOrNull { sel ->
+                                                    sel.id == item.id ||
+                                                        (sel.album.songs.size == 1 && sel.album.songs.any { s ->
+                                                            (fs.jioSaavnId.isNotBlank() && s.jioSaavnId == fs.jioSaavnId) ||
+                                                                (fs.ytId.isNotBlank() && s.ytId == fs.ytId)
+                                                        })
+                                                }
+                                                if (matchingExisting != null) {
+                                                    onRemoveSelected(matchingExisting.id)
+                                                } else {
+                                                    val fallbackLang = if (selectedLangFilter != "all") selectedLangFilter else fs.language
+                                                    val lang = detectLanguageFromTitle(fs.title, fallbackLang)
+                                                    onToggleDirectAlbum(
+                                                        SelectedAlbumEntry(
+                                                            id = item.id,
+                                                            source = item.source,
+                                                            title = fs.title,
                                                             language = lang,
                                                             year = confirmedTmdb.year,
                                                             imageUrl = fs.coverUrl,
-                                                            songs = listOf(fs),
-                                                        ),
+                                                            album = FetchedAlbum(
+                                                                title = fs.album.ifBlank { fs.title },
+                                                                language = lang,
+                                                                year = confirmedTmdb.year,
+                                                                imageUrl = fs.coverUrl,
+                                                                songs = listOf(fs),
+                                                            ),
+                                                        )
                                                     )
-                                                )
+                                                }
                                             }
                                         } else {
-                                            onToggleAlbum(item)
+                                            val matchingSongSel = selectedAlbums.firstOrNull { sel ->
+                                                sel.id.startsWith("song:") && sel.album.songs.any { s ->
+                                                    (item.source == "saavn" && s.albumId == item.id) ||
+                                                        (item.source == "ytm" && s.ytAlbumId == item.id)
+                                                }
+                                            }
+                                            if (matchingSongSel != null) {
+                                                onRemoveSelected(matchingSongSel.id)
+                                            } else {
+                                                onToggleAlbum(item)
+                                            }
                                         }
                                     },
                                 )
