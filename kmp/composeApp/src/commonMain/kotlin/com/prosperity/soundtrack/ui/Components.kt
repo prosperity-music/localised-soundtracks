@@ -1034,18 +1034,13 @@ fun MovieCard(
     val pagerState = rememberPagerState(pageCount = { covers.size.coerceAtLeast(1) })
     val interaction = remember { MutableInteractionSource() }
     val hovered by interaction.collectIsHoveredAsState()
-    val pressed by interaction.collectIsPressedAsState()
     val hoverScale by animateFloatAsState(
-        targetValue = when {
-            pressed -> 0.97f
-            hovered -> 1.03f
-            else -> 1f
-        },
-        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMediumLow),
+        targetValue = if (hovered) 1.025f else 1f,
+        animationSpec = tween(180, easing = FastOutSlowInEasing),
     )
     val hoverLiftY by animateFloatAsState(
-        targetValue = if (hovered && !pressed) -6f else 0f,
-        animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+        targetValue = if (hovered) -4f else 0f,
+        animationSpec = tween(180, easing = FastOutSlowInEasing),
     )
     val cardBorder by animateColorAsState(
         targetValue = if (hovered) AppColors.Accent.copy(alpha = 0.78f) else Color.Transparent,
@@ -1071,16 +1066,16 @@ fun MovieCard(
         modifier = modifier
             .fillMaxWidth()
             .aspectRatio(2f / 3f)
+            .onGloballyPositioned { coords ->
+                val r = coords.boundsInRoot()
+                cardRect = r
+                onBoundsChanged(r)
+            }
             .graphicsLayer {
                 scaleX = hoverScale
                 scaleY = hoverScale
                 translationY = hoverLiftY
                 alpha = if (hidePoster) 0f else 1f
-            }
-            .onGloballyPositioned { coords ->
-                val r = coords.boundsInRoot()
-                cardRect = r
-                onBoundsChanged(r)
             }
             .clip(RoundedCornerShape(16.dp))
             .background(AppColors.Card)

@@ -186,20 +186,25 @@ fun LocalisedSoundtrackApp(
             flipJob = scope.launch {
                 try {
                     movieHeroRect = null
+                    hideMovieHero = true
+                    hideGridSlug = m.movieSlug
+                    flyUrl = coverUrl
+                    flyFromRect = fromRect
+                    flyToRect = fromRect
+                    flyProgress.snapTo(0f)
                     repeat(16) {
                         withFrameNanos {}
                         if (movieHeroRect != null) return@repeat
                     }
                     val target = movieHeroRect
                     if (target != null && target.width > 0f && target.height > 0f) {
-                        hideMovieHero = true
-                        hideGridSlug = m.movieSlug
-                        flyUrl = coverUrl
-                        flyFromRect = fromRect
                         flyToRect = target
-                        flyProgress.snapTo(0f)
-                        flyProgress.animateTo(1f, tween(340, easing = FastOutSlowInEasing))
+                        flyProgress.animateTo(1f, tween(300, easing = FastOutSlowInEasing))
                     }
+                    // Reveal destination first, then drop fly overlay on the next frame to prevent 1-frame blink
+                    hideMovieHero = false
+                    hideGridSlug = null
+                    withFrameNanos {}
                 } finally {
                     resetFlipState()
                 }
@@ -229,7 +234,10 @@ fun LocalisedSoundtrackApp(
                     flyToRect = to
                     flyProgress.snapTo(0f)
                     activeModalMovie = null
-                    flyProgress.animateTo(1f, tween(340, easing = FastOutSlowInEasing))
+                    flyProgress.animateTo(1f, tween(280, easing = FastOutSlowInEasing))
+                    hideMovieHero = false
+                    hideGridSlug = null
+                    withFrameNanos {}
                 } finally {
                     resetFlipState()
                 }
@@ -253,19 +261,22 @@ fun LocalisedSoundtrackApp(
             flipJob = scope.launch {
                 try {
                     songHeroRect = null
+                    hideSongHero = true
+                    flyUrl = coverUrl
+                    flyFromRect = fromRect
+                    flyToRect = fromRect
+                    flyProgress.snapTo(0f)
                     repeat(16) {
                         withFrameNanos {}
                         if (songHeroRect != null) return@repeat
                     }
                     val target = songHeroRect
                     if (target != null && target.width > 0f && target.height > 0f) {
-                        hideSongHero = true
-                        flyUrl = coverUrl
-                        flyFromRect = fromRect
                         flyToRect = target
-                        flyProgress.snapTo(0f)
-                        flyProgress.animateTo(1f, tween(320, easing = FastOutSlowInEasing))
+                        flyProgress.animateTo(1f, tween(280, easing = FastOutSlowInEasing))
                     }
+                    hideSongHero = false
+                    withFrameNanos {}
                 } finally {
                     resetFlipState()
                 }
@@ -290,7 +301,9 @@ fun LocalisedSoundtrackApp(
                     flyToRect = to
                     flyProgress.snapTo(0f)
                     activeSong = null
-                    flyProgress.animateTo(1f, tween(300, easing = FastOutSlowInEasing))
+                    flyProgress.animateTo(1f, tween(260, easing = FastOutSlowInEasing))
+                    hideSongHero = false
+                    withFrameNanos {}
                 } finally {
                     resetFlipState()
                 }
