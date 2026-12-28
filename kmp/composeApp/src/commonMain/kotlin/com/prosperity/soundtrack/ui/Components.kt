@@ -130,8 +130,8 @@ fun SidebarPill(
             active = isTvFilter && !isAddMode,
             onClick = onToggleTv,
         )
-        // 3. Add
-        if (!com.prosperity.soundtrack.isWebPlatform) {
+        // 3. Add (only when logged in on Desktop)
+        if (!com.prosperity.soundtrack.isWebPlatform && isLoggedIn) {
             SidebarIconButton(
                 icon = Icons.Rounded.Add,
                 tooltip = "Add Movie",
@@ -148,87 +148,84 @@ fun SidebarPill(
             onClick = { AppColors.isDarkTheme = !AppColors.isDarkTheme },
         )
 
-        // 4. Profile (hover/tap reveals Community Artwork, Contributions, About, Logout)
-        Box(
-            modifier = Modifier
-                .onPointerEvent(PointerEventType.Enter) { profileBtnHover = true }
-                .onPointerEvent(PointerEventType.Exit) { profileBtnHover = false },
-        ) {
-            if (isLoggedIn) {
-                Box(
-                    modifier = Modifier
-                        .size(36.dp)
-                        .clip(CircleShape)
-                        .border(
-                            1.5.dp,
-                            if (profileMenuOpen) AppColors.Accent else AppColors.Border,
-                            CircleShape,
+        // 4. Profile (on Desktop: click to login when logged out; hover reveals menu when logged in)
+        if (!com.prosperity.soundtrack.isWebPlatform) {
+            Box(
+                modifier = Modifier
+                    .onPointerEvent(PointerEventType.Enter) { if (isLoggedIn) profileBtnHover = true }
+                    .onPointerEvent(PointerEventType.Exit) { profileBtnHover = false },
+            ) {
+                if (isLoggedIn) {
+                    Box(
+                        modifier = Modifier
+                            .size(36.dp)
+                            .clip(CircleShape)
+                            .border(
+                                1.5.dp,
+                                if (profileMenuOpen) AppColors.Accent else AppColors.Border,
+                                CircleShape,
+                            )
+                            .pointerHoverIcon(PointerIcon.Hand)
+                            .clickable { profileMenuOpen = !profileMenuOpen },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        AsyncImage(
+                            model = "https://github.com/${ghUser}.png?size=64",
+                            contentDescription = "@$ghUser",
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier.fillMaxSize(),
                         )
-                        .pointerHoverIcon(PointerIcon.Hand)
-                        .clickable { profileMenuOpen = !profileMenuOpen },
-                    contentAlignment = Alignment.Center,
-                ) {
-                    AsyncImage(
-                        model = "https://github.com/${ghUser}.png?size=64",
-                        contentDescription = "@$ghUser",
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize(),
+                    }
+                } else {
+                    SidebarIconButton(
+                        icon = Icons.Outlined.Person,
+                        tooltip = "Login with GitHub",
+                        active = false,
+                        onClick = onAuthClick,
                     )
                 }
-            } else {
-                SidebarIconButton(
-                    icon = Icons.Outlined.Person,
-                    tooltip = "Profile",
-                    active = profileMenuOpen,
-                    onClick = {
-                        if (com.prosperity.soundtrack.isWebPlatform) profileMenuOpen = !profileMenuOpen
-                        else onAuthClick()
-                    },
-                )
-            }
 
-            if (profileMenuOpen) {
-                Popup(
-                    alignment = if (isBottomBar) Alignment.TopEnd else Alignment.BottomStart,
-                    offset = if (isBottomBar) IntOffset(0, menuOffsetUpY) else IntOffset(menuOffsetX, 0),
-                    onDismissRequest = {
-                        profileBtnHover = false
-                        profileMenuHover = false
-                        profileMenuOpen = false
-                    },
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .width(226.dp)
-                            .clip(RoundedCornerShape(16.dp))
-                            .background(AppColors.ModalBg)
-                            .border(1.dp, AppColors.Border, RoundedCornerShape(16.dp))
-                            .onPointerEvent(PointerEventType.Enter) { profileMenuHover = true }
-                            .onPointerEvent(PointerEventType.Exit) { profileMenuHover = false }
-                            .padding(vertical = 8.dp),
-                        verticalArrangement = Arrangement.spacedBy(2.dp),
+                if (isLoggedIn && profileMenuOpen) {
+                    Popup(
+                        alignment = if (isBottomBar) Alignment.TopEnd else Alignment.BottomStart,
+                        offset = if (isBottomBar) IntOffset(0, menuOffsetUpY) else IntOffset(menuOffsetX, 0),
+                        onDismissRequest = {
+                            profileBtnHover = false
+                            profileMenuHover = false
+                            profileMenuOpen = false
+                        },
                     ) {
                         Column(
                             modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 14.dp, vertical = 6.dp),
+                                .width(226.dp)
+                                .clip(RoundedCornerShape(16.dp))
+                                .background(AppColors.ModalBg)
+                                .border(1.dp, AppColors.Border, RoundedCornerShape(16.dp))
+                                .onPointerEvent(PointerEventType.Enter) { profileMenuHover = true }
+                                .onPointerEvent(PointerEventType.Exit) { profileMenuHover = false }
+                                .padding(vertical = 8.dp),
                             verticalArrangement = Arrangement.spacedBy(2.dp),
                         ) {
-                            Text(
-                                text = if (isLoggedIn) "@$ghUser" else "Guest",
-                                color = AppColors.Text,
-                                fontSize = 13.5.sp,
-                                fontWeight = FontWeight.Bold,
-                            )
-                            Text(
-                                text = if (isLoggedIn) "Signed in with GitHub" else "Sign in to contribute",
-                                color = AppColors.Muted,
-                                fontSize = 11.5.sp,
-                            )
-                        }
-                        HorizontalDivider(color = AppColors.BorderSoft, modifier = Modifier.padding(vertical = 4.dp))
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 14.dp, vertical = 6.dp),
+                                verticalArrangement = Arrangement.spacedBy(2.dp),
+                            ) {
+                                Text(
+                                    text = "@$ghUser",
+                                    color = AppColors.Text,
+                                    fontSize = 13.5.sp,
+                                    fontWeight = FontWeight.Bold,
+                                )
+                                Text(
+                                    text = "Signed in with GitHub",
+                                    color = AppColors.Muted,
+                                    fontSize = 11.5.sp,
+                                )
+                            }
+                            HorizontalDivider(color = AppColors.BorderSoft, modifier = Modifier.padding(vertical = 4.dp))
 
-                        if (!com.prosperity.soundtrack.isWebPlatform) {
                             ProfileMenuItem(
                                 icon = Icons.Outlined.HowToVote,
                                 label = "Community Artwork",
@@ -247,51 +244,34 @@ fun SidebarPill(
                                     profileMenuOpen = false
                                     profileBtnHover = false
                                     profileMenuHover = false
-                                    if (isLoggedIn) onOpenContributions() else onAuthClick()
+                                    onOpenContributions()
                                 },
                             )
-                        }
-                        ProfileMenuItem(
-                            icon = Icons.Outlined.Info,
-                            label = "About",
-                            onClick = {
-                                profileMenuOpen = false
-                                profileBtnHover = false
-                                profileMenuHover = false
-                                onInfoClick()
-                            },
-                        )
-                        if (!com.prosperity.soundtrack.isWebPlatform) {
                             HorizontalDivider(color = AppColors.BorderSoft, modifier = Modifier.padding(vertical = 4.dp))
-                            if (isLoggedIn) {
-                                ProfileMenuItem(
-                                    icon = Icons.AutoMirrored.Rounded.Logout,
-                                    label = "Logout",
-                                    isDanger = true,
-                                    onClick = {
-                                        profileMenuOpen = false
-                                        profileBtnHover = false
-                                        profileMenuHover = false
-                                        onLogoutClick()
-                                    },
-                                )
-                            } else {
-                                ProfileMenuItem(
-                                    icon = Icons.Outlined.Person,
-                                    label = "Login with GitHub",
-                                    onClick = {
-                                        profileMenuOpen = false
-                                        profileBtnHover = false
-                                        profileMenuHover = false
-                                        onAuthClick()
-                                    },
-                                )
-                            }
+                            ProfileMenuItem(
+                                icon = Icons.AutoMirrored.Rounded.Logout,
+                                label = "Logout",
+                                isDanger = true,
+                                onClick = {
+                                    profileMenuOpen = false
+                                    profileBtnHover = false
+                                    profileMenuHover = false
+                                    onLogoutClick()
+                                },
+                            )
                         }
                     }
                 }
             }
         }
+
+        // Permanent Info (i) button below Profile
+        SidebarIconButton(
+            icon = Icons.Outlined.Info,
+            tooltip = "About & Info",
+            active = false,
+            onClick = onInfoClick,
+        )
     }
 
     if (isBottomBar) {
@@ -503,26 +483,32 @@ fun TopHeader(
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
             Row(
+                modifier = Modifier.weight(1f, fill = false),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                horizontalArrangement = Arrangement.spacedBy(if (isCompact) 8.dp else 12.dp),
             ) {
-                ProsperityGlassLogo(Modifier.size(width = 40.dp, height = 32.dp))
+                ProsperityGlassLogo(
+                    Modifier.size(
+                        width = if (isCompact) 28.dp else 40.dp,
+                        height = if (isCompact) 22.dp else 32.dp,
+                    )
+                )
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(
                         text = buildAnnotatedString {
-                            withStyle(SpanStyle(fontSize = 20.sp, fontWeight = FontWeight.Bold, color = AppColors.Text)) {
+                            withStyle(SpanStyle(fontSize = if (isCompact) 14.5.sp else 20.sp, fontWeight = FontWeight.Bold, color = AppColors.Text)) {
                                 append("Localised Soundtrack ")
                             }
-                            withStyle(SpanStyle(fontSize = 12.5.sp, color = AppColors.Muted)) {
+                            withStyle(SpanStyle(fontSize = if (isCompact) 10.sp else 12.5.sp, color = AppColors.Muted)) {
                                 append("by ")
                             }
-                            withStyle(SpanStyle(fontSize = 14.5.sp, fontWeight = FontWeight.Bold, color = AppColors.Text)) {
+                            withStyle(SpanStyle(fontSize = if (isCompact) 11.5.sp else 14.5.sp, fontWeight = FontWeight.Bold, color = AppColors.Text)) {
                                 append("Prosperity")
                             }
-                            withStyle(SpanStyle(fontSize = 14.5.sp, fontWeight = FontWeight.Bold, color = AppColors.Accent)) {
+                            withStyle(SpanStyle(fontSize = if (isCompact) 11.5.sp else 14.5.sp, fontWeight = FontWeight.Bold, color = AppColors.Accent)) {
                                 append(".")
                             }
-                            withStyle(SpanStyle(fontFamily = cintarini, fontSize = 27.sp, color = AppColors.Text)) {
+                            withStyle(SpanStyle(fontFamily = cintarini, fontSize = if (isCompact) 19.sp else 27.sp, color = AppColors.Text)) {
                                 append("Music")
                             }
                         },

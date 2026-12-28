@@ -85,6 +85,9 @@ fun SongDetailDialog(
         else -> Alignment.Center
     }
     val isLeftFocus = widePos == "left"
+    val hasDarkBackdrop = wideUrl.isNotBlank()
+    val heroText = if (hasDarkBackdrop) Color(0xFFF8F9FC) else AppColors.Text
+    val heroMuted = if (hasDarkBackdrop) Color(0xFFC4C9DE) else AppColors.Muted
 
     Box(
         modifier = Modifier
@@ -219,7 +222,7 @@ fun SongDetailDialog(
                 ) {
                     Text(
                         text = v.title.ifBlank { song.canonicalTitle },
-                        color = AppColors.Text,
+                        color = heroText,
                         fontSize = 32.sp,
                         lineHeight = 38.sp,
                         fontWeight = FontWeight.Bold,
@@ -231,12 +234,12 @@ fun SongDetailDialog(
                             v.singers.ifBlank { movie.musicDirector }.ifBlank { null },
                             dur.ifBlank { null },
                         ).joinToString(" · "),
-                        color = AppColors.Muted,
+                        color = heroMuted,
                         fontSize = 14.5.sp,
                         style = TextStyle(fontFeatureSettings = "tnum"),
                     )
                     if (v.album.isNotBlank()) {
-                        Text("Album: ${v.album}", color = AppColors.Muted, fontSize = 13.sp)
+                        Text("Album: ${v.album}", color = heroMuted, fontSize = 13.sp)
                     }
 
                     Row(

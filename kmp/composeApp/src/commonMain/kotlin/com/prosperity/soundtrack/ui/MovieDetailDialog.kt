@@ -100,6 +100,9 @@ fun MovieDetailDialog(
         "right" -> Alignment.CenterEnd
         else -> Alignment.Center
     }
+    val hasDarkBackdrop = wideUrl.isNotBlank()
+    val heroText = if (hasDarkBackdrop) Color(0xFFF8F9FC) else AppColors.Text
+    val heroMuted = if (hasDarkBackdrop) Color(0xFFC4C9DE) else AppColors.Muted
 
     var langMenuOpen by remember { mutableStateOf(false) }
     var commentText by remember { mutableStateOf("") }
@@ -222,7 +225,7 @@ fun MovieDetailDialog(
                         }
                     }
 
-                    if (movie.languages.isNotEmpty()) {
+                    if (!isCompact && movie.languages.isNotEmpty()) {
                         PosterLangDropdown(
                             languages = movie.languages,
                             currentLang = curLang,
@@ -243,17 +246,28 @@ fun MovieDetailDialog(
                 ) {
                         Text(
                             text = movie.movie,
-                            color = AppColors.Text,
+                            color = heroText,
                             fontSize = 34.sp,
                             lineHeight = 40.sp,
                             fontWeight = FontWeight.Bold,
                         )
 
-                        // Structured Metadata Strip (Year · Songs · Languages · Music Director)
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        // Metadata + Action Pills (Year, Songs, Director, Version, Like, Share)
+                        @OptIn(ExperimentalLayoutApi::class)
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp, if (isCompact) Alignment.CenterHorizontally else if (isLeftFocus) Alignment.End else Alignment.Start),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                            modifier = Modifier.fillMaxWidth(),
                         ) {
+                            if (isCompact && movie.languages.isNotEmpty()) {
+                                PosterLangDropdown(
+                                    languages = movie.languages,
+                                    currentLang = curLang,
+                                    alignEnd = false,
+                                    openUpward = false,
+                                    onSelectLang = onSelectLang,
+                                )
+                            }
                             if (movie.year > 0) {
                                 Text(
                                     text = "${movie.year}",
@@ -264,7 +278,7 @@ fun MovieDetailDialog(
                                     modifier = Modifier
                                         .clip(RoundedCornerShape(999.dp))
                                         .background(AppColors.Card2)
-                                        .padding(horizontal = 10.dp, vertical = 4.dp),
+                                        .padding(horizontal = 10.dp, vertical = 6.dp),
                                 )
                             }
                             Text(
@@ -275,7 +289,7 @@ fun MovieDetailDialog(
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(999.dp))
                                     .background(AppColors.Card)
-                                    .padding(horizontal = 10.dp, vertical = 4.dp),
+                                    .padding(horizontal = 10.dp, vertical = 6.dp),
                             )
                             if (movie.musicDirector.isNotBlank()) {
                                 Row(
@@ -284,7 +298,7 @@ fun MovieDetailDialog(
                                         .background(AppColors.Card)
                                         .pointerHoverIcon(PointerIcon.Hand)
                                         .clickable { onFilterDirector(movie.musicDirector) }
-                                        .padding(horizontal = 10.dp, vertical = 4.dp),
+                                        .padding(horizontal = 10.dp, vertical = 6.dp),
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(5.dp),
                                 ) {
@@ -300,10 +314,11 @@ fun MovieDetailDialog(
                         }
 
                         // Poll Like + Edit + Share Row
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(10.dp),
-                            modifier = Modifier.padding(top = 6.dp),
+                        @OptIn(ExperimentalLayoutApi::class)
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp, if (isCompact) Alignment.CenterHorizontally else if (isLeftFocus) Alignment.End else Alignment.Start),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                            modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
                         ) {
                             if (!com.prosperity.soundtrack.isWebPlatform) {
                                 val liked = pollIssue?.myVote == "+1"
@@ -416,9 +431,9 @@ fun MovieDetailDialog(
                             }
                         }
 
-                        // Songs Carousel (positioned in lower half of hero poster)
+                        // Songs (3-column grid on Phone, horizontal carousel on Desktop)
                         if (movie.songs.isNotEmpty()) {
-                            Spacer(Modifier.height(44.dp))
+                            Spacer(Modifier.height(if (isCompact) 18.dp else 44.dp))
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 verticalAlignment = Alignment.CenterVertically,
@@ -426,111 +441,136 @@ fun MovieDetailDialog(
                             ) {
                                 Text(
                                     "Songs (${movie.songs.size})",
-                                    color = AppColors.Text,
+                                    color = heroText,
                                     fontSize = 14.sp,
                                     fontWeight = FontWeight.SemiBold,
                                 )
-                                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                    GlassIconButton(Icons.Rounded.ChevronLeft, "Previous") {
-                                        scope.launch { songRowScroll.animateScrollTo((songRowScroll.value - 260).coerceAtLeast(0)) }
-                                    }
-                                    GlassIconButton(Icons.Rounded.ChevronRight, "Next") {
-                                        scope.launch { songRowScroll.animateScrollTo(songRowScroll.value + 260) }
+                                if (!isCompact) {
+                                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                        GlassIconButton(Icons.Rounded.ChevronLeft, "Previous") {
+                                            scope.launch { songRowScroll.animateScrollTo((songRowScroll.value - 260).coerceAtLeast(0)) }
+                                        }
+                                        GlassIconButton(Icons.Rounded.ChevronRight, "Next") {
+                                            scope.launch { songRowScroll.animateScrollTo(songRowScroll.value + 260) }
+                                        }
                                     }
                                 }
                             }
 
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
-                                    .drawWithContent {
-                                        drawContent()
-                                        val leftFade = if (songRowScroll.value > 8) 0.05f else 0f
-                                        val rightFade = if (songRowScroll.value < songRowScroll.maxValue - 8) 0.90f else 1f
-                                        drawRect(
-                                            brush = Brush.horizontalGradient(
-                                                0f to if (leftFade > 0f) Color.Transparent else Color.Black,
-                                                leftFade to Color.Black,
-                                                rightFade to Color.Black,
-                                                1f to if (rightFade < 1f) Color.Transparent else Color.Black,
-                                            ),
-                                            blendMode = BlendMode.DstIn,
-                                        )
+                            @Composable
+                            fun SongThumbCard(idx: Int, s: SongEntry, cardMod: Modifier) {
+                                val v = s.versions[curLang] ?: s.versions.values.firstOrNull() ?: return
+                                val cover = tmdb(
+                                    v.coverUrl.ifBlank { null }
+                                        ?: movie.artwork?.phoneCoversByLang?.get(curLang)
+                                        ?: movie.artwork?.phoneCoverUrl,
+                                    "w342",
+                                )
+                                val title = v.title.ifBlank { s.canonicalTitle }
+                                val sInteraction = remember { MutableInteractionSource() }
+                                val sHovered by sInteraction.collectIsHoveredAsState()
+                                val sScale by animateFloatAsState(
+                                    targetValue = if (sHovered) 1.035f else 1f,
+                                    animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+                                )
+                                val sLift by animateFloatAsState(
+                                    targetValue = if (sHovered) -5f else 0f,
+                                    animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+                                )
+                                val sBorder by animateColorAsState(
+                                    targetValue = if (sHovered) AppColors.Accent.copy(alpha = 0.72f) else AppColors.BorderSoft,
+                                    animationSpec = tween(160),
+                                )
+                                var sRect by remember { mutableStateOf<Rect?>(null) }
+                                Column(
+                                    modifier = cardMod
+                                        .graphicsLayer {
+                                            scaleX = sScale
+                                            scaleY = sScale
+                                            translationY = sLift
+                                        }
+                                        .hoverable(sInteraction)
+                                        .pointerHoverIcon(PointerIcon.Hand)
+                                        .clickable { onOpenSong(idx, sRect, cover) },
+                                    horizontalAlignment = Alignment.Start,
+                                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                                ) {
+                                    Box(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .aspectRatio(2f / 3f)
+                                            .onGloballyPositioned { sRect = it.boundsInRoot() }
+                                            .clip(RoundedCornerShape(12.dp))
+                                            .background(AppColors.Card2)
+                                            .border(1.dp, sBorder, RoundedCornerShape(12.dp)),
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        if (cover.isNotBlank()) {
+                                            AsyncImage(
+                                                model = cover,
+                                                contentDescription = title,
+                                                contentScale = ContentScale.Crop,
+                                                modifier = Modifier.fillMaxSize(),
+                                            )
+                                        } else {
+                                            Icon(Icons.Rounded.MusicNote, null, tint = AppColors.Muted)
+                                        }
                                     }
-                                    .horizontalScroll(songRowScroll)
-                                    .padding(vertical = 10.dp, horizontal = 4.dp),
-                                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                            ) {
-                                movie.songs.forEachIndexed { idx, s ->
-                                    val v = s.versions[curLang] ?: s.versions.values.firstOrNull()
-                                    if (v != null) {
-                                        val cover = tmdb(
-                                            v.coverUrl.ifBlank { null }
-                                                ?: movie.artwork?.phoneCoversByLang?.get(curLang)
-                                                ?: movie.artwork?.phoneCoverUrl,
-                                            "w342",
-                                        )
-                                        val title = v.title.ifBlank { s.canonicalTitle }
-                                        val sInteraction = remember { MutableInteractionSource() }
-                                        val sHovered by sInteraction.collectIsHoveredAsState()
-                                        val sScale by animateFloatAsState(
-                                            targetValue = if (sHovered) 1.035f else 1f,
-                                            animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
-                                        )
-                                        val sLift by animateFloatAsState(
-                                            targetValue = if (sHovered) -5f else 0f,
-                                            animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
-                                        )
-                                        val sBorder by animateColorAsState(
-                                            targetValue = if (sHovered) AppColors.Accent.copy(alpha = 0.72f) else AppColors.BorderSoft,
-                                            animationSpec = tween(160),
-                                        )
-                                        var sRect by remember { mutableStateOf<Rect?>(null) }
-                                        Column(
-                                            modifier = Modifier
-                                                .width(152.dp)
-                                                .graphicsLayer {
-                                                    scaleX = sScale
-                                                    scaleY = sScale
-                                                    translationY = sLift
-                                                }
-                                                .hoverable(sInteraction)
-                                                .pointerHoverIcon(PointerIcon.Hand)
-                                                .clickable { onOpenSong(idx, sRect, cover) },
-                                            horizontalAlignment = Alignment.Start,
-                                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                                    Text(
+                                        text = title,
+                                        color = heroText,
+                                        fontSize = 12.sp,
+                                        fontWeight = FontWeight.Medium,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
+                                }
+                            }
+
+                            if (isCompact) {
+                                Column(
+                                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                                ) {
+                                    movie.songs.withIndex().toList().chunked(3).forEach { rowItems ->
+                                        Row(
+                                            modifier = Modifier.fillMaxWidth(),
+                                            horizontalArrangement = Arrangement.spacedBy(10.dp),
                                         ) {
-                                            Box(
-                                                modifier = Modifier
-                                                    .fillMaxWidth()
-                                                    .aspectRatio(2f / 3f)
-                                                    .onGloballyPositioned { sRect = it.boundsInRoot() }
-                                                    .clip(RoundedCornerShape(14.dp))
-                                                    .background(AppColors.Card2)
-                                                    .border(1.dp, sBorder, RoundedCornerShape(14.dp)),
-                                                contentAlignment = Alignment.Center,
-                                            ) {
-                                                if (cover.isNotBlank()) {
-                                                    AsyncImage(
-                                                        model = cover,
-                                                        contentDescription = title,
-                                                        contentScale = ContentScale.Crop,
-                                                        modifier = Modifier.fillMaxSize(),
-                                                    )
-                                                } else {
-                                                    Icon(Icons.Rounded.MusicNote, null, tint = AppColors.Muted)
-                                                }
+                                            rowItems.forEach { (idx, s) ->
+                                                SongThumbCard(idx, s, Modifier.weight(1f))
                                             }
-                                            Text(
-                                                text = title,
-                                                color = AppColors.Text,
-                                                fontSize = 12.5.sp,
-                                                fontWeight = FontWeight.Medium,
-                                                maxLines = 1,
-                                                overflow = TextOverflow.Ellipsis,
+                                            repeat(3 - rowItems.size) {
+                                                Spacer(Modifier.weight(1f))
+                                            }
+                                        }
+                                    }
+                                }
+                            } else {
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+                                        .drawWithContent {
+                                            drawContent()
+                                            val leftFade = if (songRowScroll.value > 8) 0.05f else 0f
+                                            val rightFade = if (songRowScroll.value < songRowScroll.maxValue - 8) 0.90f else 1f
+                                            drawRect(
+                                                brush = Brush.horizontalGradient(
+                                                    0f to if (leftFade > 0f) Color.Transparent else Color.Black,
+                                                    leftFade to Color.Black,
+                                                    rightFade to Color.Black,
+                                                    1f to if (rightFade < 1f) Color.Transparent else Color.Black,
+                                                ),
+                                                blendMode = BlendMode.DstIn,
                                             )
                                         }
+                                        .horizontalScroll(songRowScroll)
+                                        .padding(vertical = 10.dp, horizontal = 4.dp),
+                                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                ) {
+                                    movie.songs.forEachIndexed { idx, s ->
+                                        SongThumbCard(idx, s, Modifier.width(152.dp))
                                     }
                                 }
                             }

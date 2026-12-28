@@ -322,6 +322,10 @@ fun LocalisedSoundtrackApp(
         }
     }
 
+    LaunchedEffect(sortBy, activeLang, onlySongTv) {
+        gridState.scrollToItem(0)
+    }
+
     val statsText = remember(movies, loadingDb) {
         if (loadingDb) "Loading database..."
         else if (movies.isEmpty()) "Failed to load db.min.json"
