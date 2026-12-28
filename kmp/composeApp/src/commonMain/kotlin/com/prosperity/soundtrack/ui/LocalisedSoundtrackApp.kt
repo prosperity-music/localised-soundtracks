@@ -122,6 +122,9 @@ fun LocalisedSoundtrackApp(
     var isMovieFlying by remember { mutableStateOf(false) }
     var hideSongHero by remember { mutableStateOf(false) }
     var hideGridSlug by remember { mutableStateOf<String?>(null) }
+    val appDensity = LocalDensity.current
+    var rootWidthPx by remember { mutableStateOf(0f) }
+    var rootHeightPx by remember { mutableStateOf(0f) }
 
     fun resetFlipState() {
         hideMovieHero = false
@@ -186,25 +189,33 @@ fun LocalisedSoundtrackApp(
         if (fromRect != null && coverUrl.isNotBlank()) {
             flipJob?.cancel()
             resetFlipState()
+            val rw = rootWidthPx
+            val rh = rootHeightPx
+            val estTarget = with(appDensity) {
+                val compact = rw > 0f && rw < 680.dp.toPx()
+                val wPx = (if (compact) 210.dp else 330.dp).toPx()
+                val hPx = wPx * 1.5f
+                val widePos = (defaultLang?.let { m.artwork?.tvWideByLang?.get(it)?.position }
+                    ?: m.artwork?.tvPosition).orEmpty()
+                val leftPx = when {
+                    compact -> ((rw - wPx) / 2f).coerceAtLeast(18.dp.toPx())
+                    widePos == "left" && rw > 0f -> (rw - 40.dp.toPx() - wPx).coerceAtLeast(40.dp.toPx())
+                    else -> 40.dp.toPx()
+                }
+                val topPx = if (compact) 68.dp.toPx() else ((rh - hPx) / 2f).coerceAtLeast(64.dp.toPx())
+                Rect(leftPx, topPx, leftPx + wPx, topPx + hPx)
+            }
+            movieHeroRect = null
+            hideMovieHero = true
+            isMovieFlying = true
+            hideGridSlug = m.movieSlug
+            flyUrl = coverUrl
+            flyFromRect = fromRect
+            flyToRect = estTarget
             flipJob = scope.launch {
                 try {
-                    movieHeroRect = null
-                    hideMovieHero = true
-                    isMovieFlying = true
-                    hideGridSlug = m.movieSlug
-                    flyUrl = coverUrl
-                    flyFromRect = fromRect
-                    flyToRect = fromRect
                     flyProgress.snapTo(0f)
-                    repeat(16) {
-                        withFrameNanos {}
-                        if (movieHeroRect != null) return@repeat
-                    }
-                    val target = movieHeroRect
-                    if (target != null && target.width > 0f && target.height > 0f) {
-                        flyToRect = target
-                        flyProgress.animateTo(1f, tween(340, easing = CubicBezierEasing(0.18f, 1f, 0.32f, 1f)))
-                    }
+                    flyProgress.animateTo(1f, tween(320, easing = CubicBezierEasing(0.16f, 1f, 0.3f, 1f)))
                     // Reveal poster & crossfade shimmer -> real content once poster lands
                     hideMovieHero = false
                     isMovieFlying = false
@@ -499,6 +510,10 @@ fun LocalisedSoundtrackApp(
     ) {
         BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val isCompact = maxWidth < 680.dp
+        with(appDensity) {
+            rootWidthPx = maxWidth.toPx()
+            rootHeightPx = maxHeight.toPx()
+        }
         val gridCols = when {
             maxWidth < 460.dp -> 2
             maxWidth < 760.dp -> 3
@@ -802,7 +817,12 @@ fun LocalisedSoundtrackApp(
                     commentsLoading = commentsLoading,
                     hideHeroPoster = hideMovieHero,
                     showSkeleton = isMovieFlying,
-                    onHeroPosterBounds = { movieHeroRect = it },
+                    onHeroPosterBounds = {
+                        movieHeroRect = it
+                        if (isMovieFlying && it.width > 0f && it.height > 0f) {
+                            flyToRect = it
+                        }
+                    },
                     onSelectLang = { l ->
                         modalLang = l
                         refreshComments(m.movieSlug, l)
@@ -1123,11 +1143,12 @@ fun LocalisedSoundtrackApp(
         val fTo = flyToRect
         if (curFlyUrl != null && fFrom != null && fTo != null && fFrom.width > 0f && fFrom.height > 0f && fTo.width > 0f && fTo.height > 0f) {
             val t = flyProgress.value
+            val sizeT = if (fTo.width > fFrom.width) (t / 0.62f).coerceIn(0f, 1f) else t
             val density = LocalDensity.current
             val curLeft = fFrom.left + (fTo.left - fFrom.left) * t
             val curTop = fFrom.top + (fTo.top - fFrom.top) * t
-            val curW = fFrom.width + (fTo.width - fFrom.width) * t
-            val curH = fFrom.height + (fTo.height - fFrom.height) * t
+            val curW = fFrom.width + (fTo.width - fFrom.width) * sizeT
+            val curH = fFrom.height + (fTo.height - fFrom.height) * sizeT
             val baseW = fFrom.width
             val baseH = fFrom.height
             AsyncImage(
