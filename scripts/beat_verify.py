@@ -273,25 +273,33 @@ def verify_movie_beats(payload: dict) -> tuple[bool, list[str]]:
         fp_a = get_fp(ref_v, starts)
         for lang in langs[1:]:
             tgt_v = vers[lang]
-            dur_diff = abs(int(ref_v.get("duration_sec") or dur) - int(tgt_v.get("duration_sec") or dur))
-            if dur_diff > 15:
+            tgt_dur = int(tgt_v.get("duration_sec") or dur)
+            dur_diff = abs(int(ref_v.get("duration_sec") or dur) - tgt_dur)
+            if dur_diff > 60:
                 all_ok = False
                 report.append(f"FAIL {s.get('canonical_title')} [{lang}]: duration diff {dur_diff}s")
                 continue
-            fp_b = get_fp(tgt_v, starts)
-            if not fp_a or not fp_b:
+            cmp_starts = pick_segment_starts(min(dur, tgt_dur), 0) if dur_diff > 15 else starts
+            fp_ref = get_fp(ref_v, cmp_starts) if dur_diff > 15 else fp_a
+            fp_b = get_fp(tgt_v, cmp_starts)
+            if not fp_ref or not fp_b:
                 all_ok = False
                 report.append(f"FAIL {s.get('canonical_title')} [{lang}]: could not extract beat segments")
                 continue
-            scores = [sliding_corr(fp_a[i], fp_b[i]) for i in range(min(len(fp_a), len(fp_b)))]
+            scores = [sliding_corr(fp_ref[i], fp_b[i]) for i in range(min(len(fp_ref), len(fp_b)))]
             raw = (sum(scores) / len(scores)) * 0.6 + max(scores) * 0.4
-            bonus = 12 if dur_diff <= 4 else (5 if dur_diff <= 8 else -15)
+            movie_low = str(patch.get("movie") or "").strip().lower()
+            same_movie_album = bool(movie_low) and (
+                movie_low in str(ref_v.get("album") or "").lower()
+                and movie_low in str(tgt_v.get("album") or "").lower()
+            )
+            bonus = 12 if dur_diff <= 4 else (5 if dur_diff <= 8 else (0 if same_movie_album else -15))
             pct = max(5, min(99, round(raw * 165.0 + bonus)))
             if pct < APPROVE_THRESHOLD:
                 all_ok = False
                 report.append(f"FAIL {s.get('canonical_title')} [{lang}]: {pct}%")
             else:
-                report.append(f"OK   {s.get('canonical_title')} [{lang}]: {pct}%")
+                report.append(f"OK   {s.get('canonical_title')} [{lang}]: {pct}% (diff {dur_diff}s)")
     return all_ok, report
 
 
