@@ -283,7 +283,6 @@ object SoundtrackApi {
         val body = buildJsonObject {
             put("context", ytmContext)
             put("query", query)
-            put("params", "EgWKAQIQAWoKEAMQBBAJEAoQBQ%3D%3D")
         }
         val res = client.post(proxied("$YTM_API/search?prettyPrint=false")) {
             if (!isWebPlatform) header("User-Agent", UA)
@@ -301,13 +300,23 @@ object SoundtrackApi {
             ?.get("contents")?.jsonArray ?: return@withContext emptyList()
 
         val out = mutableListOf<FetchedSong>()
+        val seenVids = mutableSetOf<String>()
+        fun collectRenderers(el: JsonElement): List<JsonObject> {
+            val resList = mutableListOf<JsonObject>()
+            if (el is JsonObject) {
+                el["musicResponsiveListItemRenderer"]?.jsonObject?.let { resList += it }
+                el["musicCardShelfRenderer"]?.jsonObject?.get("contents")?.jsonArray?.forEach { resList += collectRenderers(it) }
+                el["musicShelfRenderer"]?.jsonObject?.get("contents")?.jsonArray?.forEach { resList += collectRenderers(it) }
+                el["itemSectionRenderer"]?.jsonObject?.get("contents")?.jsonArray?.forEach { resList += collectRenderers(it) }
+            }
+            return resList
+        }
         for (sec in sections) {
-            val items = sec.jsonObject["musicShelfRenderer"]?.jsonObject?.get("contents")?.jsonArray ?: continue
-            for (it in items) {
-                val r = it.jsonObject["musicResponsiveListItemRenderer"]?.jsonObject ?: continue
+            for (r in collectRenderers(sec)) {
                 val vid = r["playlistItemData"]?.jsonObject?.get("videoId")?.jsonPrimitive?.contentOrNull
                     ?: r["navigationEndpoint"]?.jsonObject?.get("watchEndpoint")?.jsonObject?.get("videoId")?.jsonPrimitive?.contentOrNull
                     ?: continue
+                if (!seenVids.add(vid)) continue
                 val flex = r["flexColumns"]?.jsonArray ?: continue
                 val title = flex.getOrNull(0)?.jsonObject
                     ?.get("musicResponsiveListItemFlexColumnRenderer")?.jsonObject
